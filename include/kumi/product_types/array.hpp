@@ -178,22 +178,27 @@ namespace kumi
       kumi::_::assign(*this, KUMI_MOVE(other), std::make_index_sequence<N>{});
       return *this;
     }
-
-    //==================================================================================================================
-    /**
-      @brief Swaps the contents of two kumi::arrays.
-
-      @see Callable with the usual `using std::swap; swap(a, b)` idiom, exchanges every element through
-           ADL and does not participate in overload resolution if an element is not swappable.
-    **/
-    //==================================================================================================================
-    KUMI_ABI friend constexpr void swap(array& a, array& b) noexcept(
-      std::is_nothrow_swappable_v<T>) // NOSONAR - S5018: Swap intentionally omits noexcept when elements may throw
-    requires(std::is_swappable_v<T>)
-    {
-      kumi::_::swap(a, b, std::make_index_sequence<N>{});
-    }
   };
+
+  //====================================================================================================================
+  /**
+    @related kumi::array
+    @brief Swaps the contents of two kumi::arrays.
+
+    @see Callable with the usual `using std::swap; swap(a, b)` idiom, exchanges every element through
+         ADL and does not participate in overload resolution if an element is not swappable.
+
+    @note This is a namespace-scope template and not a hidden friend: a friend defined in the class body is
+          instantiated with every distinct array type, and costs more the more of them there are.
+  **/
+  //====================================================================================================================
+  template<typename T, std::size_t N>
+  KUMI_ABI constexpr void swap(array<T, N>& a, array<T, N>& b) noexcept(
+    std::is_nothrow_swappable_v<T>) // NOSONAR - S5018: Swap intentionally omits noexcept when elements may throw
+  requires(N > 0 && std::is_swappable_v<T>)
+  {
+    kumi::_::swap(a, b, std::make_index_sequence<N>{});
+  }
 
   //====================================================================================================================
   /**
