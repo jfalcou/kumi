@@ -338,22 +338,23 @@ namespace kumi
       kumi::_::assign(*this, KUMI_MOVE(other), std::make_index_sequence<sizeof...(Ts)>{});
       return *this;
     }
-
-    //==================================================================================================================
-    /**
-      @brief Swaps the contents of two kumi::tuples.
-
-      @note Does not participate in overload resolution if an element is not swappable.
-    **/
-    //==================================================================================================================
-    KUMI_ABI friend constexpr void swap(tuple& a, tuple& b)
-      noexcept((std::is_nothrow_swappable_v<Ts> &&
-                ...)) // NOSONAR - S5018: Swap intentionally omits noexcept when elements may throw
-    requires((std::is_swappable_v<Ts> && ...))
-    {
-      kumi::_::swap(a, b, std::make_index_sequence<sizeof...(Ts)>{});
-    }
   };
+
+  //====================================================================================================================
+  /**
+    @related kumi::tuple
+    @brief Swaps the contents of two kumi::tuples.
+    @note Does not participate in overload resolution if an element is not swappable.
+          This is a namespace-scope template and not a hidden friend: a friend defined in the class body
+          is instantiated with every distinct tuple type.
+  **/
+  //====================================================================================================================
+  template<typename... Ts>
+  KUMI_ABI constexpr void swap(tuple<Ts...>& a, tuple<Ts...>& b) noexcept((std::is_nothrow_swappable_v<Ts> && ...))
+  requires(sizeof...(Ts) > 0) && ((std::is_swappable_v<Ts> && ...))
+  {
+    kumi::_::swap(a, b, std::make_index_sequence<sizeof...(Ts)>{});
+  }
 
   //====================================================================================================================
   /**

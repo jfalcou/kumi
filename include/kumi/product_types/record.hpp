@@ -315,24 +315,25 @@ namespace kumi
       ((get<kumi::identifier_of<Ts>()>(*this) = get<kumi::identifier_of<Ts>()>(KUMI_FWD(other))), ...);
       return *this;
     }
-
-    //==================================================================================================================
-    /**
-      @brief Swaps the fields of two kumi::records.
-
-      @see Callable with the usual `using std::swap; swap(a, b)` idiom, exchanges every matching field
-           through ADL and does not participate in overload resolution if a field is not swappable.
-    **/
-    //==================================================================================================================
-    KUMI_ABI friend constexpr void swap(record& a, record& b)
-      noexcept((std::is_nothrow_swappable_v<kumi::_::type_of_t<Ts>> &&
-                ...)) // NOSONAR - S5018: Swap intentionally omits noexcept when elements may throw
-    requires((std::is_swappable_v<kumi::_::type_of_t<Ts>> && ...))
-    {
-      using std::swap;
-      ((swap(get<kumi::identifier_of<Ts>()>(a), get<kumi::identifier_of<Ts>()>(b))), ...);
-    }
   };
+
+  //====================================================================================================================
+  /**
+    @related kumi::record
+    @brief Swaps the contents of two kumi::records.
+    @note Does not participate in overload resolution if an element is not swappable.
+          This is a namespace-scope template and not a hidden friend: a friend defined in the class body
+          is instantiated with every distinct record type.
+  **/
+  //====================================================================================================================
+  template<typename... Ts>
+  KUMI_ABI constexpr void swap(record<Ts...>& a, record<Ts...>& b)
+    noexcept((std::is_nothrow_swappable_v<kumi::_::type_of_t<Ts>> && ...))
+  requires(sizeof...(Ts) > 0) && ((std::is_swappable_v<kumi::_::type_of_t<Ts>> && ...))
+  {
+    using std::swap;
+    ((swap(get<kumi::identifier_of<Ts>()>(a), get<kumi::identifier_of<Ts>()>(b))), ...);
+  }
 
   //==================================================================================================================
   /**
