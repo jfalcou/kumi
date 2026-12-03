@@ -1,6 +1,13 @@
 Change Log {#kumi_changelog}
 ==========
 
+# Upcoming version
+
+### Compile Time
+* Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
+  [`kumi::array`](@ref kumi::array) from a hidden friend to a function template at namespace scope
+  ([#320](https://github.com/jfalcou/kumi/pull/320)).
+
 # Version 5.0 - Gorgeous Garnet
 
 **KUMI** now runs inside CUDA kernels and compiles faster. Algorithms became callable objects, which breaks
