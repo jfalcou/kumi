@@ -345,8 +345,6 @@ namespace kumi
     @related kumi::tuple
     @brief Swaps the contents of two kumi::tuples.
     @note Does not participate in overload resolution if an element is not swappable.
-          This is a namespace-scope template and not a hidden friend: a friend defined in the class body
-          is instantiated with every distinct tuple type.
   **/
   //====================================================================================================================
   template<typename... Ts>

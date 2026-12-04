@@ -187,9 +187,6 @@ namespace kumi
 
     @see Callable with the usual `using std::swap; swap(a, b)` idiom, exchanges every element through
          ADL and does not participate in overload resolution if an element is not swappable.
-
-    @note This is a namespace-scope template and not a hidden friend: a friend defined in the class body is
-          instantiated with every distinct array type, and costs more the more of them there are.
   **/
   //====================================================================================================================
   template<typename T, std::size_t N>
