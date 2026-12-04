@@ -327,7 +327,7 @@ namespace kumi
   **/
   //====================================================================================================================
   template<typename... Ts>
-  KUMI_ABI constexpr void swap(record<Ts...>& a, record<Ts...>& b)
+  KUMI_ABI constexpr void swap(record<Ts...>& a, record<Ts...>& b) // NOSONAR - S5018: an element may throw on swap
     noexcept((std::is_nothrow_swappable_v<kumi::_::type_of_t<Ts>> && ...))
   requires(sizeof...(Ts) > 0) && ((std::is_swappable_v<kumi::_::type_of_t<Ts>> && ...))
   {

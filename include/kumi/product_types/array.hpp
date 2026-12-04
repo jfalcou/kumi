@@ -193,8 +193,8 @@ namespace kumi
   **/
   //====================================================================================================================
   template<typename T, std::size_t N>
-  KUMI_ABI constexpr void swap(array<T, N>& a, array<T, N>& b) noexcept(
-    std::is_nothrow_swappable_v<T>) // NOSONAR - S5018: Swap intentionally omits noexcept when elements may throw
+  KUMI_ABI constexpr void swap(array<T, N>& a, array<T, N>& b) // NOSONAR - S5018: an element may throw on swap
+    noexcept(std::is_nothrow_swappable_v<T>)
   requires(N > 0 && std::is_swappable_v<T>)
   {
     kumi::_::swap(a, b, std::make_index_sequence<N>{});
