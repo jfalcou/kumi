@@ -68,19 +68,19 @@
       <anchor>ad5ba7415a64f543253b7b09e85797a92</anchor>
       <arglist>(!std::convertible_to&lt; T &amp;, U &gt;) const expr operator array&lt; U</arglist>
     </member>
-    <member kind="friend">
-      <type>friend constexpr void</type>
-      <name>swap</name>
-      <anchorfile>structkumi_1_1array.html</anchorfile>
-      <anchor>a152cfa24086d4f3f5c40c80245e8231c</anchor>
-      <arglist>(array &amp;a, array &amp;b) noexcept(std::is_nothrow_swappable_v&lt; T &gt;)</arglist>
-    </member>
     <member kind="function">
       <type>std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
       <name>operator&lt;&lt;</name>
       <anchorfile>structkumi_1_1array.html</anchorfile>
       <anchor>a4d3790f976390b9c704529e436eb90dd</anchor>
       <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, array&lt; T, N &gt; const &amp;a) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr void</type>
+      <name>swap</name>
+      <anchorfile>structkumi_1_1array.html</anchorfile>
+      <anchor>af18e88005086dc285df0f65686a338c7</anchor>
+      <arglist>(array&lt; T, N &gt; &amp;a, array&lt; T, N &gt; &amp;b) noexcept(std::is_nothrow_swappable_v&lt; T &gt;)</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto</type>
@@ -744,19 +744,19 @@
       <anchor>a5c9d75f431a2453078baf16553dc9a28</anchor>
       <arglist>(Id const &amp;) const &amp;noexcept</arglist>
     </member>
-    <member kind="friend">
-      <type>friend constexpr void</type>
-      <name>swap</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>a92c78947b29dbd8a035032fef1e3b7d8</anchor>
-      <arglist>(record &amp;a, record &amp;b) noexcept((std::is_nothrow_swappable_v&lt; kumi_implementation_defined &gt; &amp;&amp;...))</arglist>
-    </member>
     <member kind="function">
       <type>std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
       <name>operator&lt;&lt;</name>
       <anchorfile>structkumi_1_1record.html</anchorfile>
       <anchor>a58d5d2276354e3780e7963965ddf5698</anchor>
       <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, record&lt; Ts... &gt; const &amp;t) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr void</type>
+      <name>swap</name>
+      <anchorfile>structkumi_1_1record.html</anchorfile>
+      <anchor>af609a119232cbeb05a536055bd823647</anchor>
+      <arglist>(record&lt; Ts... &gt; &amp;a, record&lt; Ts... &gt; &amp;b) noexcept((std::is_nothrow_swappable_v&lt; kumi_implementation_defined &gt; &amp;&amp;...))</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto</type>
@@ -1390,19 +1390,19 @@
       <anchor>afcfee8fbd3a138d70cff1edb3485e61e</anchor>
       <arglist>() noexcept</arglist>
     </member>
-    <member kind="friend">
-      <type>friend constexpr void</type>
-      <name>swap</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>aa3508885774101340eb2db1d2b61ed28</anchor>
-      <arglist>(tuple &amp;a, tuple &amp;b) noexcept((std::is_nothrow_swappable_v&lt; Ts &gt; &amp;&amp;...))</arglist>
-    </member>
     <member kind="function">
       <type>std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
       <name>operator&lt;&lt;</name>
       <anchorfile>structkumi_1_1tuple.html</anchorfile>
       <anchor>ae4a6f765f9c255d795ba8ab2fe213639</anchor>
       <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, tuple&lt; Ts... &gt; const &amp;t) noexcept</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr void</type>
+      <name>swap</name>
+      <anchorfile>structkumi_1_1tuple.html</anchorfile>
+      <anchor>a32ae9cfd47543e6914eb9ba95233e240</anchor>
+      <arglist>(tuple&lt; Ts... &gt; &amp;a, tuple&lt; Ts... &gt; &amp;b) noexcept((std::is_nothrow_swappable_v&lt; Ts &gt; &amp;&amp;...))</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto</type>

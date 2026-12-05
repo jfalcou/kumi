@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['garnet_0',['Version 5.0 - Gorgeous Garnet',['../kumi_changelog.html#autotoc_md90',1,'']]],
+  ['garnet_0',['Version 5.0 - Gorgeous Garnet',['../kumi_changelog.html#autotoc_md92',1,'']]],
   ['generalized_20reductions_1',['Generalized Reductions',['../group__kumi__reductions.html',1,'']]],
   ['generate_2',['generate',['../group__kumi__generate.html#gaba2efbda8df6baaccd4e35343d70163f',1,'kumi']]],
   ['generators_3',['Generators',['../group__kumi__generators.html',1,'']]],
@@ -11,5 +11,5 @@ var searchData=
   ['get_5findex_5fof_5ftype_8',['get_index_of_type',['../group__kumi__get__index__of__type.html#ga15172fcc47fe0c88931be39b9c3633fd',1,'kumi']]],
   ['get_5for_9',['get_or',['../group__kumi__function__get__or.html#ga42064b97f063feae3d934bd111ef74ec',1,'kumi::function']]],
   ['glossary_10',['Glossary',['../kumi_glossary.html',1,'']]],
-  ['gorgeous_20garnet_11',['Version 5.0 - Gorgeous Garnet',['../kumi_changelog.html#autotoc_md90',1,'']]]
+  ['gorgeous_20garnet_11',['Version 5.0 - Gorgeous Garnet',['../kumi_changelog.html#autotoc_md92',1,'']]]
 ];

@@ -134,7 +134,6 @@ $(function(){initNavTree('structkumi_1_1tuple.html','','structkumi_1_1tuple-memb
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#friends">Friends</a> &#124;
 <a href="#related">Related Symbols</a> &#124;
 <a href="structkumi_1_1tuple-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">kumi::tuple&lt; Ts &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__kumi__tuple__related.html">Tuple Types and associated Functions</a></div></div></div>
@@ -209,7 +208,7 @@ Example:</h2>
 <div class="line">              &lt;&lt; <span class="stringliteral">&quot;name: &quot;</span>   &lt;&lt; name3  &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__tie_html_ga79c564af50f6eb1c4aa6dac7f08337cf"><div class="ttname"><a href="group__kumi__tie.html#ga79c564af50f6eb1c4aa6dac7f08337cf">kumi::tie</a></div><div class="ttdeci">constexpr tie_t tie</div><div class="ttdef"><b>Definition</b> tuple.hpp:540</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:672</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:674</div></div>
 <div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -327,11 +326,6 @@ static constexpr auto&#160;</td><td class="memItemRight"><b>identifiers</b> () n
 static constexpr auto&#160;</td><td class="memItemRight"><b>labels</b> () noexcept</td></tr>
 <tr class="memdesc:afcfee8fbd3a138d70cff1edb3485e61e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the labels associated to the elements of a <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a>. <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
-Friends</h2></td></tr>
-<tr class="memitem:aa3508885774101340eb2db1d2b61ed28" id="r_aa3508885774101340eb2db1d2b61ed28"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#aa3508885774101340eb2db1d2b61ed28">swap</a> (<a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a> &amp;a, <a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a> &amp;b) noexcept((std::is_nothrow_swappable_v&lt; Ts &gt; &amp;&amp;...))</td></tr>
-<tr class="memdesc:aa3508885774101340eb2db1d2b61ed28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the contents of two kumi::tuples.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
 Related Symbols</h2></td></tr>
 <tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
@@ -340,6 +334,9 @@ Related Symbols</h2></td></tr>
 template&lt;typename CharT, typename Traits, typename... Ts&gt; </td></tr>
 <tr class="memitem:ae4a6f765f9c255d795ba8ab2fe213639 template"><td class="memItemLeft">std::basic_ostream&lt; CharT, Traits &gt; &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (std::basic_ostream&lt; CharT, Traits &gt; &amp;os, <a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a>&lt; Ts... &gt; const &amp;t) noexcept</td></tr>
 <tr class="memdesc:ae4a6f765f9c255d795ba8ab2fe213639"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> in an output stream. <br /></td></tr>
+<tr class="memitem:a32ae9cfd47543e6914eb9ba95233e240" id="r_a32ae9cfd47543e6914eb9ba95233e240"><td class="memTemplParams" colspan="2">template&lt;typename... Ts&gt; </td></tr>
+<tr class="memitem:a32ae9cfd47543e6914eb9ba95233e240 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a32ae9cfd47543e6914eb9ba95233e240">swap</a> (<a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a>&lt; Ts... &gt; &amp;a, <a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a>&lt; Ts... &gt; &amp;b) noexcept((std::is_nothrow_swappable_v&lt; Ts &gt; &amp;&amp;...))</td></tr>
+<tr class="memdesc:a32ae9cfd47543e6914eb9ba95233e240"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the contents of two kumi::tuples.  <br /></td></tr>
 <tr id="related-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison operators</div></td></tr>
 <tr class="memitem:ad8fed866ec4f0a7bec029a5caccb4d06" id="r_ad8fed866ec4f0a7bec029a5caccb4d06"><td class="memTemplParams" colspan="2"><a id="ad8fed866ec4f0a7bec029a5caccb4d06" name="ad8fed866ec4f0a7bec029a5caccb4d06"></a>
 template&lt;typename... Ts, typename... Us&gt; </td></tr>
@@ -1454,8 +1451,8 @@ template&lt;typename... Ts, typename... Us&gt; </div>
 
 </div>
 </div>
-<a id="aa3508885774101340eb2db1d2b61ed28" name="aa3508885774101340eb2db1d2b61ed28"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa3508885774101340eb2db1d2b61ed28">&#9670;&#160;</a></span>swap</h2>
+<a id="a32ae9cfd47543e6914eb9ba95233e240" name="a32ae9cfd47543e6914eb9ba95233e240"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32ae9cfd47543e6914eb9ba95233e240">&#9670;&#160;</a></span>swap()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1468,17 +1465,17 @@ template&lt;typename... Ts&gt; </div>
         <tr>
           <td class="memname">void swap </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a>&lt; Ts &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a>&lt; Ts... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a>&lt; Ts &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#a612d97f050a7b0eb9999f40c045779bf">tuple</a>&lt; Ts... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+<span class="mlabels"><span class="mlabel related">related</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

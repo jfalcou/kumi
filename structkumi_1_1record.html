@@ -134,7 +134,6 @@ $(function(){initNavTree('structkumi_1_1record.html','','structkumi_1_1record-me
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#friends">Friends</a> &#124;
 <a href="#related">Related Symbols</a> &#124;
 <a href="structkumi_1_1record-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">kumi::record&lt; Ts &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__kumi__record__related.html">Record Types and associated Functions</a></div></div></div>
@@ -209,8 +208,8 @@ Example:</h2>
 <div class="line">              &lt;&lt; grade3   &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
 <div class="line">              &lt;&lt; name3    &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__record__related_html_ga45b4db8f009ab12f62d938338d29d536"><div class="ttname"><a href="group__kumi__record__related.html#ga45b4db8f009ab12f62d938338d29d536">kumi::tie_as_record</a></div><div class="ttdeci">constexpr tie_as_record_t&lt; Fields... &gt; tie_as_record</div><div class="ttdoc">Creates a kumi::record of lvalue references to its arguments.</div><div class="ttdef"><b>Definition</b> record.hpp:501</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:672</div></div>
+<div class="ttc" id="agroup__kumi__record__related_html_ga45b4db8f009ab12f62d938338d29d536"><div class="ttname"><a href="group__kumi__record__related.html#ga45b4db8f009ab12f62d938338d29d536">kumi::tie_as_record</a></div><div class="ttdeci">constexpr tie_as_record_t&lt; Fields... &gt; tie_as_record</div><div class="ttdoc">Creates a kumi::record of lvalue references to its arguments.</div><div class="ttdef"><b>Definition</b> record.hpp:500</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:674</div></div>
 <div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -302,11 +301,6 @@ requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__identifier.ht
 <tr class="memitem:a5c9d75f431a2453078baf16553dc9a28 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><b>operator[]</b> (Id const &amp;) const &amp;noexcept</td></tr>
 <tr class="memdesc:a5c9d75f431a2453078baf16553dc9a28"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
-Friends</h2></td></tr>
-<tr class="memitem:a92c78947b29dbd8a035032fef1e3b7d8" id="r_a92c78947b29dbd8a035032fef1e3b7d8"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a92c78947b29dbd8a035032fef1e3b7d8">swap</a> (<a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a> &amp;a, <a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a> &amp;b) noexcept((std::is_nothrow_swappable_v&lt; kumi_implementation_defined &gt; &amp;&amp;...))</td></tr>
-<tr class="memdesc:a92c78947b29dbd8a035032fef1e3b7d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the fields of two kumi::records.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
 Related Symbols</h2></td></tr>
 <tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
@@ -315,6 +309,9 @@ Related Symbols</h2></td></tr>
 template&lt;typename CharT, typename Traits, typename... Ts&gt; </td></tr>
 <tr class="memitem:a58d5d2276354e3780e7963965ddf5698 template"><td class="memItemLeft">std::basic_ostream&lt; CharT, Traits &gt; &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (std::basic_ostream&lt; CharT, Traits &gt; &amp;os, <a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a>&lt; Ts... &gt; const &amp;t) noexcept</td></tr>
 <tr class="memdesc:a58d5d2276354e3780e7963965ddf5698"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> in an output stream. <br /></td></tr>
+<tr class="memitem:af609a119232cbeb05a536055bd823647" id="r_af609a119232cbeb05a536055bd823647"><td class="memTemplParams" colspan="2">template&lt;typename... Ts&gt; </td></tr>
+<tr class="memitem:af609a119232cbeb05a536055bd823647 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#af609a119232cbeb05a536055bd823647">swap</a> (<a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a>&lt; Ts... &gt; &amp;a, <a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a>&lt; Ts... &gt; &amp;b) noexcept((std::is_nothrow_swappable_v&lt; kumi_implementation_defined &gt; &amp;&amp;...))</td></tr>
+<tr class="memdesc:af609a119232cbeb05a536055bd823647"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the contents of two kumi::records.  <br /></td></tr>
 <tr id="related-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison operators</div></td></tr>
 <tr class="memitem:a0b13841d53a273eae4e61e8637f9d094" id="r_a0b13841d53a273eae4e61e8637f9d094"><td class="memTemplParams" colspan="2"><a id="a0b13841d53a273eae4e61e8637f9d094" name="a0b13841d53a273eae4e61e8637f9d094"></a>
 template&lt;typename... Ts, typename... Us&gt; </td></tr>
@@ -1318,8 +1315,8 @@ template&lt;typename... Ts&gt; </div>
 
 </div>
 </div>
-<a id="a92c78947b29dbd8a035032fef1e3b7d8" name="a92c78947b29dbd8a035032fef1e3b7d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a92c78947b29dbd8a035032fef1e3b7d8">&#9670;&#160;</a></span>swap</h2>
+<a id="af609a119232cbeb05a536055bd823647" name="af609a119232cbeb05a536055bd823647"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af609a119232cbeb05a536055bd823647">&#9670;&#160;</a></span>swap()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1332,23 +1329,23 @@ template&lt;typename... Ts&gt; </div>
         <tr>
           <td class="memname">void swap </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a>&lt; Ts &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a>&lt; Ts... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a>&lt; Ts &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#ae9ac76c2474af708950b35e4b58027d6">record</a>&lt; Ts... &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+<span class="mlabels"><span class="mlabel related">related</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Swaps the fields of two kumi::records. </p>
-<dl class="section see"><dt>See also</dt><dd>Callable with the usual <span class="tt">using std::swap; swap(a, b)</span> idiom, exchanges every matching <a class="el" href="structkumi_1_1field.html" title="Named wrapper over a type.">field</a> through ADL and does not participate in overload resolution if a <a class="el" href="structkumi_1_1field.html" title="Named wrapper over a type.">field</a> is not swappable. </dd></dl>
+<p>Swaps the contents of two kumi::records. </p>
+<dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if an element is not swappable. </dd></dl>
 
 </div>
 </div>

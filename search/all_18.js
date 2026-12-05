@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['s_20changed_0',['s Changed',['../kumi_changelog.html#autotoc_md100',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md105',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md111',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md115',1,'What&apos;s Changed']]],
+  ['s_20changed_0',['s Changed',['../kumi_changelog.html#autotoc_md102',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md107',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md113',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md117',1,'What&apos;s Changed']]],
   ['scannable_1',['scannable',['../structkumi_1_1function_1_1scannable.html',1,'kumi::function::scannable&lt; F, V &gt;'],['../structkumi_1_1function_1_1scannable.html#ac3570f9286b470ae88de5a142941751a',1,'kumi::function::scannable::scannable()'],['../structkumi_1_1function_1_1scannable.html#ac3570f9286b470ae88de5a142941751a',1,'kumi::function::scannable(F &amp;&amp;f, T &amp;&amp;t) -&gt; scannable&lt; F, std::unwrap_ref_decay_t&lt; T &gt; &gt;']]],
   ['select_5findex_5fsequence_2',['select_index_sequence',['../group__kumi__function__select__index__sequence.html#gab3c7eda04b7101058c5bcf5bbda210b6',1,'kumi::function']]],
   ['setup_3',['Setup',['../kumi_setup.html',1,'']]],
@@ -19,7 +19,7 @@ var searchData=
   ['stored_5felement_5ft_16',['stored_element_t',['../group__kumi__record__traits.html#gaa957535657d5741421f09c44c5faaa62',1,'kumi']]],
   ['stored_5fmember_5ft_17',['stored_member_t',['../group__kumi__generic__traits.html#ga17e8e213d54b65fdd4de0ec25916d3e6',1,'kumi']]],
   ['str_18',['str',['../structkumi_1_1str.html',1,'kumi']]],
-  ['structural_20type_19',['Structural type',['../kumi_cpp_vocabulary.html#autotoc_md125',1,'']]],
+  ['structural_20type_19',['Structural type',['../kumi_cpp_vocabulary.html#autotoc_md127',1,'']]],
   ['sum_20',['sum',['../group__kumi__sum.html#ga3e8b585399de360c3ab55efc2fa0ed8c',1,'kumi']]],
-  ['swap_21',['swap',['../structkumi_1_1array.html#a152cfa24086d4f3f5c40c80245e8231c',1,'kumi::array::swap()'],['../structkumi_1_1record.html#a92c78947b29dbd8a035032fef1e3b7d8',1,'kumi::record::swap()'],['../structkumi_1_1tuple.html#aa3508885774101340eb2db1d2b61ed28',1,'kumi::tuple::swap()']]]
+  ['swap_21',['swap',['../structkumi_1_1array.html#af18e88005086dc285df0f65686a338c7',1,'kumi::array::swap()'],['../structkumi_1_1record.html#af609a119232cbeb05a536055bd823647',1,'kumi::record::swap()'],['../structkumi_1_1tuple.html#a32ae9cfd47543e6914eb9ba95233e240',1,'kumi::tuple::swap()'],['../structkumi_1_1array.html#af18e88005086dc285df0f65686a338c7',1,'kumi::swap(array&lt; T, N &gt; &amp;a, array&lt; T, N &gt; &amp;b) noexcept(std::is_nothrow_swappable_v&lt; T &gt;)'],['../structkumi_1_1record.html#af609a119232cbeb05a536055bd823647',1,'kumi::swap(record&lt; Ts... &gt; &amp;a, record&lt; Ts... &gt; &amp;b) noexcept((std::is_nothrow_swappable_v&lt; kumi_implementation_defined &gt; &amp;&amp;...))'],['../structkumi_1_1tuple.html#a32ae9cfd47543e6914eb9ba95233e240',1,'kumi::swap(tuple&lt; Ts... &gt; &amp;a, tuple&lt; Ts... &gt; &amp;b) noexcept((std::is_nothrow_swappable_v&lt; Ts &gt; &amp;&amp;...))']]]
 ];

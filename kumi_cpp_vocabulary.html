@@ -136,7 +136,7 @@ $(function(){initNavTree('kumi_cpp_vocabulary.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2kumi_2kumi_2doc_2glossary_2cpp__vocabulary"></a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 Empty Base Optimization</h1>
 <p>A class is empty when it is a class type other than a union, with no non-static data member other than subobjects of zero size, no virtual function, no virtual base class, and no non-empty base class (<a href="https://eel.is/c++draft/meta.unary.prop">[meta.unary.prop]</a>, <span class="tt">is_empty</span>). An object of an empty class still occupies at least one byte, so that two distinct objects have distinct addresses, unless it is a potentially-overlapping subobject, that is, a base class subobject or a member declared <span class="tt">[[no_unique_address]]</span> (<a href="https://eel.is/c++draft/intro.object#7">[intro.object]/7</a>).</p>
 <p>The <a href="https://eel.is/c++draft/intro.object#8">empty base optimization</a> gives an empty base class subobject the size zero, which the standard requires for a base of a standard-layout class without non-static data members and leaves to the implementation otherwise (<a href="https://eel.is/c++draft/intro.object#8">[intro.object]/8</a>), and which two subobjects of similar types at the same address forbid (<a href="https://eel.is/c++draft/intro.object#10">[intro.object]/10</a>).</p>
@@ -165,7 +165,7 @@ Empty Base Optimization</h1>
 <div class="line">}</div>
 <div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 Aggregate type</h1>
 <p>An <a href="https://eel.is/c++draft/dcl.init.aggr">aggregate</a> is an array, or a class with no user-declared or inherited constructor, no private or protected direct non-static data member, no private or protected direct base class, and no virtual function or virtual base class (<a href="https://eel.is/c++draft/dcl.init.aggr#1">[dcl.init.aggr]/1</a>). Its elements are its direct base classes, then its non-static data members, which a braced list initializes in order, with the elision of the inner braces, and which a parenthesized list initializes as well since C++20, without brace elision.</p>
 <p><a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> and <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> are aggregates holding a single member that stores the elements, so that a braced list initializes them by brace elision, whereas a parenthesized list such as <span class="tt"><a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a>&lt;int, float&gt; t(1, 2.f)</span> does not compile:</p>
@@ -192,7 +192,7 @@ Aggregate type</h1>
 <div class="line">  <span class="comment">// a parenthesized list performing no brace elision</span></div>
 <div class="line">}</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 Structural type</h1>
 <p>A <a href="https://eel.is/c++draft/temp.param#12">structural type</a> is a scalar type, an lvalue reference type, or a literal class type whose base classes and non-static data members are all public, non-mutable, and of structural types or arrays of them (<a href="https://eel.is/c++draft/temp.param#12">[temp.param]/12</a>).</p>
 <p>Since C++20, the type of a non-type template parameter may be any structural type, where C++17 restricted it to integral and enumeration types, pointers and lvalue references to objects and functions, pointers to members, <span class="tt">std::nullptr_t</span>, and placeholder types, so that floating-point types and structural class types became valid.</p>
@@ -213,7 +213,7 @@ Structural type</h1>
 <div class="line">  std::cout &lt;&lt; c_t::value &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 Tuple Protocol</h1>
 <p>The tuple protocol is the informal name of the conditions under which a structured binding decomposes a class through <span class="tt">std::tuple_size</span>, <span class="tt">std::tuple_element</span>, and <span class="tt">get</span>, a term that the standard does not define.</p>
 <p>By <a href="https://eel.is/c++draft/dcl.struct.bind#7">[dcl.struct.bind]/7</a>, a structured binding decomposes a type <span class="tt">E</span> this way when <span class="tt">std::tuple_size&lt;E&gt;</span> names a complete class type with a member named <span class="tt">value</span>: the binding of index <span class="tt">i</span> has the type <span class="tt">std::tuple_element&lt;i, E&gt;::type</span>, and it is initialized by the member function template <span class="tt">e.get&lt;i&gt;()</span> when the lookup of <span class="tt">get</span> in <span class="tt">E</span> finds a template whose first template parameter is a non-type parameter, and by <span class="tt">get&lt;i&gt;(e)</span>, found by argument-dependent lookup alone, otherwise.</p>
@@ -279,7 +279,7 @@ Tuple Protocol</h1>
 <div class="line">  std::cout &lt;&lt; p.name &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; p.age &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__for__each_html_ga58c4bb5e62083b4b37396d39c6446164"><div class="ttname"><a href="group__kumi__for__each.html#ga58c4bb5e62083b4b37396d39c6446164">kumi::for_each</a></div><div class="ttdeci">constexpr for_each_t for_each</div><div class="ttdef"><b>Definition</b> for_each.hpp:141</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:672</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:674</div></div>
 </div><!-- fragment --><p>A class becomes a record when its elements are <a class="el" href="structkumi_1_1field.html" title="Named wrapper over a type.">kumi::field</a> types, its <span class="tt">get</span> takes an identifier, and <a class="el" href="group__kumi__is__record__type__v.html#ga75612200d87c3aa30f068205aa882e2a">kumi::is_record_type_v</a> is specialized for it, or it declares a member alias <span class="tt">is_record_type</span>. The class <span class="tt">geo::point</span> is adapted as a record this way, its <span class="tt">get</span> taking the identifier of a field and returning a reference for each value category:</p>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -350,7 +350,7 @@ Tuple Protocol</h1>
 <div class="ttc" id="agroup__kumi__for__each__field_html_gafb2ad3366fa0af8cb1f3c32cb6c6970d"><div class="ttname"><a href="group__kumi__for__each__field.html#gafb2ad3366fa0af8cb1f3c32cb6c6970d">kumi::for_each_field</a></div><div class="ttdeci">constexpr for_each_field_t for_each_field</div><div class="ttdef"><b>Definition</b> for_each.hpp:241</div></div>
 <div class="ttc" id="agroup__kumi__is__record__type__v_html_ga75612200d87c3aa30f068205aa882e2a"><div class="ttname"><a href="group__kumi__is__record__type__v.html#ga75612200d87c3aa30f068205aa882e2a">kumi::is_record_type_v</a></div><div class="ttdeci">constexpr bool is_record_type_v</div><div class="ttdef"><b>Definition</b> traits.hpp:69</div></div>
 </div><!-- fragment --><hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 Containers</h1>
 <p>A <a href="https://eel.is/c++draft/containers">container</a> of the C++ standard library stores objects of a single value type. The library provides sequence containers, such as <span class="tt">std::vector</span> and <span class="tt">std::array</span>, associative containers, such as <span class="tt">std::set</span>, and unordered associative containers, such as <span class="tt">std::unordered_map</span>, beside the container adaptors, such as <span class="tt">std::stack</span>. A sequence container of fixed size and contiguous storage resembles a homogeneous product type, and <span class="tt">std::array</span> models <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html" title="Concept specifying a type follows the Product Type semantic.">kumi::concepts::product_type</a>.</p>
 <p><b>KUMI</b> describes containers by two concepts of its own: <a class="el" href="conceptkumi_1_1concepts_1_1container.html" title="Concept specifying a type follows the Container Type semantic.">kumi::concepts::container</a> accepts the built-in arrays and the classes with the member types <span class="tt">value_type</span> and <span class="tt">size_type</span> and the functions <span class="tt">size</span>, <span class="tt">begin</span>, and <span class="tt">end</span>, and <a class="el" href="conceptkumi_1_1concepts_1_1static__container.html" title="Concept specifying a type follows the Container Type semantic.">kumi::concepts::static_container</a> adds a size known at compile time, read from a built-in array or from a class template of the form <span class="tt">Container&lt;T, N&gt;</span>:</p>

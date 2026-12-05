@@ -137,9 +137,16 @@ $(function(){initNavTree('kumi_changelog.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md__2____w_2kumi_2kumi_2doc_2changelog"></a></p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+Upcoming version</h1>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+Compile Time</h3>
+<ul>
+<li>Move <span class="tt">swap</span> of <a class="el" href="structkumi_1_1tuple.html" title="kumi::tuple"><span class="tt">kumi::tuple</span></a>, <a class="el" href="structkumi_1_1record.html" title="kumi::record"><span class="tt">kumi::record</span></a>, and <a class="el" href="structkumi_1_1array.html" title="kumi::array"><span class="tt">kumi::array</span></a> from a hidden friend to a function template at namespace scope (<a href="https://github.com/jfalcou/kumi/pull/320">#320</a>).</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 Version 5.0 - Gorgeous Garnet</h1>
 <p><b>KUMI</b> now runs inside CUDA kernels and compiles faster. Algorithms became callable objects, which breaks unqualified calls, hence the major version bump.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Breaking Changes</h3>
 <ul>
 <li>Every algorithm is a callable object and requires full namespace qualification (#210):<ul>
@@ -149,7 +156,7 @@ Breaking Changes</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 New Features</h3>
 <ul>
 <li><b>Algorithms</b>:<ul>
@@ -172,7 +179,7 @@ New Features</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 FIXES</h3>
 <ul>
 <li>Generating a 0-sized tuple no longer issues warnings (#200).</li>
@@ -180,7 +187,7 @@ FIXES</h3>
 <li><span class="tt">bind</span> with const lvalues no longer inherits from qualified leaves (#217).</li>
 <li>Spurious markers removed and tests fixed (#248).</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 DOC and CI infra</h3>
 <ul>
 <li><b>Documentation</b>:<ul>
@@ -197,9 +204,9 @@ DOC and CI infra</h3>
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 Version 4.0 - Flawless Fluorite</h1>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 New Features</h3>
 <ul>
 <li><b>Named Fields &amp; Records</b>:<ul>
@@ -233,7 +240,7 @@ New Features</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 FIXES</h3>
 <ul>
 <li><b>Compiler &amp; Compatibility</b>:<ul>
@@ -264,7 +271,7 @@ FIXES</h3>
 </ul>
 </li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 DOC and CI infra</h3>
 <ul>
 <li><b>Documentation</b>:<ul>
@@ -282,11 +289,11 @@ DOC and CI infra</h3>
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 Version 3.1 - Exquisite Epidote</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Infrastructure Changes</h3>
 <ul>
 <li>Migrate CMake infrastructure to <a href="https://github.com/jfalcou/copacabana">copacabana</a></li>
@@ -304,7 +311,7 @@ Infrastructure Changes</h3>
 <li>Documentation is now automatically built on merge to stop polluting PRs.</li>
 <li>People can use <a href="https://jfalcou.github.io/kumi/kumi.tag">https://jfalcou.github.io/kumi/kumi.tag</a> as a Doxygen Tag File in their own documentation.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 New Features</h3>
 <ul>
 <li>Optimize certain data layout and type computation to reduce symbol length.</li>
@@ -316,7 +323,7 @@ New Features</h3>
 <li>Add <span class="tt">std::array</span> as a product type, contributed by <b>jehelset</b>.</li>
 <li>Allow for automatic std adaptation to be disengaged via macro.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
 Bug Fixes</h3>
 <ul>
 <li>Fix #55 - Shortcut to pure fold expression whenever possible in reduction.</li>
@@ -334,12 +341,12 @@ Bug Fixes</h3>
 <li>Remove useless != and fix size related checks on comparisons operators.</li>
 </ul>
 <p><b>Full Changelog</b>: <a href="https://github.com/jfalcou/kumi/compare/v3.0...v3.1">https://github.com/jfalcou/kumi/compare/v3.0...v3.1</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
 Version 3.0 - Delicious Datolite</h1>
 <p>This Release is an API break release.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
 What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 API and Infrastructure Changes</h3>
 <ul>
 <li><a class="el" href="group__kumi__extract.html#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a> and <a class="el" href="group__kumi__split.html#gadb81f4533e81830674c3fc9577d3de93">kumi::split</a> are now free functions (See #40)</li>
@@ -347,7 +354,7 @@ API and Infrastructure Changes</h3>
 <li>Massive documentation revamping (See #27, #28)</li>
 <li>Added proper integration tests (See #35)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 New Features</h3>
 <ul>
 <li>Implemented <a class="el" href="group__kumi__iota.html#gace6e022bb94a706731299b9d395ac10d">kumi::iota</a> and generate (See #23)</li>
@@ -357,51 +364,51 @@ New Features</h3>
 <li>Implemented <a class="el" href="group__kumi__back.html#gae635e0c094282372ff5393840b6f52c2">kumi::back</a> and <a class="el" href="group__kumi__front.html#gaa1618c96c4c7003afeccfb19e25b35bb">kumi::front</a> (See #37)</li>
 <li>Implemented <a class="el" href="group__kumi__reverse.html#ga48f6e5775e61dca804eda8b0bd354d6f">kumi::reverse</a> (See #39)</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Bug Fixes</h3>
 <ul>
 <li>Fix #18 - Bad interaction with tuple of references (See #19)</li>
 <li>Improve <a class="el" href="group__kumi__flatten.html#ga49acccc42ec8af7b96b63e8f38796df2">kumi::flatten</a> implementation (See #20)</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
 New Contributors</h2>
 <ul>
 <li><b>jehelset</b> made their first contribution in <a href="https://github.com/jfalcou/kumi/pull/28">https://github.com/jfalcou/kumi/pull/28</a></li>
 </ul>
 <p><b>Full Changelog</b>: <a href="https://github.com/jfalcou/kumi/compare/v2.1...v3.0">https://github.com/jfalcou/kumi/compare/v2.1...v3.0</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Version 2.1 - Charming Chrysoprase</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
 What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
 Bug Fixes</h3>
 <ul>
 <li>Improve <span class="tt"><a class="el" href="group__kumi__cat.html#ga4550222df58187f71b1b1347500e324a">kumi::cat</a></span> implementation to perform <span class="tt">O(N)</span> copies.</li>
 <li>Use include guards to prevent issue when different project use <b>KUMI</b> concurrently.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 New Features</h3>
 <ul>
 <li>Added the <span class="tt">kumi::sized_product_type_or_more</span> concept</li>
 <li>Implements <span class="tt"><a class="el" href="group__kumi__to__ref.html#ga271223ada5937ca2e7ea77825b89b144">kumi::to_ref</a></span> to construct a tuple of references form a reference to a tuple.</li>
 </ul>
 <p><b>Full Changelog</b>: <a href="https://github.com/jfalcou/kumi/compare/v2.0...v2.1">https://github.com/jfalcou/kumi/compare/v2.0...v2.1</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
 Version 2.0 - Bedazzling Beryl</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 What's Changed</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 Infrastructure</h3>
 <ul>
 <li>#6 - Moved kumi.hpp to tuple/kumi.hpp</li>
 </ul>
 <p>This is a slightly API breaking change but as the library gains traction, I hanged the file to a less surprising name.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 Bug Fixes</h3>
 <ul>
 <li>#12 - Make == and != SFINAE friendly</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 New Features</h3>
 <ul>
 <li>#4 - Add map_index</li>
@@ -410,9 +417,9 @@ New Features</h3>
 <li>#7 - <span class="tt"><a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a></span> supports min and max</li>
 </ul>
 <p><b>Full Changelog</b>: <a href="https://github.com/jfalcou/kumi/compare/v1.0...v2.0">https://github.com/jfalcou/kumi/compare/v1.0...v2.0</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 Version 1.0 - Amazing Amethyst</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 First autonomous public release.</h2>
 <p><b>KUMI</b> (組) is now independent of the OFW repository. </p>
 </div></div><!-- contents -->

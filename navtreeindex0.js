@@ -19,7 +19,7 @@ var NAVTREEINDEX0 =
 "index.html":[],
 "index.html":[0],
 "index.html#Examples":[0,0],
-"index.html#autotoc_md149":[0,1],
+"index.html#autotoc_md151":[0,1],
 "kumi_changelog.html":[4],
 "kumi_changelog.html":[4,0],
 "kumi_cpp_vocabulary.html#kumi_cpp_vocabulary":[3,1,1],

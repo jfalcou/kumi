@@ -134,7 +134,6 @@ $(function(){initNavTree('structkumi_1_1array.html','','structkumi_1_1array-memb
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#friends">Friends</a> &#124;
 <a href="#related">Related Symbols</a> &#124;
 <a href="structkumi_1_1array-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">kumi::array&lt; T, N &gt; Class Template Reference<div class="ingroups"><a class="el" href="group__kumi__array__related.html">Power Types and associated Functions</a></div></div></div>
@@ -212,7 +211,7 @@ Example:</h2>
 <div class="line">              &lt;&lt; <span class="stringliteral">&quot;name: &quot;</span>   &lt;&lt; name3  &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__tie_html_ga79c564af50f6eb1c4aa6dac7f08337cf"><div class="ttname"><a href="group__kumi__tie.html#ga79c564af50f6eb1c4aa6dac7f08337cf">kumi::tie</a></div><div class="ttdeci">constexpr tie_t tie</div><div class="ttdef"><b>Definition</b> tuple.hpp:540</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:672</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:674</div></div>
 <div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -254,11 +253,6 @@ template&lt;typename U&gt; </td></tr>
 <tr class="memitem:ad5ba7415a64f543253b7b09e85797a92 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><b>explicit</b> (!std::convertible_to&lt; T &amp;, U &gt;) const expr operator <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U</td></tr>
 <tr class="memdesc:ad5ba7415a64f543253b7b09e85797a92"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
-Friends</h2></td></tr>
-<tr class="memitem:a152cfa24086d4f3f5c40c80245e8231c" id="r_a152cfa24086d4f3f5c40c80245e8231c"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a152cfa24086d4f3f5c40c80245e8231c">swap</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a> &amp;a, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a> &amp;b) noexcept(std::is_nothrow_swappable_v&lt; T &gt;)</td></tr>
-<tr class="memdesc:a152cfa24086d4f3f5c40c80245e8231c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the contents of two kumi::arrays.  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
 Related Symbols</h2></td></tr>
 <tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
@@ -267,6 +261,9 @@ Related Symbols</h2></td></tr>
 template&lt;typename CharT, typename Traits, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:a4d3790f976390b9c704529e436eb90dd template"><td class="memItemLeft">std::basic_ostream&lt; CharT, Traits &gt; &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (std::basic_ostream&lt; CharT, Traits &gt; &amp;os, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;a) noexcept</td></tr>
 <tr class="memdesc:a4d3790f976390b9c704529e436eb90dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> in an output stream. <br /></td></tr>
+<tr class="memitem:af18e88005086dc285df0f65686a338c7" id="r_af18e88005086dc285df0f65686a338c7"><td class="memTemplParams" colspan="2">template&lt;typename T, std::size_t N&gt; </td></tr>
+<tr class="memitem:af18e88005086dc285df0f65686a338c7 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#af18e88005086dc285df0f65686a338c7">swap</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; &amp;a, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; &amp;b) noexcept(std::is_nothrow_swappable_v&lt; T &gt;)</td></tr>
+<tr class="memdesc:af18e88005086dc285df0f65686a338c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the contents of two kumi::arrays.  <br /></td></tr>
 <tr id="related-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison operators</div></td></tr>
 <tr class="memitem:adcc8d526e4d5674f453716af6cc1e5f3" id="r_adcc8d526e4d5674f453716af6cc1e5f3"><td class="memTemplParams" colspan="2"><a id="adcc8d526e4d5674f453716af6cc1e5f3" name="adcc8d526e4d5674f453716af6cc1e5f3"></a>
 template&lt;typename T, typename U, std::size_t N&gt; </td></tr>
@@ -680,8 +677,8 @@ template&lt;typename T, typename U, std::size_t N&gt; </div>
 
 </div>
 </div>
-<a id="a152cfa24086d4f3f5c40c80245e8231c" name="a152cfa24086d4f3f5c40c80245e8231c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a152cfa24086d4f3f5c40c80245e8231c">&#9670;&#160;</a></span>swap</h2>
+<a id="af18e88005086dc285df0f65686a338c7" name="af18e88005086dc285df0f65686a338c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af18e88005086dc285df0f65686a338c7">&#9670;&#160;</a></span>swap()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -704,7 +701,7 @@ template&lt;typename T, std::size_t N&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+<span class="mlabels"><span class="mlabel related">related</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
