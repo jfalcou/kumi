@@ -1,0 +1,84 @@
+##======================================================================================================================
+##  KUMI - Compact C++20 Tuple Toolbox
+##  Copyright : KUMI Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+## What the compilation benchmark costs with kumi and with the standard library, measured on each push to main and kept
+## on the ct-bench branch, which the compile-time page of the documentation draws.
+name: KUMI Compilation Benchmark
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'include/**'
+      - 'benchmarks/**'
+      - '.github/workflows/benchmark.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: kumi-benchmark
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    name: Measure
+    runs-on: [self-hosted, cuda]
+    timeout-minutes: 180
+    container:
+      image: ghcr.io/jfalcou/compilers:v11
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+
+      - name: Compile every benchmark unit
+        shell: bash
+        env:
+          CMAKE_BUILD_PARALLEL_LEVEL: 16
+        run: |
+          cmake --preset clang-bench
+          cmake --build --preset clang-bench --target kumi-bench-compile-cost
+
+      - name: Collect the measurement
+        shell: bash
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          mkdir -p ct-bench
+          RELEASE=$(echo '#include <version>' | clang++ -std=c++20 -x c++ -E -dM - | awk '$2 == "_GLIBCXX_RELEASE" { print $3 }')
+          LIBRARY="libstdc++ $RELEASE"
+          python3 benchmarks/compilation/collect.py build/clang-bench/compile-cost/kumi-bench-compile-cost.csv \
+            "ct-bench/$SHA.json" --commit "$SHA" --compiler "$(clang++ --version | head -n 1)" \
+            --library "$LIBRARY"
+          cp "ct-bench/$SHA.json" ct-bench/latest.json
+
+      - name: Hand the measurement to the job that publishes it
+        uses: actions/upload-artifact@v7
+        with:
+          name: ct-bench
+          path: ct-bench
+          retention-days: 1
+
+  publish:
+    name: Publish
+    needs: measure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the measurement
+        uses: actions/download-artifact@v8
+        with:
+          name: ct-bench
+          path: ct-bench
+
+      - name: Publish it on ct-bench
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: ct-bench
+          publish_dir: ./ct-bench
+          keep_files: true
+          commit_message: "Benchmark of ${{ github.sha }}"
