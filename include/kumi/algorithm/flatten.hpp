@@ -204,6 +204,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/compress.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/compress.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -265,6 +268,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/flatten.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/flatten.cpp}
 
     @tab_end
 
@@ -340,6 +346,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/flatten_all.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/flatten_all.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -400,6 +409,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/as_flat_ptr.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/as_flat_ptr.cpp}
 
     @tab_end
   **/

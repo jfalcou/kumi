@@ -90,6 +90,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/cat.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/cat.cpp}
+
     @tab_end
 
     @compile_time{cat}

@@ -117,6 +117,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/push_front.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/push_front.cpp}
+
     @tab_end
 
     @compile_time{push_front}
@@ -180,6 +183,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/pop_front.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/pop_front.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -242,6 +248,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/push_back.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/push_back.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -302,6 +311,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/pop_back.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/pop_back.cpp}
 
     @tab_end
   **/

@@ -179,6 +179,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/max.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/max.cpp}
+
     @tab_end
 
     @compile_time{max}
@@ -240,6 +243,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/max_flat.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/max_flat.cpp}
 
     @tab_end
   **/
@@ -304,6 +310,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/min.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/min.cpp}
+
     @tab_end
 
     @compile_time{min}
@@ -365,6 +374,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/min_flat.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/min_flat.cpp}
 
     @tab_end
   **/

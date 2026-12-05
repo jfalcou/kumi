@@ -203,6 +203,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/inclusive_scan_left.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/inclusive_scan_left.cpp}
+
     @tab_end
 
     @compile_time{inclusive_scan_left}
@@ -276,6 +279,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/exclusive_scan_left.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/exclusive_scan_left.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -347,6 +353,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/inclusive_scan_right.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/inclusive_scan_right.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -417,6 +426,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/exclusive_scan_right.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/exclusive_scan_right.cpp}
 
     @tab_end
   **/

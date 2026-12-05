@@ -150,6 +150,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/map.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/map.cpp}
+
     @tab_end
 
     @compile_time{map}
@@ -211,9 +214,17 @@ namespace kumi
     @see kumi::map
     @see kumi::map_field
 
-    @groupheader{Example}
+    @groupheader{Examples}
 
+    @tab_begin
+
+    @tab{Tuple}
     @godbolt{doc/tuple/algo/map_index.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/map_index.cpp}
+
+    @tab_end
 
     @compile_time{map_index}
   **/

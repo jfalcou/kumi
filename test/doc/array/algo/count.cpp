@@ -5,10 +5,9 @@
 **/
 #include <kumi/kumi.hpp>
 #include <iostream>
-#include <type_traits>
 
 int main()
 {
-  auto t = kumi::tuple{1, 0, 2., nullptr, 3.f, false, 'z'};
-  std::cout << std::boolalpha << kumi::count(t ) << "\n";
+  auto t = kumi::array{1, 0, 2, 0, 3, 0, 4};
+  std::cout << kumi::count(t) << "\n";
 }

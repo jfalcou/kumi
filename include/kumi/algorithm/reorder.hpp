@@ -129,6 +129,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/reorder.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/reorder.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -263,6 +266,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/reindex.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/reindex.cpp}
 
     @tab_end
   **/

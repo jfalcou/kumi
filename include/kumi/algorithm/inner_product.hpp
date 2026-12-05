@@ -134,6 +134,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/inner_product.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/inner_product.cpp}
+
     @tab_end
 
     @compile_time{inner_product}
