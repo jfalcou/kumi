@@ -28,7 +28,8 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const noexcept
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::tuple{builder<T>::make(), builder<T>::make()};
+      if constexpr (kumi::concepts::empty_product_type<T>)
+        return kumi::tuple{builder<std::remove_cvref_t<T>>::make(), builder<std::remove_cvref_t<T>>::make()};
       else
       {
         constexpr auto in = select_in_<T, Pred>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});
@@ -42,7 +43,7 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const noexcept
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return builder<T>::make();
+      if constexpr (kumi::concepts::empty_product_type<T>) return builder<std::remove_cvref_t<T>>::make();
       else
       {
         constexpr auto pos = select_in_<T, Pred>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});
@@ -55,7 +56,7 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const noexcept
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return builder<T>::make();
+      if constexpr (kumi::concepts::empty_product_type<T>) return builder<std::remove_cvref_t<T>>::make();
       else
       {
         constexpr auto pos = select_out_<T, Pred>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});

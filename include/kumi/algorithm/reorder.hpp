@@ -30,7 +30,8 @@ namespace kumi
     template<typename T, typename S, auto... E>
     KUMI_HIDDEN_ABI constexpr auto reindex_(kumi::_::adl_tag_t, T&& t, S self, kumi::projection_map<E...>)
     {
-      return kumi::builder<T>::make(kumi::_::reindex_case(KUMI_FWD(t), self, kumi::projection_map<E>{})...);
+      return kumi::builder<std::remove_cvref_t<T>>::make(
+        kumi::_::reindex_case(KUMI_FWD(t), self, kumi::projection_map<E>{})...);
     }
   }
 
@@ -49,7 +50,7 @@ namespace kumi
     {
       static_assert((requires { get<Name>(kumi::declval<Tuple>()); } && ...),
                     "[KUMI] - Identifier not present in input type");
-      return builder<Tuple>::make(Name = get<Name>(KUMI_FWD(t))...);
+      return builder<std::remove_cvref_t<Tuple>>::make(Name = get<Name>(KUMI_FWD(t))...);
     }
   };
 
@@ -58,8 +59,8 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       using proj_t = std::remove_cvref_t<decltype(Projections)>;
-      if constexpr (kumi::concepts::empty_product_type<T>) return builder<T>::make();
-      else if constexpr (proj_t::size() == 0) return builder<T>::make();
+      if constexpr (kumi::concepts::empty_product_type<T>) return builder<std::remove_cvref_t<T>>::make();
+      else if constexpr (proj_t::size() == 0) return builder<std::remove_cvref_t<T>>::make();
       else return reindex_(kumi::_::adl_tag, KUMI_FWD(t), (*this), Projections);
     }
   };

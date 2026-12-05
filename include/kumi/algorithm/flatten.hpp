@@ -50,8 +50,10 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr auto flatten_intern_(
       kumi::_::adl_tag_t, T&& t, V visitor, std::index_sequence<J...>, std::index_sequence<I...>)
     {
-      if constexpr (sizeof...(I) == 0) return kumi::builder<T>::make();
-      else return kumi::builder<T>::make(visitor(KUMI_FWD(t), get<I>(KUMI_FWD(t)), kumi::index<J>)...);
+      if constexpr (sizeof...(I) == 0) return kumi::builder<std::remove_cvref_t<T>>::make();
+      else
+        return kumi::builder<std::remove_cvref_t<T>>::make(
+          visitor(KUMI_FWD(t), get<I>(KUMI_FWD(t)), kumi::index<J>)...);
     }
 
     template<typename T, typename V, std::size_t... I>
@@ -69,18 +71,19 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr auto flatten_all_(
       kumi::_::adl_tag_t, T&& t, V visitor, F f, S self, std::index_sequence<I...>)
     {
-      return kumi::builder<T>::make(visitor(KUMI_FWD(t), get<I>(KUMI_FWD(t)), f, self)...);
+      return kumi::builder<std::remove_cvref_t<T>>::make(visitor(KUMI_FWD(t), get<I>(KUMI_FWD(t)), f, self)...);
     }
 
     template<typename E, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto compress_(kumi::_::adl_tag_t, E&& e, std::index_sequence<I...>)
     {
       using V = kumi::result::field_value_of_t<E>;
-      if constexpr (sizeof...(I) == 0 || kumi::concepts::empty_product_type<V>) return kumi::builder<V>::make();
+      if constexpr (sizeof...(I) == 0 || kumi::concepts::empty_product_type<V>)
+        return kumi::builder<std::remove_cvref_t<V>>::make();
       else
       {
         constexpr auto outer = kumi::label_of<E>();
-        return kumi::builder<V>::make(
+        return kumi::builder<std::remove_cvref_t<V>>::make(
           kumi::capture_field<kumi::name<outer + kumi::label_of<kumi::element_t<I, V>>()>{}>(
             kumi::field_value_of(get<I>(kumi::field_value_of(KUMI_FWD(e)))))...);
       }

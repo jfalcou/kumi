@@ -1324,4 +1324,22 @@ namespace kumi
       return kumi::tuple{KUMI_FWD(args)...};
     }
   };
+
+  namespace _
+  {
+    template<typename T> struct outer_builder
+    {
+      using type = kumi::builder<kumi::tuple<>>;
+    };
+
+    template<typename T> using outer_builder_t = typename kumi::_::outer_builder<std::remove_cvref_t<T>>::type;
+
+    template<typename T> struct outer_make
+    {
+      template<typename... Vs> KUMI_HIDDEN_ABI constexpr auto operator()(Vs&&... vs) const
+      {
+        return kumi::_::outer_builder_t<T>::make(KUMI_FWD(vs)...);
+      }
+    };
+  }
 }

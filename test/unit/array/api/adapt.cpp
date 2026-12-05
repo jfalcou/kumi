@@ -12,6 +12,56 @@
 #include <array>
 #include "test.hpp"
 
+struct point
+{
+  float x, y;
+  using value_type = float;
+};
+
+template<> struct std::tuple_size<point> : std::integral_constant<std::size_t, 2>
+{
+};
+
+template<std::size_t I> struct std::tuple_element<I, point>
+{
+  using type = float;
+};
+
+template<std::size_t I> constexpr float& get(point& p) noexcept
+{
+  if constexpr (I == 0) return p.x;
+  else return p.y;
+}
+
+template<std::size_t I> constexpr float const& get(point const& p) noexcept
+{
+  if constexpr (I == 0) return p.x;
+  else return p.y;
+}
+
+template<std::size_t I> constexpr float&& get(point&& p) noexcept
+{
+  if constexpr (I == 0) return std::move(p.x);
+  else return std::move(p.y);
+}
+
+template<std::size_t I> constexpr float const&& get(point const&& p) noexcept
+{
+  if constexpr (I == 0) return std::move(p.x);
+  else return std::move(p.y);
+}
+
+template<> struct kumi::builder<point>
+{
+  using type = point;
+
+  template<typename... Us> using to = point;
+
+  static constexpr auto make(float x, float y) { return point{x, y}; }
+
+  static constexpr auto build(float x, float y) { return point{x, y}; }
+};
+
 TTS_CASE("Check arrays model kumi::concepts::product_type concept")
 {
   TTS_EXPECT((kumi::concepts::product_type<kumi::array<int, 4>>));
@@ -43,4 +93,30 @@ TTS_CASE("Check adapted external type behave like a product_type")
 
   auto cc = kumi::cat(std::array{1, 2, 3}, std::array{4, 5, 6});
   TTS_EQUAL(cc, (kumi::array{1, 2, 3, 4, 5, 6}));
+};
+
+TTS_CASE("Check algorithms build a kumi::array from arrays of references or of const elements")
+{
+  auto values = kumi::array{1, 2, 3};
+  auto refs = kumi::to_ref(values);
+  kumi::array<int const, 3> constants = {1, 2, 3};
+  auto id = [](auto x) { return x; };
+
+  TTS_TYPE_IS(decltype(kumi::map(id, refs)), (kumi::array<int, 3>));
+  TTS_TYPE_IS(decltype(kumi::map(id, constants)), (kumi::array<int, 3>));
+  TTS_TYPE_IS(decltype(kumi::windows<2>(refs)), (kumi::array<kumi::tuple<int&, int&>, 2>));
+  TTS_TYPE_IS(decltype(kumi::reverse(refs)), (kumi::tuple<int&, int&, int&>));
+  TTS_EQUAL(kumi::map(id, refs), values);
+};
+
+TTS_CASE("Check algorithms on a power type with its own builder")
+{
+  auto zipped = kumi::zip(point{1, 2}, point{3, 4});
+
+  TTS_TYPE_IS(decltype(zipped), (kumi::tuple<point, point>));
+  TTS_TYPE_IS(decltype(kumi::map([](auto x) { return x; }, get<0>(zipped))), point);
+  TTS_EQUAL(get<0>(zipped).x, 1.f);
+  TTS_EQUAL(get<0>(zipped).y, 3.f);
+  TTS_EQUAL(get<1>(zipped).x, 2.f);
+  TTS_EQUAL(get<1>(zipped).y, 4.f);
 };

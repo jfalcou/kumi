@@ -725,35 +725,57 @@ namespace kumi
     extern kumi::array<> array_result<Ts...>; // NOSONAR - S5421: Extern template partial specialization cannot be const
 
     template<typename U, typename... Us>
-    requires(kumi::_::all_the_same<U, Us...>)
+    requires(kumi::_::all_the_same<U, Us...> && std::same_as<U, std::remove_cvref_t<U>>)
     extern kumi::array<U, sizeof...(Us) + 1>
       array_result<U, Us...>; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
+    struct array_builder
+    {
+      // A kumi::array is homogeneous, so rebuild it with the element type and the element count.
+      template<typename... Us> using to = decltype(kumi::_::array_result<Us...>);
+
+      [[nodiscard]] KUMI_ABI static constexpr auto make() { return kumi::make_array(); }
+
+      [[nodiscard]] KUMI_ABI static constexpr auto build() { return kumi::array{}; }
+
+      template<typename Arg, typename... Args>
+      [[nodiscard]] KUMI_ABI static constexpr auto make(Arg&& arg, Args&&... args)
+      {
+        using value_t = std::unwrap_ref_decay_t<Arg>;
+        if constexpr (kumi::_::all_the_same<value_t, std::unwrap_ref_decay_t<Args>...> && !std::is_reference_v<value_t>)
+          return kumi::make_array(KUMI_FWD(arg), KUMI_FWD(args)...);
+        else return kumi::make_tuple(KUMI_FWD(arg), KUMI_FWD(args)...);
+      }
+
+      template<typename Arg, typename... Args>
+      [[nodiscard]] KUMI_ABI static constexpr auto build(Arg&& arg, Args&&... args)
+      {
+        if constexpr (kumi::_::all_the_same<Arg, Args...>) return kumi::array{KUMI_FWD(arg), KUMI_FWD(args)...};
+        else return kumi::tuple{KUMI_FWD(arg), KUMI_FWD(args)...};
+      }
+    };
   }
 
-  template<kumi::concepts::power_type T> struct builder<T>
+  template<kumi::concepts::power_type T> struct builder<T> : kumi::_::array_builder
   {
     using type = T;
-
-    // A kumi::array is homogeneous, so rebuild it with the element type and the element count.
-    template<typename... Us> using to = decltype(kumi::_::array_result<Us...>);
-
-    [[nodiscard]] KUMI_ABI static constexpr auto make() { return kumi::make_array(); }
-
-    [[nodiscard]] KUMI_ABI static constexpr auto build() { return kumi::array{}; }
-
-    template<typename Arg, typename... Args>
-    [[nodiscard]] KUMI_ABI static constexpr auto make(Arg&& arg, Args&&... args)
-    {
-      if constexpr (kumi::_::all_the_same<std::unwrap_ref_decay_t<Arg>, std::unwrap_ref_decay_t<Args>...>)
-        return kumi::make_array(KUMI_FWD(arg), KUMI_FWD(args)...);
-      else return kumi::make_tuple(KUMI_FWD(arg), KUMI_FWD(args)...);
-    }
-
-    template<typename Arg, typename... Args>
-    [[nodiscard]] KUMI_ABI static constexpr auto build(Arg&& arg, Args&&... args)
-    {
-      if constexpr (kumi::_::all_the_same<Arg, Args...>) return kumi::array{KUMI_FWD(arg), KUMI_FWD(args)...};
-      else return kumi::tuple{KUMI_FWD(arg), KUMI_FWD(args)...};
-    }
   };
+
+  template<typename T, std::size_t N> struct builder<kumi::array<T, N>> : kumi::_::array_builder
+  {
+    using type = kumi::array<T, N>;
+  };
+
+  namespace _
+  {
+    template<kumi::concepts::power_type T> struct outer_builder<T>
+    {
+      using type = kumi::builder<kumi::array<>>;
+    };
+
+    template<typename T, std::size_t N> struct outer_builder<kumi::array<T, N>>
+    {
+      using type = kumi::builder<kumi::array<>>;
+    };
+  }
 }

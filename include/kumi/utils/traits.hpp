@@ -566,6 +566,8 @@ namespace kumi
 
     - If all input types are the same product_type, provide a type alias corresponding to it.
     - If all input types are instances of the same template itself being a product_type, expose the template.
+    - If all types are kumi::concepts::power_type of one element type, an empty one matching any, use kumi::array as
+      the alias.
     - If all types are kumi::concepts::product_type, use kumi::tuple as the alias.
     - If all types are kumi::concepts::record_type, use kumi::record as the alias.
 
