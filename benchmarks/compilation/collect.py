@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+##======================================================================================================================
+##  KUMI - Compact C++20 Tuple Toolbox
+##  Copyright : KUMI Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+"""Turn the compile cost of the benchmark units into the measurement that plot.py draws.
+
+    collect.py <kumi-bench-compile-cost.csv> <results.json> --commit <sha> --compiler <version> --library <version>
+"""
+import argparse
+import csv
+import datetime
+import json
+import re
+import statistics
+
+UNIT = re.compile(r"/(kumi|std)/(hetero|homo|array|record)/(\w+)\.(\d+)\.(\d+)\.cpp\.o$")
+HEADER = re.compile(r"/headers/(\w+)\.(\d+)\.cpp\.o$")
+
+
+def summary(measures):
+    cpu = statistics.median(cpu for cpu, _ in measures)
+    rss = max(rss for _, rss in measures)
+    return round(cpu / 1e6, 3), round(rss / 1024)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("csv")
+    parser.add_argument("output")
+    parser.add_argument("--commit", required=True)
+    parser.add_argument("--compiler", required=True)
+    parser.add_argument("--library", required=True)
+    args = parser.parse_args()
+
+    runs, includes = {}, {}
+    with open(args.csv, newline="") as f:
+        for row in csv.reader(f):
+            if len(row) != 5 or "clang" not in row[0]:
+                continue
+            measure = (int(row[3]), int(row[4]))
+            if match := UNIT.search(row[1]):
+                side, shape, op, size, _ = match.groups()
+                runs.setdefault((op, f"{side}_{shape}", int(size)), []).append(measure)
+            elif match := HEADER.search(row[1]):
+                includes.setdefault(match.group(1), []).append(measure)
+
+    sizes = sorted({size for _, _, size in runs})
+    ops = {}
+    for (op, series, size), measures in sorted(runs.items()):
+        entry = ops.setdefault(op, {}).setdefault(series, {"cpu": [None] * len(sizes), "rss": [None] * len(sizes)})
+        i = sizes.index(size)
+        entry["cpu"][i], entry["rss"][i] = summary(measures)
+
+    result = {
+        "commit": args.commit,
+        "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+        "compiler": args.compiler,
+        "library": args.library,
+        "repeats": max(len(measures) for measures in runs.values()),
+        "sizes": sizes,
+        "ops": ops,
+        "headers": {name: dict(zip(("cpu", "rss"), summary(measures))) for name, measures in sorted(includes.items())},
+    }
+    with open(args.output, "w") as f:
+        json.dump(result, f, indent=1, sort_keys=True)
+    print(f"{len(ops)} operations at {len(sizes)} sizes and {len(includes)} headers")
+
+
+if __name__ == "__main__":
+    main()
