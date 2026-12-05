@@ -41,6 +41,7 @@
       </tab>
     </tab>
     <tab type="usergroup" visible="yes" title="Informations" url="@ref kumi_changelog">
+      <tab type="user" url="@ref kumi_compile_time" title="Compile Time"/>
       <tab type="user" url="@ref kumi_changelog" title="Changelog"/>
       <tab type="user" url="@ref kumi_licence"   title="Licence"/>
     </tab>

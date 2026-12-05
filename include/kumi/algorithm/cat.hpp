@@ -91,6 +91,8 @@ namespace kumi
     @godbolt{doc/record/algo/cat.cpp}
 
     @tab_end
+
+    @compile_time{cat}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr cat_t cat{};

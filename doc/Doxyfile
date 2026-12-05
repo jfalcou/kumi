@@ -16,6 +16,7 @@ LAYOUT_FILE            = layout.xml
 INPUT                  = ../include .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test . ../include/kumi
+EXAMPLE_PATH          += $(DOXYGEN_OUPUT)/bench
 FILE_PATTERNS          = *.hpp *.md
 
 ## The implementation namespace is not part of the interface
@@ -31,6 +32,8 @@ GENERATE_LATEX         = NO
 
 ## The image the social card metadata in head.html points at, published beside the pages.
 HTML_EXTRA_FILES      += card.png
+
+ALIASES               += "compile_time{1}=@groupheader{Compile time}^^The [compilation benchmark](@ref kumi_compile_time) measures the median CPU time to compile a unit that calls the algorithm, headers included, against the number of elements, on a tuple and on a power type against the standard library, and on a record against a tuple.^^^^@htmlinclude bench-\1.html"
 
 ## The macros that give entities their public ABI tags, expanded away so they do not show up in every signature.
 PREDEFINED            += "KUMI_ABI=inline" \

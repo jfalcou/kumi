@@ -226,6 +226,8 @@ namespace kumi
     @godbolt{doc/record/algo/any_of.cpp}
 
     @tab_end
+
+    @compile_time{any_of}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr any_of_t any_of{};
@@ -339,6 +341,8 @@ namespace kumi
     @godbolt{doc/record/algo/count_if.cpp}
 
     @tab_end
+
+    @compile_time{count_if}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr count_if_t count_if{};

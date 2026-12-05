@@ -180,6 +180,8 @@ namespace kumi
     @godbolt{doc/record/algo/max.cpp}
 
     @tab_end
+
+    @compile_time{max}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr max_t max{};
@@ -303,6 +305,8 @@ namespace kumi
     @godbolt{doc/record/algo/min.cpp}
 
     @tab_end
+
+    @compile_time{min}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr min_t min{};

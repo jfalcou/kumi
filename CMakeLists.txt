@@ -34,6 +34,7 @@ copa_add_option(KUMI_COMPILE_COST "Measure what every test unit costs to compile
 copa_add_option(KUMI_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF)
 copa_add_option(KUMI_BUILD_BENCHMARKS "Build the compilation benchmarks against the standard library" OFF)
 copa_add_option(KUMI_TIME_TRACE "Break the compile cost of the benchmarks down by phase" OFF)
+copa_add_option(KUMI_BENCHMARK_DOCUMENTATION "Draw the last measurement of the benchmarks in the documentation" OFF)
 
 copa_project_version(
   MAJOR 5
@@ -80,6 +81,20 @@ if(KUMI_BUILD_DOCUMENTATION)
     COLOR_HUE 293
     COLOR_SATURATION 40
     COLOR_LIGHTNESS 50)
+
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(KUMI_BENCHMARK_DOCUMENTATION)
+    add_custom_target(
+      kumi-bench-documentation
+      COMMAND ${Python3_EXECUTABLE} "${PROJECT_SOURCE_DIR}/benchmarks/compilation/plot.py"
+              "https://raw.githubusercontent.com/jfalcou/kumi/ct-bench/latest.json" "${PROJECT_BINARY_DIR}/doc/bench"
+      COMMENT "[KUMI] - Drawing the last measurement of the compilation benchmark"
+      VERBATIM)
+    add_dependencies(kumi-doxygen kumi-bench-documentation)
+  else()
+    execute_process(COMMAND ${Python3_EXECUTABLE} "${PROJECT_SOURCE_DIR}/benchmarks/compilation/plot.py" ""
+                            "${PROJECT_BINARY_DIR}/doc/bench")
+  endif()
 endif()
 
 ##======================================================================================================================

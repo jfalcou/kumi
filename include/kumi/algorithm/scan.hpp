@@ -204,6 +204,8 @@ namespace kumi
     @godbolt{doc/record/algo/inclusive_scan_left.cpp}
 
     @tab_end
+
+    @compile_time{inclusive_scan_left}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr inclusive_scan_left_t inclusive_scan_left{};

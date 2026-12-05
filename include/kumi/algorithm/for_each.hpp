@@ -136,6 +136,8 @@ namespace kumi
     @godbolt{doc/record/algo/for_each.cpp}
 
     @tab_end
+
+    @compile_time{for_each}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr for_each_t for_each{};

@@ -267,6 +267,8 @@ namespace kumi
     @godbolt{doc/record/algo/flatten.cpp}
 
     @tab_end
+
+    @compile_time{flatten}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr flatten_t flatten{};
