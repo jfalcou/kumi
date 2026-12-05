@@ -8,11 +8,13 @@ Change Log {#kumi_changelog}
   `tiles`, `transpose`, and `split` on power types, and from every algorithm on a `kumi::array` of references or of
   `const` elements, when the components of the result share one type, apply a specialization of
   [`kumi::builder`](@ref kumi::builder) to the lvalues and the `const` objects of its type, and include `kumi::array` in
-  `<kumi/tuple.hpp>`, so that these results do not depend on the header included.
+  `<kumi/tuple.hpp>`, so that these results do not depend on the header included
+  ([#321](https://github.com/jfalcou/kumi/pull/321)).
 
 ### FIXES
 * Return a product type of one element from the scans of a product type of one element, from `generate<1>`, and from
-  `fill<1>`, which returned the initial, generated, or filled value itself when it was a `kumi::tuple`.
+  `fill<1>`, which returned the initial, generated, or filled value itself when it was a `kumi::tuple`
+  ([#321](https://github.com/jfalcou/kumi/pull/321)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
