@@ -135,6 +135,8 @@ namespace kumi
     @godbolt{doc/record/algo/inner_product.cpp}
 
     @tab_end
+
+    @compile_time{inner_product}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr inner_product_t inner_product{};

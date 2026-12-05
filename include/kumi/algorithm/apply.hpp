@@ -100,6 +100,8 @@ namespace kumi
     @godbolt{doc/record/algo/apply.cpp}
 
     @tab_end
+
+    @compile_time{apply}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr apply_t apply{};

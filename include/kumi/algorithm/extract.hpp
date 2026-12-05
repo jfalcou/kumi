@@ -153,6 +153,8 @@ namespace kumi
     @godbolt{doc/record/algo/extract.cpp}
 
     @tab_end
+
+    @compile_time{extract}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr extract_t extract{};

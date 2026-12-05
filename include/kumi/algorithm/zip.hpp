@@ -155,6 +155,8 @@ namespace kumi
     @godbolt{doc/record/algo/zip.cpp}
 
     @tab_end
+
+    @compile_time{zip}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr zip_t zip{};
