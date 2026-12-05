@@ -1939,14 +1939,14 @@ namespace kumi
       kumi::_::assign(*this, KUMI_MOVE(other), std::make_index_sequence<sizeof...(Ts)>{});
       return *this;
     }
-    KUMI_ABI friend constexpr void swap(tuple& a, tuple& b)
-      noexcept((std::is_nothrow_swappable_v<Ts> &&
-                ...))
-    requires((std::is_swappable_v<Ts> && ...))
-    {
-      kumi::_::swap(a, b, std::make_index_sequence<sizeof...(Ts)>{});
-    }
   };
+  template<typename... Ts>
+  KUMI_ABI constexpr void swap(tuple<Ts...>& a, tuple<Ts...>& b)
+    noexcept((std::is_nothrow_swappable_v<Ts> && ...))
+  requires(sizeof...(Ts) > 0) && ((std::is_swappable_v<Ts> && ...))
+  {
+    kumi::_::swap(a, b, std::make_index_sequence<sizeof...(Ts)>{});
+  }
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator==(tuple<Ts...> const& self, tuple<Us...> const& other) noexcept
   requires(sizeof...(Ts) > 0) && (kumi::is_comparable_v<Ts, Us> && ...)
@@ -2355,13 +2355,14 @@ namespace kumi
       kumi::_::assign(*this, KUMI_MOVE(other), std::make_index_sequence<N>{});
       return *this;
     }
-    KUMI_ABI friend constexpr void swap(array& a, array& b) noexcept(
-      std::is_nothrow_swappable_v<T>)
-    requires(std::is_swappable_v<T>)
-    {
-      kumi::_::swap(a, b, std::make_index_sequence<N>{});
-    }
   };
+  template<typename T, std::size_t N>
+  KUMI_ABI constexpr void swap(array<T, N>& a, array<T, N>& b)
+    noexcept(std::is_nothrow_swappable_v<T>)
+  requires(N > 0 && std::is_swappable_v<T>)
+  {
+    kumi::_::swap(a, b, std::make_index_sequence<N>{});
+  }
   template<typename T, typename U, std::size_t N>
   KUMI_ABI constexpr auto operator==(array<T, N> const& self, array<U, N> const& other) noexcept
   requires(N == 0) || (kumi::is_comparable_v<T, U>)
@@ -2731,15 +2732,15 @@ namespace kumi
       ((get<kumi::identifier_of<Ts>()>(*this) = get<kumi::identifier_of<Ts>()>(KUMI_FWD(other))), ...);
       return *this;
     }
-    KUMI_ABI friend constexpr void swap(record& a, record& b)
-      noexcept((std::is_nothrow_swappable_v<kumi::_::type_of_t<Ts>> &&
-                ...))
-    requires((std::is_swappable_v<kumi::_::type_of_t<Ts>> && ...))
-    {
-      using std::swap;
-      ((swap(get<kumi::identifier_of<Ts>()>(a), get<kumi::identifier_of<Ts>()>(b))), ...);
-    }
   };
+  template<typename... Ts>
+  KUMI_ABI constexpr void swap(record<Ts...>& a, record<Ts...>& b)
+    noexcept((std::is_nothrow_swappable_v<kumi::_::type_of_t<Ts>> && ...))
+  requires(sizeof...(Ts) > 0) && ((std::is_swappable_v<kumi::_::type_of_t<Ts>> && ...))
+  {
+    using std::swap;
+    ((swap(get<kumi::identifier_of<Ts>()>(a), get<kumi::identifier_of<Ts>()>(b))), ...);
+  }
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator==(record<Ts...> const& self, record<Us...> const& other) noexcept
   requires((kumi::is_comparable_v<std::remove_reference_t<kumi::field_of_t<Us, record<Ts...>>>, typename Us::type> &&
