@@ -14,8 +14,8 @@ constexpr auto t1 = [](auto const& p) { return static_cast<int>(p); };
 constexpr auto t2 = [](auto) { return 2.f; };
 constexpr auto t3 = [](auto p) { return static_cast<double>(p); };
 constexpr auto t4 = [](auto) { return '7'; };
-constexpr auto t5 = [](auto i) {
-  if constexpr (decltype(i)::value == 0) return 1;
+constexpr auto t5 = []<typename I>(I) {
+  if constexpr (I::value == 0) return 1;
   else return 2.;
 };
 constexpr auto t6 = [](auto) { return kumi::tuple{1, 2}; };

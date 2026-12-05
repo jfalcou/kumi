@@ -14,7 +14,8 @@
 
 struct point
 {
-  float x, y;
+  float x;
+  float y;
   using value_type = float;
 };
 
@@ -41,14 +42,14 @@ template<std::size_t I> constexpr float const& get(point const& p) noexcept
 
 template<std::size_t I> constexpr float&& get(point&& p) noexcept
 {
-  if constexpr (I == 0) return std::move(p.x);
-  else return std::move(p.y);
+  if constexpr (I == 0) return std::move(p).x;
+  else return std::move(p).y;
 }
 
 template<std::size_t I> constexpr float const&& get(point const&& p) noexcept
 {
-  if constexpr (I == 0) return std::move(p.x);
-  else return std::move(p.y);
+  if constexpr (I == 0) return std::move(p).x;
+  else return std::move(p).y;
 }
 
 template<> struct kumi::builder<point>
