@@ -32,6 +32,8 @@ copa_add_option(KUMI_ENABLE_SANITIZERS "Build tests with AddressSanitizer + Unde
 copa_add_option(KUMI_ENABLE_COVERAGE "Build tests with code coverage instrumentation" OFF LABEL "Coverage")
 copa_add_option(KUMI_COMPILE_COST "Measure what every test unit costs to compile" OFF)
 copa_add_option(KUMI_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF)
+copa_add_option(KUMI_BUILD_BENCHMARKS "Build the compilation benchmarks against the standard library" OFF)
+copa_add_option(KUMI_TIME_TRACE "Break the compile cost of the benchmarks down by phase" OFF)
 
 copa_project_version(
   MAJOR 5
@@ -114,5 +116,25 @@ if(KUMI_BUILD_TEST)
   # clang only: -fproc-stat-report is its flag. After the test targets, as the measurement rebuilds them.
   if(KUMI_COMPILE_COST)
     copa_setup_compile_cost(kumi_opts)
+  endif()
+endif()
+
+##======================================================================================================================
+## Compilation benchmarks against the standard library
+##======================================================================================================================
+if(KUMI_BUILD_BENCHMARKS)
+  add_subdirectory(benchmarks)
+
+  if(KUMI_COMPILE_COST)
+    copa_setup_compile_cost(kumi_bench PREFIX kumi-bench DEPENDS kumi-bench)
+  endif()
+
+  # clang only, and a megabyte of JSON per unit: meant for a handful of sizes, see KUMI_BENCH_SIZES.
+  if(KUMI_TIME_TRACE)
+    copa_setup_time_trace(
+      kumi_bench
+      PREFIX kumi-bench
+      DEPENDS kumi-bench
+      SCAN "${PROJECT_BINARY_DIR}/benchmarks")
   endif()
 endif()
