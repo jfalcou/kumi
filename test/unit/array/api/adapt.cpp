@@ -108,6 +108,7 @@ TTS_CASE("Check algorithms build a kumi::array from arrays of references or of c
   TTS_TYPE_IS(decltype(kumi::windows<2>(refs)), (kumi::array<kumi::tuple<int&, int&>, 2>));
   TTS_TYPE_IS(decltype(kumi::reverse(refs)), (kumi::tuple<int&, int&, int&>));
   TTS_EQUAL(kumi::map(id, refs), values);
+  TTS_EQUAL(kumi::map(id, constants), values);
 };
 
 TTS_CASE("Check algorithms on a power type with its own builder")

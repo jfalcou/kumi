@@ -222,4 +222,6 @@ TTS_CASE("Check scans of one element with a kumi::tuple as initial value")
   TTS_TYPE_IS(decltype(kumi::exclusive_scan_left(first, kumi::tuple{1}, init)), (kumi::tuple<kumi::tuple<int, int>>));
   TTS_TYPE_IS(decltype(kumi::inclusive_scan_right(last, kumi::tuple{1}, init)), (kumi::tuple<kumi::tuple<int, int>>));
   TTS_TYPE_IS(decltype(kumi::exclusive_scan_right(last, kumi::tuple{1}, init)), (kumi::tuple<kumi::tuple<int, int>>));
+  TTS_EQUAL(kumi::inclusive_scan_left(first, kumi::tuple{1}, init), (kumi::tuple<kumi::tuple<int, int>>{init}));
+  TTS_EQUAL(kumi::inclusive_scan_right(last, kumi::tuple{1}, init), (kumi::tuple<kumi::tuple<int, int>>{init}));
 };
