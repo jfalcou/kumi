@@ -8,6 +8,11 @@ Change Log {#kumi_changelog}
   algorithms on power types when the components of the result share one type
   ([#321](https://github.com/jfalcou/kumi/pull/321)).
 
+### New Features
+* Select the product type built by `generate`, `fill`, and `iota` with a [`kumi::as`](@ref kumi::as) argument, and
+  build the result of an algorithm with `kumi::array` or `kumi::tuple` when the builder of its input does not accept
+  its components ([#321](https://github.com/jfalcou/kumi/pull/321)).
+
 ### Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
   and the scans of a product type of one element ([#321](https://github.com/jfalcou/kumi/pull/321)).

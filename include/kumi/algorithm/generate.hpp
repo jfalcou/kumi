@@ -12,39 +12,41 @@ namespace kumi
 
   namespace _
   {
-    template<typename F, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto generate_(kumi::_::adl_tag_t, F&& f, std::index_sequence<I...>) noexcept
+    template<typename F, typename Out, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto generate_(kumi::_::adl_tag_t,
+                                             F&& f,
+                                             kumi::as<Out>,
+                                             std::index_sequence<I...>) noexcept
     {
-      return kumi::builder<kumi::array<>>::make(kumi::invoke(KUMI_FWD(f), kumi::index<I>)...);
+      return kumi::_::make_as<Out>{}(kumi::invoke(KUMI_FWD(f), kumi::index<I>)...);
     }
   }
 
   template<std::size_t N> struct generate_t
   {
-    template<typename Function> [[nodiscard]] KUMI_ABI constexpr auto operator()(Function const& f) const noexcept
+    template<typename Function, typename Out = kumi::array<>>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(Function const& f, kumi::as<Out> out = {}) const noexcept
     {
-      if constexpr (N == 0) return kumi::builder<kumi::array<>>::make();
-      else return generate_(kumi::_::adl_tag, f, std::make_index_sequence<N>{});
+      return generate_(kumi::_::adl_tag, f, out, std::make_index_sequence<N>{});
     }
   };
 
   template<std::size_t N> struct fill_t
   {
-    template<typename T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T const& v) const noexcept
+    template<typename T, typename Out = kumi::array<>>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(T const& v, kumi::as<Out> out = {}) const noexcept
     {
-      if constexpr (N == 0) return kumi::builder<kumi::array<>>::make();
-      else return generate_(kumi::_::adl_tag, [&v](auto) { return v; }, std::make_index_sequence<N>{});
+      return generate_(kumi::_::adl_tag, [&v](auto) { return v; }, out, std::make_index_sequence<N>{});
     }
   };
 
   template<std::size_t N> struct iota_t
   {
-    template<typename T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T v) const noexcept
+    template<typename T, typename Out = kumi::array<>>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(T v, kumi::as<Out> out = {}) const noexcept
     {
-      if constexpr (N == 0) return kumi::builder<kumi::array<>>::make();
-      else
-        return generate_(
-          kumi::_::adl_tag, [&v](auto I) { return static_cast<T>(v + I); }, std::make_index_sequence<N>{});
+      return generate_(
+        kumi::_::adl_tag, [&v](auto I) { return static_cast<T>(v + I); }, out, std::make_index_sequence<N>{});
     }
   };
 
@@ -73,24 +75,28 @@ namespace kumi
     @code
       namespace kumi
       {
-        template<std::size_t N, typename Function>
-        constexpr auto generate(Function && f) noexcept;
+        template<std::size_t N, typename Function, typename Out = kumi::array<>>
+        constexpr auto generate(Function && f, kumi::as<Out> out = {}) noexcept;
       }
     @endcode
 
     @subgroupheader{Template Parameters}
 
       - `N`: Number of values
+      - `Out`: Product type to build, defaulting to `kumi::array<>`. `kumi::as<kumi::tuple<>>` and
+        `kumi::as<kumi::tuple<int>>` give the same result.
 
     @subgroupheader{Parameters}
 
-      - `f`: Callable object, called with each kumi::index_t from 0 to `N - 1`
+      - `f`: Callable object, called with the kumi::index_t value `kumi::index<k>` for each `k` from 0 to `N - 1`
+      - `out`: kumi::as wrapper of `Out`
 
     @subgroupheader{Return value}
 
-      - A product type containing `f(kumi::index<0>)`, ..., `f(kumi::index<N - 1>)`: a kumi::array of their type when
-        these results share one type, and a kumi::tuple otherwise. Results of type `std::reference_wrapper<T>` give a
-        kumi::tuple of `T&`, since a kumi::array of references models no kumi::concepts::power_type.
+      - A product type containing `f(kumi::index<0>)`, ..., `f(kumi::index<N - 1>)`. The kumi::builder of `Out` makes
+        it. When `Out` is the default, it is a kumi::array of their type when these results share one type, and a
+        kumi::tuple otherwise. Results of type `std::reference_wrapper<T>` then give a kumi::tuple of `T&`, since a
+        kumi::array of references models no kumi::concepts::power_type.
 
     @groupheader{Helper type}
 
@@ -109,7 +115,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_fill kumi::fill
   //! @ingroup kumi_generators
-  //! @brief Callable object creating a kumi::array containing `N` copies of `v`.
+  //! @brief Callable object creating a product type containing `N` copies of `v`.
   //====================================================================================================================
   /**
     @ingroup kumi_fill
@@ -131,23 +137,27 @@ namespace kumi
     @code
       namespace kumi
       {
-        template<std::size_t N, typename V>
-        constexpr auto fill(V const& v) noexcept;
+        template<std::size_t N, typename V, typename Out = kumi::array<>>
+        constexpr auto fill(V const& v, kumi::as<Out> out = {}) noexcept;
       }
     @endcode
 
     @subgroupheader{Template Parameters}
 
       - `N`: Number of replications
+      - `Out`: Product type to build, defaulting to `kumi::array<>`. `kumi::as<kumi::tuple<>>` and
+        `kumi::as<kumi::tuple<int>>` give the same result.
 
     @subgroupheader{Parameters}
 
       - `v`: Value to replicate
+      - `out`: kumi::as wrapper of `Out`
 
     @subgroupheader{Return value}
 
-      - A kumi::array containing `N` copies of `v`. A `v` of type `std::reference_wrapper<T>` gives a kumi::tuple of
-        `N` references of type `T&`, since a kumi::array of references models no kumi::concepts::power_type.
+      - A product type containing `N` copies of `v`. The kumi::builder of `Out` makes it, a `kumi::array<V, N>` when
+        `Out` is the default. A `v` of type `std::reference_wrapper<T>` then gives a kumi::tuple of `N` references of
+        type `T&`, since a kumi::array of references models no kumi::concepts::power_type.
 
     @groupheader{Helper type}
 
@@ -166,7 +176,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_iota kumi::iota
   //! @ingroup kumi_generators
-  //! @brief Callable object creating a kumi::array of `N` successive values from `v`.
+  //! @brief Callable object creating a product type of `N` values increasing by 1 from `v`.
   //====================================================================================================================
   /**
     @ingroup kumi_iota
@@ -188,22 +198,26 @@ namespace kumi
     @code
       namespace kumi
       {
-        template<std::size_t N, typename V>
-        constexpr auto iota(V v) noexcept;
+        template<std::size_t N, typename V, typename Out = kumi::array<>>
+        constexpr auto iota(V v, kumi::as<Out> out = {}) noexcept;
       }
     @endcode
 
     @subgroupheader{Template Parameters}
 
       - `N`: Number of values
+      - `Out`: Product type to build, defaulting to `kumi::array<>`. `kumi::as<kumi::tuple<>>` and
+        `kumi::as<kumi::tuple<int>>` give the same result.
 
     @subgroupheader{Parameters}
 
-      - `v`: First value
+      - `v`: Initial value
+      - `out`: kumi::as wrapper of `Out`
 
     @subgroupheader{Return value}
 
-      - A kumi::array containing `v + k` converted to the type of `v`, for each `k` from 0 to `N - 1`.
+      - A product type containing `v + k` converted to the type of `v`, for each `k` from 0 to `N - 1`. The
+        kumi::builder of `Out` makes it, a `kumi::array<V, N>` when `Out` is the default.
 
     @groupheader{Helper type}
 
@@ -222,32 +236,34 @@ namespace kumi
   namespace result
   {
     //! [generate_t]
-    template<std::size_t N, typename Function>
-    using generate_t = decltype(kumi::generate<N>(kumi::declval<Function>()));
+    template<std::size_t N, typename Function, typename Out = kumi::array<>>
+    using generate_t = decltype(kumi::generate<N>(kumi::declval<Function>(), kumi::as<Out>{}));
 
-    template<std::size_t N, typename Function> struct generate
+    template<std::size_t N, typename Function, typename Out = kumi::array<>> struct generate
     {
-      using type = kumi::result::generate_t<N, Function>;
+      using type = kumi::result::generate_t<N, Function, Out>;
     };
 
     //! [generate_t]
 
     //! [fill_t]
-    template<std::size_t N, typename T> using fill_t = decltype(kumi::fill<N>(kumi::declval<T>()));
+    template<std::size_t N, typename T, typename Out = kumi::array<>>
+    using fill_t = decltype(kumi::fill<N>(kumi::declval<T>(), kumi::as<Out>{}));
 
-    template<std::size_t N, typename T> struct fill
+    template<std::size_t N, typename T, typename Out = kumi::array<>> struct fill
     {
-      using type = kumi::result::fill_t<N, T>;
+      using type = kumi::result::fill_t<N, T, Out>;
     };
 
     //! [fill_t]
 
     //! [iota_t]
-    template<std::size_t N, typename T> using iota_t = decltype(kumi::iota<N>(kumi::declval<T>()));
+    template<std::size_t N, typename T, typename Out = kumi::array<>>
+    using iota_t = decltype(kumi::iota<N>(kumi::declval<T>(), kumi::as<Out>{}));
 
-    template<std::size_t N, typename T> struct iota
+    template<std::size_t N, typename T, typename Out = kumi::array<>> struct iota
     {
-      using type = kumi::result::iota_t<N, T>;
+      using type = kumi::result::iota_t<N, T, Out>;
     };
 
     //! [iota_t]
