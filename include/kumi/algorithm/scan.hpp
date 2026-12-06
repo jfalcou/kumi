@@ -186,8 +186,7 @@ namespace kumi
 
       - A product type of prefix partial accumulations where each element 'I' equals
                   `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`.
-        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
-        share one type, and a kumi::tuple otherwise.
+        Its kind follows the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
@@ -259,8 +258,7 @@ namespace kumi
 
       - A product type of prefix partial accumulations where each element 'I' equals
                   `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`.
-        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
-        share one type, and a kumi::tuple otherwise.
+        Its kind follows the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
@@ -332,8 +330,7 @@ namespace kumi
 
       - A product type of suffix partial accumulations where each element 'I' equals
                   `f(get<0>(t), f(... , f(get<N-1>(t), init))`.
-        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
-        share one type, and a kumi::tuple otherwise.
+        Its kind follows the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
@@ -405,8 +402,7 @@ namespace kumi
 
       - A product type of suffix partial accumulations where each element 'I' equals
                   `f(get<0>(t), f(... , f(get<N-1>(t), init))`.
-        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
-        share one type, and a kumi::tuple otherwise.
+        Its kind follows the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 

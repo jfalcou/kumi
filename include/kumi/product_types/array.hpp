@@ -725,15 +725,12 @@ namespace kumi
     extern kumi::array<> array_result<Ts...>; // NOSONAR - S5421: Extern template partial specialization cannot be const
 
     template<typename U, typename... Us>
-    requires(kumi::_::all_the_same<U, Us...> && std::same_as<U, std::remove_cvref_t<U>>)
+    requires(kumi::_::all_the_same<U, Us...>)
     extern kumi::array<U, sizeof...(Us) + 1>
       array_result<U, Us...>; // NOSONAR - S5421: Extern template partial specialization cannot be const
-
   }
 
-  template<typename T>
-  requires(kumi::concepts::product_type<T> && (kumi::is_power_type_v<T> || kumi::is_kumi_array_v<T>))
-  struct builder<T>
+  template<kumi::concepts::power_type T> struct builder<T>
   {
     using type = T;
 
@@ -747,8 +744,7 @@ namespace kumi
     template<typename Arg, typename... Args>
     [[nodiscard]] KUMI_ABI static constexpr auto make(Arg&& arg, Args&&... args)
     {
-      using value_t = std::unwrap_ref_decay_t<Arg>;
-      if constexpr (kumi::_::all_the_same<value_t, std::unwrap_ref_decay_t<Args>...> && !std::is_reference_v<value_t>)
+      if constexpr (kumi::_::all_the_same<std::unwrap_ref_decay_t<Arg>, std::unwrap_ref_decay_t<Args>...>)
         return kumi::make_array(KUMI_FWD(arg), KUMI_FWD(args)...);
       else return kumi::make_tuple(KUMI_FWD(arg), KUMI_FWD(args)...);
     }

@@ -98,15 +98,14 @@ namespace kumi
       @ingroup kumi_concepts
       @brief Concept specifying a type follows the Power Type semantic
 
-      A type `T` models `kumi::concepts::power_type` if it models `kumi::concepts::product_type` and contains
-      the following aliases.
-
-      - typename T::value_type;
-      - typename T::reference;
-      - typename T::const_reference;
+      A type `T` models `kumi::concepts::power_type` if it models `kumi::concepts::product_type`, exposes a
+      `value_type` alias, and all its elements have one type, equal to `value_type` up to cv-qualifiers and reference.
 
       ## Example types:
       + kumi::array<...>;
+      + `kumi::array<int&, 3>`
+      + `kumi::array<int const, 3>`
+      + `std::array<int const, 3>`
     **/
     //==================================================================================================================
     template<typename T>

@@ -104,7 +104,10 @@ namespace kumi::_
 
   template<typename T, typename V, std::size_t... I>
   inline constexpr bool has_homogeneous_tuple_element<T, V, std::index_sequence<I...>> =
-    ((requires { typename std::tuple_element<I, T>::type; } && std::same_as<std::tuple_element_t<I, T>, V>) && ...);
+    ((requires { typename std::tuple_element<I, T>::type; } &&
+      std::same_as<std::tuple_element_t<I, T>, std::tuple_element_t<0, T>> &&
+      std::same_as<std::remove_cvref_t<std::tuple_element_t<I, T>>, std::remove_cvref_t<V>>) &&
+     ...);
 
   //==================================================================================================================
   // Helper concepts for detection of semantic on types

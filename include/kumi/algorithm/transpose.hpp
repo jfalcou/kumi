@@ -79,8 +79,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type containing the transposed elements of `t`. It is a kumi::array when `t` is a kumi::array or
-        models kumi::concepts::power_type and the rows of the result share one type, and a kumi::tuple otherwise.
+      - A product type containing the transposed elements of `t`. Its kind follows the
+        [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 

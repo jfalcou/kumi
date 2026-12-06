@@ -119,8 +119,8 @@ TTS_CASE("Check algorithms build a kumi::array from arrays of references or of c
 
   TTS_TYPE_IS(decltype(kumi::map(id, refs)), (kumi::array<int, 3>));
   TTS_TYPE_IS(decltype(kumi::map(id, constants)), (kumi::array<int, 3>));
-  TTS_TYPE_IS(decltype(kumi::windows<2>(refs)), (kumi::array<kumi::tuple<int&, int&>, 2>));
-  TTS_TYPE_IS(decltype(kumi::reverse(refs)), (kumi::tuple<int&, int&, int&>));
+  TTS_TYPE_IS(decltype(kumi::windows<2>(refs)), (kumi::array<kumi::array<int&, 2>, 2>));
+  TTS_TYPE_IS(decltype(kumi::reverse(refs)), (kumi::array<int&, 3>));
   TTS_EQUAL(kumi::map(id, refs), values);
   TTS_EQUAL(kumi::map(id, constants), values);
 };

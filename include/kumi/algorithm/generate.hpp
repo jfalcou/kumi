@@ -83,8 +83,7 @@ namespace kumi
     @subgroupheader{Template Parameters}
 
       - `N`: Number of values
-      - `Out`: Product type to build, defaulting to `kumi::array<>`. `kumi::as<kumi::tuple<>>` and
-        `kumi::as<kumi::tuple<int>>` give the same result.
+      - `Out`: Kind of product type to build, `kumi::array<>` by default. Its template arguments are ignored.
 
     @subgroupheader{Parameters}
 
@@ -94,9 +93,7 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A product type containing `f(kumi::index<0>)`, ..., `f(kumi::index<N - 1>)`. The kumi::builder of `Out` makes
-        it. When `Out` is the default, it is a kumi::array of their type when these results share one type, and a
-        kumi::tuple otherwise. Results of type `std::reference_wrapper<T>` then give a kumi::tuple of `T&`, since a
-        kumi::array of references models no kumi::concepts::power_type.
+        it. Results of type `std::reference_wrapper<T>` give elements of type `T&`.
 
     @groupheader{Helper type}
 
@@ -145,8 +142,7 @@ namespace kumi
     @subgroupheader{Template Parameters}
 
       - `N`: Number of replications
-      - `Out`: Product type to build, defaulting to `kumi::array<>`. `kumi::as<kumi::tuple<>>` and
-        `kumi::as<kumi::tuple<int>>` give the same result.
+      - `Out`: Kind of product type to build, `kumi::array<>` by default. Its template arguments are ignored.
 
     @subgroupheader{Parameters}
 
@@ -156,8 +152,7 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A product type containing `N` copies of `v`. The kumi::builder of `Out` makes it, a `kumi::array<V, N>` when
-        `Out` is the default. A `v` of type `std::reference_wrapper<T>` then gives a kumi::tuple of `N` references of
-        type `T&`, since a kumi::array of references models no kumi::concepts::power_type.
+        `Out` is the default. A `v` of type `std::reference_wrapper<T>` gives elements of type `T&`.
 
     @groupheader{Helper type}
 
@@ -206,8 +201,7 @@ namespace kumi
     @subgroupheader{Template Parameters}
 
       - `N`: Number of values
-      - `Out`: Product type to build, defaulting to `kumi::array<>`. `kumi::as<kumi::tuple<>>` and
-        `kumi::as<kumi::tuple<int>>` give the same result.
+      - `Out`: Kind of product type to build, `kumi::array<>` by default. Its template arguments are ignored.
 
     @subgroupheader{Parameters}
 

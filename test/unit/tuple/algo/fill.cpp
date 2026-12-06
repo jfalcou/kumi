@@ -16,7 +16,7 @@ TTS_CASE("Check kumi::fill return type")
   TTS_TYPE_IS((kumi::result::fill_t<0, int>), kumi::array<>);
   TTS_TYPE_IS((kumi::result::fill_t<3, double>), (kumi::array<double, 3>));
   TTS_TYPE_IS((kumi::result::fill_t<1, kumi::tuple<int, int>>), (kumi::array<kumi::tuple<int, int>, 1>));
-  TTS_TYPE_IS((kumi::result::fill_t<2, std::reference_wrapper<int>>), (kumi::tuple<int&, int&>));
+  TTS_TYPE_IS((kumi::result::fill_t<2, std::reference_wrapper<int>>), (kumi::array<int&, 2>));
   TTS_TYPE_IS((kumi::result::fill_t<3, int, kumi::tuple<>>), (kumi::tuple<int, int, int>));
 };
 

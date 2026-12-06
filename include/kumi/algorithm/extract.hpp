@@ -281,9 +281,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type of the two parts of `t` cut at `i0`. It is a kumi::array when `t` is a kumi::array or models
-        kumi::concepts::power_type and the two parts share one type, `i0` being half the size of `t`, and a kumi::tuple
-        otherwise.
+      - A product type of the two parts of `t` cut at `i0`. Its kind follows the
+        [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 

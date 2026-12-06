@@ -49,8 +49,8 @@ namespace kumi
     of declaration.
 
     @note Tiles is the most general form of tiling each inner product_type is a tile over `t`
-          starting at index `tile_size * tile_number`. The last tile will be smaller if the
-          size of the product type is not a multiple of the tile size.
+          starting at index `O * tile_number`. The last tile is smaller when `O` does not divide
+          the size of `t` minus `N`.
 
     @qualifier nodiscard
     @qualifier inline
@@ -82,9 +82,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type of product types, each containing at most `N` consecutive elements of `t` offset by O. It is a
-        kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the tiles share one type, and a
-        kumi::tuple otherwise.
+      - A product type of product types, each containing at most `N` consecutive elements of `t` offset by O. Its kind
+        follows the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
@@ -153,9 +152,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type of product types, each containing `N` consecutive elements of `t`. It is a kumi::array when `t`
-        is a kumi::array or models kumi::concepts::power_type and these product types share one type, and a kumi::tuple
-        otherwise.
+      - A product type of product types, each containing `N` consecutive elements of `t`. Its kind follows the
+        [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
@@ -193,7 +191,7 @@ namespace kumi
     of declaration.
 
     @note Chunks behaves like paving tiles: each inner product_type is a tile over `t`
-          starting at index `chunk_size * chunk_number`. The last chunk will be smaller if the
+          starting at index `chunk_size * chunk_number`. The last chunk is smaller when the
           size of the product_type is not a multiple of the chunk size.
 
     @qualifier nodiscard
@@ -225,9 +223,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type of product types, each containing at most `N` consecutive elements of `t`. It is a kumi::array
-        when `t` is a kumi::array or models kumi::concepts::power_type and these product types share one type, and a
-        kumi::tuple otherwise.
+      - A product type of product types, each containing at most `N` consecutive elements of `t`. Its kind follows
+        the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
