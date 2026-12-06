@@ -18,7 +18,8 @@ namespace kumi
                                                         std::index_sequence<I...>,
                                                         std::index_sequence<J...> is)
     {
-      return kumi::make_tuple(kumi::_::builder(KUMI_FWD(t), std::integral_constant<std::size_t, I>{}, is)...);
+      return kumi::_::outer_builder_t<T>::make(
+        kumi::_::builder(KUMI_FWD(t), std::integral_constant<std::size_t, I>{}, is)...);
     }
   }
 
@@ -27,7 +28,7 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       static_assert(kumi::_::supports_transpose<T>, "[KUMI] - Cannot transpose given product type");
-      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::tuple{};
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::outer_builder_t<T>::make();
       else if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)));
       else
       {
@@ -43,8 +44,8 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_transpose kumi::transpose
   //! @ingroup kumi_restructurings
-  //! @brief Callable object transposing a product type of product types by shifting elements in their transposed
-  //!   position always returning a tuple as the external product type.
+  //! @brief Callable object transposing a product type of product types, the element `j` of its product type `i`
+  //!   becoming the element `i` of the product type `j` of the result.
   //====================================================================================================================
   /**
     @ingroup kumi_transpose
@@ -79,7 +80,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type containing the transposed elements of `t`.
+      - A product type containing the transposed elements of `t`. It is a kumi::array when `t` is a kumi::array or
+        models kumi::concepts::power_type and the rows of the result share one type, and a kumi::tuple otherwise.
 
     @groupheader{Helper type}
 

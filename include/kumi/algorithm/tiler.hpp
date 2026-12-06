@@ -14,8 +14,8 @@ namespace kumi
     template<std::size_t N, std::size_t O, std::size_t Sz, typename T, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto tiles_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>)
     {
-      return kumi::tuple{kumi::_::builder(
-        KUMI_FWD(t), kumi::function::slice_index_sequence<I * O, (I * O + N < Sz) ? (I * O + N) : Sz>{})...};
+      return kumi::_::outer_builder_t<T>::make(kumi::_::builder(
+        KUMI_FWD(t), kumi::function::slice_index_sequence<I * O, (I * O + N < Sz) ? (I * O + N) : Sz>{})...);
     }
   }
 
@@ -25,7 +25,7 @@ namespace kumi
     {
       static_assert(N > 0 && N <= kumi::size_v<T>, "[KUMI] - Invalid tile size");
 
-      if constexpr (N == kumi::size_v<T>) return kumi::make_tuple(t);
+      if constexpr (N == kumi::size_v<T>) return kumi::_::outer_builder_t<T>::make(t);
       else
       {
         constexpr auto range = std::make_index_sequence<1 + (kumi::size_v<T> - N + O - 1) / O>{};
@@ -37,8 +37,8 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_tiles kumi::tiles
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a tuple of product types, each containing `N` consecutive elements from `t`. Tiles
-  //!   starts at 0 and advance by `O` element each time.
+  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
+  //!   `t`. Tiles starts at 0 and advance by `O` element each time.
   //====================================================================================================================
   /**
     @ingroup kumi_tiles
@@ -82,7 +82,9 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of product types, each containing `N` consecutive elements of `t` offset by O
+      - A product type of product types, each containing at most `N` consecutive elements of `t` offset by O. It is a
+        kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the tiles share one type, and a
+        kumi::tuple otherwise.
 
     @groupheader{Helper type}
 
@@ -108,8 +110,8 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_windows kumi::windows
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a tuple of product types, each containing `N` consecutive elements from `t`.
-  //!   Windows starts at 0 and advance by `1` element each time.
+  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
+  //!   `t`. Windows starts at 0 and advance by `1` element each time.
   //====================================================================================================================
   /**
     @ingroup kumi_windows
@@ -151,7 +153,9 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of product types, each containing `N` consecutive elements of `t`
+      - A product type of product types, each containing `N` consecutive elements of `t`. It is a kumi::array when `t`
+        is a kumi::array or models kumi::concepts::power_type and these product types share one type, and a kumi::tuple
+        otherwise.
 
     @groupheader{Helper type}
 
@@ -177,8 +181,8 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_chunks kumi::chunks
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a tuple of product types, each containing `N` consecutive elements from `t`.
-  //!   Chunks starts at 0 and advance by `N` element each time.
+  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
+  //!   `t`. Chunks starts at 0 and advance by `N` element each time.
   //====================================================================================================================
   /**
     @ingroup kumi_chunks
@@ -221,7 +225,9 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of product types, each containing `N` consecutive elements of `t`
+      - A product type of product types, each containing at most `N` consecutive elements of `t`. It is a kumi::array
+        when `t` is a kumi::array or models kumi::concepts::power_type and these product types share one type, and a
+        kumi::tuple otherwise.
 
     @groupheader{Helper type}
 

@@ -13,9 +13,9 @@ namespace kumi
   namespace _
   {
     template<typename F, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr decltype(auto) generate_(kumi::_::adl_tag_t, F&& f, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI constexpr auto generate_(kumi::_::adl_tag_t, F&& f, std::index_sequence<I...>) noexcept
     {
-      return kumi::tuple{kumi::invoke(KUMI_FWD(f), kumi::index<I>)...};
+      return kumi::builder<kumi::array<>>::make(kumi::invoke(KUMI_FWD(f), kumi::index<I>)...);
     }
   }
 
@@ -23,7 +23,7 @@ namespace kumi
   {
     template<typename Function> [[nodiscard]] KUMI_ABI constexpr auto operator()(Function const& f) const noexcept
     {
-      if constexpr (N == 0) return kumi::tuple{};
+      if constexpr (N == 0) return kumi::builder<kumi::array<>>::make();
       else return generate_(kumi::_::adl_tag, f, std::make_index_sequence<N>{});
     }
   };
@@ -32,7 +32,7 @@ namespace kumi
   {
     template<typename T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T const& v) const noexcept
     {
-      if constexpr (N == 0) return kumi::tuple{};
+      if constexpr (N == 0) return kumi::builder<kumi::array<>>::make();
       else return generate_(kumi::_::adl_tag, [&v](auto) { return v; }, std::make_index_sequence<N>{});
     }
   };
@@ -41,7 +41,7 @@ namespace kumi
   {
     template<typename T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T v) const noexcept
     {
-      if constexpr (N == 0) return kumi::tuple{};
+      if constexpr (N == 0) return kumi::builder<kumi::array<>>::make();
       else
         return generate_(
           kumi::_::adl_tag, [&v](auto I) { return static_cast<T>(v + I); }, std::make_index_sequence<N>{});
@@ -51,7 +51,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_generate kumi::generate
   //! @ingroup kumi_generators
-  //! @brief Callable object creating a kumi::tuple containing `N` applications of the `f` Callable.
+  //! @brief Callable object creating a product type containing `N` applications of the `f` Callable.
   //====================================================================================================================
   /**
     @ingroup kumi_generate
@@ -80,15 +80,17 @@ namespace kumi
 
     @subgroupheader{Template Parameters}
 
-      - `N`: Number of replications
+      - `N`: Number of values
 
     @subgroupheader{Parameters}
 
-      - `f`: Callable object to apply
+      - `f`: Callable object, called with each kumi::index_t from 0 to `N - 1`
 
     @subgroupheader{Return value}
 
-      - A tuple containing `N` applications of `f`
+      - A product type containing `f(kumi::index<0>)`, ..., `f(kumi::index<N - 1>)`: a kumi::array of their type when
+        these results share one type, and a kumi::tuple otherwise. Results of type `std::reference_wrapper<T>` give a
+        kumi::tuple of `T&`, since a kumi::array of references models no kumi::concepts::power_type.
 
     @groupheader{Helper type}
 
@@ -107,7 +109,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_fill kumi::fill
   //! @ingroup kumi_generators
-  //! @brief Callable object creating a kumi::tuple containing `N` copies of `v`.
+  //! @brief Callable object creating a kumi::array containing `N` copies of `v`.
   //====================================================================================================================
   /**
     @ingroup kumi_fill
@@ -144,7 +146,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple containing `N` copies of `v`
+      - A kumi::array containing `N` copies of `v`. A `v` of type `std::reference_wrapper<T>` gives a kumi::tuple of
+        `N` references of type `T&`, since a kumi::array of references models no kumi::concepts::power_type.
 
     @groupheader{Helper type}
 
@@ -163,7 +166,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_iota kumi::iota
   //! @ingroup kumi_generators
-  //! @brief Callable object creating a kumi::tuple containing an increasing ramp of values.
+  //! @brief Callable object creating a kumi::array of `N` successive values from `v`.
   //====================================================================================================================
   /**
     @ingroup kumi_iota
@@ -192,15 +195,15 @@ namespace kumi
 
     @subgroupheader{Template Parameters}
 
-      - `N`: Number of replications
+      - `N`: Number of values
 
     @subgroupheader{Parameters}
 
-      - `v`: Seed value
+      - `v`: First value
 
     @subgroupheader{Return value}
 
-      - A tuple containing `N` copies of `{v, v + 1, ..., v + N-1}`
+      - A kumi::array containing `v + k` converted to the type of `v`, for each `k` from 0 to `N - 1`.
 
     @groupheader{Helper type}
 

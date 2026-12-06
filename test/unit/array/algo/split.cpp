@@ -17,7 +17,7 @@ TTS_CASE("Check result::split<Array,I> behavior")
 
   TTS_TYPE_IS((kumi::result::split_t<kumi::array<int, 4>, 1>), (kumi::tuple<kumi::array<int, 1>, kumi::array<int, 3>>));
 
-  TTS_TYPE_IS((kumi::result::split_t<kumi::array<int, 4>, 2>), (kumi::tuple<kumi::array<int, 2>, kumi::array<int, 2>>));
+  TTS_TYPE_IS((kumi::result::split_t<kumi::array<int, 4>, 2>), (kumi::array<kumi::array<int, 2>, 2>));
 
   TTS_TYPE_IS((kumi::result::split_t<kumi::array<int, 4>, 3>), (kumi::tuple<kumi::array<int, 3>, kumi::array<int, 1>>));
 

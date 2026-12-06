@@ -22,7 +22,7 @@ TTS_CASE("Check tuple_element of the output of result::builder_make_t")
   TTS_TYPE_IS((std::tuple_element_t<2, tpl>), float);
 
   using arr = kumi::builder_make_t<std::array<int, 5>, int, int, int, int, int>;
-  TTS_TYPE_IS(arr, (kumi::tuple<int, int, int, int, int>));
+  TTS_TYPE_IS(arr, (kumi::array<int, 5>));
   TTS_TYPE_IS((std::tuple_element_t<0, arr>), int);
   TTS_TYPE_IS((std::tuple_element_t<1, arr>), int);
   TTS_TYPE_IS((std::tuple_element_t<2, arr>), int);
@@ -51,7 +51,7 @@ TTS_CASE("Check tuple_element of the output of builder")
   TTS_TYPE_IS((std::tuple_element_t<2, tpl>), float);
 
   using arr = decltype(kumi::builder<std::array<int, 5>>::make(1, 2, 3, 4, 5));
-  TTS_TYPE_IS((arr), (kumi::tuple<int, int, int, int, int>));
+  TTS_TYPE_IS((arr), (kumi::array<int, 5>));
   TTS_TYPE_IS((std::tuple_element_t<0, arr>), int);
   TTS_TYPE_IS((std::tuple_element_t<1, arr>), int);
   TTS_TYPE_IS((std::tuple_element_t<2, arr>), int);
@@ -88,7 +88,7 @@ TTS_CASE("Check constexpr tuple_element of the output of builder")
   TTS_TYPE_IS((std::tuple_element_t<2, decltype(tpl)>), float const);
 
   constexpr auto arr = kumi::builder<std::array<int, 5>>::make(1, 2, 3, 4, 5);
-  TTS_TYPE_IS((decltype(arr)), (kumi::tuple<int, int, int, int, int> const));
+  TTS_TYPE_IS((decltype(arr)), (kumi::array<int, 5> const));
   TTS_TYPE_IS((std::tuple_element_t<0, decltype(arr)>), int const);
   TTS_TYPE_IS((std::tuple_element_t<1, decltype(arr)>), int const);
   TTS_TYPE_IS((std::tuple_element_t<2, decltype(arr)>), int const);

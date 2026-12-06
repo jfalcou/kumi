@@ -136,7 +136,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The tuple of all combinations of elements from `t`, `ts`...
+      - A kumi::tuple whose ith element is the product type of the ith elements of `t`, `ts`..., built by the
+        kumi::builder of their kumi::common_product_type.
 
     @groupheader{Helper type}
 
@@ -207,7 +208,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The tuple of all combinations of elements from `t`, `ts`...
+      - A kumi::tuple whose ith element is the product type of the ith elements of `t`, `ts`..., built by the
+        kumi::builder of their kumi::common_product_type.
 
     @groupheader{Helper type}
 
@@ -278,7 +280,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The tuple of all combinations of elements from `t`, `ts`...
+      - A kumi::tuple whose ith element is the product type of the ith elements of `t`, `ts`..., built by the
+        kumi::builder of their kumi::common_product_type.
 
     @groupheader{Helper type}
 

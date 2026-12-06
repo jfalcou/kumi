@@ -17,7 +17,7 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr decltype(auto) member_cast_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>)
     {
       if constexpr (kumi::concepts::record_type<T>)
-        return kumi::builder<T>::make(kumi::field_cast<Target>(get<I>(KUMI_FWD(t)))...);
+        return kumi::builder<std::remove_cvref_t<T>>::make(kumi::field_cast<Target>(get<I>(KUMI_FWD(t)))...);
       else return kumi::builder_make_t<T, kumi::_::always_t<I, Target>...>{static_cast<Target>(get<I>(KUMI_FWD(t)))...};
     }
   }

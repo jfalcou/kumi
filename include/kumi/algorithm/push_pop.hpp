@@ -14,13 +14,13 @@ namespace kumi
     template<typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto push_front_(kumi::_::adl_tag_t, T&& t, V&& v, std::index_sequence<I...>)
     {
-      return kumi::builder<T>::make(KUMI_FWD(v), get<I>(KUMI_FWD(t))...);
+      return kumi::builder<std::remove_cvref_t<T>>::make(KUMI_FWD(v), get<I>(KUMI_FWD(t))...);
     }
 
     template<typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto push_back_(kumi::_::adl_tag_t, T&& t, V&& v, std::index_sequence<I...>)
     {
-      return kumi::builder<T>::make(get<I>(KUMI_FWD(t))..., KUMI_FWD(v));
+      return kumi::builder<std::remove_cvref_t<T>>::make(get<I>(KUMI_FWD(t))..., KUMI_FWD(v));
     }
   }
 
@@ -37,7 +37,7 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::builder<T>::make();
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::builder<std::remove_cvref_t<T>>::make();
       else return kumi::_::builder(KUMI_FWD(t), kumi::function::shift_index_sequence<1, kumi::size_v<T> - 1>{});
     }
   };
@@ -55,7 +55,7 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::builder<T>::make();
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::builder<std::remove_cvref_t<T>>::make();
       else return kumi::_::builder(KUMI_FWD(t), std::make_index_sequence<kumi::size_v<T> - 1>{});
     }
   };

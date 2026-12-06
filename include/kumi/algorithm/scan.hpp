@@ -49,12 +49,12 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, T&& t, Value init) const
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(f, kumi::values_of(KUMI_FWD(t)), init);
-      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::tuple{};
+      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::outer_builder_t<T>::make();
       else if constexpr (kumi::concepts::sized_product_type<T, 1>)
-        return kumi::tuple{kumi::invoke(f, init, get<0>(KUMI_FWD(t)))};
+        return kumi::_::outer_builder_t<T>::make(kumi::invoke(f, init, get<0>(KUMI_FWD(t))));
       else
       {
-        return inclusive_scan_left_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::make_tuple,
+        return inclusive_scan_left_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::_::outer_make<T>{},
                                     std::make_index_sequence<kumi::size_v<T> - 1>{});
       }
     }
@@ -73,11 +73,11 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, T&& t, Value init) const
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(f, kumi::values_of(KUMI_FWD(t)), init);
-      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::tuple{};
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::tuple{init};
+      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::outer_builder_t<T>::make();
+      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::_::outer_builder_t<T>::make(init);
       else
       {
-        return exclusive_scan_left_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::make_tuple,
+        return exclusive_scan_left_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::_::outer_make<T>{},
                                     std::make_index_sequence<kumi::size_v<T> - 1>{});
       }
     }
@@ -96,12 +96,12 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, T&& t, Value init) const
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(KUMI_FWD(f), kumi::values_of(KUMI_FWD(t)), init);
-      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::tuple{};
+      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::outer_builder_t<T>::make();
       else if constexpr (kumi::concepts::sized_product_type<T, 1>)
-        return kumi::tuple{kumi::invoke(f, get<0>(KUMI_FWD(t)), init)};
+        return kumi::_::outer_builder_t<T>::make(kumi::invoke(f, get<0>(KUMI_FWD(t)), init));
       else
       {
-        return inclusive_scan_right_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::make_tuple,
+        return inclusive_scan_right_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::_::outer_make<T>{},
                                      std::make_index_sequence<kumi::size_v<T> - 1>{});
       }
     }
@@ -120,11 +120,11 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, T&& t, Value init) const
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(KUMI_FWD(f), kumi::values_of(KUMI_FWD(t)), init);
-      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::tuple{};
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::tuple{init};
+      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::outer_builder_t<T>::make();
+      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::_::outer_builder_t<T>::make(init);
       else
       {
-        return exclusive_scan_right_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::make_tuple,
+        return exclusive_scan_right_(kumi::_::adl_tag, KUMI_FWD(t), init, f, kumi::_::outer_make<T>{},
                                      std::make_index_sequence<kumi::size_v<T> - 1>{});
       }
     }
@@ -184,8 +184,10 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of prefix partial accumulations where each element 'I' equals
-                  `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`
+      - A product type of prefix partial accumulations where each element 'I' equals
+                  `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`.
+        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
+        share one type, and a kumi::tuple otherwise.
 
     @groupheader{Helper type}
 
@@ -255,8 +257,10 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of prefix partial accumulations where each element 'I' equals
-                  `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`
+      - A product type of prefix partial accumulations where each element 'I' equals
+                  `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`.
+        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
+        share one type, and a kumi::tuple otherwise.
 
     @groupheader{Helper type}
 
@@ -326,8 +330,10 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of suffix partial accumulations where each element 'I' equals
-                  `f(get<0>(t), f(... , f(get<N-1>(t), init))`
+      - A product type of suffix partial accumulations where each element 'I' equals
+                  `f(get<0>(t), f(... , f(get<N-1>(t), init))`.
+        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
+        share one type, and a kumi::tuple otherwise.
 
     @groupheader{Helper type}
 
@@ -397,8 +403,10 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of suffix partial accumulations where each element 'I' equals
-                  `f(get<0>(t), f(... , f(get<N-1>(t), init))`
+      - A product type of suffix partial accumulations where each element 'I' equals
+                  `f(get<0>(t), f(... , f(get<N-1>(t), init))`.
+        It is a kumi::array when `t` is a kumi::array or models kumi::concepts::power_type and the accumulations
+        share one type, and a kumi::tuple otherwise.
 
     @groupheader{Helper type}
 

@@ -73,7 +73,8 @@ namespace kumi
 
       using first = std::make_index_sequence<I>;
       using last = kumi::function::shift_index_sequence<I, kumi::size_v<T> - I>;
-      return kumi::tuple{kumi::_::builder(KUMI_FWD(t), first{}), kumi::_::builder(KUMI_FWD(t), last{})};
+      return kumi::_::outer_builder_t<T>::make(kumi::_::builder(KUMI_FWD(t), first{}),
+                                               kumi::_::builder(KUMI_FWD(t), last{}));
     }
   };
 
@@ -281,7 +282,9 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A new tuple containing the two sub parts of `t` cut at `i0`
+      - A product type of the two parts of `t` cut at `i0`. It is a kumi::array when `t` is a kumi::array or models
+        kumi::concepts::power_type and the two parts share one type, `i0` being half the size of `t`, and a kumi::tuple
+        otherwise.
 
     @groupheader{Helper type}
 

@@ -15,12 +15,16 @@ namespace kumi
     @class    builder
     @brief    kumi::builder provides a generic way of defining a product type.
 
-    Helper structure to build the correct output product type based on the given template parameter. If the
-    provided product type is a not a record_type the builder will output a kumi::tuple otherwise a kumi::record.
+    Helper structure to build the correct output product type based on the given template parameter. The builder
+    of a record type outputs a kumi::record. The builder of a kumi::array or of another power type outputs a
+    kumi::array when the components share one type that is neither a reference nor `const`, and a kumi::tuple
+    otherwise. The builder of any other product type outputs a kumi::tuple.
     One can specialize the builder for its own type matching the product type semantic.
 
-    A type for which the builder has been specialized is then suitable to be used as the return type from any
-    algorithm.
+    An algorithm instantiates the builder on the type of its input, or on the common product type of its inputs,
+    without reference or cv-qualifier, so a specialization for a type applies to its lvalues, its rvalues, and its
+    `const` objects alike. A type for which
+    the builder has been specialized is then suitable to be used as the return type from any algorithm.
 
     ## Example
     @code

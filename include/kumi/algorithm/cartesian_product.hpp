@@ -83,7 +83,9 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple containing all the product types built from all combination of all ts' elements
+      - A kumi::tuple containing the product types built from every combination of the elements of `ts`..., as many as
+        the product of their sizes, the elements of the first product type varying fastest. Each product type is built
+        by the kumi::builder of the kumi::common_product_type of `ts`...
 
     @groupheader{Helper type}
 
