@@ -763,25 +763,25 @@ namespace kumi
 
   namespace _
   {
+    template<typename T, typename... Vs>
+    concept makes_from = requires(Vs&&... vs) {
+      { kumi::builder<T>::make(KUMI_FWD(vs)...) } -> kumi::concepts::sized_product_type<sizeof...(Vs)>;
+    };
+
+    template<typename R, typename... Vs>
+    concept builds_from =
+      kumi::concepts::sized_product_type<R, sizeof...(Vs)> && requires(Vs&&... vs) { R{KUMI_FWD(vs)...}; };
+
     template<typename T> struct make_as
     {
       template<typename... Vs> KUMI_HIDDEN_ABI constexpr auto operator()(Vs&&... vs) const
       {
         using type = std::remove_cvref_t<T>;
-        if constexpr (requires {
-                        {
-                          kumi::builder<type>::make(kumi::declval<Vs>()...)
-                        } -> kumi::concepts::sized_product_type<sizeof...(Vs)>;
-                      })
-          return kumi::builder<type>::make(KUMI_FWD(vs)...);
+        if constexpr (kumi::_::makes_from<type, Vs...>) return kumi::builder<type>::make(KUMI_FWD(vs)...);
         else if constexpr (kumi::concepts::power_type<type>) return kumi::builder<kumi::array<>>::make(KUMI_FWD(vs)...);
         else return kumi::builder<kumi::tuple<>>::make(KUMI_FWD(vs)...);
       }
     };
-
-    template<typename R, typename... Vs>
-    concept builds_from =
-      kumi::concepts::sized_product_type<R, sizeof...(Vs)> && requires { R{kumi::declval<Vs>()...}; };
 
     template<typename T, typename... Us> struct build_as
     {
