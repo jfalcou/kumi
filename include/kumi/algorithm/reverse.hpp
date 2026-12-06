@@ -13,7 +13,7 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return builder<std::remove_cvref_t<T>>::make();
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
       else return kumi::_::builder(KUMI_FWD(t), kumi::function::reverse_index_sequence<kumi::size_v<T>>{});
     }
   };

@@ -73,8 +73,7 @@ namespace kumi
 
       using first = std::make_index_sequence<I>;
       using last = kumi::function::shift_index_sequence<I, kumi::size_v<T> - I>;
-      return kumi::_::outer_builder_t<T>::make(kumi::_::builder(KUMI_FWD(t), first{}),
-                                               kumi::_::builder(KUMI_FWD(t), last{}));
+      return kumi::_::make_as<T>{}(kumi::_::builder(KUMI_FWD(t), first{}), kumi::_::builder(KUMI_FWD(t), last{}));
     }
   };
 

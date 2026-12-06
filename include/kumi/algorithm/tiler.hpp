@@ -14,7 +14,7 @@ namespace kumi
     template<std::size_t N, std::size_t O, std::size_t Sz, typename T, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto tiles_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>)
     {
-      return kumi::_::outer_builder_t<T>::make(kumi::_::builder(
+      return kumi::_::make_as<T>{}(kumi::_::builder(
         KUMI_FWD(t), kumi::function::slice_index_sequence<I * O, (I * O + N < Sz) ? (I * O + N) : Sz>{})...);
     }
   }
@@ -25,7 +25,7 @@ namespace kumi
     {
       static_assert(N > 0 && N <= kumi::size_v<T>, "[KUMI] - Invalid tile size");
 
-      if constexpr (N == kumi::size_v<T>) return kumi::_::outer_builder_t<T>::make(t);
+      if constexpr (N == kumi::size_v<T>) return kumi::_::make_as<T>{}(t);
       else
       {
         constexpr auto range = std::make_index_sequence<1 + (kumi::size_v<T> - N + O - 1) / O>{};

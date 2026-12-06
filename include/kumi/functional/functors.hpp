@@ -70,13 +70,14 @@ namespace kumi
 
     template<typename T> using common_product_type_t = decltype(common_product_type<T, kumi::function::indexes_for<T>>);
 
+    template<typename T, typename... Us> struct build_as;
+
     struct builder_t
     {
       template<kumi::concepts::product_type T, std::size_t... I>
       KUMI_HIDDEN_ABI constexpr auto operator()(T&& t, std::index_sequence<I...>) const
       {
-        using res_t = kumi::builder_make_t<T, kumi::element_t<I, T>...>;
-        return res_t{get<I>(KUMI_FWD(t))...};
+        return kumi::_::build_as<T, kumi::element_t<I, T>...>{}(get<I>(KUMI_FWD(t))...);
       }
 
       template<typename T, std::size_t N, std::size_t... I>
@@ -85,16 +86,14 @@ namespace kumi
                                                 std::index_sequence<I...>) const
       {
         using U = kumi::_::common_product_type_t<T>;
-        using res_t = kumi::builder_make_t<U, kumi::element_t<N, kumi::element_t<I, T>>...>;
-        return res_t{get<N>(get<I>(KUMI_FWD(t)))...};
+        return kumi::_::build_as<U, kumi::element_t<N, kumi::element_t<I, T>>...>{}(get<N>(get<I>(KUMI_FWD(t)))...);
       }
 
       template<typename T, std::size_t... E, std::size_t... I>
       KUMI_HIDDEN_ABI constexpr auto operator()(T&& t, std::index_sequence<E...>, std::index_sequence<I...>) const
       {
         using U = kumi::_::common_product_type_t<T>;
-        using res_t = kumi::builder_make_t<U, kumi::element_t<E, kumi::element_t<I, T>>...>;
-        return res_t{get<E>(get<I>(KUMI_FWD(t)))...};
+        return kumi::_::build_as<U, kumi::element_t<E, kumi::element_t<I, T>>...>{}(get<E>(get<I>(KUMI_FWD(t)))...);
       }
     };
 

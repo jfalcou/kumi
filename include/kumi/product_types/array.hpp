@@ -729,53 +729,77 @@ namespace kumi
     extern kumi::array<U, sizeof...(Us) + 1>
       array_result<U, Us...>; // NOSONAR - S5421: Extern template partial specialization cannot be const
 
-    struct array_builder
-    {
-      // A kumi::array is homogeneous, so rebuild it with the element type and the element count.
-      template<typename... Us> using to = decltype(kumi::_::array_result<Us...>);
-
-      [[nodiscard]] KUMI_ABI static constexpr auto make() { return kumi::make_array(); }
-
-      [[nodiscard]] KUMI_ABI static constexpr auto build() { return kumi::array{}; }
-
-      template<typename Arg, typename... Args>
-      [[nodiscard]] KUMI_ABI static constexpr auto make(Arg&& arg, Args&&... args)
-      {
-        using value_t = std::unwrap_ref_decay_t<Arg>;
-        if constexpr (kumi::_::all_the_same<value_t, std::unwrap_ref_decay_t<Args>...> && !std::is_reference_v<value_t>)
-          return kumi::make_array(KUMI_FWD(arg), KUMI_FWD(args)...);
-        else return kumi::make_tuple(KUMI_FWD(arg), KUMI_FWD(args)...);
-      }
-
-      template<typename Arg, typename... Args>
-      [[nodiscard]] KUMI_ABI static constexpr auto build(Arg&& arg, Args&&... args)
-      {
-        if constexpr (kumi::_::all_the_same<Arg, Args...>) return kumi::array{KUMI_FWD(arg), KUMI_FWD(args)...};
-        else return kumi::tuple{KUMI_FWD(arg), KUMI_FWD(args)...};
-      }
-    };
   }
 
-  template<kumi::concepts::power_type T> struct builder<T> : kumi::_::array_builder
+  template<typename T>
+  requires(kumi::concepts::product_type<T> && (kumi::is_power_type_v<T> || kumi::is_kumi_array_v<T>))
+  struct builder<T>
   {
     using type = T;
-  };
 
-  template<typename T, std::size_t N> struct builder<kumi::array<T, N>> : kumi::_::array_builder
-  {
-    using type = kumi::array<T, N>;
+    // A kumi::array is homogeneous, so rebuild it with the element type and the element count.
+    template<typename... Us> using to = decltype(kumi::_::array_result<Us...>);
+
+    [[nodiscard]] KUMI_ABI static constexpr auto make() { return kumi::make_array(); }
+
+    [[nodiscard]] KUMI_ABI static constexpr auto build() { return kumi::array{}; }
+
+    template<typename Arg, typename... Args>
+    [[nodiscard]] KUMI_ABI static constexpr auto make(Arg&& arg, Args&&... args)
+    {
+      using value_t = std::unwrap_ref_decay_t<Arg>;
+      if constexpr (kumi::_::all_the_same<value_t, std::unwrap_ref_decay_t<Args>...> && !std::is_reference_v<value_t>)
+        return kumi::make_array(KUMI_FWD(arg), KUMI_FWD(args)...);
+      else return kumi::make_tuple(KUMI_FWD(arg), KUMI_FWD(args)...);
+    }
+
+    template<typename Arg, typename... Args>
+    [[nodiscard]] KUMI_ABI static constexpr auto build(Arg&& arg, Args&&... args)
+    {
+      if constexpr (kumi::_::all_the_same<Arg, Args...>) return kumi::array{KUMI_FWD(arg), KUMI_FWD(args)...};
+      else return kumi::tuple{KUMI_FWD(arg), KUMI_FWD(args)...};
+    }
   };
 
   namespace _
   {
-    template<kumi::concepts::power_type T> struct outer_builder<T>
+    template<typename T> struct make_as
     {
-      using type = kumi::builder<kumi::array<>>;
+      template<typename... Vs> KUMI_HIDDEN_ABI constexpr auto operator()(Vs&&... vs) const
+      {
+        using type = std::remove_cvref_t<T>;
+        if constexpr (requires {
+                        {
+                          kumi::builder<type>::make(kumi::declval<Vs>()...)
+                        } -> kumi::concepts::sized_product_type<sizeof...(Vs)>;
+                      })
+          return kumi::builder<type>::make(KUMI_FWD(vs)...);
+        else if constexpr (kumi::concepts::power_type<type>) return kumi::builder<kumi::array<>>::make(KUMI_FWD(vs)...);
+        else return kumi::builder<kumi::tuple<>>::make(KUMI_FWD(vs)...);
+      }
     };
 
-    template<typename T, std::size_t N> struct outer_builder<kumi::array<T, N>>
+    template<typename R, typename... Vs>
+    concept builds_from =
+      kumi::concepts::sized_product_type<R, sizeof...(Vs)> && requires { R{kumi::declval<Vs>()...}; };
+
+    template<typename T, typename... Us> struct build_as
     {
-      using type = kumi::builder<kumi::array<>>;
+      template<typename... Vs> static consteval bool accepts()
+      {
+        if constexpr (requires { typename kumi::builder_make_t<T, Us...>; })
+          return kumi::_::builds_from<kumi::builder_make_t<T, Us...>, Vs...>;
+        else return false;
+      }
+
+      template<typename... Vs> KUMI_HIDDEN_ABI constexpr auto operator()(Vs&&... vs) const
+      {
+        using type = std::remove_cvref_t<T>;
+        if constexpr (accepts<Vs...>()) return kumi::builder_make_t<type, Us...>{KUMI_FWD(vs)...};
+        else if constexpr (kumi::concepts::power_type<type>)
+          return kumi::builder_make_t<kumi::array<>, Us...>{KUMI_FWD(vs)...};
+        else return kumi::builder_make_t<kumi::tuple<>, Us...>{KUMI_FWD(vs)...};
+      }
     };
   }
 }

@@ -24,7 +24,7 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr auto zip_intern_(T&& t, kumi::index_t<N>, std::index_sequence<I...>)
     {
       using U = kumi::common_product_type_t<std::remove_cvref_t<kumi::function::element_or_t<I, T, kumi::unit>>...>;
-      return kumi::builder<U>::make(kumi::function::get_or<N>(get<I>(KUMI_FWD(t)), kumi::none)...);
+      return kumi::_::make_as<U>{}(kumi::function::get_or<N>(get<I>(KUMI_FWD(t)), kumi::none)...);
     }
 
     template<typename T, std::size_t... I, std::size_t... J>

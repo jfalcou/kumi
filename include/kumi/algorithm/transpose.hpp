@@ -18,8 +18,7 @@ namespace kumi
                                                         std::index_sequence<I...>,
                                                         std::index_sequence<J...> is)
     {
-      return kumi::_::outer_builder_t<T>::make(
-        kumi::_::builder(KUMI_FWD(t), std::integral_constant<std::size_t, I>{}, is)...);
+      return kumi::_::make_as<T>{}(kumi::_::builder(KUMI_FWD(t), std::integral_constant<std::size_t, I>{}, is)...);
     }
   }
 
@@ -28,8 +27,8 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       static_assert(kumi::_::supports_transpose<T>, "[KUMI] - Cannot transpose given product type");
-      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::outer_builder_t<T>::make();
-      else if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)));
+      if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)));
+      else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
       else
       {
         constexpr std::size_t c = kumi::size_v<T>;

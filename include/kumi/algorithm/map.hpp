@@ -39,10 +39,8 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr decltype(auto) map_(
       kumi::_::adl_tag_t, F&& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
-      if constexpr (sizeof...(I) == 0) return kumi::builder<std::remove_cvref_t<T>>::make();
-      else
-        return kumi::builder<std::remove_cvref_t<T>>::make(
-          map_switch<Case>(kumi::index<I>, KUMI_FWD(f), KUMI_FWD(t), KUMI_FWD(ts)...)...);
+      if constexpr (sizeof...(I) == 0) return kumi::_::make_as<T>{}();
+      else return kumi::_::make_as<T>{}(map_switch<Case>(kumi::index<I>, KUMI_FWD(f), KUMI_FWD(t), KUMI_FWD(ts)...)...);
     }
   }
 
