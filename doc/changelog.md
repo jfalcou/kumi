@@ -4,17 +4,13 @@ Change Log {#kumi_changelog}
 # Upcoming version
 
 ### Breaking Changes
-* Return a [`kumi::array`](@ref kumi::array) from `generate`, `fill`, and `iota`, from the scans, `windows`, `chunks`,
-  `tiles`, `transpose`, and `split` on power types, and from every algorithm on a `kumi::array` of references or of
-  `const` elements, when the components of the result share one type, apply a specialization of
-  [`kumi::builder`](@ref kumi::builder) to the lvalues and the `const` objects of its type, and include `kumi::array` in
-  `<kumi/tuple.hpp>`, so that these results do not depend on the header included
+* Return a [`kumi::array`](@ref kumi::array) in place of a `kumi::tuple` from `generate`, `fill`, `iota`, and the
+  algorithms on power types when the components of the result share one type
   ([#321](https://github.com/jfalcou/kumi/pull/321)).
 
-### FIXES
-* Return a product type of one element from the scans of a product type of one element, from `generate<1>`, and from
-  `fill<1>`, which returned the initial, generated, or filled value itself when it was a `kumi::tuple`
-  ([#321](https://github.com/jfalcou/kumi/pull/321)).
+### Fixes
+* Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
+  and the scans of a product type of one element ([#321](https://github.com/jfalcou/kumi/pull/321)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
@@ -46,13 +42,13 @@ unqualified calls, hence the major version bump.
     * Internal lambdas removed, internal calls fully qualified, and the memory footprint of algorithm
       instantiation reduced (#205, #208, #220, #223).
 
-### FIXES
+### Fixes
 * Generating a 0-sized tuple no longer issues warnings (#200).
 * Better concept for equivalence (#204).
 * `bind` with const lvalues no longer inherits from qualified leaves (#217).
 * Spurious markers removed and tests fixed (#248).
 
-### DOC and CI infra
+### Doc and CI Infra
 * **Documentation**:
     * Missing attributes and documentation (#199, #203, #209, #241).
     * Doxygen-awesome integration and stable page URLs (#221, #222, #251).
@@ -91,7 +87,7 @@ unqualified calls, hence the major version bump.
     * Move from opt-in to detection for product type semantic (#160).
     * Empty Base Optimization (EBO) support (#163, #167).
 
-### FIXES
+### Fixes
 * **Compiler & Compatibility**:
     * Reimplement `cartesian_product` for latest MSVC compatibility (#97).
     * Fix shadow warnings (#108).
@@ -114,7 +110,7 @@ unqualified calls, hence the major version bump.
     * Move concepts to their own namespace (#170).
     * Test missing record algorithms + doc (#178).
 
-### DOC and CI infra
+### Doc and CI Infra
 * **Documentation**:
     * Fixup `FetchContent` docs (#91).
     * Rearrange tree links in documentation (#117).
