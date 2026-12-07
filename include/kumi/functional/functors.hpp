@@ -70,8 +70,6 @@ namespace kumi
 
     template<typename T> using common_product_type_t = decltype(common_product_type<T, kumi::function::indexes_for<T>>);
 
-    template<typename T, typename... Us> struct build_as;
-
     struct builder_t
     {
       template<kumi::concepts::product_type T, std::size_t... I>

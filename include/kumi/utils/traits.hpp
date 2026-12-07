@@ -873,7 +873,8 @@ namespace kumi
            (requires { typename Traits<kumi::element_t<Is, T>>::type; } && ...)
   struct map_traits<Traits, T, std::index_sequence<Is...>>
   {
-    using type = kumi::builder_make_t<T, typename Traits<kumi::element_t<Is, T>>::type...>;
+    using type =
+      typename kumi::builder<std::remove_cvref_t<T>>::template to<typename Traits<kumi::element_t<Is, T>>::type...>;
   };
 
   template<template<typename...> typename Traits, typename T>

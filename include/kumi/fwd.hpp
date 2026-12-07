@@ -17,4 +17,5 @@ namespace kumi
   template<typename... Ts> struct tuple;
   template<typename... Ts> struct record;
   template<auto... Vs> struct projection_map;
+  template<typename T> struct builder;
 }
