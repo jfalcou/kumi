@@ -138,7 +138,7 @@ $(function(){initNavTree('group__kumi__transpose.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Callable object transposing a product type of product types by shifting elements in their transposed position always returning a tuple as the external product type.  
+<p>Callable object transposing a product type of product types, the element <span class="tt">j</span> of its product type <span class="tt">i</span> becoming the element <span class="tt">i</span> of the product type <span class="tt">j</span> of the result.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -146,7 +146,7 @@ Variables</h2></td></tr>
 <tr class="memitem:gaef527bdd76c70e7fded23a9759428f5c" id="r_gaef527bdd76c70e7fded23a9759428f5c"><td class="memItemLeft">constexpr transpose_t&#160;</td><td class="memItemRight"><a class="el" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a> {}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object transposing a product type of product types by shifting elements in their transposed position always returning a tuple as the external product type. </p>
+<div class="textblock"><p>Callable object transposing a product type of product types, the element <span class="tt">j</span> of its product type <span class="tt">i</span> becoming the element <span class="tt">i</span> of the product type <span class="tt">j</span> of the result. </p>
 </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gaef527bdd76c70e7fded23a9759428f5c" name="gaef527bdd76c70e7fded23a9759428f5c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaef527bdd76c70e7fded23a9759428f5c">&#9670;&#160;</a></span>transpose</h2>
@@ -176,7 +176,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaef527bdd76c70e7fded23a9759428f5c">transpose</a>(T &amp;&amp; t);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__transpose_html_gaef527bdd76c70e7fded23a9759428f5c"><div class="ttname"><a href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a></div><div class="ttdeci">constexpr transpose_t transpose</div><div class="ttdef"><b>Definition</b> transpose.hpp:103</div></div>
+<div class="ttc" id="agroup__kumi__transpose_html_gaef527bdd76c70e7fded23a9759428f5c"><div class="ttname"><a href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a></div><div class="ttdeci">constexpr transpose_t transpose</div><div class="ttdef"><b>Definition</b> transpose.hpp:104</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -184,7 +184,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A product type containing the transposed elements of <span class="tt">t</span>.</li>
+<li>A product type containing the transposed elements of <span class="tt">t</span>. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">rule of the power types</a>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type T&gt; <span class="keyword">using </span>transpose_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a>(<a class="code hl_variable" href="group__kumi__utility.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;T&gt;</a>()));</div>

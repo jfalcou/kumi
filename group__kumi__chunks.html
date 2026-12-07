@@ -138,7 +138,7 @@ $(function(){initNavTree('group__kumi__chunks.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Callable object creating a tuple of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Chunks starts at 0 and advance by <span class="tt">N</span> element each time.  
+<p>Callable object creating a product type of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Chunks starts at 0 and advance by <span class="tt">N</span> element each time.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -147,7 +147,7 @@ Variables</h2></td></tr>
 <tr class="memitem:gaf4b0bcda72790c2ac55519adaf89456e template"><td class="memItemLeft">constexpr tiles_t&lt; N, N &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaf4b0bcda72790c2ac55519adaf89456e">kumi::chunks</a> {}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object creating a tuple of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Chunks starts at 0 and advance by <span class="tt">N</span> element each time. </p>
+<div class="textblock"><p>Callable object creating a product type of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Chunks starts at 0 and advance by <span class="tt">N</span> element each time. </p>
 </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gaf4b0bcda72790c2ac55519adaf89456e" name="gaf4b0bcda72790c2ac55519adaf89456e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaf4b0bcda72790c2ac55519adaf89456e">&#9670;&#160;</a></span>chunks</h2>
@@ -171,7 +171,7 @@ template&lt;std::size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 <p>On record types, this function operates on elements as if they were ordered. The considered order is the order of declaration.</p>
-<dl class="section note"><dt>Note</dt><dd>Chunks behaves like paving tiles: each inner product_type is a tile over <span class="tt">t</span> starting at index <span class="tt">chunk_size * chunk_number</span>. The last chunk will be smaller if the size of the product_type is not a multiple of the chunk size.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Chunks behaves like paving tiles: each inner product_type is a tile over <span class="tt">t</span> starting at index <span class="tt">chunk_size * chunk_number</span>. The last chunk is smaller when the size of the product_type is not a multiple of the chunk size.</dd></dl>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
@@ -180,7 +180,7 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">  <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, concepts::product_type T&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaf4b0bcda72790c2ac55519adaf89456e">chunks</a>(T &amp;&amp; t);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__chunks_html_gaf4b0bcda72790c2ac55519adaf89456e"><div class="ttname"><a href="#gaf4b0bcda72790c2ac55519adaf89456e">kumi::chunks</a></div><div class="ttdeci">constexpr tiles_t&lt; N, N &gt; chunks</div><div class="ttdef"><b>Definition</b> tiler.hpp:245</div></div>
+<div class="ttc" id="agroup__kumi__chunks_html_gaf4b0bcda72790c2ac55519adaf89456e"><div class="ttname"><a href="#gaf4b0bcda72790c2ac55519adaf89456e">kumi::chunks</a></div><div class="ttdeci">constexpr tiles_t&lt; N, N &gt; chunks</div><div class="ttdef"><b>Definition</b> tiler.hpp:248</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
 <ul>
@@ -192,7 +192,7 @@ template&lt;std::size_t N&gt; </div>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A tuple of product types, each containing <span class="tt">N</span> consecutive elements of <span class="tt">t</span></li>
+<li>A product type of product types, each containing at most <span class="tt">N</span> consecutive elements of <span class="tt">t</span>. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">rule of the power types</a>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, kumi::concepts::product_type T&gt;</div>

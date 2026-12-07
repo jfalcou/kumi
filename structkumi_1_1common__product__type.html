@@ -146,6 +146,7 @@ struct kumi::common_product_type&lt; Ts &gt;</div><p>Extracts the common product
 <ul>
 <li>If all input types are the same product_type, provide a type alias corresponding to it.</li>
 <li>If all input types are instances of the same template itself being a product_type, expose the template.</li>
+<li>If all types are <a class="el" href="conceptkumi_1_1concepts_1_1power__type.html" title="Concept specifying a type follows the Power Type semantic.">kumi::concepts::power_type</a> and their elements have the same type, an empty one matching any, use <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> as the alias.</li>
 <li>If all types are <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html" title="Concept specifying a type follows the Product Type semantic.">kumi::concepts::product_type</a>, use <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> as the alias.</li>
 <li>If all types are <a class="el" href="conceptkumi_1_1concepts_1_1record__type.html" title="Concept specifying a type follows the Record Type semantic.">kumi::concepts::record_type</a>, use <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> as the alias.</li>
 </ul>
@@ -163,7 +164,7 @@ Helper type</h2>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Ts&gt; <span class="keyword">using </span>common_product_type_t = <span class="keyword">typename</span> <a class="code hl_struct" href="structkumi_1_1common__product__type.html">common_product_type</a>&lt;Ts...&gt;::type;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
-<div class="ttc" id="astructkumi_1_1common__product__type_html"><div class="ttname"><a href="structkumi_1_1common__product__type.html">kumi::common_product_type</a></div><div class="ttdoc">Extracts the common product_type of a parameter pack.</div><div class="ttdef"><b>Definition</b> traits.hpp:585</div></div>
+<div class="ttc" id="astructkumi_1_1common__product__type_html"><div class="ttname"><a href="structkumi_1_1common__product__type.html">kumi::common_product_type</a></div><div class="ttdoc">Extracts the common product_type of a parameter pack.</div><div class="ttdef"><b>Definition</b> traits.hpp:587</div></div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

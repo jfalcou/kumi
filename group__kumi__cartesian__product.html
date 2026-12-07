@@ -178,7 +178,7 @@ Variables</h2></td></tr>
 <div class="line">  [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga39128fad2c11b9fea55558222a87721c">cartesian_product</a>(Ts &amp;&amp;... ts);</div>
 <div class="line">}</div>
 <div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:77</div></div>
-<div class="ttc" id="agroup__kumi__cartesian__product_html_ga39128fad2c11b9fea55558222a87721c"><div class="ttname"><a href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a></div><div class="ttdeci">constexpr cartesian_product_t cartesian_product</div><div class="ttdef"><b>Definition</b> cartesian_product.hpp:107</div></div>
+<div class="ttc" id="agroup__kumi__cartesian__product_html_ga39128fad2c11b9fea55558222a87721c"><div class="ttname"><a href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a></div><div class="ttdeci">constexpr cartesian_product_t cartesian_product</div><div class="ttdef"><b>Definition</b> cartesian_product.hpp:109</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -186,7 +186,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A tuple containing all the product types built from all combination of all ts' elements</li>
+<li>A <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> containing the product types built from every combination of the elements of <span class="tt">ts</span>..., as many as the product of their sizes, the elements of the first product type varying fastest. Each product type is built by the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of the <a class="el" href="structkumi_1_1common__product__type.html" title="Extracts the common product_type of a parameter pack.">kumi::common_product_type</a> of <span class="tt">ts</span>...</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Ts&gt; <span class="keyword">using </span>cartesian_product_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a>(<a class="code hl_variable" href="group__kumi__utility.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;Ts&gt;</a>()...));</div>

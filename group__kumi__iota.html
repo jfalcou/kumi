@@ -138,7 +138,7 @@ $(function(){initNavTree('group__kumi__iota.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Callable object creating a <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> containing an increasing ramp of values.  
+<p>Callable object creating a product type of <span class="tt">N</span> values increasing by 1 from <span class="tt">v</span>.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -147,7 +147,7 @@ Variables</h2></td></tr>
 <tr class="memitem:gace6e022bb94a706731299b9d395ac10d template"><td class="memItemLeft">constexpr iota_t&lt; N &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota</a> {}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object creating a <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> containing an increasing ramp of values. </p>
+<div class="textblock"><p>Callable object creating a product type of <span class="tt">N</span> values increasing by 1 from <span class="tt">v</span>. </p>
 </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="gace6e022bb94a706731299b9d395ac10d" name="gace6e022bb94a706731299b9d395ac10d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gace6e022bb94a706731299b9d395ac10d">&#9670;&#160;</a></span>iota</h2>
@@ -175,29 +175,33 @@ template&lt;std::size_t N&gt; </div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacekumi.html">kumi</a></div>
 <div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> V&gt;</div>
-<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gace6e022bb94a706731299b9d395ac10d">iota</a>(V v) <span class="keyword">noexcept</span>;</div>
+<div class="line">  <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> V, <span class="keyword">typename</span> Out = kumi::array&lt;&gt;&gt;</div>
+<div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gace6e022bb94a706731299b9d395ac10d">iota</a>(V v, <a class="code hl_class" href="structkumi_1_1as.html">kumi::as&lt;Out&gt;</a> out = {}) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__iota_html_gace6e022bb94a706731299b9d395ac10d"><div class="ttname"><a href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota</a></div><div class="ttdeci">constexpr iota_t&lt; N &gt; iota</div><div class="ttdef"><b>Definition</b> generate.hpp:217</div></div>
+<div class="ttc" id="agroup__kumi__iota_html_gace6e022bb94a706731299b9d395ac10d"><div class="ttname"><a href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota</a></div><div class="ttdeci">constexpr iota_t&lt; N &gt; iota</div><div class="ttdef"><b>Definition</b> generate.hpp:228</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
+<div class="ttc" id="astructkumi_1_1as_html"><div class="ttname"><a href="structkumi_1_1as.html">kumi::as</a></div><div class="ttdoc">Lightweight type-wrapper.</div><div class="ttdef"><b>Definition</b> as.hpp:29</div></div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
 <ul>
-<li><span class="tt">N</span>: Number of replications</li>
+<li><span class="tt">N</span>: Number of values</li>
+<li><span class="tt">Out</span>: Kind of product type to build, <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>&lt;&gt;</span> by default. Its template arguments are ignored.</li>
 </ul>
 <h3 class="groupheader">Parameters </h3>
 <ul>
-<li><span class="tt">v</span>: Seed value</li>
+<li><span class="tt">v</span>: Initial value</li>
+<li><span class="tt">out</span>: <a class="el" href="structkumi_1_1as.html" title="Lightweight type-wrapper.">kumi::as</a> wrapper of <span class="tt">Out</span></li>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A tuple containing <span class="tt">N</span> copies of <span class="tt">{v, v + 1, ..., v + N-1}</span></li>
+<li>A product type containing <span class="tt">v + k</span> converted to the type of <span class="tt">v</span>, for each <span class="tt">k</span> from 0 to <span class="tt">N - 1</span>. The <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of <span class="tt">Out</span> makes it, a <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>&lt;V, N&gt;</span> when <span class="tt">Out</span> is the default.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
-<div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> T&gt; <span class="keyword">using </span>iota_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota&lt;N&gt;</a>(<a class="code hl_variable" href="group__kumi__utility.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;T&gt;</a>()));</div>
+<div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> T, <span class="keyword">typename</span> Out = kumi::array&lt;&gt;&gt;</div>
+<div class="line">    <span class="keyword">using </span>iota_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota&lt;N&gt;</a>(<a class="code hl_variable" href="group__kumi__utility.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;T&gt;</a>(), kumi::as&lt;Out&gt;{}));</div>
 <div class="line"> </div>
-<div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> T&gt; <span class="keyword">struct </span>iota</div>
+<div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> T, <span class="keyword">typename</span> Out = kumi::array&lt;&gt;&gt; <span class="keyword">struct </span>iota</div>
 <div class="line">    {</div>
-<div class="line">      <span class="keyword">using </span>type = kumi::result::iota_t&lt;N, T&gt;;</div>
+<div class="line">      <span class="keyword">using </span>type = kumi::result::iota_t&lt;N, T, Out&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
 </div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota</a></p>
@@ -209,6 +213,9 @@ template&lt;std::size_t N&gt; </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
 <div class="line">  std::cout &lt;&lt; kumi::iota&lt;10&gt;(3.57f) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="comment">// kumi::as selects the product type of the result</span></div>
+<div class="line">  std::cout &lt;&lt; kumi::iota&lt;3&gt;(3.57f, <a class="code hl_class" href="structkumi_1_1as.html">kumi::as</a>&lt;kumi::tuple&lt;&gt;&gt;{}) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 </div><!-- fragment --> 
 </div>

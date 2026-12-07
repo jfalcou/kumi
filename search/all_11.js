@@ -5,7 +5,7 @@ var searchData=
   ['label_5fof_2',['label_of',['../group__kumi__label__of.html#ga83a3a02d003803934382a94c4f126264',1,'kumi']]],
   ['label_5ft_3',['label_t',['../structkumi_1_1label__t.html',1,'kumi']]],
   ['labels_4',['labels',['../structkumi_1_1record.html#a57fe20038a1592ea37e9a8954c013d80',1,'kumi::record::labels()'],['../structkumi_1_1tuple.html#afcfee8fbd3a138d70cff1edb3485e61e',1,'kumi::tuple::labels()']]],
-  ['licence_5',['Licence',['../kumi_licence.html',1,'Licence'],['../index.html#autotoc_md151',1,'Licence']]],
+  ['licence_5',['Licence',['../kumi_licence.html',1,'Licence'],['../index.html#autotoc_md154',1,'Licence']]],
   ['literals_6',['literals',['../namespaceliterals.html',1,'']]],
   ['locate_7',['locate',['../group__kumi__locate.html#ga39f807d6c2b8909a712d431acde4153e',1,'kumi']]],
   ['log_8',['Change Log',['../kumi_changelog.html',1,'']]]

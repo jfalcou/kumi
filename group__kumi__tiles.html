@@ -138,7 +138,7 @@ $(function(){initNavTree('group__kumi__tiles.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Callable object creating a tuple of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Tiles starts at 0 and advance by <span class="tt">O</span> element each time.  
+<p>Callable object creating a product type of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Tiles starts at 0 and advance by <span class="tt">O</span> element each time.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -147,7 +147,7 @@ Variables</h2></td></tr>
 <tr class="memitem:ga3d1b4a8309328d854d7b6234fde3aeb0 template"><td class="memItemLeft">constexpr tiles_t&lt; N, O &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga3d1b4a8309328d854d7b6234fde3aeb0">kumi::tiles</a> {}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object creating a tuple of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Tiles starts at 0 and advance by <span class="tt">O</span> element each time. </p>
+<div class="textblock"><p>Callable object creating a product type of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Tiles starts at 0 and advance by <span class="tt">O</span> element each time. </p>
 </div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ga3d1b4a8309328d854d7b6234fde3aeb0" name="ga3d1b4a8309328d854d7b6234fde3aeb0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga3d1b4a8309328d854d7b6234fde3aeb0">&#9670;&#160;</a></span>tiles</h2>
@@ -171,7 +171,7 @@ template&lt;std::size_t N, std::size_t O&gt; </div>
 </table>
 </div><div class="memdoc">
 <p>On record types, this function operates on elements as if they were ordered. The considered order is the order of declaration.</p>
-<dl class="section note"><dt>Note</dt><dd>Tiles is the most general form of tiling each inner product_type is a tile over <span class="tt">t</span> starting at index <span class="tt">tile_size * tile_number</span>. The last tile will be smaller if the size of the product type is not a multiple of the tile size.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Tiles is the most general form of tiling each inner product_type is a tile over <span class="tt">t</span> starting at index <span class="tt">O * tile_number</span>. The last tile is smaller when <span class="tt">O</span> does not divide the size of <span class="tt">t</span> minus <span class="tt">N</span>.</dd></dl>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
@@ -180,7 +180,7 @@ template&lt;std::size_t N, std::size_t O&gt; </div>
 <div class="line">  <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, std::<span class="keywordtype">size_t</span> O, concepts::product_type T&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga3d1b4a8309328d854d7b6234fde3aeb0">tiles</a>(T &amp;&amp; t);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__tiles_html_ga3d1b4a8309328d854d7b6234fde3aeb0"><div class="ttname"><a href="#ga3d1b4a8309328d854d7b6234fde3aeb0">kumi::tiles</a></div><div class="ttdeci">constexpr tiles_t&lt; N, O &gt; tiles</div><div class="ttdef"><b>Definition</b> tiler.hpp:106</div></div>
+<div class="ttc" id="agroup__kumi__tiles_html_ga3d1b4a8309328d854d7b6234fde3aeb0"><div class="ttname"><a href="#ga3d1b4a8309328d854d7b6234fde3aeb0">kumi::tiles</a></div><div class="ttdeci">constexpr tiles_t&lt; N, O &gt; tiles</div><div class="ttdef"><b>Definition</b> tiler.hpp:107</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
 <ul>
@@ -193,7 +193,7 @@ template&lt;std::size_t N, std::size_t O&gt; </div>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A tuple of product types, each containing <span class="tt">N</span> consecutive elements of <span class="tt">t</span> offset by O</li>
+<li>A product type of product types, each containing at most <span class="tt">N</span> consecutive elements of <span class="tt">t</span> offset by O. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">rule of the power types</a>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, std::<span class="keywordtype">size_t</span> O, kumi::concepts::product_type T&gt;</div>

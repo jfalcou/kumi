@@ -180,7 +180,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::mono<span class="keywordtype">id</span> M, <span class="keyword">typename</span> Function, concepts::product_type T, <span class="keyword">typename</span> Value&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga1389eee6fb884b34ed4957884ecd39a1">inclusive_scan_left</a>(M &amp;&amp; m, T &amp;&amp; t);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__inclusive__scan__left_html_ga1389eee6fb884b34ed4957884ecd39a1"><div class="ttname"><a href="#ga1389eee6fb884b34ed4957884ecd39a1">kumi::inclusive_scan_left</a></div><div class="ttdeci">constexpr inclusive_scan_left_t inclusive_scan_left</div><div class="ttdef"><b>Definition</b> scan.hpp:209</div></div>
+<div class="ttc" id="agroup__kumi__inclusive__scan__left_html_ga1389eee6fb884b34ed4957884ecd39a1"><div class="ttname"><a href="#ga1389eee6fb884b34ed4957884ecd39a1">kumi::inclusive_scan_left</a></div><div class="ttdeci">constexpr inclusive_scan_left_t inclusive_scan_left</div><div class="ttdef"><b>Definition</b> scan.hpp:210</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -191,7 +191,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A tuple of prefix partial accumulations where each element 'I' equals <span class="tt">f( f( f(init, <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t)), ...), <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;I-1&gt;(t))</span></li>
+<li>A product type of prefix partial accumulations where each element 'I' equals <span class="tt">f( f( f(init, <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t)), ...), <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;I-1&gt;(t))</span>. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">rule of the power types</a>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Function, kumi::concepts::product_type T, <span class="keyword">typename</span>... Value&gt;</div>
