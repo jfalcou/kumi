@@ -8,6 +8,7 @@
 #define TTS_MAIN
 #include <kumi/array.hpp>
 #include <tts/tts.hpp>
+#include <array>
 #include "test.hpp"
 
 using namespace kumi::literals;
@@ -25,6 +26,14 @@ TTS_CASE("Check arrays model kumi::concepts::product_type concept")
   TTS_EXPECT((kumi::concepts::homogeneous_product_type<kumi::array<int, 4>>));
   TTS_EXPECT_NOT((kumi::concepts::record_type<kumi::array<int, 4>>));
   TTS_EXPECT_NOT((kumi::concepts::record_type<kumi::array<>>));
+};
+
+TTS_CASE("Check arrays of references or of const elements model kumi::concepts::power_type")
+{
+  TTS_EXPECT((kumi::concepts::power_type<kumi::array<int&, 3>>));
+  TTS_EXPECT((kumi::concepts::power_type<kumi::array<int const, 3>>));
+  TTS_EXPECT((kumi::concepts::power_type<kumi::array<int const&, 3>>));
+  TTS_EXPECT((kumi::concepts::power_type<std::array<int const, 3>>));
 };
 
 TTS_CASE("Check get methods on arrays")

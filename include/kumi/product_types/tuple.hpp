@@ -683,8 +683,8 @@ namespace kumi
 
     @var to_ref
 
-    If the input type matches the kumi::concepts::record_type protocol, return a kumi::record, returns a kumi::tuple
-    otherwise.
+    It returns a kumi::record for a kumi::concepts::record_type, a kumi::array for a kumi::concepts::power_type, and
+    a kumi::tuple otherwise.
 
     @qualifier inline
     @qualifier constexpr

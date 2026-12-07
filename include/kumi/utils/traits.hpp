@@ -77,12 +77,12 @@ namespace kumi
   //====================================================================================================================
   /**
     @ingroup kumi_generic_traits
-    @brief Opt-in traits for types behaving like a kumi::power_type
+    @brief Traits detecting types behaving like a kumi::concepts::power_type
 
     @tparam T Type to inspect
 
-    To be treated like a power type, an user defined type must support structured bindings as well as exposing a
-    `value_type` alias.
+    A user-defined type is a power type if it supports structured bindings, exposes a `value_type` alias, and all its
+    elements have one type, equal to `value_type` up to cv-qualifiers and reference. No specialization is needed.
 
     ## Helper type-trait
     @code
@@ -566,6 +566,8 @@ namespace kumi
 
     - If all input types are the same product_type, provide a type alias corresponding to it.
     - If all input types are instances of the same template itself being a product_type, expose the template.
+    - If all types are kumi::concepts::power_type and their elements have the same type, an empty one matching any,
+      use kumi::array as the alias.
     - If all types are kumi::concepts::product_type, use kumi::tuple as the alias.
     - If all types are kumi::concepts::record_type, use kumi::record as the alias.
 
@@ -871,7 +873,8 @@ namespace kumi
            (requires { typename Traits<kumi::element_t<Is, T>>::type; } && ...)
   struct map_traits<Traits, T, std::index_sequence<Is...>>
   {
-    using type = kumi::builder_make_t<T, typename Traits<kumi::element_t<Is, T>>::type...>;
+    using type =
+      typename kumi::builder<std::remove_cvref_t<T>>::template to<typename Traits<kumi::element_t<Is, T>>::type...>;
   };
 
   template<template<typename...> typename Traits, typename T>

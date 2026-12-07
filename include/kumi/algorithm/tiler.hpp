@@ -14,8 +14,8 @@ namespace kumi
     template<std::size_t N, std::size_t O, std::size_t Sz, typename T, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto tiles_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>)
     {
-      return kumi::tuple{kumi::_::builder(
-        KUMI_FWD(t), kumi::function::slice_index_sequence<I * O, (I * O + N < Sz) ? (I * O + N) : Sz>{})...};
+      return kumi::_::make_as<T>{}(kumi::_::builder(
+        KUMI_FWD(t), kumi::function::slice_index_sequence<I * O, (I * O + N < Sz) ? (I * O + N) : Sz>{})...);
     }
   }
 
@@ -25,7 +25,7 @@ namespace kumi
     {
       static_assert(N > 0 && N <= kumi::size_v<T>, "[KUMI] - Invalid tile size");
 
-      if constexpr (N == kumi::size_v<T>) return kumi::make_tuple(t);
+      if constexpr (N == kumi::size_v<T>) return kumi::_::make_as<T>{}(t);
       else
       {
         constexpr auto range = std::make_index_sequence<1 + (kumi::size_v<T> - N + O - 1) / O>{};
@@ -37,8 +37,8 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_tiles kumi::tiles
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a tuple of product types, each containing `N` consecutive elements from `t`. Tiles
-  //!   starts at 0 and advance by `O` element each time.
+  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
+  //!   `t`. Tiles starts at 0 and advance by `O` element each time.
   //====================================================================================================================
   /**
     @ingroup kumi_tiles
@@ -49,8 +49,8 @@ namespace kumi
     of declaration.
 
     @note Tiles is the most general form of tiling each inner product_type is a tile over `t`
-          starting at index `tile_size * tile_number`. The last tile will be smaller if the
-          size of the product type is not a multiple of the tile size.
+          starting at index `O * tile_number`. The last tile is smaller when `O` does not divide
+          the size of `t` minus `N`.
 
     @qualifier nodiscard
     @qualifier inline
@@ -82,7 +82,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of product types, each containing `N` consecutive elements of `t` offset by O
+      - A product type of product types, each containing at most `N` consecutive elements of `t` offset by O. Its kind
+        follows the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
@@ -108,8 +109,8 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_windows kumi::windows
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a tuple of product types, each containing `N` consecutive elements from `t`.
-  //!   Windows starts at 0 and advance by `1` element each time.
+  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
+  //!   `t`. Windows starts at 0 and advance by `1` element each time.
   //====================================================================================================================
   /**
     @ingroup kumi_windows
@@ -151,7 +152,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of product types, each containing `N` consecutive elements of `t`
+      - A product type of product types, each containing `N` consecutive elements of `t`. Its kind follows the
+        [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 
@@ -177,8 +179,8 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_chunks kumi::chunks
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a tuple of product types, each containing `N` consecutive elements from `t`.
-  //!   Chunks starts at 0 and advance by `N` element each time.
+  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
+  //!   `t`. Chunks starts at 0 and advance by `N` element each time.
   //====================================================================================================================
   /**
     @ingroup kumi_chunks
@@ -189,7 +191,7 @@ namespace kumi
     of declaration.
 
     @note Chunks behaves like paving tiles: each inner product_type is a tile over `t`
-          starting at index `chunk_size * chunk_number`. The last chunk will be smaller if the
+          starting at index `chunk_size * chunk_number`. The last chunk is smaller when the
           size of the product_type is not a multiple of the chunk size.
 
     @qualifier nodiscard
@@ -221,7 +223,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A tuple of product types, each containing `N` consecutive elements of `t`
+      - A product type of product types, each containing at most `N` consecutive elements of `t`. Its kind follows
+        the [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 

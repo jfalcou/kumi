@@ -1017,7 +1017,9 @@ namespace kumi
 
     template<typename... Us> using to = kumi::record<Us...>;
 
-    template<typename... Args> [[nodiscard]] KUMI_ABI static constexpr auto make(Args&&... args)
+    template<typename... Args>
+    requires(kumi::concepts::uniquely_named<Args...> && kumi::concepts::fully_named<Args...>)
+    [[nodiscard]] KUMI_ABI static constexpr auto make(Args&&... args)
     {
       return kumi::make_record(KUMI_FWD(args)...);
     }

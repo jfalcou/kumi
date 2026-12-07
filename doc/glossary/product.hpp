@@ -109,16 +109,18 @@
 //!
 //! The library keeps the two notions apart:
 //!
-//! - kumi::array of a cv-unqualified, non-reference element type models the concept kumi::concepts::power_type.
-//! - kumi::array of references or of `const` elements, like kumi::tuple of equal element types, models
-//!   kumi::concepts::homogeneous_product_type without being a power type.
+//! - kumi::array models kumi::concepts::power_type for any element type, references and `const` types included.
+//! - kumi::tuple of equal element types has no `value_type`, and models kumi::concepts::homogeneous_product_type but
+//!   not kumi::concepts::power_type.
 //!
 //! kumi::array (see @ref kumi_array_related) is indexed at compile time only, through `operator[]` with a
 //! kumi::index_t, as `a[1_c]`. The empty `kumi::array{}` deduces to `kumi::array<void, 0>`, the identity of the power
 //! types.
 //!
-//! An algorithm returns a power type when its results share one type, as kumi::map does with a function that returns
-//! one type, and a kumi::tuple once they differ, as kumi::push_back of a `double` onto an array of `int` does.
+//! An algorithm on a power type returns a kumi::array when the components of its result share one type, as kumi::map
+//! does with a function that returns one type, and a kumi::tuple once they differ, as kumi::push_back of a `double`
+//! onto an array of `int` does. kumi::builder gives the result on another product type, and on a power type with a
+//! builder of its own.
 //!
 //! kumi::tuple stores the elements of a homogeneous tuple of size greater than 1 as an array, when they are neither
 //! references nor empty types.

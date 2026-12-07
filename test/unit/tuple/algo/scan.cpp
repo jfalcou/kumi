@@ -211,3 +211,17 @@ TTS_CASE("Check tuple::exclusive_scan_left constexpr behavior")
 
   TTS_CONSTEXPR_EQUAL(accumulated, (res_tuple{0, 8, 4, 2}));
 };
+
+TTS_CASE("Check scans of one element with a kumi::tuple as initial value")
+{
+  auto first = [](auto acc, auto) { return acc; };
+  auto last = [](auto, auto acc) { return acc; };
+  auto init = kumi::tuple{0, 0};
+
+  TTS_TYPE_IS(decltype(kumi::inclusive_scan_left(first, kumi::tuple{1}, init)), (kumi::tuple<kumi::tuple<int, int>>));
+  TTS_TYPE_IS(decltype(kumi::exclusive_scan_left(first, kumi::tuple{1}, init)), (kumi::tuple<kumi::tuple<int, int>>));
+  TTS_TYPE_IS(decltype(kumi::inclusive_scan_right(last, kumi::tuple{1}, init)), (kumi::tuple<kumi::tuple<int, int>>));
+  TTS_TYPE_IS(decltype(kumi::exclusive_scan_right(last, kumi::tuple{1}, init)), (kumi::tuple<kumi::tuple<int, int>>));
+  TTS_EQUAL(kumi::inclusive_scan_left(first, kumi::tuple{1}, init), (kumi::tuple<kumi::tuple<int, int>>{init}));
+  TTS_EQUAL(kumi::inclusive_scan_right(last, kumi::tuple{1}, init), (kumi::tuple<kumi::tuple<int, int>>{init}));
+};

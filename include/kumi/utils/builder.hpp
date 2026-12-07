@@ -15,37 +15,35 @@ namespace kumi
     @class    builder
     @brief    kumi::builder provides a generic way of defining a product type.
 
-    Helper structure to build the correct output product type based on the given template parameter. If the
-    provided product type is a not a record_type the builder will output a kumi::tuple otherwise a kumi::record.
-    One can specialize the builder for its own type matching the product type semantic.
+    - The builder of a record type outputs a kumi::record.
+    - The builder of a power type outputs a kumi::array when the components have the same type, and a kumi::tuple
+      otherwise.
+    - The builder of any other product type outputs a kumi::tuple.
 
-    A type for which the builder has been specialized is then suitable to be used as the return type from any
-    algorithm.
+    One can specialize the builder for a type of one's own that models kumi::concepts::product_type. An algorithm then
+    returns that type when the builder accepts its components.
+
+    An algorithm instantiates the builder for the type of its input, or for the kumi::common_product_type of its
+    inputs, without reference or cv-qualifier. A specialization for a type thus applies to its lvalues, its rvalues,
+    and its `const` objects.
+
+    An algorithm builds a product type in two ways:
+    - from components taken from its input or cast, as in kumi::reverse or kumi::member_cast: it initializes
+      `to<Us...>` with these components by braces, `Us...` being their types.
+    - from other components: it passes these components to the `make` function of the builder, which accepts a
+      component convertible to the type of its parameter.
+
+    The builder accepts the components when:
+    - the constraints of `to` and the braces, or the parameters and the constraints of `make`, accept them.
+    - the product type built has one element per component.
+
+    When it does not, the algorithm uses `kumi::builder<kumi::array<>>` for a power type, and
+    `kumi::builder<kumi::tuple<>>` otherwise.
+
+    In the example, `cplx` is a power type whose builder takes two components.
 
     ## Example
-    @code
-    struct cplx { float re, im; };
-
-    template<typename T>
-    concept is_cplx = std::is_same_v<std::remove_cvref_t<T>,cplx>;
-
-    // Builder protocol
-    template<is_cplx T>
-    struct builder<T>
-    {
-      using type = T;
-
-      template<std::floating_point... Us> requires (sizeof...(Us) == 2) using to = cplx;
-
-      static constexpr auto make(float r, float i)
-      {
-        return cplx{r,i};
-      }
-
-      static constexpr auto build(float r, float i) { return cplx{r,i}; }
-    };
-
-    @endcode
+    @godbolt{doc/infra/builder.cpp}
 
     @tparam T the template type to be built.
   **/
@@ -56,4 +54,46 @@ namespace kumi
 
   template<typename T, typename... Args>
   using builder_make_t = typename builder<std::remove_cvref_t<T>>::template to<Args...>;
+
+  namespace _
+  {
+    template<typename T>
+    using fallback_t = std::conditional_t<kumi::concepts::power_type<T>, kumi::array<>, kumi::tuple<>>;
+
+    template<typename T, typename... Vs>
+    concept makes_from = requires(Vs&&... vs) {
+      { kumi::builder<T>::make(KUMI_FWD(vs)...) } -> kumi::concepts::sized_product_type<sizeof...(Vs)>;
+    };
+
+    template<typename T, typename... Us>
+    concept has_to = requires { typename kumi::builder<T>::template to<Us...>; };
+
+    template<typename T, typename... Vs>
+    concept accepts = requires(Vs&&... vs) {
+      { T{KUMI_FWD(vs)...} } -> kumi::concepts::sized_product_type<sizeof...(Vs)>;
+    };
+
+    template<typename T> struct make_as
+    {
+      template<typename... Vs> KUMI_HIDDEN_ABI constexpr auto operator()(Vs&&... vs) const
+      {
+        using type = std::remove_cvref_t<T>;
+        if constexpr (kumi::_::makes_from<type, Vs...>) return kumi::builder<type>::make(KUMI_FWD(vs)...);
+        else return kumi::builder<kumi::_::fallback_t<type>>::make(KUMI_FWD(vs)...);
+      }
+    };
+
+    template<typename T, typename... Us> struct build_as
+    {
+      template<typename... Vs> KUMI_HIDDEN_ABI constexpr auto operator()(Vs&&... vs) const
+      {
+        using type = std::remove_cvref_t<T>;
+        if constexpr (!kumi::_::has_to<type, Us...>)
+          return kumi::builder_make_t<kumi::_::fallback_t<type>, Us...>{KUMI_FWD(vs)...};
+        else if constexpr (kumi::_::accepts<kumi::builder_make_t<type, Us...>, Vs...>)
+          return kumi::builder_make_t<type, Us...>{KUMI_FWD(vs)...};
+        else return kumi::builder_make_t<kumi::_::fallback_t<type>, Us...>{KUMI_FWD(vs)...};
+      }
+    };
+  }
 }
