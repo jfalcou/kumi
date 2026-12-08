@@ -9,6 +9,7 @@
 
 #include <kumi/tuple.hpp>
 #include <kumi/algorithm/reduce.hpp>
+#include <kumi/functional/monoid.hpp>
 #include <tts/tts.hpp>
 
 TTS_CASE("Check result::reduce_t with prod/sum/bit_* behavior")
@@ -82,6 +83,17 @@ TTS_CASE("Check kumi::reduce with kumi::bit_xor behavior")
   TTS_EQUAL(kumi::reduce(kumi::function::bit_xor, t2), 68UL);
   TTS_EQUAL(kumi::reduce(kumi::function::bit_xor, std::move(t2)), 68UL);
   TTS_CONSTEXPR_EQUAL(kumi::reduce(kumi::function::bit_xor, t), 68UL);
+};
+
+TTS_CASE("Check kumi::reduce with logical_and and logical_or monoids")
+{
+  TTS_CONSTEXPR_EQUAL(kumi::reduce(kumi::function::logical_and, kumi::tuple{true, true, true}), true);
+  TTS_CONSTEXPR_EQUAL(kumi::reduce(kumi::function::logical_and, kumi::tuple{true, false, true}), false);
+  TTS_CONSTEXPR_EQUAL(kumi::reduce(kumi::function::logical_or, kumi::tuple{false, false}), false);
+  TTS_CONSTEXPR_EQUAL(kumi::reduce(kumi::function::logical_or, kumi::tuple{false, true, false}), true);
+
+  TTS_CONSTEXPR_EQUAL(kumi::reduce(kumi::function::logical_and, kumi::tuple<>{}), true);
+  TTS_CONSTEXPR_EQUAL(kumi::reduce(kumi::function::logical_or, kumi::tuple<>{}), false);
 };
 
 TTS_CASE("Check kumi::map_reduce with kumi::plus behavior")
