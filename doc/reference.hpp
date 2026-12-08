@@ -24,3 +24,4 @@
 //! - @ref kumi_concepts
 //! - @ref kumi_utility
 //! - @ref kumi_functional
+//! - @ref kumi_elementwise
