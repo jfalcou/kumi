@@ -17,7 +17,7 @@ template<std::size_t... I> auto run(std::index_sequence<I...>)
   auto r = std::apply(
     [&](auto const&... e) {
       int acc = 0;
-      return std::tuple{static_cast<int>(acc = std::invoke(f, acc, e))...};
+      return std::tuple{static_cast<int>(acc = std::invoke(f, acc, e))...}; // NOSONAR - the assignment is the scan
     },
     t);
 

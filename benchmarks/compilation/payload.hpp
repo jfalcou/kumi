@@ -22,7 +22,6 @@ template<std::size_t I> struct elem
   int value = I;
 
   friend constexpr auto operator<=>(elem const&, elem const&) = default;
-  friend constexpr bool operator==(elem const&, elem const&) = default;
 };
 
 #if defined(BENCH_HOMOGENEOUS)
@@ -85,7 +84,7 @@ template<typename T, typename...> struct first
 
 template<typename... T> using product_of = std::array<typename first<T...>::type, sizeof...(T)>;
 #else
-#include <tuple>
+#include <tuple> // NOSONAR - the variant of the unit selects its header
 
 template<typename... T> using product_of = std::tuple<T...>;
 #endif

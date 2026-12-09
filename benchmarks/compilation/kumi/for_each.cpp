@@ -14,7 +14,7 @@ template<std::size_t... I> auto run(std::index_sequence<I...>)
   product_of<element<I>...> t;
   int total = 0;
 
-  kumi::for_each([&](auto const& e) { total += e.value; }, t);
+  kumi::for_each([&total](auto const& e) { total += e.value; }, t);
   return total;
 }
 

@@ -35,7 +35,7 @@ def main():
     args = parser.parse_args()
 
     runs, includes = {}, {}
-    with open(args.csv, newline="") as f:
+    with open(args.csv, newline="") as f:  # NOSONAR - the build passes the paths of its own tree
         for row in csv.reader(f):
             if len(row) != 5 or "clang" not in row[0]:
                 continue
@@ -55,15 +55,16 @@ def main():
 
     result = {
         "commit": args.commit,
-        "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
+        "date": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d"),
         "compiler": args.compiler,
         "library": args.library,
         "repeats": max(len(measures) for measures in runs.values()),
         "sizes": sizes,
         "ops": ops,
-        "headers": {name: dict(zip(("cpu", "rss"), summary(measures))) for name, measures in sorted(includes.items())},
+        "headers": {name: dict(zip(("cpu", "rss"), summary(measures), strict=True))
+                    for name, measures in sorted(includes.items())},
     }
-    with open(args.output, "w") as f:
+    with open(args.output, "w") as f:  # NOSONAR - the build passes the paths of its own tree
         json.dump(result, f, indent=1, sort_keys=True)
     print(f"{len(ops)} operations at {len(sizes)} sizes and {len(includes)} headers")
 

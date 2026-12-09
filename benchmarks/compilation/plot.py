@@ -33,7 +33,7 @@ def load(source):
     if source.startswith(("http://", "https://")):
         with urllib.request.urlopen(source, timeout=60) as response:
             return json.load(response)
-    with open(source) as f:
+    with open(source) as f:  # NOSONAR - the build passes the paths of its own tree
         return json.load(f)
 
 
@@ -83,16 +83,16 @@ def chart(name, op, sizes, series):
                    'stroke-opacity="0.3"/>')
         out.append(f'<text x="{LEFT - 6}" y="{y(tick) + 4:.1f}" fill="{INK}" text-anchor="end">{tick:g} s</text>')
         tick += step
-    for n in sizes:
-        out.append(f'<text x="{x(n):.1f}" y="{HEIGHT - BOTTOM + 18}" fill="{INK}" text-anchor="middle">{n}</text>')
+    out.extend(f'<text x="{x(n):.1f}" y="{HEIGHT - BOTTOM + 18}" fill="{INK}" text-anchor="middle">{n}</text>'
+               for n in sizes)
     out.append(f'<text x="{(LEFT + WIDTH - RIGHT) / 2:.1f}" y="{HEIGHT - 6}" fill="{INK}" text-anchor="middle">'
                f'{html.escape(axis[0].upper() + axis[1:])}</text>')
     for key, label, color, dash in series:
-        points = " ".join(f"{x(n):.1f},{y(v):.1f}" for n, v in zip(sizes, op[key]["cpu"]) if v is not None)
+        points = " ".join(f"{x(n):.1f},{y(v):.1f}" for n, v in zip(sizes, op[key]["cpu"], strict=True) if v is not None)
         dashes = f' stroke-dasharray="{dash}"' if dash else ""
         out.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2"{dashes}>'
                    f'<title>{html.escape(label)}</title></polyline>')
-        for n, v, m in zip(sizes, op[key]["cpu"], op[key]["rss"]):
+        for n, v, m in zip(sizes, op[key]["cpu"], op[key]["rss"], strict=True):
             if v is not None:
                 out.append(f'<circle cx="{x(n):.1f}" cy="{y(v):.1f}" r="3" fill="{color}">'
                            f'<title>{html.escape(label)}, {at(n)}: {v:.3f} s, {m} MiB</title></circle>')
@@ -100,14 +100,15 @@ def chart(name, op, sizes, series):
     return "".join(out)
 
 
+def legend_item(label, color, dash):
+    dashes = f' stroke-dasharray="{dash}"' if dash else ""
+    return (f'<span style="margin-right:1.5em;white-space:nowrap"><svg width="28" height="10">'
+            f'<line x1="0" x2="28" y1="5" y2="5" stroke="{color}" stroke-width="2"{dashes}/></svg> '
+            f'{html.escape(label)}</span>')
+
+
 def legend(series):
-    items = []
-    for _, label, color, dash in series:
-        dashes = f' stroke-dasharray="{dash}"' if dash else ""
-        items.append(f'<span style="margin-right:1.5em;white-space:nowrap"><svg width="28" height="10">'
-                     f'<line x1="0" x2="28" y1="5" y2="5" stroke="{color}" stroke-width="2"{dashes}/></svg> '
-                     f'{html.escape(label)}</span>')
-    return f'<p>{"".join(items)}</p>\n'
+    return f'<p>{"".join(legend_item(label, color, dash) for _, label, color, dash in series)}</p>\n'
 
 
 def entry(name):
@@ -120,6 +121,12 @@ def header_of(name):
     return next((line.split(None, 1)[1] for line in lines if line.startswith("#include")), "an empty unit")
 
 
+def header_color(label):
+    if label.startswith("<kumi"):
+        return KUMI
+    return STD if label.startswith("<") else INK
+
+
 def headers(results):
     rows = [(header_of(name), m) for name, m in sorted(results["headers"].items(), key=lambda kv: kv[1]["cpu"])]
     top = rows[-1][1]["cpu"]
@@ -129,38 +136,37 @@ def headers(results):
     for i, (label, m) in enumerate(rows):
         y = gap + i * (bar + gap)
         length = m["cpu"] / top * (WIDTH - left - 150)
-        color = "#8e5bb5" if label.startswith("<kumi") else "#e09f3e" if label.startswith("<") else INK
-        out.append(f'<text x="{left - 8}" y="{y + 17}" fill="{INK}" text-anchor="end">{html.escape(label)}</text>')
-        out.append(f'<rect x="{left}" y="{y}" width="{length:.1f}" height="{bar}" fill="{color}"/>')
-        out.append(f'<text x="{left + length + 8:.1f}" y="{y + 17}" fill="{INK}">{m["cpu"]:.2f} s, {m["rss"]} MiB'
-                   '</text>')
+        out.extend((f'<text x="{left - 8}" y="{y + 17}" fill="{INK}" text-anchor="end">{html.escape(label)}</text>',
+                    f'<rect x="{left}" y="{y}" width="{length:.1f}" height="{bar}" fill="{header_color(label)}"/>',
+                    f'<text x="{left + length + 8:.1f}" y="{y + 17}" fill="{INK}">{m["cpu"]:.2f} s, {m["rss"]} MiB'
+                    '</text>'))
     out.append("</svg>")
     return "".join(out) + "\n"
 
 
+def table_row(name, a, b):
+    last = len(a) - 1
+    return (f"<tr><td>{html.escape(name) if name in TYPES else entry(name)}</td>"
+            f"<td>{a[last]:.3f}</td><td>{b[last]:.3f}</td><td>{b[last] / a[last]:.2f}</td>"
+            f"<td>{a[last] - a[0]:+.3f}</td><td>{b[last] - b[0]:+.3f}</td></tr>")
+
+
+def pair_table(results, title, series, mine, theirs):
+    (key, label, *_), (other, other_label, *_) = mine, theirs
+    if title == "Tuple":
+        (label, shape), other_label = label.split(", "), other_label.split(", ")[0]
+        title = f"{title}, {shape}"
+    head = (f"<tr><th>Operation</th><th>{label}</th><th>{other_label}</th><th>{other_label} / {label}</th>"
+            f"<th>{label} growth</th><th>{other_label} growth</th></tr>")
+    rows = [table_row(name, op[key]["cpu"], op[other]["cpu"])
+            for name, op in sorted(results["ops"].items()) if measured(op, series)]
+    return title, f'<table class="markdownTable">{head}{"".join(rows)}</table>' if rows else None
+
+
 def table(results):
-    last = len(results["sizes"]) - 1
-    tabs = []
-    for title, series in KINDS:
-        for (mine, first, *_), (theirs, second, *_) in zip(series[::2], series[1::2]):
-            if title == "Tuple":
-                (first, shape), second = first.split(", "), second.split(", ")[0]
-                tab = f"{title}, {shape}"
-            else:
-                tab = title
-            head = (f"<tr><th>Operation</th><th>{first}</th><th>{second}</th><th>{second} / {first}</th>"
-                    f"<th>{first} growth</th><th>{second} growth</th></tr>")
-            rows = []
-            for name, op in sorted(results["ops"].items()):
-                if not measured(op, series):
-                    continue
-                a, b = op[mine]["cpu"], op[theirs]["cpu"]
-                rows.append(f"<tr><td>{html.escape(name) if name in TYPES else entry(name)}</td>"
-                            f"<td>{a[last]:.3f}</td><td>{b[last]:.3f}</td><td>{b[last] / a[last]:.2f}</td>"
-                            f"<td>{a[last] - a[0]:+.3f}</td><td>{b[last] - b[0]:+.3f}</td></tr>")
-            if rows:
-                tabs.append((tab, f'<table class="markdownTable">{head}{"".join(rows)}</table>'))
-    return tabbed(tabs)
+    tabs = [pair_table(results, title, series, mine, theirs)
+            for title, series in KINDS for mine, theirs in zip(series[::2], series[1::2], strict=True)]
+    return tabbed(tab for tab in tabs if tab[1])
 
 
 def meta(results):
@@ -187,14 +193,18 @@ def blocks():
     return ("meta", "headers", "table", *operations)
 
 
+def write(out, block, text):
+    (out / f"bench-{block}.html").write_text(text)  # NOSONAR - the build passes the paths of its own tree
+
+
 def placeholders(out, text):
     for block in blocks():
-        (out / f"bench-{block}.html").write_text("" if block == "table" else f"<p>{text}</p>\n")
+        write(out, block, "" if block == "table" else f"<p>{text}</p>\n")
 
 
 def main():
     out = pathlib.Path(sys.argv[2])
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)  # NOSONAR - the build passes the paths of its own tree
     if not sys.argv[1]:
         placeholders(out, "This build of the documentation draws no measurement.")
         return
@@ -206,14 +216,14 @@ def main():
         return
 
     placeholders(out, "This measurement does not include the operation.")
-    (out / "bench-meta.html").write_text(meta(results))
+    write(out, "meta", meta(results))
     if results.get("headers"):
-        (out / "bench-headers.html").write_text(headers(results))
-    (out / "bench-table.html").write_text(table(results))
+        write(out, "headers", headers(results))
+    write(out, "table", table(results))
     for name, op in results["ops"].items():
         tabs = [(title, legend(series) + chart(name, op, results["sizes"], series))
                 for title, series in KINDS if measured(op, series)]
-        (out / f"bench-{name}.html").write_text(tabbed(tabs))
+        write(out, name, tabbed(tabs))
 
 
 if __name__ == "__main__":

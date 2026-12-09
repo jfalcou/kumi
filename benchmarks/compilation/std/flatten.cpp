@@ -24,7 +24,7 @@ template<std::size_t... S> struct flat_index
   static constexpr auto table = [] {
     std::array<std::size_t, total> outer{};
     std::array<std::size_t, total> inner{};
-    std::size_t const sizes[] = {S...};
+    std::array<std::size_t, sizeof...(S)> const sizes{S...};
     std::size_t k = 0;
     for (std::size_t i = 0; i < sizeof...(S); ++i)
       for (std::size_t j = 0; j < sizes[i]; ++j, ++k)
