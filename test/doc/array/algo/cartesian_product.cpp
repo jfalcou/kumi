@@ -8,16 +8,9 @@
 
 int main()
 {
-  auto status = kumi::array{true, false};
-  auto id     = kumi::array{'a', 'b', 'c'};
-  auto value  = kumi::array{1.0, 2.1, 4.2, 8.4};
+  auto rows = kumi::array{1, 2};
+  auto cols = kumi::array{10, 20, 30};
 
-  auto r = kumi::cartesian_product(status, id, value);
-
-  kumi::for_each_index( [](auto i, auto e)
-                        {
-                          std::cout << "# " << i << ":" << std::boolalpha << e << "\n";
-                        }
-                      , r
-                      );
+  auto r = kumi::cartesian_product(rows, cols);
+  std::cout << r << "\n";
 }

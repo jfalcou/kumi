@@ -172,8 +172,8 @@ namespace kumi
     Applies the given function to all the product types passed as arguments along with their indexes and stores the
   result in another product type, keeping the original elements order.
 
-    @note Does not participate in overload resolution if tuples' size are not equal or if `f`
-          can't be called on each tuple's elements and their indexes.
+    @note Does not participate in overload resolution if product types' size are not equal or if `f`
+          can't be called on each product type's elements and their indexes.
 
     @qualifier nodiscard
     @qualifier inline

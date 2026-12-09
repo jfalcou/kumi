@@ -249,7 +249,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A potentially nested tuple corresponding to recursive applications of reorder
+      - A potentially nested product type corresponding to recursive applications of reorder. Its kind follows the
+        [rule of the power types](@ref kumi_power_type).
 
     @groupheader{Helper type}
 

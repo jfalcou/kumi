@@ -169,9 +169,6 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/all_unique.cpp}
 
-    @tab{Array}
-    @godbolt{doc/array/algo/all_unique.cpp}
-
     @tab_end
   **/
   //====================================================================================================================
