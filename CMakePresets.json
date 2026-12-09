@@ -129,6 +129,14 @@
       "inherits": ["clang", "compile-cost"]
     },
     {
+      "name": "clang-bench",
+      "inherits": ["clang", "compile-cost"],
+      "cacheVariables": {
+        "KUMI_BUILD_TEST": "OFF",
+        "KUMI_BUILD_BENCHMARKS": "ON"
+      }
+    },
+    {
       "name": "clang-cuda",
       "inherits": ["unix-base"],
       "cacheVariables": {
@@ -207,6 +215,7 @@
     { "name": "clang-sanitize"    , "inherits": "base-build", "configurePreset": "clang-sanitize"     },
     { "name": "clang-coverage"    , "inherits": "base-build", "configurePreset": "clang-coverage"     },
     { "name": "clang-compile-cost", "inherits": "base-build", "configurePreset": "clang-compile-cost" },
+    { "name": "clang-bench"       , "configurePreset": "clang-bench", "targets": ["kumi-bench"]       },
     { "name": "icpx"              , "inherits": "base-build", "configurePreset": "icpx"               },
     { "name": "wasm"              , "inherits": "base-build", "configurePreset": "wasm"               },
     { "name": "android-arm64"     , "inherits": "base-build", "configurePreset": "android-arm64"      },
