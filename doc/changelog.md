@@ -22,6 +22,11 @@ Change Log {#kumi_changelog}
   [`kumi::array`](@ref kumi::array) from a hidden friend to a function template at namespace scope
   ([#320](https://github.com/jfalcou/kumi/pull/320)).
 
+### Documentation
+* Compare the compile time of **KUMI** with the standard library on the inclusion of the headers and on 25 operations
+  over tuples and power types, and the compile time of records with tuples, measured on each push to `main`, in a
+  [compile-time page](@ref kumi_compile_time) and in the reference entries of the algorithms.
+
 # Version 5.0 - Gorgeous Garnet
 
 **KUMI** now runs inside CUDA kernels and compiles faster. Algorithms became callable objects, which breaks

@@ -150,6 +150,8 @@ namespace kumi
     @godbolt{doc/record/algo/map.cpp}
 
     @tab_end
+
+    @compile_time{map}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr map_t map{};
@@ -211,6 +213,8 @@ namespace kumi
     @groupheader{Example}
 
     @godbolt{doc/tuple/algo/map_index.cpp}
+
+    @compile_time{map_index}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr map_index_t map_index{};

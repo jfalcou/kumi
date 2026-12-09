@@ -118,6 +118,8 @@ namespace kumi
     @godbolt{doc/record/algo/push_front.cpp}
 
     @tab_end
+
+    @compile_time{push_front}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr push_front_t push_front{};

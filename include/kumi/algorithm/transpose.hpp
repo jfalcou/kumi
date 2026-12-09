@@ -99,6 +99,8 @@ namespace kumi
     @godbolt{doc/record/algo/transpose.cpp}
 
     @tab_end
+
+    @compile_time{transpose}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr transpose_t transpose{};

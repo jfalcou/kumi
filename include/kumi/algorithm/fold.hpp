@@ -127,6 +127,8 @@ namespace kumi
     @godbolt{doc/record/algo/fold_left.cpp}
 
     @tab_end
+
+    @compile_time{fold}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr fold_left_t fold_left{};

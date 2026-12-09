@@ -371,6 +371,8 @@ namespace kumi
     @godbolt{doc/record/algo/sum.cpp}
 
     @tab_end
+
+    @compile_time{sum}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr sum_t sum{};
