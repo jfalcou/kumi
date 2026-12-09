@@ -76,3 +76,16 @@ TTS_CASE("kumi predicates constexpr behavior on tuples")
     kumi::any_of(kumi::make_tuple(1, (int*)(nullptr), 3.6f, 4ULL), kumi::predicate<std::is_lvalue_reference>()));
   TTS_CONSTEXPR_EXPECT_NOT(kumi::none_of(kumi::make_tuple(1, 8.5, 3.6f, 4ULL), kumi::predicate<std::is_arithmetic>()));
 };
+
+TTS_CASE("kumi predicates on an empty tuple")
+{
+  constexpr auto negative = [](auto e) { return e < 0; };
+
+  TTS_CONSTEXPR_EXPECT(kumi::all_of(kumi::tuple{}, negative));
+  TTS_CONSTEXPR_EXPECT_NOT(kumi::any_of(kumi::tuple{}, negative));
+  TTS_CONSTEXPR_EXPECT(kumi::none_of(kumi::tuple{}, negative));
+
+  TTS_CONSTEXPR_EXPECT(kumi::all_of(kumi::tuple{}));
+  TTS_CONSTEXPR_EXPECT_NOT(kumi::any_of(kumi::tuple{}));
+  TTS_CONSTEXPR_EXPECT(kumi::none_of(kumi::tuple{}));
+};

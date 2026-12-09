@@ -16,6 +16,8 @@ Change Log {#kumi_changelog}
 ### Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
   and the scans of a product type of one element ([#321](https://github.com/jfalcou/kumi/pull/321)).
+* Return `false` from `kumi::any_of` and `true` from `kumi::none_of` with a predicate on an empty product type
+  ([#326](https://github.com/jfalcou/kumi/pull/326)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
