@@ -25,7 +25,8 @@ Change Log {#kumi_changelog}
 ### Documentation
 * Compare the compile time of **KUMI** with the standard library on the inclusion of the headers and on 25 operations
   over tuples and power types, and the compile time of records with tuples, measured on each push to `main`, in a
-  [compile-time page](@ref kumi_compile_time) and in the reference entries of the algorithms.
+  [compile-time page](@ref kumi_compile_time) and in the reference entries of the algorithms
+  ([#327](https://github.com/jfalcou/kumi/pull/327)).
 
 # Version 5.0 - Gorgeous Garnet
 
