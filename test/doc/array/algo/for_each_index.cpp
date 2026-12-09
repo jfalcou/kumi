@@ -8,7 +8,7 @@
 
 int main()
 {
-  auto t = kumi::array{1, 2, 3};
+  auto t = kumi::array{1ULL, 2ULL, 3ULL};
 
   kumi::for_each_index([](auto i, auto& m) { m += (i + 1) * 10; }, t);
 
