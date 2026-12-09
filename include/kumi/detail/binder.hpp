@@ -89,11 +89,11 @@ namespace kumi::_
   };
 
   // Specializable binder type constructor
-  template<typename ISeq, typename... Ts> struct binder;
+  template<typename ISeq, typename... Ts> struct KUMI_STRUCT_ABI binder;
 
   // General N-case
   template<std::size_t... Is, typename... Ts>
-  struct KUMI_STRUCT_ABI binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
+  struct binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
   {
     static constexpr bool is_homogeneous = false;
     using kumi::_::leaf<Is, Ts>::operator()...;
