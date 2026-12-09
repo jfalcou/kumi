@@ -214,6 +214,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/reduce.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/reduce.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -297,6 +300,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/map_reduce.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/map_reduce.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -369,6 +375,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/sum.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/sum.cpp}
 
     @tab_end
 
@@ -445,6 +454,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/prod.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/prod.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -517,6 +529,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/bit_and.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/bit_and.cpp}
 
     @tab_end
   **/
@@ -591,6 +606,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/bit_or.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/bit_or.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -663,6 +681,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/bit_xor.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/bit_xor.cpp}
 
     @tab_end
   **/

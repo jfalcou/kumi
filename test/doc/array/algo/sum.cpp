@@ -8,7 +8,7 @@
 
 int main()
 {
-  auto t = kumi::tuple{2.,1,short{55},' '};
+  auto t = kumi::array{2, 1, 55, 32};
 
   std::cout << kumi::sum(t, 100) << "\n";
   std::cout << kumi::sum(t) << "\n";

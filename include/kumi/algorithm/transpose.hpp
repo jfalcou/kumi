@@ -98,6 +98,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/transpose.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/transpose.cpp}
+
     @tab_end
 
     @compile_time{transpose}

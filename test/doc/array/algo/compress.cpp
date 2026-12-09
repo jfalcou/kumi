@@ -8,12 +8,11 @@
 
 int main()
 {
-  auto t      = kumi::tuple{1,2,3};
-  auto nest_1 = kumi::tuple{t};
-  auto nest_2 = kumi::tuple{nest_1};
+  auto t      = kumi::array{1, 2, 3};
+  auto nest_1 = kumi::make_array(t);
+  auto nest_2 = kumi::make_array(nest_1);
+  auto t2     = kumi::array{nest_1, nest_1};
 
-  auto t2 = kumi::tuple{nest_1, nest_2};
-
-  std::cout << kumi::compress( nest_2 ) << "\n";
-  std::cout << kumi::compress( t2 ) << "\n";
+  std::cout << kumi::compress(nest_2) << "\n";
+  std::cout << kumi::compress(t2) << "\n";
 }

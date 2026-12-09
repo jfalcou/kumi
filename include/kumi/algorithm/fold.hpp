@@ -126,6 +126,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/fold_left.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/fold_left.cpp}
+
     @tab_end
 
     @compile_time{fold}
@@ -192,6 +195,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/fold_right.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/fold_right.cpp}
 
     @tab_end
   **/

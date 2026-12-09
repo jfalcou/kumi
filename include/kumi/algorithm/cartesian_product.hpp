@@ -103,6 +103,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/cartesian_product.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/cartesian_product.cpp}
+
     @tab_end
 
     @compile_time{cartesian_product}

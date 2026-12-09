@@ -101,6 +101,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/tiles.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/tiles.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -170,6 +173,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/windows.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/windows.cpp}
 
     @tab_end
   **/
@@ -241,6 +247,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/chunks.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/chunks.cpp}
 
     @tab_end
   **/
