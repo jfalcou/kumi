@@ -15,6 +15,23 @@ struct final_empty final
 {
 };
 
+struct empty_a
+{
+};
+
+struct empty_b
+{
+};
+
+struct empty_c
+{
+};
+
+TTS_CASE("Check EBO of a kumi::tuple of three distinct empty types")
+{
+  TTS_EQUAL(sizeof(kumi::tuple<empty_a, empty_b, empty_c>), std::size_t{1});
+};
+
 TTS_CASE("Check EBO behavior of kumi::tuple construction")
 {
   [[maybe_unused]] auto k0 = kumi::tuple<>{};

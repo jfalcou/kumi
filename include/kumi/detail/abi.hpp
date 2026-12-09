@@ -155,6 +155,20 @@
 #endif
 
 //======================================================================================================================
+/**
+  KUMI_STRUCT_ABI : classes deriving from several empty bases.
+
+  The Microsoft ABI places only the first empty base at offset zero, unless the class is declared with
+  __declspec(empty_bases). msvc and clang-cl both follow that ABI and both define _MSC_VER.
+**/
+//======================================================================================================================
+#if defined(_MSC_VER)
+#define KUMI_STRUCT_ABI __declspec(empty_bases)
+#else
+#define KUMI_STRUCT_ABI
+#endif
+
+//======================================================================================================================
 // Diagnostics
 //======================================================================================================================
 #if defined(KUMI_FRONTEND_CLANG)
