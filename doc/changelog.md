@@ -33,6 +33,8 @@ Change Log {#kumi_changelog}
   ([#326](https://github.com/jfalcou/kumi/pull/326)).
 * Records with the same field names in a different order are now considered equivalent, and records with
   different field names no longer are (#204).
+* Collapse the empty elements of a [`kumi::tuple`](@ref kumi::tuple) under the Microsoft ABI, where a tuple of three
+  empty types took two bytes ([#329](https://github.com/jfalcou/kumi/pull/329)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
