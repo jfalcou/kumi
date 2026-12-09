@@ -38,12 +38,12 @@ TTS_CASE("Check EBO behavior of kumi::array construction")
 #if defined(_MSC_VER)
   TTS_EQUAL(sizeof(k0), sizeof(s0));
   TTS_EQUAL(sizeof(k1), sizeof(s1));
-  TTS_EQUAL(sizeof(k2), sizeof(s2) - 1); // k2 should be optimized
-  TTS_EQUAL(sizeof(k3), sizeof(s3) - 1);
-  TTS_EQUAL(sizeof(k4), sizeof(s4) - 1);
+  TTS_EQUAL(sizeof(k2), sizeof(empty));
+  TTS_EQUAL(sizeof(k3), sizeof(empty));
+  TTS_EQUAL(sizeof(k4), sizeof(empty));
   TTS_EQUAL(sizeof(k5), sizeof(s5));
   TTS_EQUAL(sizeof(k6), sizeof(s6));
-  TTS_EQUAL(sizeof(k7), sizeof(s7) - 1);
+  TTS_EQUAL(sizeof(k7), sizeof(empty));
 #else
   TTS_EQUAL(sizeof(k0), sizeof(s0));
   TTS_EQUAL(sizeof(k1), sizeof(s1));

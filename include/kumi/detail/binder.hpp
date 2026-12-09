@@ -93,14 +93,15 @@ namespace kumi::_
 
   // General N-case
   template<std::size_t... Is, typename... Ts>
-  struct binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
+  struct KUMI_STRUCT_ABI binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
   {
     static constexpr bool is_homogeneous = false;
     using kumi::_::leaf<Is, Ts>::operator()...;
   };
 
   // Specific case for a single type
-  template<std::size_t... Is, typename T> struct binder<std::index_sequence<Is...>, T> : kumi::_::leaf<Is, T>...
+  template<std::size_t... Is, typename T>
+  struct KUMI_STRUCT_ABI binder<std::index_sequence<Is...>, T> : kumi::_::leaf<Is, T>...
   {
     static constexpr bool is_homogeneous = true;
     using kumi::_::leaf<Is, T>::operator()...;
