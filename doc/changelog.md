@@ -12,6 +12,13 @@ Change Log {#kumi_changelog}
 * Select the product type built by `generate`, `fill`, and `iota` with a [`kumi::as`](@ref kumi::as) argument, and
   build the result of an algorithm with `kumi::array` or `kumi::tuple` when the builder of its input does not accept
   its components ([#321](https://github.com/jfalcou/kumi/pull/321)).
+* **Callables**:
+    * Introducing [`minus`](@ref kumi::function::minus_t), [`divides`](@ref kumi::function::divides_t),
+      [`modulus`](@ref kumi::function::modulus_t), [`shift_left`](@ref kumi::function::shift_left_t),
+      [`shift_right`](@ref kumi::function::shift_right_t), [`negate`](@ref kumi::function::negate_t),
+      [`unary_plus`](@ref kumi::function::unary_plus_t), [`logical_not`](@ref kumi::function::logical_not_t) and
+      [`bit_not`](@ref kumi::function::bit_not_t) functors, and the
+      [`logical_and`](@ref kumi::function::logical_and_t) and [`logical_or`](@ref kumi::function::logical_or_t) monoids.
 
 ### Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
