@@ -418,7 +418,7 @@ namespace kumi::_
   template<typename T, typename... Ts> inline constexpr bool same_mapping_v = false;
   template<std::size_t... I, typename... Ts, typename... Us>
   inline constexpr bool same_mapping_v<kumi::_::family<std::index_sequence<I...>, Ts...>, Us...> =
-    kumi::_::is_set<kumi::_::family<std::index_sequence<I...>, Ts...>, kumi::_::index_or_key_t<I, Ts>...>;
+    kumi::_::is_set<kumi::_::family<std::index_sequence<I...>, Ts...>, kumi::_::index_or_key_t<I, Us>...>;
   template<typename Ref, typename... Fields>
   using index_of_type = typename kumi::_::make_family<Fields...>::template type<Ref>;
   template<typename Ref, typename... Fields>
@@ -3363,6 +3363,96 @@ namespace kumi
       template<typename T> constexpr T const* operator()(T const&&) = delete;
     };
     KUMI_VARIABLE_ABI constexpr adressof_t adressof;
+    struct minus_t
+    {
+      template<typename T, typename U>
+      KUMI_ABI constexpr auto operator()(T&& t, U&& u) const noexcept(noexcept(KUMI_FWD(t) - KUMI_FWD(u)))
+      requires requires { KUMI_FWD(t) - KUMI_FWD(u); }
+      {
+        return KUMI_FWD(t) - KUMI_FWD(u);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr minus_t minus;
+    struct divides_t
+    {
+      template<typename T, typename U>
+      KUMI_ABI constexpr auto operator()(T&& t, U&& u) const noexcept(noexcept(KUMI_FWD(t) / KUMI_FWD(u)))
+      requires requires { KUMI_FWD(t) / KUMI_FWD(u); }
+      {
+        return KUMI_FWD(t) / KUMI_FWD(u);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr divides_t divides;
+    struct modulus_t
+    {
+      template<typename T, typename U>
+      KUMI_ABI constexpr auto operator()(T&& t, U&& u) const noexcept(noexcept(KUMI_FWD(t) % KUMI_FWD(u)))
+      requires requires { KUMI_FWD(t) % KUMI_FWD(u); }
+      {
+        return KUMI_FWD(t) % KUMI_FWD(u);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr modulus_t modulus;
+    struct shift_left_t
+    {
+      template<typename T, typename U>
+      KUMI_ABI constexpr auto operator()(T&& t, U&& u) const noexcept(noexcept(KUMI_FWD(t) << KUMI_FWD(u)))
+      requires requires { KUMI_FWD(t) << KUMI_FWD(u); }
+      {
+        return KUMI_FWD(t) << KUMI_FWD(u);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr shift_left_t shift_left;
+    struct shift_right_t
+    {
+      template<typename T, typename U>
+      KUMI_ABI constexpr auto operator()(T&& t, U&& u) const noexcept(noexcept(KUMI_FWD(t) >> KUMI_FWD(u)))
+      requires requires { KUMI_FWD(t) >> KUMI_FWD(u); }
+      {
+        return KUMI_FWD(t) >> KUMI_FWD(u);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr shift_right_t shift_right;
+    struct negate_t
+    {
+      template<typename T>
+      KUMI_ABI constexpr auto operator()(T&& t) const noexcept(noexcept(-KUMI_FWD(t)))
+      requires requires { -KUMI_FWD(t); }
+      {
+        return -KUMI_FWD(t);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr negate_t negate;
+    struct unary_plus_t
+    {
+      template<typename T>
+      KUMI_ABI constexpr auto operator()(T&& t) const noexcept(noexcept(+KUMI_FWD(t)))
+      requires requires { +KUMI_FWD(t); }
+      {
+        return +KUMI_FWD(t);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr unary_plus_t unary_plus;
+    struct logical_not_t
+    {
+      template<typename T>
+      KUMI_ABI constexpr auto operator()(T&& t) const noexcept(noexcept(!KUMI_FWD(t)))
+      requires requires { !KUMI_FWD(t); }
+      {
+        return !KUMI_FWD(t);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr logical_not_t logical_not;
+    struct bit_not_t
+    {
+      template<typename T>
+      KUMI_ABI constexpr auto operator()(T&& t) const noexcept(noexcept(~KUMI_FWD(t)))
+      requires requires { ~KUMI_FWD(t); }
+      {
+        return ~KUMI_FWD(t);
+      }
+    };
+    KUMI_VARIABLE_ABI constexpr bit_not_t bit_not;
   }
   namespace _
   {
@@ -3449,11 +3539,35 @@ namespace kumi::function
       return KUMI_FWD(a) ^ KUMI_FWD(b);
     }
   };
+  struct logical_and_t
+  {
+    static constexpr bool identity{true};
+    template<typename T1, typename T2>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(T1&& a, T2&& b) const
+      noexcept(noexcept(KUMI_FWD(a) && KUMI_FWD(b)))
+    requires requires { KUMI_FWD(a) && KUMI_FWD(b); }
+    {
+      return KUMI_FWD(a) && KUMI_FWD(b);
+    }
+  };
+  struct logical_or_t
+  {
+    static constexpr bool identity{false};
+    template<typename T1, typename T2>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(T1&& a, T2&& b) const
+      noexcept(noexcept(KUMI_FWD(a) || KUMI_FWD(b)))
+    requires requires { KUMI_FWD(a) || KUMI_FWD(b); }
+    {
+      return KUMI_FWD(a) || KUMI_FWD(b);
+    }
+  };
   inline constexpr kumi::function::numeric_add plus{};
   inline constexpr kumi::function::numeric_prod multiplies{};
   inline constexpr kumi::function::boolean_and bit_and{};
   inline constexpr kumi::function::boolean_or bit_or{};
   inline constexpr kumi::function::boolean_xor bit_xor{};
+  inline constexpr kumi::function::logical_and_t logical_and{};
+  inline constexpr kumi::function::logical_or_t logical_or{};
 }
 namespace kumi::function
 {
@@ -5614,5 +5728,159 @@ namespace kumi
       using type = kumi::result::zip_max_t<T0, Ts...>;
     };
   }
+}
+namespace kumi
+{
+}
+namespace kumi::_
+{
+#define KUMI_OPERATOR_DETAIL_BINOP_EXPR_(op, T, U, I)                                                                  \
+  (kumi::field_value_of(get<I>(kumi::declval<T>())) op kumi::field_value_of(get<I>(kumi::declval<U>())))
+#define KUMI_OPERATOR_DETAIL_BINOP_(name, op)                                                                          \
+  template<typename T, typename U, std::size_t... I>                                                                   \
+  KUMI_HIDDEN_ABI constexpr auto name##_(T&& t, U&& u, std::index_sequence<I...>)                                      \
+    noexcept((noexcept(KUMI_OPERATOR_DETAIL_BINOP_EXPR_(op, T, U, I)) && ...))                                         \
+    requires((requires { (KUMI_OPERATOR_DETAIL_BINOP_EXPR_(op, T, U, I)); } && ...))                                   \
+  {                                                                                                                    \
+    if constexpr (kumi::concepts::record_type<T>)                                                                      \
+    {                                                                                                                  \
+      return kumi::builder<T>::make(                                                                                   \
+        kumi::capture_field<kumi::identifier_of<kumi::element_t<I, T>>()>(                                             \
+          kumi::field_value_of(get<I>(KUMI_FWD(t)))                                                                    \
+            op kumi::field_value_of(get<I>(KUMI_FWD(u))))...);                                                         \
+    }                                                                                                                  \
+    else                                                                                                               \
+      return kumi::builder<T>::make((get<I>(KUMI_FWD(t)) op get<I>(KUMI_FWD(u)))...);                                  \
+  }
+  KUMI_OPERATOR_DETAIL_BINOP_(plus, +)
+  KUMI_OPERATOR_DETAIL_BINOP_(minus, -)
+  KUMI_OPERATOR_DETAIL_BINOP_(multiplies, *)
+  KUMI_OPERATOR_DETAIL_BINOP_(divides, /)
+  KUMI_OPERATOR_DETAIL_BINOP_(modulus, %)
+  KUMI_OPERATOR_DETAIL_BINOP_(shift_left, <<)
+  KUMI_OPERATOR_DETAIL_BINOP_(shift_right, >>)
+  KUMI_OPERATOR_DETAIL_BINOP_(bit_and, &)
+  KUMI_OPERATOR_DETAIL_BINOP_(bit_or, |)
+  KUMI_OPERATOR_DETAIL_BINOP_(bit_xor, ^)
+  KUMI_OPERATOR_DETAIL_BINOP_(logical_and, &&)
+  KUMI_OPERATOR_DETAIL_BINOP_(logical_or, ||)
+#undef KUMI_OPERATOR_DETAIL_BINOP_
+#undef KUMI_OPERATOR_DETAIL_BINOP_EXPR_
+}
+namespace kumi::elementwise
+{
+#define KUMI_OPERATOR_BINOP_(name, op)                                                                                 \
+  template<kumi::concepts::product_type T, kumi::concepts::sized_product_type<kumi::size_v<T>> U>                      \
+  KUMI_ABI constexpr auto operator op(T&& t, U&& u)                                                                    \
+    noexcept(noexcept(kumi::_::name##_(KUMI_FWD(t), KUMI_FWD(u), kumi::function::indexes_for<T>{})))                   \
+  requires(kumi::concepts::compatible_product_types<T, U> &&                                                           \
+           requires { kumi::_::name##_(KUMI_FWD(t), KUMI_FWD(u), kumi::function::indexes_for<T>{}); })                 \
+  {                                                                                                                    \
+    return kumi::_::name##_(KUMI_FWD(t), KUMI_FWD(u), kumi::function::indexes_for<T>{});                               \
+  }
+  KUMI_OPERATOR_BINOP_(plus, +)
+  KUMI_OPERATOR_BINOP_(minus, -)
+  KUMI_OPERATOR_BINOP_(multiplies, *)
+  KUMI_OPERATOR_BINOP_(divides, /)
+  KUMI_OPERATOR_BINOP_(modulus, %)
+  KUMI_OPERATOR_BINOP_(shift_left, <<)
+  KUMI_OPERATOR_BINOP_(shift_right, >>)
+  KUMI_OPERATOR_BINOP_(bit_and, &)
+  KUMI_OPERATOR_BINOP_(bit_or, |)
+  KUMI_OPERATOR_BINOP_(bit_xor, ^)
+  KUMI_OPERATOR_BINOP_(logical_and, &&)
+  KUMI_OPERATOR_BINOP_(logical_or, ||)
+#undef KUMI_OPERATOR_BINOP_
+}
+namespace kumi::_
+{
+#define KUMI_OPERATOR_DETAIL_UNOP_EXPR_(op, T, I)                                                                      \
+  (op kumi::field_value_of(get<I>(kumi::declval<T>())))
+#define KUMI_OPERATOR_DETAIL_UNOP_(name, op)                                                                           \
+  template<typename T, std::size_t... I>                                                                               \
+  KUMI_HIDDEN_ABI constexpr auto name##_(T&& t, std::index_sequence<I...>)                                             \
+    noexcept((noexcept(KUMI_OPERATOR_DETAIL_UNOP_EXPR_(op, T, I)) && ...))                                             \
+    requires((requires { (KUMI_OPERATOR_DETAIL_UNOP_EXPR_(op, T, I)); } && ...))                                       \
+  {                                                                                                                    \
+    if constexpr (kumi::concepts::record_type<T>)                                                                      \
+    {                                                                                                                  \
+      return kumi::builder<T>::make(                                                                                   \
+        kumi::capture_field<kumi::identifier_of<kumi::element_t<I, T>>()>(                                             \
+          op get<kumi::identifier_of<kumi::element_t<I, T>>()>(KUMI_FWD(t)))...);                                      \
+    }                                                                                                                  \
+    else                                                                                                               \
+      return kumi::builder<T>::make((op get<I>(KUMI_FWD(t)))...);                                                      \
+  }
+  KUMI_OPERATOR_DETAIL_UNOP_(unary_plus, +)
+  KUMI_OPERATOR_DETAIL_UNOP_(negate, -)
+  KUMI_OPERATOR_DETAIL_UNOP_(bit_not, ~)
+  KUMI_OPERATOR_DETAIL_UNOP_(logical_not, !)
+#undef KUMI_OPERATOR_DETAIL_UNOP_
+#undef KUMI_OPERATOR_DETAIL_UNOP_EXPR_
+}
+namespace kumi::elementwise
+{
+#define KUMI_OPERATOR_UNOP_(name, op)                                                                                  \
+  template<kumi::concepts::product_type T>                                                                             \
+  KUMI_ABI constexpr auto operator op(T&& t)                                                                           \
+    noexcept(noexcept(kumi::_::name##_(KUMI_FWD(t), kumi::function::indexes_for<T>{})))                                \
+  requires(requires { kumi::_::name##_(KUMI_FWD(t), kumi::function::indexes_for<T>{}); })                              \
+  {                                                                                                                    \
+    return kumi::_::name##_(KUMI_FWD(t), kumi::function::indexes_for<T>{});                                            \
+  }
+  KUMI_OPERATOR_UNOP_(unary_plus, +)
+  KUMI_OPERATOR_UNOP_(negate, -)
+  KUMI_OPERATOR_UNOP_(bit_not, ~)
+  KUMI_OPERATOR_UNOP_(logical_not, !)
+#undef KUMI_OPERATOR_UNOP_
+}
+namespace kumi::_
+{
+#define KUMI_OPERATOR_DETAIL_COMPOUND_EXPR_(op, T, U, I)                                                               \
+  (kumi::field_value_of(get<I>(kumi::declval<T>())) op kumi::field_value_of(get<I>(kumi::declval<U>())))
+#define KUMI_OPERATOR_DETAIL_COMPOUND_(name, op)                                                                       \
+  template<typename T, typename U, std::size_t... I>                                                                   \
+  KUMI_HIDDEN_ABI constexpr T& name##_(T& t, U&& u, std::index_sequence<I...>)                                         \
+    noexcept((noexcept(KUMI_OPERATOR_DETAIL_COMPOUND_EXPR_(op, T&, U, I)) && ...))                                     \
+    requires((requires { (KUMI_OPERATOR_DETAIL_COMPOUND_EXPR_(op, T&, U, I)); } && ...))                               \
+  {                                                                                                                    \
+    ((kumi::field_value_of(get<I>(t)) op kumi::field_value_of(get<I>(KUMI_FWD(u)))), ...);                             \
+    return t;                                                                                                          \
+  }
+  KUMI_OPERATOR_DETAIL_COMPOUND_(plus_assign, +=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(minus_assign, -=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(multiplies_assign, *=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(divides_assign, /=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(modulus_assign, %=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(shift_left_assign, <<=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(shift_right_assign, >>=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(bit_and_assign, &=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(bit_or_assign, |=)
+  KUMI_OPERATOR_DETAIL_COMPOUND_(bit_xor_assign, ^=)
+#undef KUMI_OPERATOR_DETAIL_COMPOUND_
+#undef KUMI_OPERATOR_DETAIL_COMPOUND_EXPR_
+}
+namespace kumi::elementwise
+{
+#define KUMI_OPERATOR_COMPOUND_(name, op)                                                                              \
+  template<kumi::concepts::product_type T, kumi::concepts::sized_product_type<kumi::size_v<T>> U>                      \
+  KUMI_ABI constexpr T& operator op(T& t, U&& u)                                                                       \
+    noexcept(noexcept(kumi::_::name##_(t, KUMI_FWD(u), kumi::function::indexes_for<T>{})))                             \
+  requires(kumi::concepts::compatible_product_types<T, U> &&                                                           \
+           requires { kumi::_::name##_(t, KUMI_FWD(u), kumi::function::indexes_for<T>{}); })                           \
+  {                                                                                                                    \
+    return kumi::_::name##_(t, KUMI_FWD(u), kumi::function::indexes_for<T>{});                                         \
+  }
+  KUMI_OPERATOR_COMPOUND_(plus_assign, +=)
+  KUMI_OPERATOR_COMPOUND_(minus_assign, -=)
+  KUMI_OPERATOR_COMPOUND_(multiplies_assign, *=)
+  KUMI_OPERATOR_COMPOUND_(divides_assign, /=)
+  KUMI_OPERATOR_COMPOUND_(modulus_assign, %=)
+  KUMI_OPERATOR_COMPOUND_(shift_left_assign, <<=)
+  KUMI_OPERATOR_COMPOUND_(shift_right_assign, >>=)
+  KUMI_OPERATOR_COMPOUND_(bit_and_assign, &=)
+  KUMI_OPERATOR_COMPOUND_(bit_or_assign, |=)
+  KUMI_OPERATOR_COMPOUND_(bit_xor_assign, ^=)
+#undef KUMI_OPERATOR_COMPOUND_
 }
 #endif
