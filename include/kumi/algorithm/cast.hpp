@@ -14,7 +14,7 @@ namespace kumi
     template<std::size_t, typename T> using always_t = T;
 
     template<typename Target, typename T, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr decltype(auto) member_cast_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>)
+    KUMI_HIDDEN_ABI constexpr decltype(auto) member_cast_(T&& t, std::index_sequence<I...>)
     {
       if constexpr (kumi::concepts::record_type<T>)
         return kumi::_::make_as<T>{}(kumi::field_cast<Target>(get<I>(KUMI_FWD(t)))...);
@@ -27,7 +27,7 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return KUMI_FWD(t);
-      else return member_cast_<Target>(kumi::_::adl_tag, KUMI_FWD(t), kumi::function::indexes_for<T>{});
+      else return kumi::_::member_cast_<Target>(KUMI_FWD(t), kumi::function::indexes_for<T>{});
     }
   };
 

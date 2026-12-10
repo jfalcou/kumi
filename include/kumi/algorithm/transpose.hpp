@@ -13,10 +13,7 @@ namespace kumi
   namespace _
   {
     template<typename T, std::size_t... I, std::size_t... J>
-    KUMI_HIDDEN_ABI constexpr decltype(auto) transpose_(kumi::_::adl_tag_t,
-                                                        T&& t,
-                                                        std::index_sequence<I...>,
-                                                        std::index_sequence<J...> is)
+    KUMI_HIDDEN_ABI constexpr decltype(auto) transpose_(T&& t, std::index_sequence<I...>, std::index_sequence<J...> is)
     {
       return kumi::_::make_as<T>{}(kumi::_::builder(KUMI_FWD(t), std::integral_constant<std::size_t, I>{}, is)...);
     }
@@ -35,7 +32,7 @@ namespace kumi
         constexpr std::size_t s = kumi::size_v<kumi::element_t<0, T>>;
         using outer = std::make_index_sequence<c>;
         using inner = std::make_index_sequence<s>;
-        return transpose_(kumi::_::adl_tag, KUMI_FWD(t), inner{}, outer{});
+        return kumi::_::transpose_(KUMI_FWD(t), inner{}, outer{});
       }
     }
   };

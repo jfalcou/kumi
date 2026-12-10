@@ -28,7 +28,7 @@ namespace kumi
     KUMI_VARIABLE_ABI constexpr reindex_case_t reindex_case{};
 
     template<typename T, typename S, auto... E>
-    KUMI_HIDDEN_ABI constexpr auto reindex_(kumi::_::adl_tag_t, T&& t, S self, kumi::projection_map<E...>)
+    KUMI_HIDDEN_ABI constexpr auto reindex_(T&& t, S self, kumi::projection_map<E...>)
     {
       return kumi::_::make_as<T>{}(kumi::_::reindex_case(KUMI_FWD(t), self, kumi::projection_map<E>{})...);
     }
@@ -60,7 +60,7 @@ namespace kumi
       using proj_t = std::remove_cvref_t<decltype(Projections)>;
       if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
       else if constexpr (proj_t::size() == 0) return kumi::_::make_as<T>{}();
-      else return reindex_(kumi::_::adl_tag, KUMI_FWD(t), (*this), Projections);
+      else return kumi::_::reindex_(KUMI_FWD(t), (*this), Projections);
     }
   };
 

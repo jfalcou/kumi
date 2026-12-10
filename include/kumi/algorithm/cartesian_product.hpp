@@ -12,17 +12,18 @@ namespace kumi
   namespace _
   {
     template<std::size_t K, typename T, std::size_t... I, std::size_t... J, std::size_t... S>
-    KUMI_HIDDEN_ABI constexpr auto cartesian_element_(
-      kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>, std::index_sequence<J...> j, std::index_sequence<S...>)
+    KUMI_HIDDEN_ABI constexpr auto cartesian_element_(T&& t,
+                                                      std::index_sequence<I...>,
+                                                      std::index_sequence<J...> j,
+                                                      std::index_sequence<S...>)
     {
       return kumi::_::builder(KUMI_FWD(t), std::index_sequence<((K / S) % I)...>{}, j);
     }
 
     template<typename T, typename Sizes, typename Elts, typename Strides, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto cartesian_product_(
-      kumi::_::adl_tag_t, T&& t, Sizes s, Elts e, Strides st, std::index_sequence<I...>)
+    KUMI_HIDDEN_ABI constexpr auto cartesian_product_(T&& t, Sizes s, Elts e, Strides st, std::index_sequence<I...>)
     {
-      return kumi::make_tuple(cartesian_element_<I>(kumi::_::adl_tag, KUMI_FWD(t), s, e, st)...);
+      return kumi::make_tuple(cartesian_element_<I>(KUMI_FWD(t), s, e, st)...);
     }
   }
 
@@ -39,8 +40,7 @@ namespace kumi
         using elts = std::index_sequence_for<Ts...>;
         using sizes = std::index_sequence<kumi::size_v<Ts>...>;
         using strides = kumi::function::cartesian_strides<sizes, elts>;
-        return cartesian_product_(kumi::_::adl_tag, kumi::forward_as_tuple(KUMI_FWD(ts)...), sizes{}, elts{}, strides{},
-                                  out{});
+        return kumi::_::cartesian_product_(kumi::forward_as_tuple(KUMI_FWD(ts)...), sizes{}, elts{}, strides{}, out{});
       }
     }
   };

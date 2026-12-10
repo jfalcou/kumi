@@ -12,7 +12,7 @@ namespace kumi
   namespace _
   {
     template<typename T, typename Seq, std::size_t... I>
-    constexpr auto cat_(kumi::_::adl_tag_t, T&& t, Seq inner, std::index_sequence<I...>)
+    constexpr auto cat_(T&& t, Seq inner, std::index_sequence<I...>)
     {
       using outer = kumi::function::cat_index_sequence<
         kumi::function::fill_index_sequence<I, kumi::size_v<kumi::element_t<I, T>>>...>;
@@ -31,7 +31,7 @@ namespace kumi
       {
         using inner = kumi::function::cat_index_sequence<kumi::function::indexes_for<Ts>...>;
         using outer = std::make_index_sequence<sizeof...(Ts)>;
-        return cat_(kumi::_::adl_tag, kumi::forward_as_tuple(KUMI_FWD(ts)...), inner{}, outer{});
+        return kumi::_::cat_(kumi::forward_as_tuple(KUMI_FWD(ts)...), inner{}, outer{});
       }
     }
   };

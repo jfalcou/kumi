@@ -13,7 +13,7 @@ namespace kumi
   {
     template<typename T, typename U, typename V, typename Sum, typename Prod, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto inner_product_(
-      kumi::_::adl_tag_t, T&& t, U&& u, V init, Sum sum, Prod prod, std::index_sequence<I...>) noexcept
+      T&& t, U&& u, V init, Sum sum, Prod prod, std::index_sequence<I...>) noexcept
     {
       if constexpr (kumi::concepts::record_type<T>)
         return (kumi::function::foldable{init} >> ... >>
@@ -25,8 +25,7 @@ namespace kumi
     }
 
     template<typename T, typename U, typename V, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto inner_product_fast_(
-      kumi::_::adl_tag_t, T&& t, U&& u, V init, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI constexpr auto inner_product_fast_(T&& t, U&& u, V init, std::index_sequence<I...>) noexcept
     {
       if constexpr (kumi::concepts::record_type<T>)
         return (init + ... +
@@ -49,8 +48,7 @@ namespace kumi
     {
       if constexpr (kumi::concepts::empty_product_type<S1>) return init;
       else
-        return inner_product_(kumi::_::adl_tag, KUMI_FWD(s1), KUMI_FWD(s2), init, sum, prod,
-                              kumi::function::indexes_for<S1>{});
+        return kumi::_::inner_product_(KUMI_FWD(s1), KUMI_FWD(s2), init, sum, prod, kumi::function::indexes_for<S1>{});
     }
 
     template<kumi::concepts::product_type S1, kumi::concepts::sized_product_type<kumi::size_v<S1>> S2, typename T>
@@ -58,9 +56,7 @@ namespace kumi
     requires(kumi::concepts::compatible_product_types<S1, S2>)
     {
       if constexpr (kumi::concepts::empty_product_type<S1>) return init;
-      else
-        return inner_product_fast_(kumi::_::adl_tag, KUMI_FWD(s1), KUMI_FWD(s2), init,
-                                   kumi::function::indexes_for<S1>{});
+      else return kumi::_::inner_product_fast_(KUMI_FWD(s1), KUMI_FWD(s2), init, kumi::function::indexes_for<S1>{});
     }
   };
 

@@ -24,7 +24,6 @@ namespace kumi
 }
 
 #include <kumi/detail/abi.hpp>
-#include <kumi/detail/adl.hpp>
 #include <kumi/detail/dependencies.hpp>
 #include <kumi/detail/index_utils.hpp>
 #include <kumi/detail/preprocessor.hpp>

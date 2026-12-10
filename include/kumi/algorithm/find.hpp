@@ -12,7 +12,7 @@ namespace kumi
   namespace _
   {
     template<typename Pred, typename T, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr std::size_t locate_(kumi::_::adl_tag_t, Pred p, T&& t, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI constexpr std::size_t locate_(Pred p, T&& t, std::index_sequence<I...>) noexcept
     {
       std::size_t idx = kumi::size_v<T>;
       ((kumi::invoke(p, get<I>(KUMI_FWD(t))) && ((idx = I), true)) ||
@@ -28,7 +28,7 @@ namespace kumi
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return 0;
       else if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)), p);
-      else return locate_(kumi::_::adl_tag, p, KUMI_FWD(t), kumi::function::indexes_for<T>{});
+      else return kumi::_::locate_(p, KUMI_FWD(t), kumi::function::indexes_for<T>{});
     }
   };
 
