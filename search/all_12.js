@@ -11,11 +11,15 @@ var searchData=
   ['map_5ftraits_8',['map_traits',['../structkumi_1_1map__traits.html',1,'kumi']]],
   ['max_9',['max',['../group__kumi__max.html#gab76e53ad197280669806cae2c0cc130c',1,'kumi']]],
   ['max_5fflat_10',['max_flat',['../group__kumi__max__flat.html#ga718f20d4004a2d3a409bfcfda289ba34',1,'kumi']]],
-  ['member_11',['Member',['../kumi_nomenclature.html#kumi_nomenclature_member',1,'']]],
-  ['member_5fcast_12',['member_cast',['../group__kumi__member__cast.html#gad2e4009d5d28df5090885b030f08f1f8',1,'kumi']]],
-  ['member_5ft_13',['member_t',['../group__kumi__generic__traits.html#gad546d78e5079e691e577af3b840d4fce',1,'kumi']]],
-  ['members_5fof_14',['members_of',['../group__kumi__members__of.html#ga50426580ce9abca59b6a14b398b312ed',1,'kumi']]],
-  ['min_15',['min',['../group__kumi__min.html#gaafd0c178628f6f756bf0d73a34e75b2f',1,'kumi']]],
-  ['min_5fflat_16',['min_flat',['../group__kumi__min__flat.html#ga31c5b32bd084cb6f18d19706d0f809bb',1,'kumi']]],
-  ['monoid_17',['monoid',['../conceptkumi_1_1concepts_1_1monoid.html',1,'kumi::concepts']]]
+  ['max_5ft_11',['max_t',['../structkumi_1_1function_1_1max__t.html',1,'kumi::function']]],
+  ['member_12',['Member',['../kumi_nomenclature.html#kumi_nomenclature_member',1,'']]],
+  ['member_5fcast_13',['member_cast',['../group__kumi__member__cast.html#gad2e4009d5d28df5090885b030f08f1f8',1,'kumi']]],
+  ['member_5ft_14',['member_t',['../group__kumi__generic__traits.html#gad546d78e5079e691e577af3b840d4fce',1,'kumi']]],
+  ['members_5fof_15',['members_of',['../group__kumi__members__of.html#ga50426580ce9abca59b6a14b398b312ed',1,'kumi']]],
+  ['min_16',['min',['../group__kumi__min.html#gaafd0c178628f6f756bf0d73a34e75b2f',1,'kumi']]],
+  ['min_5fflat_17',['min_flat',['../group__kumi__min__flat.html#ga31c5b32bd084cb6f18d19706d0f809bb',1,'kumi']]],
+  ['min_5ft_18',['min_t',['../structkumi_1_1function_1_1min__t.html',1,'kumi::function']]],
+  ['minus_5ft_19',['minus_t',['../structkumi_1_1function_1_1minus__t.html',1,'kumi::function']]],
+  ['modulus_5ft_20',['modulus_t',['../structkumi_1_1function_1_1modulus__t.html',1,'kumi::function']]],
+  ['monoid_21',['monoid',['../conceptkumi_1_1concepts_1_1monoid.html',1,'kumi::concepts']]]
 ];

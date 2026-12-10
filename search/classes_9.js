@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['record_0',['record',['../structkumi_1_1record.html',1,'kumi']]],
-  ['record_3c_20us_2e_2e_2e_20_3e_1',['record&lt; Us... &gt;',['../structkumi_1_1record.html',1,'kumi']]]
+  ['projection_5fmap_0',['projection_map',['../structkumi_1_1projection__map.html',1,'kumi']]]
 ];

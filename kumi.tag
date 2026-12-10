@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
 <tagfile doxygen_version="1.16.1" doxygen_gitid="669aeeefca743c148e2d935b3d3c69535c7491e6">
+  <compound kind="class">
+    <name>kumi::function::adressof_t</name>
+    <filename>structkumi_1_1function_1_1adressof__t.html</filename>
+  </compound>
   <compound kind="struct">
     <name>kumi::apply_traits</name>
     <filename>structkumi_1_1apply__traits.html</filename>
@@ -276,6 +280,10 @@
     <templarg>template&lt; typename... &gt; class Meta</templarg>
   </compound>
   <compound kind="class">
+    <name>kumi::function::bit_not_t</name>
+    <filename>structkumi_1_1function_1_1bit__not__t.html</filename>
+  </compound>
+  <compound kind="class">
     <name>kumi::function::boolean_and</name>
     <filename>structkumi_1_1function_1_1boolean__and.html</filename>
     <member kind="variable" static="yes">
@@ -317,6 +325,10 @@
     <name>kumi::common_product_type</name>
     <filename>structkumi_1_1common__product__type.html</filename>
     <templarg>typename... Ts</templarg>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::divides_t</name>
+    <filename>structkumi_1_1function_1_1divides__t.html</filename>
   </compound>
   <compound kind="class">
     <name>kumi::field</name>
@@ -468,6 +480,10 @@
     </member>
   </compound>
   <compound kind="class">
+    <name>kumi::function::identity_t</name>
+    <filename>structkumi_1_1function_1_1identity__t.html</filename>
+  </compound>
+  <compound kind="class">
     <name>kumi::index_t</name>
     <filename>structkumi_1_1index__t.html</filename>
     <templarg>std::size_t N</templarg>
@@ -512,12 +528,54 @@
       <arglist></arglist>
     </member>
   </compound>
+  <compound kind="class">
+    <name>kumi::function::logical_and_t</name>
+    <filename>structkumi_1_1function_1_1logical__and__t.html</filename>
+    <member kind="variable" static="yes">
+      <type>static constexpr bool</type>
+      <name>identity</name>
+      <anchorfile>structkumi_1_1function_1_1logical__and__t.html</anchorfile>
+      <anchor>a4423dc0e214b79243256c15ff4d3a0ea</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::logical_not_t</name>
+    <filename>structkumi_1_1function_1_1logical__not__t.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::logical_or_t</name>
+    <filename>structkumi_1_1function_1_1logical__or__t.html</filename>
+    <member kind="variable" static="yes">
+      <type>static constexpr bool</type>
+      <name>identity</name>
+      <anchorfile>structkumi_1_1function_1_1logical__or__t.html</anchorfile>
+      <anchor>a28a6fb321bb7c57b51f02f92a101ccce</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
   <compound kind="struct">
     <name>kumi::map_traits</name>
     <filename>structkumi_1_1map__traits.html</filename>
     <templarg>template&lt; typename... &gt; typename Traits</templarg>
     <templarg>typename T</templarg>
     <templarg>typename Seq</templarg>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::max_t</name>
+    <filename>structkumi_1_1function_1_1max__t.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::min_t</name>
+    <filename>structkumi_1_1function_1_1min__t.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::minus_t</name>
+    <filename>structkumi_1_1function_1_1minus__t.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::modulus_t</name>
+    <filename>structkumi_1_1function_1_1modulus__t.html</filename>
   </compound>
   <compound kind="class">
     <name>kumi::name</name>
@@ -551,6 +609,10 @@
       <anchor>a7581a84b154ddc4d1741eff4890d720a</anchor>
       <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, name const &amp;) noexcept</arglist>
     </member>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::negate_t</name>
+    <filename>structkumi_1_1function_1_1negate__t.html</filename>
   </compound>
   <compound kind="class">
     <name>kumi::function::numeric_add</name>
@@ -1212,6 +1274,14 @@
       <anchor>ac3570f9286b470ae88de5a142941751a</anchor>
       <arglist>(F &amp;&amp;f, T &amp;&amp;t) -&gt; scannable&lt; F, std::unwrap_ref_decay_t&lt; T &gt; &gt;</arglist>
     </member>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::shift_left_t</name>
+    <filename>structkumi_1_1function_1_1shift__left__t.html</filename>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::shift_right_t</name>
+    <filename>structkumi_1_1function_1_1shift__right__t.html</filename>
   </compound>
   <compound kind="class">
     <name>kumi::str</name>
@@ -1880,6 +1950,10 @@
       <anchor>a85bd7598dcbb6464a3a89990b0e64aa4</anchor>
       <arglist>(tuple&lt; Ts... &gt; const &amp;&amp;t) noexcept</arglist>
     </member>
+  </compound>
+  <compound kind="class">
+    <name>kumi::function::unary_plus_t</name>
+    <filename>structkumi_1_1function_1_1unary__plus__t.html</filename>
   </compound>
   <compound kind="class">
     <name>kumi::unit</name>
@@ -3453,6 +3527,11 @@
     <subgroup>kumi_to_ref</subgroup>
   </compound>
   <compound kind="group">
+    <name>kumi_elementwise</name>
+    <title>Element-wise operators</title>
+    <filename>group__kumi__elementwise.html</filename>
+  </compound>
+  <compound kind="group">
     <name>kumi_record_transforms</name>
     <title>Field-wise Transformations</title>
     <filename>group__kumi__record__transforms.html</filename>
@@ -3467,32 +3546,58 @@
     <subgroup>kumi_bind_front</subgroup>
     <subgroup>kumi_function_adjacent_index_sequence</subgroup>
     <subgroup>kumi_function_bit_and</subgroup>
+    <subgroup>kumi_function_bit_not</subgroup>
     <subgroup>kumi_function_bit_or</subgroup>
     <subgroup>kumi_function_bit_xor</subgroup>
     <subgroup>kumi_function_cartesian_strides</subgroup>
     <subgroup>kumi_function_cat_index_sequence</subgroup>
+    <subgroup>kumi_function_divides</subgroup>
     <subgroup>kumi_function_fill_index_sequence</subgroup>
     <subgroup>kumi_function_get_or</subgroup>
     <subgroup>kumi_function_indexes_for</subgroup>
+    <subgroup>kumi_function_logical_and</subgroup>
+    <subgroup>kumi_function_logical_not</subgroup>
+    <subgroup>kumi_function_logical_or</subgroup>
+    <subgroup>kumi_function_minus</subgroup>
+    <subgroup>kumi_function_modulus</subgroup>
     <subgroup>kumi_function_multiplies</subgroup>
+    <subgroup>kumi_function_negate</subgroup>
     <subgroup>kumi_function_plus</subgroup>
     <subgroup>kumi_function_remove_index_sequence</subgroup>
     <subgroup>kumi_function_reverse_index_sequence</subgroup>
     <subgroup>kumi_function_rotate_index_sequence</subgroup>
     <subgroup>kumi_function_select_index_sequence</subgroup>
     <subgroup>kumi_function_shift_index_sequence</subgroup>
+    <subgroup>kumi_function_shift_left</subgroup>
+    <subgroup>kumi_function_shift_right</subgroup>
     <subgroup>kumi_function_size_or_v</subgroup>
     <subgroup>kumi_function_slice_index_sequence</subgroup>
+    <subgroup>kumi_function_unary_plus</subgroup>
     <subgroup>kumi_function_unique_index_sequence</subgroup>
     <subgroup>kumi_invoke</subgroup>
     <subgroup>kumi_invoke_r</subgroup>
+    <class kind="class">kumi::function::adressof_t</class>
+    <class kind="class">kumi::function::bit_not_t</class>
     <class kind="class">kumi::function::boolean_and</class>
     <class kind="class">kumi::function::boolean_or</class>
     <class kind="class">kumi::function::boolean_xor</class>
+    <class kind="class">kumi::function::divides_t</class>
     <class kind="class">kumi::function::foldable</class>
+    <class kind="class">kumi::function::identity_t</class>
+    <class kind="class">kumi::function::logical_and_t</class>
+    <class kind="class">kumi::function::logical_not_t</class>
+    <class kind="class">kumi::function::logical_or_t</class>
+    <class kind="class">kumi::function::max_t</class>
+    <class kind="class">kumi::function::min_t</class>
+    <class kind="class">kumi::function::minus_t</class>
+    <class kind="class">kumi::function::modulus_t</class>
+    <class kind="class">kumi::function::negate_t</class>
     <class kind="class">kumi::function::numeric_add</class>
     <class kind="class">kumi::function::numeric_prod</class>
     <class kind="class">kumi::function::scannable</class>
+    <class kind="class">kumi::function::shift_left_t</class>
+    <class kind="class">kumi::function::shift_right_t</class>
+    <class kind="class">kumi::function::unary_plus_t</class>
     <member kind="typedef">
       <type>std::remove_cvref_t&lt; decltype(kumi::function::get_or&lt; I &gt;(kumi::declval&lt; T &gt;(), kumi::declval&lt; U &gt;()))&gt;</type>
       <name>kumi::function::element_or_t</name>
@@ -4464,6 +4569,11 @@
     <filename>group__kumi__function__bit__and.html</filename>
   </compound>
   <compound kind="group">
+    <name>kumi_function_bit_not</name>
+    <title>kumi::function::bit_not</title>
+    <filename>group__kumi__function__bit__not.html</filename>
+  </compound>
+  <compound kind="group">
     <name>kumi_function_bit_or</name>
     <title>kumi::function::bit_or</title>
     <filename>group__kumi__function__bit__or.html</filename>
@@ -4496,6 +4606,11 @@
       <anchor>ga87c3ce71d1306bbe56aa7dd6bb789b5d</anchor>
       <arglist></arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_divides</name>
+    <title>kumi::function::divides</title>
+    <filename>group__kumi__function__divides.html</filename>
   </compound>
   <compound kind="group">
     <name>kumi_function_fill_index_sequence</name>
@@ -4534,9 +4649,39 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_function_logical_and</name>
+    <title>kumi::function::logical_and</title>
+    <filename>group__kumi__function__logical__and.html</filename>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_logical_not</name>
+    <title>kumi::function::logical_not</title>
+    <filename>group__kumi__function__logical__not.html</filename>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_logical_or</name>
+    <title>kumi::function::logical_or</title>
+    <filename>group__kumi__function__logical__or.html</filename>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_minus</name>
+    <title>kumi::function::minus</title>
+    <filename>group__kumi__function__minus.html</filename>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_modulus</name>
+    <title>kumi::function::modulus</title>
+    <filename>group__kumi__function__modulus.html</filename>
+  </compound>
+  <compound kind="group">
     <name>kumi_function_multiplies</name>
     <title>kumi::function::multiplies</title>
     <filename>group__kumi__function__multiplies.html</filename>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_negate</name>
+    <title>kumi::function::negate</title>
+    <filename>group__kumi__function__negate.html</filename>
   </compound>
   <compound kind="group">
     <name>kumi_function_plus</name>
@@ -4604,6 +4749,16 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_function_shift_left</name>
+    <title>kumi::function::shift_left</title>
+    <filename>group__kumi__function__shift__left.html</filename>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_shift_right</name>
+    <title>kumi::function::shift_right</title>
+    <filename>group__kumi__function__shift__right.html</filename>
+  </compound>
+  <compound kind="group">
     <name>kumi_function_size_or_v</name>
     <title>kumi::function::size_or_v</title>
     <filename>group__kumi__function__size__or__v.html</filename>
@@ -4626,6 +4781,11 @@
       <anchor>gab5f7e8b998190a1b17109811a279a6d6</anchor>
       <arglist></arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_function_unary_plus</name>
+    <title>kumi::function::unary_plus</title>
+    <filename>group__kumi__function__unary__plus.html</filename>
   </compound>
   <compound kind="group">
     <name>kumi_function_unique_index_sequence</name>

@@ -8,5 +8,8 @@ var searchData=
   ['licence_5',['Licence',['../kumi_licence.html',1,'Licence'],['../index.html#autotoc_md154',1,'Licence']]],
   ['literals_6',['literals',['../namespaceliterals.html',1,'']]],
   ['locate_7',['locate',['../group__kumi__locate.html#ga39f807d6c2b8909a712d431acde4153e',1,'kumi']]],
-  ['log_8',['Change Log',['../kumi_changelog.html',1,'']]]
+  ['log_8',['Change Log',['../kumi_changelog.html',1,'']]],
+  ['logical_5fand_5ft_9',['logical_and_t',['../structkumi_1_1function_1_1logical__and__t.html',1,'kumi::function']]],
+  ['logical_5fnot_5ft_10',['logical_not_t',['../structkumi_1_1function_1_1logical__not__t.html',1,'kumi::function']]],
+  ['logical_5for_5ft_11',['logical_or_t',['../structkumi_1_1function_1_1logical__or__t.html',1,'kumi::function']]]
 ];
