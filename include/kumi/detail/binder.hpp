@@ -38,6 +38,7 @@ namespace kumi::_
     KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return value; }
   };
 
+#if !defined(_MSC_VER)
   // Empty Base Optimization
   template<std::size_t N, typename T>
   requires(std::is_empty_v<T> && (!std::is_final_v<T>) && (!kumi::_::field<T>))
@@ -69,6 +70,7 @@ namespace kumi::_
 
     KUMI_HIDDEN_ABI constexpr base const& operator()(inner_type) const& noexcept { return *this; }
   };
+#endif
 
   template<std::size_t N, kumi::_::field T> struct leaf<N, T> : std::remove_cvref_t<T>
   {
@@ -89,19 +91,18 @@ namespace kumi::_
   };
 
   // Specializable binder type constructor
-  template<typename ISeq, typename... Ts> struct KUMI_STRUCT_ABI binder;
+  template<typename ISeq, typename... Ts> struct binder;
 
   // General N-case
   template<std::size_t... Is, typename... Ts>
-  struct KUMI_STRUCT_ABI binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
+  struct binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
   {
     static constexpr bool is_homogeneous = false;
     using kumi::_::leaf<Is, Ts>::operator()...;
   };
 
   // Specific case for a single type
-  template<std::size_t... Is, typename T>
-  struct KUMI_STRUCT_ABI binder<std::index_sequence<Is...>, T> : kumi::_::leaf<Is, T>...
+  template<std::size_t... Is, typename T> struct binder<std::index_sequence<Is...>, T> : kumi::_::leaf<Is, T>...
   {
     static constexpr bool is_homogeneous = true;
     using kumi::_::leaf<Is, T>::operator()...;

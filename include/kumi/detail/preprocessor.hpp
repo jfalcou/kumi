@@ -71,7 +71,7 @@
 // Macro to define one member of a tuple with specific operators
 //======================================================================================================================
 #define KUMI_MEMBERS(N, _)                                                                                             \
-  T##N member##N;                                                                                                      \
+  KUMI_NO_UNIQUE_ADDRESS T##N member##N;                                                                               \
   using index##N = std::integral_constant<std::size_t, N>;                                                             \
   KUMI_HIDDEN_ABI constexpr auto& operator()(index##N) & noexcept                                                      \
   {                                                                                                                    \
@@ -119,8 +119,7 @@
 //======================================================================================================================
 #define KUMI_BINDER(N)                                                                                                 \
   template<KUMI_PP_ENUM(N, KUMI_PP_TAC, typename T)>                                                                   \
-  requires(kumi::_::no_empty<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)> &&                                                       \
-           kumi::_::no_references<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)> &&                                                  \
+  requires(kumi::_::no_references<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)> &&                                                  \
            (N == 1 || !kumi::_::all_the_same<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)>))                                        \
   struct binder<std::index_sequence<KUMI_PP_ENUM(N, KUMI_PP_IDENTITY, _)>, KUMI_PP_ENUM(N, KUMI_PP_TAC, T)>            \
   {                                                                                                                    \

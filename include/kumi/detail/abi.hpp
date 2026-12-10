@@ -156,16 +156,15 @@
 
 //======================================================================================================================
 /**
-  KUMI_STRUCT_ABI : classes deriving from several empty bases.
+  KUMI_NO_UNIQUE_ADDRESS : data members that may share their address with another member.
 
-  The Microsoft ABI places only the first empty base at offset zero, unless the class is declared with
-  __declspec(empty_bases). msvc and clang-cl both follow that ABI and both define _MSC_VER.
+  msvc and clang-cl ignore [[no_unique_address]] under the Microsoft ABI, and take [[msvc::no_unique_address]].
 **/
 //======================================================================================================================
 #if defined(_MSC_VER)
-#define KUMI_STRUCT_ABI __declspec(empty_bases)
+#define KUMI_NO_UNIQUE_ADDRESS [[msvc::no_unique_address]]
 #else
-#define KUMI_STRUCT_ABI
+#define KUMI_NO_UNIQUE_ADDRESS [[no_unique_address]]
 #endif
 
 //======================================================================================================================
