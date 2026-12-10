@@ -17,7 +17,14 @@ namespace kumi::_
   // We usually don't want to optimize tuple of references
   template<typename... Ts> inline constexpr bool no_references = (true && ... && !std::is_reference_v<Ts>);
 
+  // [[no_unique_address]] is too unstable at the moment, will go through the standard path
   template<typename... Ts> inline constexpr bool no_empty = (true && ... && !std::is_empty_v<Ts>);
+
+#if defined(_MSC_VER)
+  template<typename... Ts> inline constexpr bool memberwise = true;
+#else
+  template<typename... Ts> inline constexpr bool memberwise = no_empty<Ts...>;
+#endif
 
   // We care about homogeneous tuple
   template<typename T0, typename... Ts> inline constexpr bool all_the_same = (true && ... && std::is_same_v<T0, Ts>);

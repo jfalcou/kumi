@@ -156,15 +156,16 @@
 
 //======================================================================================================================
 /**
-  KUMI_NO_UNIQUE_ADDRESS : data members that may share their address with another member.
+  KUMI_NO_UNIQUE_ADDRESS : data members that may share their address with another member, under the Microsoft ABI.
 
-  msvc and clang-cl ignore [[no_unique_address]] under the Microsoft ABI, and take [[msvc::no_unique_address]].
+  msvc and clang-cl ignore [[no_unique_address]] and take [[msvc::no_unique_address]]. Other compilers keep empty
+  elements in the leaves of a binder, and the macro expands to nothing there.
 **/
 //======================================================================================================================
 #if defined(_MSC_VER)
 #define KUMI_NO_UNIQUE_ADDRESS [[msvc::no_unique_address]]
 #else
-#define KUMI_NO_UNIQUE_ADDRESS [[no_unique_address]]
+#define KUMI_NO_UNIQUE_ADDRESS
 #endif
 
 //======================================================================================================================
