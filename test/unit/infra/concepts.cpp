@@ -105,6 +105,27 @@ namespace
   concept can_pick = requires(T&& t) { pick(std::forward<T>(t)); };
 }
 
+TTS_CASE("is_equivalent_v compares record field names, not just size")
+{
+  using namespace kumi::literals;
+
+  using rec_xy = decltype(kumi::record{"x"_id = 1, "y"_id = 2});
+  using rec_yx = decltype(kumi::record{"y"_id = 3, "x"_id = 4});
+  using rec_ab = decltype(kumi::record{"a"_id = 1, "b"_id = 2});
+  using rec_abc = decltype(kumi::record{"a"_id = 1, "b"_id = 2, "c"_id = 3});
+
+  TTS_EXPECT((kumi::is_equivalent_v<rec_xy, rec_yx>));
+  TTS_EXPECT((kumi::is_equivalent_v<rec_xy, rec_xy>));
+  TTS_EXPECT((kumi::is_equivalent_v<rec_ab, rec_ab>));
+
+  TTS_EXPECT_NOT((kumi::is_equivalent_v<rec_xy, rec_ab>));
+  TTS_EXPECT_NOT((kumi::is_equivalent_v<rec_xy, rec_abc>));
+
+  // records are equivalent when they carry the same field names in any order
+  TTS_EXPECT((kumi::concepts::equivalent<rec_xy, rec_yx>));
+  TTS_EXPECT_NOT((kumi::concepts::equivalent<rec_xy, rec_ab>));
+};
+
 TTS_CASE("power_type and homogeneous_product_type overloads are not ambiguous")
 {
   TTS_EXPECT((can_pick<kumi::array<int, 3>>));

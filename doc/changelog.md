@@ -19,12 +19,20 @@ Change Log {#kumi_changelog}
       [`unary_plus`](@ref kumi::function::unary_plus_t), [`logical_not`](@ref kumi::function::logical_not_t) and
       [`bit_not`](@ref kumi::function::bit_not_t) functors, and the
       [`logical_and`](@ref kumi::function::logical_and_t) and [`logical_or`](@ref kumi::function::logical_or_t) monoids.
+* **Element-wise operators**:
+    * Introducing the opt-in `kumi::elementwise` namespace providing `+`, `-`, `*`, `/`, `%`, `<<`, `>>`, `&`, `|`,
+      `^`, `&&` and `||` binary operators, the `+`, `-`, `~` and `!` unary ones, and the compound assignment forms of
+      `+ - * / % << >> & | ^`. Each operator applies the underlying C++ operation element-wise: the binary forms on
+      every pair of elements of two product types, the unary ones to every element of a single one, and the compound
+      assignment forms in place, returning a reference to the first operand.
 
 ### Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
   and the scans of a product type of one element ([#321](https://github.com/jfalcou/kumi/pull/321)).
 * Return `false` from `kumi::any_of` and `true` from `kumi::none_of` with a predicate on an empty product type
   ([#326](https://github.com/jfalcou/kumi/pull/326)).
+* Records with the same field names in a different order are now considered equivalent, and records with
+  different field names no longer are (#204).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and

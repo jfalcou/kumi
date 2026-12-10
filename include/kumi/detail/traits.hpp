@@ -108,7 +108,7 @@ namespace kumi::_
 
   template<std::size_t... I, typename... Ts, typename... Us>
   inline constexpr bool same_mapping_v<kumi::_::family<std::index_sequence<I...>, Ts...>, Us...> =
-    kumi::_::is_set<kumi::_::family<std::index_sequence<I...>, Ts...>, kumi::_::index_or_key_t<I, Ts>...>;
+    kumi::_::is_set<kumi::_::family<std::index_sequence<I...>, Ts...>, kumi::_::index_or_key_t<I, Us>...>;
 
   //====================================================================================================================
   // Helper meta functions to access a field index by Type

@@ -22,6 +22,7 @@ PointerAlignment: Left
 QualifierAlignment: Custom
 QualifierOrder: [inline, static, type, const]
 SeparateDefinitionBlocks: Always
+SkipMacroDefinitionBody: true
 SortIncludes: {Enabled: false, IgnoreCase: false, IgnoreExtension: false}
 SpaceAfterTemplateKeyword: false
 Standard: c++20
