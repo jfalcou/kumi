@@ -13,10 +13,7 @@ namespace kumi
   namespace _
   {
     template<typename F, typename Out, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto generate_(kumi::_::adl_tag_t,
-                                             F&& f,
-                                             kumi::as<Out>,
-                                             std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI constexpr auto generate_(F&& f, kumi::as<Out>, std::index_sequence<I...>) noexcept
     {
       return kumi::_::make_as<Out>{}(kumi::invoke(KUMI_FWD(f), kumi::index<I>)...);
     }
@@ -27,7 +24,7 @@ namespace kumi
     template<typename Function, typename Out = kumi::array<>>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function const& f, kumi::as<Out> out = {}) const noexcept
     {
-      return generate_(kumi::_::adl_tag, f, out, std::make_index_sequence<N>{});
+      return kumi::_::generate_(f, out, std::make_index_sequence<N>{});
     }
   };
 
@@ -36,7 +33,7 @@ namespace kumi
     template<typename T, typename Out = kumi::array<>>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T const& v, kumi::as<Out> out = {}) const noexcept
     {
-      return generate_(kumi::_::adl_tag, [&v](auto) { return v; }, out, std::make_index_sequence<N>{});
+      return kumi::_::generate_([&v](auto) { return v; }, out, std::make_index_sequence<N>{});
     }
   };
 
@@ -45,8 +42,7 @@ namespace kumi
     template<typename T, typename Out = kumi::array<>>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T v, kumi::as<Out> out = {}) const noexcept
     {
-      return generate_(
-        kumi::_::adl_tag, [&v](auto I) { return static_cast<T>(v + I); }, out, std::make_index_sequence<N>{});
+      return kumi::_::generate_([&v](auto I) { return static_cast<T>(v + I); }, out, std::make_index_sequence<N>{});
     }
   };
 

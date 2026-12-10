@@ -12,10 +12,7 @@ namespace kumi
   namespace _
   {
     template<typename T, std::size_t... I, std::size_t... J>
-    KUMI_HIDDEN_ABI constexpr auto zip_(kumi::_::adl_tag_t,
-                                        T&& t,
-                                        std::index_sequence<I...>,
-                                        std::index_sequence<J...> is)
+    KUMI_HIDDEN_ABI constexpr auto zip_(T&& t, std::index_sequence<I...>, std::index_sequence<J...> is)
     {
       return kumi::make_tuple(kumi::_::builder(KUMI_FWD(t), std::integral_constant<std::size_t, I>{}, is)...);
     }
@@ -28,10 +25,7 @@ namespace kumi
     }
 
     template<typename T, std::size_t... I, std::size_t... J>
-    KUMI_HIDDEN_ABI constexpr auto zip_max_(kumi::_::adl_tag_t,
-                                            T&& t,
-                                            std::index_sequence<I...>,
-                                            std::index_sequence<J...> is)
+    KUMI_HIDDEN_ABI constexpr auto zip_max_(T&& t, std::index_sequence<I...>, std::index_sequence<J...> is)
     {
       return kumi::make_tuple(kumi::_::zip_intern_(KUMI_FWD(t), kumi::index<I>, is)...);
     }
@@ -49,7 +43,7 @@ namespace kumi
         constexpr auto c = 1 + sizeof...(Ts);
         constexpr auto outer = std::make_index_sequence<c>{};
         constexpr auto inner = kumi::function::indexes_for<T0>{};
-        return zip_(kumi::_::adl_tag, kumi::forward_as_tuple(KUMI_FWD(t0), KUMI_FWD(ts)...), inner, outer);
+        return kumi::_::zip_(kumi::forward_as_tuple(KUMI_FWD(t0), KUMI_FWD(ts)...), inner, outer);
       }
     }
   };
@@ -67,7 +61,7 @@ namespace kumi
         constexpr std::size_t c = 1 + sizeof...(Ts);
         constexpr auto outer = std::make_index_sequence<c>{};
         constexpr auto inner = std::make_index_sequence<m>{};
-        return zip_(kumi::_::adl_tag, kumi::forward_as_tuple(KUMI_FWD(t0), KUMI_FWD(ts)...), inner, outer);
+        return kumi::_::zip_(kumi::forward_as_tuple(KUMI_FWD(t0), KUMI_FWD(ts)...), inner, outer);
       }
     }
   };
@@ -85,7 +79,7 @@ namespace kumi
         constexpr std::size_t c = 1 + sizeof...(Ts);
         constexpr auto outer = std::make_index_sequence<c>{};
         constexpr auto inner = std::make_index_sequence<m>{};
-        return zip_max_(kumi::_::adl_tag, kumi::forward_as_tuple(KUMI_FWD(t0), KUMI_FWD(ts)...), inner, outer);
+        return kumi::_::zip_max_(kumi::forward_as_tuple(KUMI_FWD(t0), KUMI_FWD(ts)...), inner, outer);
       }
     }
   };

@@ -12,13 +12,13 @@ namespace kumi
   namespace _
   {
     template<typename T, template<typename> typename Pred, std::size_t... I>
-    KUMI_HIDDEN_ABI consteval auto select_in_(kumi::_::adl_tag_t, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI consteval auto select_in_(std::index_sequence<I...>) noexcept
     {
       return kumi::function::select_index_sequence<(Pred<kumi::stored_element_t<I, T>>::value)...>{};
     }
 
     template<typename T, template<typename> typename Pred, std::size_t... I>
-    KUMI_HIDDEN_ABI consteval auto select_out_(kumi::_::adl_tag_t, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI consteval auto select_out_(std::index_sequence<I...>) noexcept
     {
       return kumi::function::select_index_sequence<(!Pred<kumi::stored_element_t<I, T>>::value)...>{};
     }
@@ -32,8 +32,8 @@ namespace kumi
         return kumi::tuple{kumi::_::make_as<T>{}(), kumi::_::make_as<T>{}()};
       else
       {
-        constexpr auto in = select_in_<T, Pred>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});
-        constexpr auto out = select_out_<T, Pred>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});
+        constexpr auto in = kumi::_::select_in_<T, Pred>(kumi::function::indexes_for<T>{});
+        constexpr auto out = kumi::_::select_out_<T, Pred>(kumi::function::indexes_for<T>{});
         return kumi::tuple{kumi::_::builder(KUMI_FWD(t), in), kumi::_::builder(KUMI_FWD(t), out)};
       }
     }
@@ -46,7 +46,7 @@ namespace kumi
       if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
       else
       {
-        constexpr auto pos = select_in_<T, Pred>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});
+        constexpr auto pos = kumi::_::select_in_<T, Pred>(kumi::function::indexes_for<T>{});
         return kumi::_::builder(KUMI_FWD(t), pos);
       }
     }
@@ -59,7 +59,7 @@ namespace kumi
       if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
       else
       {
-        constexpr auto pos = select_out_<T, Pred>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});
+        constexpr auto pos = kumi::_::select_out_<T, Pred>(kumi::function::indexes_for<T>{});
         return kumi::_::builder(KUMI_FWD(t), pos);
       }
     }

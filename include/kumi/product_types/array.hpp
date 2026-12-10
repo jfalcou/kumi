@@ -456,16 +456,6 @@ namespace kumi
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr make_array_t make_array{};
 
-  namespace _
-  {
-    template<kumi::concepts::power_type T, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto to_ref_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>)
-      -> kumi::array<kumi::member_t<0, T>, sizeof...(I)>
-    {
-      return {get<I>(KUMI_FWD(t))...};
-    }
-  }
-
   template<typename Type> struct from_array_t
   {
     template<typename T, std::size_t N>

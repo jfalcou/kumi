@@ -12,15 +12,14 @@ namespace kumi
   namespace _
   {
     template<typename T, std::size_t... I>
-    KUMI_HIDDEN_ABI consteval auto all_unique_(kumi::_::adl_tag_t, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI consteval auto all_unique_(std::index_sequence<I...>) noexcept
     {
       using set = kumi::_::make_multiset_t<std::index_sequence<I...>, kumi::stored_element_t<I, T>...>;
       return kumi::function::unique_index_sequence<(set{}(std::type_identity<kumi::stored_element_t<I, T>>{}) ==
                                                     I)...>{};
     }
 
-    template<typename T, std::size_t... I>
-    KUMI_HIDDEN_ABI consteval auto unique_(kumi::_::adl_tag_t, std::index_sequence<I...>) noexcept
+    template<typename T, std::size_t... I> KUMI_HIDDEN_ABI consteval auto unique_(std::index_sequence<I...>) noexcept
     {
       return kumi::function::adjacent_index_sequence<
         !std::is_same_v<kumi::stored_element_t<I, T>, kumi::stored_element_t<I + 1, T>>...>{};
@@ -35,7 +34,7 @@ namespace kumi
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return KUMI_FWD(t);
       else
       {
-        constexpr auto proj = unique_<T>(kumi::_::adl_tag, std::make_index_sequence<kumi::size_v<T> - 1>{});
+        constexpr auto proj = kumi::_::unique_<T>(std::make_index_sequence<kumi::size_v<T> - 1>{});
         return kumi::_::builder(KUMI_FWD(t), proj);
       }
     }
@@ -48,7 +47,7 @@ namespace kumi
       if constexpr (kumi::concepts::empty_product_type<T>) return t;
       else
       {
-        constexpr auto proj = all_unique_<T>(kumi::_::adl_tag, kumi::function::indexes_for<T>{});
+        constexpr auto proj = kumi::_::all_unique_<T>(kumi::function::indexes_for<T>{});
         return kumi::_::builder(KUMI_FWD(t), proj);
       }
     }

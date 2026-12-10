@@ -79,6 +79,7 @@ namespace kumi
 #include <kumi/algorithm/reverse.hpp>
 #include <kumi/algorithm/rotate.hpp>
 #include <kumi/algorithm/scan.hpp>
+#include <kumi/algorithm/to_ref.hpp>
 #include <kumi/algorithm/tiler.hpp>
 #include <kumi/algorithm/transpose.hpp>
 #include <kumi/algorithm/unique.hpp>

@@ -12,7 +12,7 @@ namespace kumi
   namespace _
   {
     template<std::size_t N, std::size_t O, std::size_t Sz, typename T, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto tiles_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>)
+    KUMI_HIDDEN_ABI constexpr auto tiles_(T&& t, std::index_sequence<I...>)
     {
       return kumi::_::make_as<T>{}(kumi::_::builder(
         KUMI_FWD(t), kumi::function::slice_index_sequence<I * O, (I * O + N < Sz) ? (I * O + N) : Sz>{})...);
@@ -29,7 +29,7 @@ namespace kumi
       else
       {
         constexpr auto range = std::make_index_sequence<1 + (kumi::size_v<T> - N + O - 1) / O>{};
-        return kumi::_::tiles_<N, O, kumi::size_v<T>>(kumi::_::adl_tag, KUMI_FWD(t), range);
+        return kumi::_::tiles_<N, O, kumi::size_v<T>>(KUMI_FWD(t), range);
       }
     }
   };

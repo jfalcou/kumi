@@ -618,16 +618,6 @@ namespace kumi
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr make_record_t make_record{};
 
-  namespace _
-  {
-    template<kumi::concepts::record_type T, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto to_ref_(kumi::_::adl_tag_t, T&& t, std::index_sequence<I...>) -> kumi::record<
-      kumi::field<decltype(kumi::identifier_of<kumi::element_t<I, T>>()), kumi::stored_member_t<I, T>&&>...>
-    {
-      return {kumi::field_value_of(get<I>(KUMI_FWD(t)))...};
-    }
-  }
-
   template<kumi::concepts::record_type Type> struct from_record_t
   {
   private:

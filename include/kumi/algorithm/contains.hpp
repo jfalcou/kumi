@@ -15,14 +15,14 @@ namespace kumi
     inline constexpr bool contains = ((kumi::concepts::field<T> && std::invocable<T, kumi::_::tag_of_t<Ts>>) || ...);
 
     template<typename T, typename ID, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto contains_(kumi::_::adl_tag_t, T&&, ID const&, std::index_sequence<I...>)
+    KUMI_HIDDEN_ABI constexpr auto contains_(T&&, ID const&, std::index_sequence<I...>)
     {
       return std::bool_constant<
         kumi::concepts::contains_identifier<std::remove_cvref_t<ID>, kumi::element_t<I, T>...>>{};
     }
 
     template<typename T, std::size_t... I, typename... Is>
-    KUMI_HIDDEN_ABI constexpr auto contains_only_(kumi::_::adl_tag_t, T&&, std::index_sequence<I...>, Is const&...)
+    KUMI_HIDDEN_ABI constexpr auto contains_only_(T&&, std::index_sequence<I...>, Is const&...)
     {
       return std::bool_constant<(kumi::_::contains<kumi::element_t<I, T>, Is...> && ...)>{};
     }
@@ -34,7 +34,7 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, ID const& id) const noexcept
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return std::false_type{};
-      else return contains_(kumi::_::adl_tag, KUMI_FWD(t), id, kumi::function::indexes_for<T>{});
+      else return kumi::_::contains_(KUMI_FWD(t), id, kumi::function::indexes_for<T>{});
     }
   };
 
@@ -47,7 +47,7 @@ namespace kumi
       else if constexpr (sizeof...(Is) == 0) return std::false_type{};
       else
         return std::bool_constant<(
-          decltype(contains_(kumi::_::adl_tag, kumi::declval<T>(), ids, kumi::function::indexes_for<T>{})){} || ...)>{};
+          decltype(kumi::_::contains_(kumi::declval<T>(), ids, kumi::function::indexes_for<T>{})){} || ...)>{};
     }
   };
 
@@ -59,7 +59,7 @@ namespace kumi
       if constexpr (kumi::concepts::empty_product_type<T>) return std::false_type{};
       else if constexpr (sizeof...(Is) == 0) return std::false_type{};
       else if constexpr (sizeof...(Is) < kumi::size_v<T>) return std::false_type{};
-      else return contains_only_(kumi::_::adl_tag, KUMI_FWD(t), kumi::function::indexes_for<T>{}, ids...);
+      else return kumi::_::contains_only_(KUMI_FWD(t), kumi::function::indexes_for<T>{}, ids...);
     }
   };
 

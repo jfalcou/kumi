@@ -11,24 +11,23 @@ namespace kumi
 {
   namespace _
   {
-    template<std::size_t L, std::size_t R, typename M, typename T>
-    KUMI_HIDDEN_ABI constexpr auto reduce_(kumi::_::adl_tag_t, M&& m, T&& t)
+    template<std::size_t L, std::size_t R, typename M, typename T> KUMI_HIDDEN_ABI constexpr auto reduce_(M&& m, T&& t)
     {
       constexpr auto N = R - L;
       if constexpr (N == 1) return get<L>(KUMI_FWD(t));
       else
-        return kumi::invoke(KUMI_FWD(m), reduce_<L, L + (N / 2)>(kumi::_::adl_tag, KUMI_FWD(m), KUMI_FWD(t)),
-                            reduce_<L + (N / 2), R>(kumi::_::adl_tag, KUMI_FWD(m), KUMI_FWD(t)));
+        return kumi::invoke(KUMI_FWD(m), reduce_<L, L + (N / 2)>(KUMI_FWD(m), KUMI_FWD(t)),
+                            reduce_<L + (N / 2), R>(KUMI_FWD(m), KUMI_FWD(t)));
     }
 
     template<std::size_t L, std::size_t R, typename M, typename T, typename F>
-    KUMI_HIDDEN_ABI constexpr auto map_reduce_(kumi::_::adl_tag_t, M&& m, T&& t, F f)
+    KUMI_HIDDEN_ABI constexpr auto map_reduce_(M&& m, T&& t, F f)
     {
       constexpr auto N = R - L;
       if constexpr (N == 1) return kumi::invoke(f, get<L>(KUMI_FWD(t)));
       else
-        return kumi::invoke(KUMI_FWD(m), map_reduce_<L, L + (N / 2)>(kumi::_::adl_tag, KUMI_FWD(m), KUMI_FWD(t), f),
-                            map_reduce_<L + (N / 2), R>(kumi::_::adl_tag, KUMI_FWD(m), KUMI_FWD(t), f));
+        return kumi::invoke(KUMI_FWD(m), map_reduce_<L, L + (N / 2)>(KUMI_FWD(m), KUMI_FWD(t), f),
+                            map_reduce_<L + (N / 2), R>(KUMI_FWD(m), KUMI_FWD(t), f));
     }
   }
 
@@ -40,7 +39,7 @@ namespace kumi
       if constexpr (kumi::concepts::empty_product_type<T>) return m.identity;
       else if constexpr (kumi::concepts::record_type<T>) return (*this)(KUMI_FWD(m), kumi::values_of(KUMI_FWD(t)));
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return get<0>(KUMI_FWD(t));
-      else return reduce_<0, kumi::size_v<T>>(kumi::_::adl_tag, KUMI_FWD(m), KUMI_FWD(t));
+      else return kumi::_::reduce_<0, kumi::size_v<T>>(KUMI_FWD(m), KUMI_FWD(t));
     }
 
     template<kumi::concepts::monoid M, kumi::concepts::product_type T, typename Value>
@@ -59,7 +58,7 @@ namespace kumi
       if constexpr (kumi::concepts::empty_product_type<T>) return m.identity;
       else if constexpr (kumi::concepts::record_type<T>) return (*this)(f, KUMI_FWD(m), kumi::values_of(KUMI_FWD(t)));
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::invoke(f, get<0>(KUMI_FWD(t)));
-      else return map_reduce_<0, kumi::size_v<T>>(kumi::_::adl_tag, KUMI_FWD(m), KUMI_FWD(t), f);
+      else return kumi::_::map_reduce_<0, kumi::size_v<T>>(KUMI_FWD(m), KUMI_FWD(t), f);
     }
 
     template<kumi::concepts::monoid M, kumi::concepts::product_type T, typename Function, typename Value>
