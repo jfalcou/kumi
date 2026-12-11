@@ -92,6 +92,11 @@ namespace kumi
 #else
 #define KUMI_UNREACHABLE() __builtin_unreachable()
 #endif
+#if defined(_MSC_VER)
+#define KUMI_NO_UNIQUE_ADDRESS [[msvc::no_unique_address]]
+#else
+#define KUMI_NO_UNIQUE_ADDRESS
+#endif
 #if defined(KUMI_FRONTEND_CLANG)
 #pragma clang diagnostic ignored "-Wmissing-braces"
 #endif
@@ -175,7 +180,7 @@ namespace kumi::_
 #define KUMI_PP_TAC(P, S) KUMI_PP_CAT_(S, P)
 #define KUMI_PP_IDENTITY(I, ...) I
 #define KUMI_MEMBERS(N, _)                                                                                             \
-  T##N member##N;                                                                                                      \
+  KUMI_NO_UNIQUE_ADDRESS T##N member##N;                                                                               \
   using index##N = std::integral_constant<std::size_t, N>;                                                             \
   KUMI_HIDDEN_ABI constexpr auto& operator()(index##N) & noexcept                                                      \
   {                                                                                                                    \
@@ -210,7 +215,7 @@ namespace kumi::_
     return static_cast<T##N const&&>(member##N)(kumi::_::identifier_of_t<T##N>{});
 #define KUMI_BINDER(N)                                                                                                 \
   template<KUMI_PP_ENUM(N, KUMI_PP_TAC, typename T)>                                                                   \
-  requires(kumi::_::no_empty<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)> &&                                                       \
+  requires((kumi::_::empty_members || kumi::_::no_empty<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)>) &&                           \
            kumi::_::no_references<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)> &&                                                  \
            (N == 1 || !kumi::_::all_the_same<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)>))                                        \
   struct binder<std::index_sequence<KUMI_PP_ENUM(N, KUMI_PP_IDENTITY, _)>, KUMI_PP_ENUM(N, KUMI_PP_TAC, T)>            \
@@ -440,6 +445,7 @@ namespace kumi::_
     }
     KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return value; }
   };
+#if !defined(_MSC_VER)
   template<std::size_t N, typename T>
   requires(std::is_empty_v<T> && (!std::is_final_v<T>) && (!kumi::_::field<T>))
   struct leaf<N, T> : std::remove_cvref_t<T>
@@ -462,6 +468,7 @@ namespace kumi::_
     }
     KUMI_HIDDEN_ABI constexpr base const& operator()(inner_type) const& noexcept { return *this; }
   };
+#endif
   template<std::size_t N, kumi::_::field T> struct leaf<N, T> : std::remove_cvref_t<T>
   {
     using base = std::remove_cvref_t<T>;
@@ -494,6 +501,11 @@ namespace kumi::_
 {
   template<typename... Ts> inline constexpr bool no_references = (true && ... && !std::is_reference_v<Ts>);
   template<typename... Ts> inline constexpr bool no_empty = (true && ... && !std::is_empty_v<Ts>);
+#if defined(_MSC_VER)
+  inline constexpr bool empty_members = true;
+#else
+  inline constexpr bool empty_members = false;
+#endif
   template<typename T0, typename... Ts> inline constexpr bool all_the_same = (true && ... && std::is_same_v<T0, Ts>);
   template<std::size_t... Is, typename T0, typename T1, typename... Ts>
   requires(kumi::_::all_the_same<T0, T1, Ts...> && kumi::_::no_references<T0, T1, Ts...> &&
