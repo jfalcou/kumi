@@ -21,9 +21,9 @@ namespace kumi::_
   template<typename... Ts> inline constexpr bool no_empty = (true && ... && !std::is_empty_v<Ts>);
 
 #if defined(_MSC_VER)
-  template<typename... Ts> inline constexpr bool memberwise = true;
+  inline constexpr bool empty_members = true;
 #else
-  template<typename... Ts> inline constexpr bool memberwise = no_empty<Ts...>;
+  inline constexpr bool empty_members = false;
 #endif
 
   // We care about homogeneous tuple
