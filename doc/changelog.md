@@ -33,9 +33,9 @@ Change Log {#kumi_changelog}
   ([#326](https://github.com/jfalcou/kumi/pull/326)).
 * Records with the same field names in a different order are now considered equivalent, and records with
   different field names no longer are (#204).
-* Lay out the empty elements of a [`kumi::tuple`](@ref kumi::tuple) of up to 10 elements and of a
-  [`kumi::array`](@ref kumi::array) under the Microsoft ABI as g++ and clang do, where a tuple of three distinct empty
-  types took two bytes and an array of three empty elements ended before its last one
+* Lay out the distinct empty types of a [`kumi::tuple`](@ref kumi::tuple) of up to 10 elements and the elements of
+  a [`kumi::array`](@ref kumi::array) under the Microsoft ABI as g++ and clang do, where a tuple of three distinct
+  empty types took two bytes and an array of three empty elements ended before its last one
   ([#329](https://github.com/jfalcou/kumi/pull/329)).
 
 ### Compile Time
