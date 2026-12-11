@@ -15,6 +15,23 @@ struct final_empty final
 {
 };
 
+struct empty_a
+{
+};
+
+struct empty_b
+{
+};
+
+struct empty_c
+{
+};
+
+TTS_CASE("Check EBO of a kumi::tuple of three distinct empty types")
+{
+  TTS_EQUAL(sizeof(kumi::tuple<empty_a, empty_b, empty_c>), std::size_t{1});
+};
+
 TTS_CASE("Check EBO behavior of kumi::tuple construction")
 {
   [[maybe_unused]] auto k0 = kumi::tuple<>{};
@@ -38,7 +55,7 @@ TTS_CASE("Check EBO behavior of kumi::tuple construction")
 #if defined(_MSC_VER)
   TTS_EQUAL(sizeof(k0), sizeof(s0));
   TTS_EQUAL(sizeof(k1), sizeof(s1));
-  TTS_EQUAL(sizeof(k2), sizeof(s1)); // k2 should be optimized
+  TTS_EQUAL(sizeof(k2), sizeof(s2));
   TTS_EQUAL(sizeof(k3), sizeof(s1));
   TTS_EQUAL(sizeof(k4), sizeof(std::tuple{int{1}}));
   TTS_EQUAL(sizeof(k5), sizeof(s5));

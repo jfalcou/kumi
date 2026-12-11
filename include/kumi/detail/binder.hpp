@@ -38,6 +38,7 @@ namespace kumi::_
     KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return value; }
   };
 
+#if !defined(_MSC_VER)
   // Empty Base Optimization
   template<std::size_t N, typename T>
   requires(std::is_empty_v<T> && (!std::is_final_v<T>) && (!kumi::_::field<T>))
@@ -69,6 +70,7 @@ namespace kumi::_
 
     KUMI_HIDDEN_ABI constexpr base const& operator()(inner_type) const& noexcept { return *this; }
   };
+#endif
 
   template<std::size_t N, kumi::_::field T> struct leaf<N, T> : std::remove_cvref_t<T>
   {
