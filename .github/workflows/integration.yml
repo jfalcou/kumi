@@ -19,7 +19,7 @@ jobs:
     with:
       project: kumi
       cxx-compiler: clang++
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1
 
   ## The configure of a package manager: copacabana and TTS taken from the environment, CPM never called.
   external-dependencies:
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     container:
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:minimal-v1
 
     steps:
       - name: Fetch current branch
