@@ -11,8 +11,8 @@
 
 template<std::size_t... I> auto run(std::index_sequence<I...>)
 {
-  product_of<element<I>...> t;
-  product_of<element<I>...> u;
+  product_of<element<I>...> t; // NOSONAR - a binding pack below uses it
+  product_of<element<I>...> u; // NOSONAR - a binding pack below uses it
   auto sum = [](int a, int b) { return a + b; };
   auto prod = [](auto const& a, auto const& b) { return a.value * b.value; };
   auto const& [... a] = t;

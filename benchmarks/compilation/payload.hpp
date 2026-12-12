@@ -75,7 +75,7 @@ template<typename... T> using product_of = kumi::array<typename first<T...>::typ
 
 template<typename... T> using product_of = kumi::tuple<T...>;
 #elif defined(BENCH_ARRAY)
-#include <array>
+#include <array> // NOSONAR - the variant of the unit selects its header
 
 template<typename T, typename...> struct first
 {

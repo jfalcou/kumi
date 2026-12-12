@@ -10,8 +10,8 @@
 
 template<std::size_t... I> auto run(std::index_sequence<I...>)
 {
-  product_of<element<I>...> t;
-  other_of<element<I>...> u;
+  product_of<element<I>...> t; // NOSONAR - a binding pack below uses it
+  other_of<element<I>...> u;   // NOSONAR - a binding pack below uses it
 
 #if defined(BENCH_ARRAY)
   auto const& [... a] = t;
