@@ -69,6 +69,7 @@ namespace kumi
 #include <kumi/algorithm/flatten.hpp>
 #include <kumi/algorithm/generate.hpp>
 #include <kumi/algorithm/inner_product.hpp>
+#include <kumi/algorithm/intersection.hpp>
 #include <kumi/algorithm/map.hpp>
 #include <kumi/algorithm/push_pop.hpp>
 #include <kumi/algorithm/fold.hpp>
