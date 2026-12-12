@@ -9,8 +9,8 @@
 int main()
 {
   auto t      = kumi::tuple{1,2,3};
-  auto nest_1 = kumi::tuple{t};
-  auto nest_2 = kumi::tuple{nest_1};
+  auto nest_1 = kumi::make_tuple(t);
+  auto nest_2 = kumi::make_tuple(nest_1);
 
   auto t2 = kumi::tuple{nest_1, nest_2};
 

@@ -8,7 +8,6 @@
 
 int main()
 {
-  auto f0 = kumi::tuple {2., kumi::tuple {1., 'u', 3. }, 3.f };
-
-  std::cout << kumi::max_flat (f0 , [](auto m) { return sizeof(m); }) << "\n";
+  auto t = kumi::array{ kumi::array{1, -9}, kumi::array{4, 3} };
+  std::cout << kumi::max_flat(t, [](auto m) { return m < 0 ? -m : m; }) << "\n";
 }

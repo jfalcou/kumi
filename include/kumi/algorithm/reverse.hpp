@@ -74,7 +74,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/reverse.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/reverse.cpp}
+
     @tab_end
+
+    @compile_time{reverse}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr reverse_t reverse{};

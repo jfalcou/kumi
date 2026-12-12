@@ -32,6 +32,10 @@ copa_add_option(KUMI_ENABLE_SANITIZERS "Build tests with AddressSanitizer + Unde
 copa_add_option(KUMI_ENABLE_COVERAGE "Build tests with code coverage instrumentation" OFF LABEL "Coverage")
 copa_add_option(KUMI_COMPILE_COST "Measure what every test unit costs to compile" OFF)
 copa_add_option(KUMI_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF)
+copa_add_option(KUMI_BUILD_BENCHMARKS "Build the compilation benchmarks against the standard library" OFF)
+copa_add_option(KUMI_TIME_TRACE "Break the compile cost of the benchmarks down by phase" OFF)
+copa_add_option(KUMI_BENCH_CXX26 "Add the C++26 version of the benchmarks, measured with g++ 16" OFF)
+copa_add_option(KUMI_BENCHMARK_DOCUMENTATION "Draw the last measurement of the benchmarks in the documentation" OFF)
 
 copa_project_version(
   MAJOR 5
@@ -78,6 +82,22 @@ if(KUMI_BUILD_DOCUMENTATION)
     COLOR_HUE 293
     COLOR_SATURATION 40
     COLOR_LIGHTNESS 50)
+
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(KUMI_BENCHMARK_DOCUMENTATION)
+    add_custom_target(
+      kumi-bench-documentation
+      COMMAND
+        ${Python3_EXECUTABLE} "${PROJECT_SOURCE_DIR}/benchmarks/compilation/plot.py"
+        "https://raw.githubusercontent.com/jfalcou/kumi/ct-bench/latest.json" "${PROJECT_BINARY_DIR}/doc/bench"
+        "https://raw.githubusercontent.com/jfalcou/kumi/ct-bench/cxx26/latest.json"
+      COMMENT "[KUMI] - Drawing the last measurement of the compilation benchmark"
+      VERBATIM)
+    add_dependencies(kumi-doxygen kumi-bench-documentation)
+  else()
+    execute_process(COMMAND ${Python3_EXECUTABLE} "${PROJECT_SOURCE_DIR}/benchmarks/compilation/plot.py" ""
+                            "${PROJECT_BINARY_DIR}/doc/bench")
+  endif()
 endif()
 
 ##======================================================================================================================
@@ -114,5 +134,25 @@ if(KUMI_BUILD_TEST)
   # clang only: -fproc-stat-report is its flag. After the test targets, as the measurement rebuilds them.
   if(KUMI_COMPILE_COST)
     copa_setup_compile_cost(kumi_opts)
+  endif()
+endif()
+
+##======================================================================================================================
+## Compilation benchmarks against the standard library
+##======================================================================================================================
+if(KUMI_BUILD_BENCHMARKS)
+  add_subdirectory(benchmarks)
+
+  if(KUMI_COMPILE_COST)
+    copa_setup_compile_cost(kumi_bench PREFIX kumi-bench DEPENDS kumi-bench)
+  endif()
+
+  # clang only, and a megabyte of JSON per unit: meant for a handful of sizes, see KUMI_BENCH_SIZES.
+  if(KUMI_TIME_TRACE)
+    copa_setup_time_trace(
+      kumi_bench
+      PREFIX kumi-bench
+      DEPENDS kumi-bench
+      SCAN "${PROJECT_BINARY_DIR}/benchmarks")
   endif()
 endif()

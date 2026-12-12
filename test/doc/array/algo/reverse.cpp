@@ -8,7 +8,7 @@
 
 int main()
 {
-  auto values = kumi::tuple { 1, 'a', 0.1 };
+  auto values = kumi::array{1, 2, 3};
 
   std::cout << values << "\n";
   std::cout << kumi::reverse(values) << "\n";

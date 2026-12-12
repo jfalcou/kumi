@@ -84,6 +84,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/locate.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/locate.cpp}
+
     @tab_end
   **/
   //====================================================================================================================

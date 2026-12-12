@@ -149,7 +149,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/zip.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/zip.cpp}
+
     @tab_end
+
+    @compile_time{zip}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr zip_t zip{};
@@ -221,6 +226,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/zip_min.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/zip_min.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -283,10 +291,17 @@ namespace kumi
 
     Computes the return type of a call to kumi::zip_max
 
-    @groupheader{Example}
+    @groupheader{Examples}
 
-    @subgroupheader{Tuple}
+    @tab_begin
+
+    @tab{Tuple}
     @godbolt{doc/tuple/algo/zip_max.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/zip_max.cpp}
+
+    @tab_end
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr zip_max_t zip_max{};

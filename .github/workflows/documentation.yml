@@ -14,9 +14,17 @@ on:
       - main
   ## Rebuilds and redeploys the published site without a commit, for when a push skipped this workflow.
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - KUMI Compilation Benchmark
+    types:
+      - completed
+    branches:
+      - main
 
 jobs:
   documentation:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     permissions:
       contents: write
     uses: jfalcou/copacabana/.github/workflows/documentation.yml@e96014671dfb262482346ddcaa3a1a810b3eebaf
@@ -24,3 +32,4 @@ jobs:
       project: kumi
       coverage: true
       image: ghcr.io/jfalcou/compilers:v11
+      deploy-options: -DKUMI_BENCHMARK_DOCUMENTATION=ON

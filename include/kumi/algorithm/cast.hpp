@@ -85,6 +85,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/member_cast.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/member_cast.cpp}
+
     @tab_end
   **/
   //====================================================================================================================

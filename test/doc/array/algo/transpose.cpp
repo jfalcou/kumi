@@ -8,10 +8,10 @@
 
 int main()
 {
-  auto values = kumi::tuple { kumi::tuple{ 1, 'a', 0.1   }
-                            , kumi::tuple{ 2, 'b', 0.01  }
-                            };
+  auto values = kumi::array{ kumi::array{1, 2, 3}
+                           , kumi::array{4, 5, 6}
+                           };
 
-  auto r = kumi::transpose( values );
+  auto r = kumi::transpose(values);
   std::cout << r << "\n";
 }

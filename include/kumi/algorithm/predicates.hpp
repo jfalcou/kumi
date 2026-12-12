@@ -167,6 +167,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/all_of.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/all_of.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -225,7 +228,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/any_of.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/any_of.cpp}
+
     @tab_end
+
+    @compile_time{any_of}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr any_of_t any_of{};
@@ -283,6 +291,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/none_of.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/none_of.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -338,7 +349,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/count_if.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/count_if.cpp}
+
     @tab_end
+
+    @compile_time{count_if}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr count_if_t count_if{};
@@ -391,6 +407,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/count.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/count.cpp}
 
     @tab_end
   **/

@@ -84,6 +84,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/back-front.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/back-front.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -143,6 +146,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/back-front.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/back-front.cpp}
 
     @tab_end
   **/

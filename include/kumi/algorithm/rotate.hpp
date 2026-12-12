@@ -93,6 +93,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/rotate_left.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/rotate_left.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -156,6 +159,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/rotate_right.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/rotate_right.cpp}
 
     @tab_end
   **/

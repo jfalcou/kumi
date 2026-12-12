@@ -3,7 +3,7 @@
 //!
 //! @section product_construction Product Constructions
 //!
-//! A product combines several types into one, whose values hold a value of each combined type at once. Read as a
+//! A product combines several types into one, whose values contain a value of each combined type at once. Read as a
 //! proposition, the product \f$ A \times B \f$ is the conjunction \f$ A \land B \f$, whose proof is a proof of
 //! \f$ A \f$ together with a proof of \f$ B \f$. The product comes in two forms, which differ by the way that they
 //! designate their components: by position in a tuple, and by label in a record.
@@ -89,7 +89,7 @@
 //! @godbolt{doc/glossary/product_projections.cpp}
 //!
 //! On a kumi::record, kumi::reorder and kumi::reorder_fields, which selects the fields by label, reject a repeated
-//! index or label, since a record holds each label once.
+//! index or label, since a record has each label once.
 //!
 //! ---
 //!
@@ -121,6 +121,16 @@
 //! does with a function that returns one type, and a kumi::tuple once they differ, as kumi::push_back of a `double`
 //! onto an array of `int` does. kumi::builder gives the result on another product type, and on a power type with a
 //! builder of its own.
+//!
+//! kumi::zip, kumi::zip_min, kumi::zip_max, and kumi::cartesian_product return a kumi::tuple whatever their inputs.
+//! Their result is a sequence of groups, each made of one element of each input, so kumi::zip of two
+//! `kumi::array<int, 3>` returns a kumi::tuple of three `kumi::array<int, 2>`.
+//!
+//! The groups can differ in type, and the elements of a kumi::array all have one type.
+//!
+//! kumi::zip_max completes the shorter inputs with kumi::none, so its groups differ in type as soon as the sizes of the
+//! inputs differ. With a kumi::array for equal sizes and a kumi::tuple otherwise, the kind of the result would change
+//! with the sizes of the inputs.
 //!
 //! kumi::tuple stores the elements of a homogeneous tuple of size greater than 1 as an array, when they are neither
 //! references nor empty types.

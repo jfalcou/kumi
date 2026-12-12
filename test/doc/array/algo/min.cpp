@@ -8,9 +8,8 @@
 
 int main()
 {
-  auto f0 = kumi::tuple {1, 'A', -9.77f, 3. };
-  auto f1 = kumi::tuple {2., f0, 3.f };
+  auto t = kumi::array{1, -107, 99, 3};
 
-  std::cout << kumi::min(f0, [](auto m) { return sizeof(m); }) << "\n";
-  std::cout << kumi::min(f1, [](auto m) { return sizeof(m); }) << "\n";
+  std::cout << kumi::min(t) << "\n";
+  std::cout << kumi::min(t, [](auto m) { return m < 0 ? -m : m; }) << "\n";
 }

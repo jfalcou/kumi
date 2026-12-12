@@ -152,7 +152,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/extract.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/extract.cpp}
+
     @tab_end
+
+    @compile_time{extract}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr extract_t extract{};
@@ -233,6 +238,9 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/remove.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/remove.cpp}
+
     @tab_end
   **/
   //====================================================================================================================
@@ -299,6 +307,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/split.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/split.cpp}
 
     @tab_end
   **/

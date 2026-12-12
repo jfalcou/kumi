@@ -8,10 +8,9 @@
 
 int main()
 {
-  auto nbrs       = kumi::tuple{1,2,3};
-  auto more_nbrs  = kumi::tuple{0,nbrs,4};
-  auto ltrs       = kumi::tuple{'a','b','c'};
+  auto nbrs      = kumi::array{1, 2, 3};
+  auto more_nbrs = kumi::array{4, 5, 6};
 
-  auto r = kumi::flatten( kumi::tuple{3.5,nbrs,'z',more_nbrs,5.35f,ltrs} );
+  auto r = kumi::flatten(kumi::array{nbrs, more_nbrs, nbrs});
   std::cout << r << "\n";
 }

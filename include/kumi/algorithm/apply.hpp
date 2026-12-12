@@ -99,7 +99,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/apply.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/apply.cpp}
+
     @tab_end
+
+    @compile_time{apply}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr apply_t apply{};

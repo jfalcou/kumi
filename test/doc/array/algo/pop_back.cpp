@@ -8,9 +8,9 @@
 
 int main()
 {
-  std::cout << kumi::pop_back( kumi::tuple{} )  << "\n";
+  std::cout << kumi::pop_back(kumi::array<int, 0>{}) << "\n";
 
-  kumi::tuple t{1,2.,3.4f};
-  std::cout << t                    << "\n";
-  std::cout << kumi::pop_back(t)   << "\n";
+  kumi::array t{1, 2, 3};
+  std::cout << t                << "\n";
+  std::cout << kumi::pop_back(t) << "\n";
 }
