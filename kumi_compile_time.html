@@ -1,0 +1,409 @@
+<!-- HTML header for doxygen 1.16.1-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Efficient C++20 implementation of tuple-like classes and algorithms with better compile-time" />
+<link rel="canonical" href="https://jfalcou.github.io/kumi/" />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta property="og:title" content="KUMI - The C++20 Compact Tuple Tools" />
+<meta property="og:description" content="KUMI is a fast-to-compile C++20 implementation of a tuple-like class. It offers a modern interface, algorithms on tuples, and record type handling." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://jfalcou.github.io/kumi/" />
+<meta property="og:image" content="https://jfalcou.github.io/kumi/card.png" />
+<meta property="og:site_name" content="KUMI Documentation" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KUMI - The C++20 Compact Tuple Tools" />
+<meta name="twitter:description" content="KUMI is a fast-to-compile C++20 implementation of a tuple-like class. It offers a modern interface, algorithms on tuples, and record type handling." />
+<meta name="twitter:image" content="https://jfalcou.github.io/kumi/card.png" />
+<title>KUMI: Compile Time</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="godbolt-config.js"></script>
+<script type="text/javascript" src="godbolt.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="copacabana.js"></script>
+<script type="text/javascript">
+  DoxygenAwesomeParagraphLink.init()
+  DoxygenAwesomeTabs.init()
+  DoxygenAwesomeFragmentCopyButton.init()
+  SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
+  Copacabana.hideImplementationDefined()
+</script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="doxygen-awesome-sidebar-only.css" rel="stylesheet" type="text/css"/>
+<link href="custom.css" rel="stylesheet" type="text/css"/>
+<link href="color.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<a href="https://github.com/jfalcou/kumi" class="github-corner" title="View source on GitHub" target="_blank">
+    <svg viewBox="0 0 250 250" width="40" height="40" style="position: absolute; top: 0; border: 0; right: 0; z-index: 99;" aria-hidden="true">
+    <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+<style>.github-corner:hover .octo-arm{animation:octocat-wave 560ms ease-in-out}@keyframes octocat-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-25deg)}40%,80%{transform:rotate(10deg)}}@media (max-width:500px){.github-corner:hover .octo-arm{animation:none}.github-corner .octo-arm{animation:octocat-wave 560ms ease-in-out}}</style>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectalign">
+   <div id="projectname">KUMI<span id="projectnumber">&#160;v5.0.0</span>
+   </div>
+   <div id="projectbrief">Gorgeous Garnet</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Search',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('kumi_compile_time.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Compile Time </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#kumi_compile_time_protocol">Protocol </a>
+  </li>
+  <li class="level1">
+    <a href="#kumi_compile_time_workload">Workload </a>
+  </li>
+  <li class="level1">
+    <a href="#kumi_compile_time_code">Test code </a>
+  </li>
+  <li class="level1">
+    <a href="#kumi_compile_time_cxx26">C++26 side </a>
+  </li>
+  <li class="level1">
+    <a href="#kumi_compile_time_headers">Headers </a>
+  </li>
+  <li class="level1">
+    <a href="#kumi_compile_time_types">Product types </a>
+  </li>
+  <li class="level1">
+    <a href="#kumi_compile_time_summary">Summary </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><b>KUMI</b> is a header-only library, so a translation unit that uses a product type instantiates the templates of the library whenever it is compiled. The compilation benchmark of <b>KUMI</b> measures that cost on the inclusion of the headers and on 25 operations. The operations are written twice, once with <b>KUMI</b> and once with the standard library, on a tuple and on a power type. A power type is a product type whose elements all have one type. On a record, which the standard library lacks, the operations run on <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> and on <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a>. A second measurement adds a third side to 21 operations, which uses the standard library and the language of C++26.</p>
+<h1 class="doxsection"><a class="anchor" id="kumi_compile_time_protocol"></a>
+Protocol</h1>
+<p>A push to the main branch of <b>KUMI</b> that changes the headers or the benchmark starts a measurement on the self-hosted runner of <b>KUMI</b>, an AMD Ryzen 9 5950X with 16 cores, which compiles all the units of the benchmark with clang. The results come from the last measurement:</p>
+<p>No measurement of the benchmark is published yet.</p>
+<ul>
+<li>A point is a unit compiled at one size. A unit is compiled the number of times that Compilations per point gives, and the time of a point is the median of these compilations.</li>
+<li>clang reports the user CPU time and the peak memory of a compilation through <span class="tt">-fproc-stat-report</span>. The tooltip of a point gives both.</li>
+<li>The units are compiled in the Debug configuration, with <span class="tt">-g -std=gnu++20</span> and no optimization flag, so a time includes the code generation and the debug information.</li>
+<li>The runner compiles 16 units at a time.</li>
+<li>Nothing is run, and no time includes the link.</li>
+</ul>
+<p>The runner shares its machine with other CI jobs, so the times of a measurement compare only with one another.</p>
+<p>After the measurement of clang, the same push starts the C++26 measurement on the same runner, which compiles all the units again with g++ 16, together with the units of the <a class="el" href="#kumi_compile_time_cxx26" title="C++26 side">C++26 side</a>. The two lists give different commits when the C++26 measurement of the last push failed. The results come from the last C++26 measurement:</p>
+<p>No measurement of the benchmark is published yet.</p>
+<ul>
+<li><span class="tt">-fproc-stat-report</span> is an option of clang alone, so the script <span class="tt">measure.py</span> runs each compilation of g++ and reads from <span class="tt">wait4</span> the user CPU time of g++ and of the processes it starts, <span class="tt">cc1plus</span> and the assembler, with the largest of their peak memories.</li>
+<li>The units are compiled with <span class="tt">-g -std=gnu++26</span>, 16 at a time, with the other flags of the measurement of clang.</li>
+<li>The spread of <span class="tt">bindings</span> comes from its units compiled by g++, which have no chart, since <span class="tt">bindings</span> has no C++26 side.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="kumi_compile_time_workload"></a>
+Workload</h1>
+<p>The product types of the benchmark contain elements of type <span class="tt">elem&lt;I&gt;</span>. The structure <span class="tt">elem&lt;I&gt;</span> contains an <span class="tt">int</span> and compares by value.</p>
+<p>The heterogeneous shape gives the element of index <span class="tt">I</span> the type <span class="tt">elem&lt;I&gt;</span>, so that no instantiation is shared between two elements.</p>
+<p>The homogeneous shape gives all the elements the type <span class="tt">elem&lt;0&gt;</span>. <b>KUMI</b> stores a product type whose elements share a type as an array, while <span class="tt">std::tuple</span> stores the elements in distinct base classes. In <span class="tt">payload.hpp</span>, that type is <span class="tt">elem&lt;I * 0&gt;</span>, which depends on <span class="tt">I</span>: with <span class="tt">elem&lt;0&gt;</span>, clang 18 expands <span class="tt">product_of&lt;element&lt;I&gt;...&gt;</span> to a single element in some of the sources.</p>
+<p>The operations run on three kinds of product type:</p>
+<ul>
+<li>A tuple, <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> against <span class="tt">std::tuple</span>, in both shapes.</li>
+<li>A power type, <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> against <span class="tt">std::array</span>, in the homogeneous shape. The standard side reads the elements through <span class="tt">std::get</span> and <span class="tt">std::apply</span>, and builds its results with <span class="tt">std::array</span>.</li>
+<li>A record, <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> against <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a>, in the heterogeneous shape. A field of a record contains a name and a value, and the fields of the benchmark are named <span class="tt">f000</span>, <span class="tt">f001</span>, and so on.</li>
+</ul>
+<p>The header <span class="tt">payload.hpp</span> defines the shapes and the alias <span class="tt">product_of&lt;T...&gt;</span>, which is the product type of the kind with the elements <span class="tt">T...</span>. CMake generates a source file per point, which defines the number of elements as <span class="tt">BENCH_N</span> and includes the source of the operation. The source file also defines:</p>
+<ul>
+<li><span class="tt">BENCH_KUMI</span> on the <b>KUMI</b> side.</li>
+<li><span class="tt">BENCH_HOMOGENEOUS</span> for the homogeneous shape and for a power type.</li>
+<li><span class="tt">BENCH_ARRAY</span> for a power type, and <span class="tt">BENCH_RECORD</span> for a record.</li>
+</ul>
+<p>The part of <span class="tt">payload.hpp</span> that defines a tuple of the standard side is the following.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;compare&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;tuple&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#if !defined(BENCH_N)</span></div>
+<div class="line"><span class="preprocessor">#define BENCH_N 16</span></div>
+<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> I&gt; <span class="keyword">struct </span>elem</div>
+<div class="line">{</div>
+<div class="line">  <span class="keywordtype">int</span> value = I;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> operator&lt;=&gt;(elem <span class="keyword">const</span>&amp;, elem <span class="keyword">const</span>&amp;) = <span class="keywordflow">default</span>;</div>
+<div class="line">  <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keywordtype">bool</span> operator==(elem <span class="keyword">const</span>&amp;, elem <span class="keyword">const</span>&amp;) = <span class="keywordflow">default</span>;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="preprocessor">#if defined(BENCH_HOMOGENEOUS)</span></div>
+<div class="line"><span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> I&gt; <span class="keyword">using </span>element = elem&lt;I * 0&gt;;</div>
+<div class="line"><span class="preprocessor">#else</span></div>
+<div class="line"><span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> I&gt; <span class="keyword">using </span>element = elem&lt;I&gt;;</div>
+<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using </span>bench_indices = std::make_index_sequence&lt;BENCH_N&gt;;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span>... T&gt; <span class="keyword">using </span>product_of = std::tuple&lt;T...&gt;;</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="kumi_compile_time_code"></a>
+Test code</h1>
+<p>An operation has two source files, under <span class="tt">kumi/</span> and <span class="tt">std/</span> of <a href="https://github.com/jfalcou/kumi/tree/main/benchmarks/compilation">benchmarks/compilation</a>. The function <span class="tt">run</span> of a file calls the operation on a product type of <span class="tt">BENCH_N</span> elements and returns a value of the result. The function <span class="tt">main</span> returns <span class="tt">run(bench_indices{})</span>, except in two operations:</p>
+<ul>
+<li><span class="tt">bindings</span> has no function <span class="tt">run</span>, and decomposes a product type of four elements whatever <span class="tt">BENCH_N</span>. The time of <span class="tt">bindings</span> is the cost of the headers and of one structured binding. Its points compile the same unit at every size, so their spread gives the noise of a point, which the list of the measurement gives.</li>
+<li><span class="tt">instantiate</span> instantiates <span class="tt">BENCH_N * 32</span> product types of two elements through <span class="tt">sizeof</span>, and calls no function on them. Each type contains an empty <span class="tt">distinct&lt;I&gt;</span>, which makes the types distinct. The time of <span class="tt">instantiate</span> is the cost of the class templates and of the headers. Its chart gives the time against <span class="tt">BENCH_N</span>, with 32 types per unit of <span class="tt">BENCH_N</span>.</li>
+</ul>
+<p>The standard side computes the same result as the <b>KUMI</b> side. Where the standard library has a function for the operation, the standard side calls it. Otherwise, the standard side writes the operation with <span class="tt">std::apply</span>, <span class="tt">std::get</span>, and an index sequence, and calls the callables through <span class="tt">std::invoke</span>, as the algorithms of <b>KUMI</b> use <a class="el" href="group__kumi__invoke.html#ga9d51d7168bb2eeebb5a2bbfadf1e075b" title="Callable object invoking the Callable object c with a pack of arguments.">kumi::invoke</a>.</p>
+<p>A source includes the headers its code uses:</p>
+<ul>
+<li>The standard side includes <span class="tt">&lt;tuple&gt;</span>, with <span class="tt">&lt;functional&gt;</span> where it calls <span class="tt">std::invoke</span> and <span class="tt">&lt;algorithm&gt;</span> where it calls <span class="tt">std::max</span> or <span class="tt">std::min</span>. <span class="tt">flatten</span> includes <span class="tt">&lt;array&gt;</span> for its table of indices.</li>
+<li>The <b>KUMI</b> side includes <span class="tt">&lt;kumi/tuple.hpp&gt;</span> and the header of the algorithm.</li>
+<li><span class="tt">payload.hpp</span> adds <span class="tt">&lt;array&gt;</span> for a power type on the standard side, and <span class="tt">&lt;kumi/array.hpp&gt;</span> or <span class="tt">&lt;kumi/record.hpp&gt;</span> for a power type or a record on the <b>KUMI</b> side.</li>
+</ul>
+<p>Without the function <span class="tt">main</span>, the two files of <span class="tt">apply</span> are the following.</p>
+<div class="tabbed"></div><div class="tabbed"><ul>
+<li><p class="startli"><b class="tab-title">KUMI</b></p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/tuple.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;kumi/algorithm/apply.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;payload.hpp&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;std::size_t... I&gt; <span class="keyword">auto</span> run(std::index_sequence&lt;I...&gt;)</div>
+<div class="line">{</div>
+<div class="line">  product_of&lt;element&lt;I&gt;...&gt; t;</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_variable" href="group__kumi__apply.html#ga4c69a49971100b7bc9c7effd7c43f191">kumi::apply</a>([](<span class="keyword">auto</span> <span class="keyword">const</span>&amp;... e) { <span class="keywordflow">return</span> (e.value + ...); }, t);</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__kumi__apply_html_ga4c69a49971100b7bc9c7effd7c43f191"><div class="ttname"><a href="group__kumi__apply.html#ga4c69a49971100b7bc9c7effd7c43f191">kumi::apply</a></div><div class="ttdeci">constexpr apply_t apply</div><div class="ttdef"><b>Definition</b> apply.hpp:110</div></div>
+</div><!-- fragment --></li>
+<li><p class="startli"><b class="tab-title">Standard library</b></p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;tuple&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;payload.hpp&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;std::size_t... I&gt; <span class="keyword">auto</span> run(std::index_sequence&lt;I...&gt;)</div>
+<div class="line">{</div>
+<div class="line">  product_of&lt;element&lt;I&gt;...&gt; t;</div>
+<div class="line">  <span class="keywordflow">return</span> std::apply([](<span class="keyword">auto</span> <span class="keyword">const</span>&amp;... e) { <span class="keywordflow">return</span> (e.value + ...); }, t);</div>
+<div class="line">}</div>
+</div><!-- fragment --></li>
+</ul>
+</div><div class="tabbed"></div><p>A source declares its product types through the aliases of <span class="tt">payload.hpp</span>, so that one source serves the three kinds. On a record:</p>
+<ul>
+<li><a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">kumi::get</a> returns the field of an index. A <b>KUMI</b> source reads its value through the macro <span class="tt">BENCH_VALUE</span>, which calls <a class="el" href="group__kumi__field__value__of.html#gabf2013046cf8ec8ac781128a815709cc">kumi::field_value_of</a> on a record and gives its argument on the other kinds.</li>
+<li><span class="tt">cartesian_product</span>, <span class="tt">cat</span>, and <span class="tt">zip</span> take a second product type of the alias <span class="tt">other_of</span>, whose fields are named <span class="tt">g000</span>, <span class="tt">g001</span>, and so on, since the fields of a record have unique names. On the other kinds, <span class="tt">other_of</span> is <span class="tt">product_of</span>.</li>
+<li><span class="tt">transpose</span> takes a record of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> pairs, by the alias <span class="tt">pair_of</span>. The transpose of a record of records would put fields of the same name in one record.</li>
+<li><span class="tt">push_front</span> adds a field named <span class="tt">h000</span>, by the macro <span class="tt">BENCH_FIELD</span>.</li>
+<li><a class="el" href="group__kumi__map__index.html#ga64a8c36072828fb7b724ba0ab8fc59bc">kumi::map_index</a> takes no record, so <span class="tt">map_index</span> is not measured on a record.</li>
+</ul>
+<p>The 25 operations use the following functions on a tuple. On a power type, the <b>KUMI</b> side of <span class="tt">make</span> calls <a class="el" href="group__kumi__make__array.html#ga1f35cbd4396ea2b88d6c34f63c02c8c6">kumi::make_array</a>, and the standard side builds a <span class="tt">std::array</span> from the elements. On a record, <span class="tt">make</span> calls <a class="el" href="group__kumi__make__record.html#ga931b45076a3ac621c248efa48881b59a">kumi::make_record</a>. <span class="tt">fold</span> and <span class="tt">inclusive_scan_left</span> pass an initial value on both sides.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Operation  </th><th class="markdownTableHeadNone"><b>KUMI</b>  </th><th class="markdownTableHeadNone">Standard library  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">any_of</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__any__of.html#ga79566892f932a2308e23b5f21b95086f">kumi::any_of</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and a fold of logical or  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">apply</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__apply.html#ga4c69a49971100b7bc9c7effd7c43f191">kumi::apply</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">bindings</span>  </td><td class="markdownTableBodyNone">a structured binding of four elements  </td><td class="markdownTableBodyNone">a structured binding of four elements  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">cartesian_product</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__cartesian__product.html#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a> with a pair  </td><td class="markdownTableBodyNone"><span class="tt">std::get</span> over one index sequence of pairs  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">cat</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__cat.html#ga4550222df58187f71b1b1347500e324a">kumi::cat</a> of two product types  </td><td class="markdownTableBodyNone"><span class="tt">std::tuple_cat</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">compare</span>  </td><td class="markdownTableBodyNone"><span class="tt">operator==</span>  </td><td class="markdownTableBodyNone"><span class="tt">operator==</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">count_if</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__count__if.html#gaec0fb27dc2250b97648bc52b8e83b561">kumi::count_if</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and a fold of <span class="tt">+</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">extract</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__extract.html#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a> of the middle half  </td><td class="markdownTableBodyNone"><span class="tt">std::get</span> over a shifted index sequence  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">flatten</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__flatten.html#ga49acccc42ec8af7b96b63e8f38796df2">kumi::flatten</a> of pairs  </td><td class="markdownTableBodyNone"><span class="tt">std::tuple_cat</span> of the pairs  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">fold</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__fold__left.html#gac7fc6bc4e0aff96cca71f0a64b0f2aa1">kumi::fold_left</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and a fold over the comma operator  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">for_each</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__for__each.html#ga58c4bb5e62083b4b37396d39c6446164">kumi::for_each</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and a fold over the comma operator  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">get</span>  </td><td class="markdownTableBodyNone"><a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">kumi::get</a> of all the elements  </td><td class="markdownTableBodyNone"><span class="tt">std::get</span> of all the elements  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">inclusive_scan_left</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__inclusive__scan__left.html#ga1389eee6fb884b34ed4957884ecd39a1">kumi::inclusive_scan_left</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and a <span class="tt">std::tuple</span> of partial sums  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">inner_product</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__inner__product.html#ga712c681a51bdbc86d41b160deddd2e1d">kumi::inner_product</a> of two tuples  </td><td class="markdownTableBodyNone"><span class="tt">std::get</span> and a fold over the comma operator  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">instantiate</span>  </td><td class="markdownTableBodyNone">many <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> types of two elements  </td><td class="markdownTableBodyNone">many <span class="tt">std::tuple</span> types of two elements  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">make</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__make__tuple.html#ga2a3a7b464afb602d8a722178ac517da8">kumi::make_tuple</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::make_tuple</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">map</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__map.html#gaeaba737291ba1085d77272eae38a016e">kumi::map</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and <span class="tt">std::make_tuple</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">map_index</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__map__index.html#ga64a8c36072828fb7b724ba0ab8fc59bc">kumi::map_index</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::make_tuple</span> over an index sequence  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">max</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__max.html#gab76e53ad197280669806cae2c0cc130c">kumi::max</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and <span class="tt">std::max</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">min</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__min.html#gaafd0c178628f6f756bf0d73a34e75b2f">kumi::min</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and <span class="tt">std::min</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">push_front</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__push__front.html#gad4bd53f162f63af0cbfbd68d8adb5d5c">kumi::push_front</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::tuple_cat</span> after <span class="tt">std::make_tuple</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">reverse</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__reverse.html#ga48f6e5775e61dca804eda8b0bd354d6f">kumi::reverse</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::get</span> over a reversed index sequence  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">sum</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__sum.html#ga3e8b585399de360c3ab55efc2fa0ed8c">kumi::sum</a>  </td><td class="markdownTableBodyNone"><span class="tt">std::apply</span> and a fold of <span class="tt">std::plus</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">transpose</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__transpose.html#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a> of pairs  </td><td class="markdownTableBodyNone"><span class="tt">std::get</span> over two index sequences  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">zip</span>  </td><td class="markdownTableBodyNone"><a class="el" href="group__kumi__zip.html#ga71c21174289ba175a8d3d4b170cec05f">kumi::zip</a> of two product types  </td><td class="markdownTableBodyNone"><span class="tt">std::get</span> over one index sequence of pairs  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="kumi_compile_time_cxx26"></a>
+C++26 side</h1>
+<p>The C++26 side writes 21 operations with the standard library and the language of C++26, under <span class="tt">std26/</span>. It keeps the headers, the functions, the callables, and the types of the standard side, and changes the language alone:</p>
+<ul>
+<li>A structured binding pack, <span class="tt">auto const&amp; [... e] = t;</span>, replaces <span class="tt">std::apply</span>, and an index sequence that only enumerates the elements.</li>
+<li>Pack indexing, <span class="tt">e...[I]</span>, replaces <span class="tt">std::get&lt;I&gt;</span> on the bound elements.</li>
+<li>An expansion statement, <span class="tt">template for</span>, over <span class="tt">{e...}</span> replaces a fold of statements over a product type.</li>
+</ul>
+<p>A call that none of these constructs replaces stays, such as <span class="tt">std::tuple_cat</span>, so the C++26 side of <span class="tt">flatten</span> is its standard side. <b>KUMI</b> uses none of these constructs. <span class="tt">bindings</span>, <span class="tt">compare</span>, <span class="tt">instantiate</span>, and <span class="tt">make</span> have no C++26 side, since no construct changes them. A record has no C++26 side, as it has no standard side.</p>
+<p>clang 22 lacks <span class="tt">template for</span>, so the C++26 measurement compiles the three sides with g++ 16. Its charts compare the three sides, and its tables the C++26 side with <b>KUMI</b>. The compiler, the standard, the instrument of measure, and possibly the commit differ from the measurement of clang, so the times of the two measurements do not compare.</p>
+<p>Without the function <span class="tt">main</span>, the file of <span class="tt">apply</span> on the C++26 side is the following.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;tuple&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;payload.hpp&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span>&lt;std::size_t... I&gt; <span class="keyword">auto</span> run(std::index_sequence&lt;I...&gt;)</div>
+<div class="line">{</div>
+<div class="line">  product_of&lt;element&lt;I&gt;...&gt; t;</div>
+<div class="line">  <span class="keyword">auto</span> f = [](<span class="keyword">auto</span> <span class="keyword">const</span>&amp;... x) { <span class="keywordflow">return</span> (x.value + ...); };</div>
+<div class="line">  <span class="keyword">auto</span> <span class="keyword">const</span>&amp; [... e] = t;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordflow">return</span> f(e...);</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="kumi_compile_time_headers"></a>
+Headers</h1>
+<p>A header unit includes a single header and builds nothing. It does not depend on <span class="tt">BENCH_N</span>, and is compiled in the same build, as many times as a point of the operations. The headers of the algorithms have no unit, and their cost is part of the time of each operation.</p>
+<p>An empty unit includes no header, and gives the fixed cost of a compilation in the benchmark. The time of a header unit less the time of the empty unit is the cost of the header alone.</p>
+<p>The length of a bar gives the CPU time of a unit, and its label gives the CPU time and the peak memory. With clang at C++20:</p>
+<p>No measurement of the benchmark is published yet.</p>
+<p>With g++ 16 at C++26:</p>
+<p>No measurement of the benchmark is published yet.</p>
+<h1 class="doxsection"><a class="anchor" id="kumi_compile_time_types"></a>
+Product types</h1>
+<p>Five operations build, read, compare, decompose, or instantiate a product type, without an algorithm.</p>
+<p>A chart gives the median CPU time of an operation against the number of elements, or against <span class="tt">BENCH_N</span> for <span class="tt">bindings</span> and <span class="tt">instantiate</span>, in a tab per kind of product type. The charts of <span class="tt">get</span> also give the C++26 measurement, below the charts of clang.</p>
+<div class="tabbed"></div><div class="tabbed"><ul>
+<li><p class="startli"><b class="tab-title">make</b></p>
+<p>No measurement of the benchmark is published yet.</p>
+</li>
+<li><p class="startli"><b class="tab-title">get</b></p>
+<p>No measurement of the benchmark is published yet.</p>
+</li>
+<li><p class="startli"><b class="tab-title">compare</b></p>
+<p>No measurement of the benchmark is published yet.</p>
+</li>
+<li><p class="startli"><b class="tab-title">bindings</b></p>
+<p>No measurement of the benchmark is published yet.</p>
+</li>
+<li><p class="startli"><b class="tab-title">instantiate</b></p>
+<p>No measurement of the benchmark is published yet.</p>
+</li>
+</ul>
+</div><div class="tabbed"></div><h1 class="doxsection"><a class="anchor" id="kumi_compile_time_summary"></a>
+Summary</h1>
+<p>The charts of the 20 algorithms are on their reference entries, linked from the table. Such a chart gives the median CPU time of a unit that calls the algorithm, headers included, against the number of elements, on a tuple and on a power type against the standard library, and on a record against <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a>. Under them, the charts of the C++26 measurement give the three sides on a tuple and on a power type, on a time scale of their own.</p>
+<p>The tables give, in seconds, the times of the operations at the largest size and the growth of each time from the smallest size to the largest. They also give the ratio of the two times of each operation, computed on the times before rounding:</p>
+<ul>
+<li>On a tuple and on a power type, a ratio divides the time of the standard library by the time of <b>KUMI</b>, so a ratio above 1 means that the unit of <b>KUMI</b> compiles faster.</li>
+<li>On a record, a ratio divides the time of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> by the time of <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a>, so a ratio above 1 means that the unit of the record compiles faster.</li>
+<li>In the tables of the C++26 measurement, a ratio divides the time of the C++26 side by the time of <b>KUMI</b>, both compiled by g++ 16.</li>
+</ul>
+<p>A growth smaller than the spread of <span class="tt">bindings</span> in the list of its measurement is within the noise of the measurement.</p>
+<p>A time is that of a whole unit, with the headers of its side. The <a class="el" href="#kumi_compile_time_headers" title="Headers">Headers</a> section measures the headers of the product types and of the standard library. The cost of an operation without the headers is the growth of its time between two sizes, which the charts give at every size and the tables from the smallest size to the largest.</p>
+<p>On the standard side, <span class="tt">&lt;functional&gt;</span> adds a constant time to the 11 units that call <span class="tt">std::invoke</span>, about 0.15 s with clang 22 and with g++ 16. The ratios of these units include that time, and their growths do not.</p>
+
+ </div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- HTML footer for doxygen 1.8.20-->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+  </ul>
+</div>
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</div> <!-- DOXYSTRAP RELATED -->
+</body>
+</html>

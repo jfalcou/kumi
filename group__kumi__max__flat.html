@@ -175,7 +175,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T, <span class="keyword">typename</span> Function&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga718f20d4004a2d3a409bfcfda289ba34">max_flat</a>(T &amp;&amp; t, Function f) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__max__flat_html_ga718f20d4004a2d3a409bfcfda289ba34"><div class="ttname"><a href="#ga718f20d4004a2d3a409bfcfda289ba34">kumi::max_flat</a></div><div class="ttdeci">constexpr max_flat_t max_flat</div><div class="ttdef"><b>Definition</b> minmax.hpp:244</div></div>
+<div class="ttc" id="agroup__kumi__max__flat_html_ga718f20d4004a2d3a409bfcfda289ba34"><div class="ttname"><a href="#ga718f20d4004a2d3a409bfcfda289ba34">kumi::max_flat</a></div><div class="ttdeci">constexpr max_flat_t max_flat</div><div class="ttdef"><b>Definition</b> minmax.hpp:252</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -224,6 +224,17 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga718f20d4004a2d3a409bfcfda289ba34">kumi::max_flat</a> (f0 , [](<span class="keyword">auto</span> m) { <span class="keywordflow">return</span> <span class="keyword">sizeof</span>(m); }) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+</div><!-- fragment --></li>
+<li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> t = <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{ <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{1, -9}, <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{4, 3} };</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga718f20d4004a2d3a409bfcfda289ba34">kumi::max_flat</a>(t, [](<span class="keyword">auto</span> m) { <span class="keywordflow">return</span> m &lt; 0 ? -m : m; }) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

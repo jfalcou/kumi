@@ -5661,6 +5661,18 @@
     <docanchor file="kumi_changelog.html" title="/__w/kumi/kumi/doc/changelog.md">md__2____w_2kumi_2kumi_2doc_2changelog</docanchor>
   </compound>
   <compound kind="page">
+    <name>kumi_compile_time</name>
+    <title>Compile Time</title>
+    <filename>kumi_compile_time.html</filename>
+    <docanchor file="kumi_compile_time.html" title="Protocol">kumi_compile_time_protocol</docanchor>
+    <docanchor file="kumi_compile_time.html" title="Workload">kumi_compile_time_workload</docanchor>
+    <docanchor file="kumi_compile_time.html" title="Test code">kumi_compile_time_code</docanchor>
+    <docanchor file="kumi_compile_time.html" title="C++26 side">kumi_compile_time_cxx26</docanchor>
+    <docanchor file="kumi_compile_time.html" title="Headers">kumi_compile_time_headers</docanchor>
+    <docanchor file="kumi_compile_time.html" title="Product types">kumi_compile_time_types</docanchor>
+    <docanchor file="kumi_compile_time.html" title="Summary">kumi_compile_time_summary</docanchor>
+  </compound>
+  <compound kind="page">
     <name>kumi_cpp_vocabulary</name>
     <title>C++ Vocabulary</title>
     <filename>kumi_cpp_vocabulary.html</filename>

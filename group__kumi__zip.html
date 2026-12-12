@@ -183,7 +183,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga71c21174289ba175a8d3d4b170cec05f">zip</a>(T &amp;&amp; t, Ts &amp;&amp;... ts);</div>
 <div class="line">}</div>
 <div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:77</div></div>
-<div class="ttc" id="agroup__kumi__zip_html_ga71c21174289ba175a8d3d4b170cec05f"><div class="ttname"><a href="#ga71c21174289ba175a8d3d4b170cec05f">kumi::zip</a></div><div class="ttdeci">constexpr zip_t zip</div><div class="ttdef"><b>Definition</b> zip.hpp:155</div></div>
+<div class="ttc" id="agroup__kumi__zip_html_ga71c21174289ba175a8d3d4b170cec05f"><div class="ttname"><a href="#ga71c21174289ba175a8d3d4b170cec05f">kumi::zip</a></div><div class="ttdeci">constexpr zip_t zip</div><div class="ttdef"><b>Definition</b> zip.hpp:160</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -239,8 +239,24 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
 </div><!-- fragment --></li>
+<li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> lhs = <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{1, 2, 3};</div>
+<div class="line">  <span class="keyword">auto</span> rhs = <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{10, 20, 30};</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> r = <a class="code hl_variable" href="#ga71c21174289ba175a8d3d4b170cec05f">kumi::zip</a>(lhs, rhs);</div>
+<div class="line">  std::cout &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+</div><!-- fragment --></li>
 </ul>
-</div><div class="tabbed"></div> 
+</div><div class="tabbed"></div><h2 class="groupheader">Compile time </h2>
+<p>No measurement of the benchmark is published yet.</p>
+ 
 </div>
 </div>
 </div><!-- contents -->

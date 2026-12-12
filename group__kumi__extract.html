@@ -183,7 +183,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T, std::<span class="keywordtype">size_t</span> B&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">extract</a>(T &amp;&amp; t, <a class="code hl_class" href="structkumi_1_1index__t.html">kumi::index_t&lt;B&gt;</a>) <span class="keyword">noexcept</span>;                                      <span class="comment">// 3</span></div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__extract_html_ga1a7617bafd6f8598cca8e7e6a5c6f383"><div class="ttname"><a href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a></div><div class="ttdeci">constexpr extract_t extract</div><div class="ttdef"><b>Definition</b> extract.hpp:158</div></div>
+<div class="ttc" id="agroup__kumi__extract_html_ga1a7617bafd6f8598cca8e7e6a5c6f383"><div class="ttname"><a href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a></div><div class="ttdeci">constexpr extract_t extract</div><div class="ttdef"><b>Definition</b> extract.hpp:163</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 <div class="ttc" id="astructkumi_1_1index__t_html"><div class="ttname"><a href="structkumi_1_1index__t.html">kumi::index_t</a></div><div class="ttdoc">Integral constant type.</div><div class="ttdef"><b>Definition</b> ct_helpers.hpp:32</div></div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
@@ -254,8 +254,28 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
 </div><!-- fragment --></li>
+<li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span>kumi::literals;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a> a = { 1, 2, 3, 4, 5, 6 };</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> head = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a, 0_c, 1_c);</div>
+<div class="line">  <span class="keyword">auto</span> mid  = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a, 1_c, 3_c);</div>
+<div class="line">  <span class="keyword">auto</span> last = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a, kumi::index&lt;3&gt;);</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot; =&gt; &quot;</span> &lt;&lt; head &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; mid &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; last &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+</div><!-- fragment --></li>
 </ul>
-</div><div class="tabbed"></div> 
+</div><div class="tabbed"></div><h2 class="groupheader">Compile time </h2>
+<p>No measurement of the benchmark is published yet.</p>
+ 
 </div>
 </div>
 </div><!-- contents -->

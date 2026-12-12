@@ -179,7 +179,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T, <span class="keyword">typename</span> Pred&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga79566892f932a2308e23b5f21b95086f">any_of</a>(T &amp;&amp; t) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__any__of_html_ga79566892f932a2308e23b5f21b95086f"><div class="ttname"><a href="#ga79566892f932a2308e23b5f21b95086f">kumi::any_of</a></div><div class="ttdeci">constexpr any_of_t any_of</div><div class="ttdef"><b>Definition</b> predicates.hpp:231</div></div>
+<div class="ttc" id="agroup__kumi__any__of_html_ga79566892f932a2308e23b5f21b95086f"><div class="ttname"><a href="#ga79566892f932a2308e23b5f21b95086f">kumi::any_of</a></div><div class="ttdeci">constexpr any_of_t any_of</div><div class="ttdef"><b>Definition</b> predicates.hpp:239</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -221,8 +221,24 @@ Variables</h2></td></tr>
 <div class="line">}</div>
 <div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
 </div><!-- fragment --></li>
+<li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> t = <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{1,2,3};</div>
+<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; <a class="code hl_variable" href="#ga79566892f932a2308e23b5f21b95086f">kumi::any_of</a>( t, [](<span class="keyword">auto</span> e) { <span class="keywordflow">return</span> e == 2; }) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> u = <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{<span class="keyword">true</span>,<span class="keyword">false</span>,<span class="keyword">true</span>,<span class="keyword">false</span>};</div>
+<div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; <a class="code hl_variable" href="#ga79566892f932a2308e23b5f21b95086f">kumi::any_of</a>(u) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+</div><!-- fragment --></li>
 </ul>
-</div><div class="tabbed"></div> 
+</div><div class="tabbed"></div><h2 class="groupheader">Compile time </h2>
+<p>No measurement of the benchmark is published yet.</p>
+ 
 </div>
 </div>
 </div><!-- contents -->

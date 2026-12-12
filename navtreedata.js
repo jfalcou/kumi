@@ -64,6 +64,7 @@ var NAVTREE =
       ] ]
     ] ],
     [ "Informations", "kumi_changelog.html", [
+      [ "Compile Time", "kumi_compile_time.html", null ],
       [ "Changelog", "kumi_changelog.html", null ],
       [ "Licence", "kumi_licence.html", null ]
     ] ]

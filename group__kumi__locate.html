@@ -176,7 +176,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T, <span class="keyword">typename</span> Pred&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">locate</a>(T &amp;&amp; t, Pred p) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__locate_html_ga39f807d6c2b8909a712d431acde4153e"><div class="ttname"><a href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a></div><div class="ttdeci">constexpr locate_t locate</div><div class="ttdef"><b>Definition</b> find.hpp:90</div></div>
+<div class="ttc" id="agroup__kumi__locate_html_ga39f807d6c2b8909a712d431acde4153e"><div class="ttname"><a href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a></div><div class="ttdeci">constexpr locate_t locate</div><div class="ttdef"><b>Definition</b> find.hpp:93</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -222,6 +222,19 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>( r, [](<span class="keyword">auto</span> e) { <span class="keywordflow">return</span> e &gt; 3; } ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+</div><!-- fragment --></li>
+<li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">auto</span> t = <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{1, 2, 0, 3, 7};</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>(t, [](<span class="keyword">auto</span> e) { <span class="keywordflow">return</span> e == 0; }) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>(t, [](<span class="keyword">auto</span> e) { <span class="keywordflow">return</span> e &gt; 3; }) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

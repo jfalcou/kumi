@@ -7,10 +7,10 @@ var searchData=
   ['element_5ft_4',['element_t',['../group__kumi__generic__traits.html#ga8ba508c6d1dfb63ff6fec24deb84d66e',1,'kumi']]],
   ['elements_5',['Identity Elements',['../kumi_identity.html',1,'kumi_glossary']]],
   ['empty_6',['empty',['../structkumi_1_1record.html#a7e54e12c537c8dcbafabc215957f0abc',1,'kumi::record::empty()'],['../structkumi_1_1tuple.html#af1a74e00134be29916bb7fb6e8cda5f6',1,'kumi::tuple::empty()'],['../structkumi_1_1projection__map.html#a58deb29e4d5dd38ee994e8e65f667627',1,'kumi::projection_map::empty()']]],
-  ['empty_20base_20optimization_7',['Empty Base Optimization',['../kumi_cpp_vocabulary.html#autotoc_md126',1,'']]],
+  ['empty_20base_20optimization_7',['Empty Base Optimization',['../kumi_cpp_vocabulary.html#autotoc_md127',1,'']]],
   ['empty_20type_8',['Empty Type',['../kumi_identity.html#kumi_empty',1,'']]],
   ['empty_5fproduct_5ftype_9',['empty_product_type',['../conceptkumi_1_1concepts_1_1empty__product__type.html',1,'kumi::concepts']]],
-  ['epidote_10',['Version 3.1 - Exquisite Epidote',['../kumi_changelog.html#autotoc_md104',1,'']]],
+  ['epidote_10',['Version 3.1 - Exquisite Epidote',['../kumi_changelog.html#autotoc_md105',1,'']]],
   ['equality_5fcomparable_11',['equality_comparable',['../conceptkumi_1_1concepts_1_1equality__comparable.html',1,'kumi::concepts']]],
   ['equivalent_12',['equivalent',['../conceptkumi_1_1concepts_1_1equivalent.html',1,'kumi::concepts']]],
   ['example_13',['Example',['../structkumi_1_1builder.html#autotoc_md30',1,'Example'],['../structkumi_1_1apply__traits.html#autotoc_md87',1,'Example'],['../structkumi_1_1map__traits.html#autotoc_md89',1,'Example']]],
@@ -22,6 +22,6 @@ var searchData=
   ['exclusive_5fscan_5fleft_19',['exclusive_scan_left',['../group__kumi__exclusive__scan__left.html#ga529950ddf6573473b2f9b7ec886c61f9',1,'kumi']]],
   ['exclusive_5fscan_5fright_20',['exclusive_scan_right',['../group__kumi__exclusive__scan__right.html#gaa66bb36d76db2d7854196bc156fb35c2',1,'kumi']]],
   ['explicit_21',['explicit',['../structkumi_1_1array.html#a10bef61fd0a02e497478798c7333237b',1,'kumi::array::explicit(!std::convertible_to&lt; T const &amp;, U &gt;) const expr operator array&lt; U'],['../structkumi_1_1array.html#ad5ba7415a64f543253b7b09e85797a92',1,'kumi::array::explicit(!std::convertible_to&lt; T &amp;, U &gt;) const expr operator array&lt; U'],['../structkumi_1_1tuple.html#ab932ad9cad261df1f0d2edfe464c23fe',1,'kumi::tuple::explicit(!(std::is_convertible_v&lt; Ts const &amp;, Us &gt; &amp;&amp;...)) const expr operator tuple&lt; Us... &gt;() const noexcept((std::is_nothrow_constructible_v&lt; Us, Ts const &amp; &gt; &amp;&amp;...))'],['../structkumi_1_1tuple.html#a9aeeec894f606cd3efb3c66f8414c931',1,'kumi::tuple::explicit(!(std::is_convertible_v&lt; Ts &amp;, Us &gt; &amp;&amp;...)) const expr operator tuple&lt; Us... &gt;() noexcept((std::is_nothrow_constructible_v&lt; Us, Ts &amp; &gt; &amp;&amp;...))']]],
-  ['exquisite_20epidote_22',['Version 3.1 - Exquisite Epidote',['../kumi_changelog.html#autotoc_md104',1,'']]],
+  ['exquisite_20epidote_22',['Version 3.1 - Exquisite Epidote',['../kumi_changelog.html#autotoc_md105',1,'']]],
   ['extract_23',['extract',['../group__kumi__extract.html#ga1a7617bafd6f8598cca8e7e6a5c6f383',1,'kumi']]]
 ];

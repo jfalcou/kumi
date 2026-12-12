@@ -1,9 +1,9 @@
 var searchData=
 [
   ['back_0',['back',['../group__kumi__back.html#gae635e0c094282372ff5393840b6f52c2',1,'kumi']]],
-  ['base_20optimization_1',['Empty Base Optimization',['../kumi_cpp_vocabulary.html#autotoc_md126',1,'']]],
-  ['bedazzling_20beryl_2',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md119',1,'']]],
-  ['beryl_3',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md119',1,'']]],
+  ['base_20optimization_1',['Empty Base Optimization',['../kumi_cpp_vocabulary.html#autotoc_md127',1,'']]],
+  ['bedazzling_20beryl_2',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md120',1,'']]],
+  ['beryl_3',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md120',1,'']]],
   ['bibliography_4',['Bibliography',['../kumi_references.html',1,'kumi_glossary']]],
   ['bind_5fback_5',['bind_back',['../group__kumi__bind__back.html#ga02fbf71873458cc8a364a7f6efcfadf2',1,'kumi']]],
   ['bind_5ffront_6',['bind_front',['../group__kumi__bind__front.html#ga08c383ce2fb100dda15baf96b4e60d2f',1,'kumi']]],
@@ -14,7 +14,7 @@ var searchData=
   ['boolean_5fand_11',['boolean_and',['../structkumi_1_1function_1_1boolean__and.html',1,'kumi::function']]],
   ['boolean_5for_12',['boolean_or',['../structkumi_1_1function_1_1boolean__or.html',1,'kumi::function']]],
   ['boolean_5fxor_13',['boolean_xor',['../structkumi_1_1function_1_1boolean__xor.html',1,'kumi::function']]],
-  ['breaking_20changes_14',['Breaking Changes',['../kumi_changelog.html#autotoc_md91',1,'Breaking Changes'],['../kumi_changelog.html#autotoc_md96',1,'Breaking Changes']]],
-  ['bug_20fixes_15',['Bug Fixes',['../kumi_changelog.html#autotoc_md108',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md113',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md117',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md122',1,'Bug Fixes']]],
+  ['breaking_20changes_14',['Breaking Changes',['../kumi_changelog.html#autotoc_md91',1,'Breaking Changes'],['../kumi_changelog.html#autotoc_md97',1,'Breaking Changes']]],
+  ['bug_20fixes_15',['Bug Fixes',['../kumi_changelog.html#autotoc_md109',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md114',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md118',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md123',1,'Bug Fixes']]],
   ['builder_16',['builder',['../structkumi_1_1builder.html',1,'kumi']]]
 ];

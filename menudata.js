@@ -54,5 +54,6 @@ var menudata={children:[
 {text:"C++ Vocabulary",url:"kumi_cpp_vocabulary.html#kumi_cpp_vocabulary"},
 {text:"Nomenclature",url:"kumi_nomenclature.html#kumi_nomenclature"}]}]},
 {text:"Informations",url:"kumi_changelog.html",children:[
+{text:"Compile Time",url:"kumi_compile_time.html"},
 {text:"Changelog",url:"kumi_changelog.html"},
 {text:"Licence",url:"kumi_licence.html"}]}]}
