@@ -7,6 +7,36 @@
 //==================================================================================================
 #pragma once
 
+namespace kumi::_
+{
+  template<typename T> struct fold_operand
+  {
+    T value;
+  };
+
+  template<typename T> fold_operand(T&&) -> fold_operand<T&&>;
+
+  template<typename F, typename V> struct fold_state
+  {
+    F& func;
+    V value;
+  };
+
+  template<typename F, typename V> fold_state(F&, V&&) -> fold_state<F, std::unwrap_ref_decay_t<V>>;
+
+  template<typename F, typename V, typename T>
+  KUMI_HIDDEN_ABI constexpr auto operator>>(fold_state<F, V>&& s, fold_operand<T>&& t)
+  {
+    return kumi::_::fold_state{s.func, kumi::invoke(s.func, s.value, KUMI_FWD(t.value))};
+  }
+
+  template<typename F, typename V, typename T>
+  KUMI_HIDDEN_ABI constexpr auto operator<<(fold_operand<T>&& t, fold_state<F, V>&& s)
+  {
+    return kumi::_::fold_state{s.func, kumi::invoke(s.func, KUMI_FWD(t.value), s.value)};
+  }
+}
+
 namespace kumi::function
 {
   //====================================================================================================================

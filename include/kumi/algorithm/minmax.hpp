@@ -25,14 +25,15 @@ namespace kumi
     template<typename F, typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto minmax_(F f, T&& t, V v, std::index_sequence<I...>)
     {
-      return (kumi::function::foldable{v} >> ... >> kumi::bind_back(f, get<I + 1>(KUMI_FWD(t))))();
+      return (kumi::_::fold_state{f, v} >> ... >> kumi::_::fold_operand{get<I + 1>(KUMI_FWD(t))}).value;
     }
 
     template<typename M, typename F, typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto map_minmax_(M m, F f, T&& t, V v, std::index_sequence<I...>)
     {
-      return (kumi::function::foldable{kumi::invoke(m, v)} >> ... >>
-              kumi::bind_back(f, kumi::invoke(m, get<I + 1>(KUMI_FWD(t)))))();
+      return (kumi::_::fold_state{f, kumi::invoke(m, v)} >> ... >>
+              kumi::_::fold_operand{kumi::invoke(m, get<I + 1>(KUMI_FWD(t)))})
+        .value;
     }
 
     template<typename T, typename V, typename F, typename S, std::size_t... I>
