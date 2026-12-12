@@ -136,50 +136,6 @@ namespace kumi
 
     //==================================================================================================================
     /**
-      @brief Extracts the element of the field labeled L from a kumi::tuple
-
-      @note Does not participate in overload resolution if the label is not present in the tuple
-
-      @param  s label of the field to access
-      @return A reference to the element of the selected field of current tuple.
-
-      ## Example:
-      @include doc/tuple/api/labeled_subscript.cpp
-    **/
-    //==================================================================================================================
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::label_t<L> s) & noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<L.size()>, L>{});
-    }
-
-    /// @overload
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<L>) && noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return static_cast<binder_t&&>(impl)(std::integral_constant<kumi::str<L.size()>, L>{});
-    }
-
-    /// @overload
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<L>) const&& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return static_cast<binder_t const&&>(impl)(std::integral_constant<kumi::str<L.size()>, L>{});
-    }
-
-    /// @overload
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<L>) const& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<L.size()>, L>{});
-    }
-
-    //==================================================================================================================
-    /**
       @brief Extracts the element whose identifier matches Id from a kumi::tuple
 
       @note Does not participate in overload resolution if no field whose identifier matches Id is present in
@@ -1063,7 +1019,8 @@ namespace kumi
     @related tuple
     @brief Extracts the field labeled L from a kumi::tuple if it exists
 
-    @note     Does not participate in overload resolution if the names are not unique
+    @note     Does not participate in overload resolution if the names are not unique, if no field is labeled L, or if
+              several fields are labeled L
     @tparam   L Non type template parameter label of the element to access
     @param    t Tuple to index
     @return   A reference to the selected element of t.
@@ -1079,36 +1036,40 @@ namespace kumi
   //====================================================================================================================
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return t[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return t[id{}];
   }
 
   /// @related tuple
   /// @overload
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>&& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<tuple<Ts...>&&>(t)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<tuple<Ts...>&&>(t)[id{}];
   }
 
   /// @related tuple
   /// @overload
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return t[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return t[id{}];
   }
 
   /// @related tuple
   /// @overload
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const&& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<tuple<Ts...> const&&>(t)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<tuple<Ts...> const&&>(t)[id{}];
   }
 
   //====================================================================================================================

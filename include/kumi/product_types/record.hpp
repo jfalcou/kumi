@@ -146,51 +146,6 @@ namespace kumi
 
     //==================================================================================================================
     /**
-      @brief Extracts the element of the field labeled L from a kumi::record
-
-      @note Does not participate in overload resolution if the label is not present in the record
-
-      @param  l label of the field to access
-      @return A reference to the element of the selected field of current record.
-
-      ## Example:
-      @include doc/record/api/labeled_subscript.cpp
-    **/
-    //==================================================================================================================
-
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::label_t<Name> l) & noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
-
-    /// @overload
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<Name>) && noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return static_cast<set_t&&>(impl)(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
-
-    /// @overload
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<Name>) const&& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return static_cast<set_t const&&>(impl)(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
-
-    /// @overload
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<Name>) const& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
-
-    //==================================================================================================================
-    /**
       @brief Extracts the element whose identifier matches Id from a kumi::record
 
       @note Does not participate in overload resolution if no field whose identifier matches Id is present in
@@ -817,7 +772,7 @@ namespace kumi
     @related record
     @brief Extracts the element of the field labeled L from a kumi::record if it exists
 
-    @note Does not participate in overload resolution if the names are not unique
+    @note Does not participate in overload resolution if no field is labeled L or if several fields are labeled L
     @tparam   L Non type template parameter label of the field to access
     @param    r Record to index
     @return   A reference to the element of the selected field of r.
@@ -833,36 +788,40 @@ namespace kumi
   //====================================================================================================================
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return r[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return r[id{}];
   }
 
   /// @related record
   /// @overload
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>&& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<record<Ts...>&&>(r)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<record<Ts...>&&>(r)[id{}];
   }
 
   /// @related record
   /// @overload
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return r[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return r[id{}];
   }
 
   /// @related record
   /// @overload
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const&& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<record<Ts...> const&&>(r)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<record<Ts...> const&&>(r)[id{}];
   }
 
   //====================================================================================================================

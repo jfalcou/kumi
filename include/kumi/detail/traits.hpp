@@ -67,7 +67,7 @@ namespace kumi::_
 
     template<kumi::_::label U>
     requires(U::value == std::remove_cvref_t<T>::label())
-    std::integral_constant<std::size_t, I> operator()(U const&);
+    kumi::_::identifier_of_t<T> operator()(U const&);
   };
 
   /// Concept checking if a type T can be considered a set with respect to the given keys
@@ -123,15 +123,17 @@ namespace kumi::_
   using index_of_tag = typename kumi::_::make_family<Fields...>::template type<kumi::_::tag_of_t<Ref>>;
 
   //====================================================================================================================
-  // Helper meta functions to access a field index by Label (Displayed name)
+  // Helper meta functions to access a field identifier by Label (Displayed name)
   //====================================================================================================================
+  // A hit whose identifier type is kumi::_::invalid is indistinguishable from a miss: such identifiers are not
+  // retrievable by label.
   template<typename Ref, typename... Fields>
-  using index_of_label = typename kumi::_::make_family<Fields...>::template type<Ref>;
+  using identifier_of_label = typename kumi::_::make_family<Fields...>::template type<Ref>;
 
   template<template<typename...> typename Meta, typename Target, typename PT, typename Seq>
   inline constexpr bool can_query = false;
 
   template<template<typename...> typename Meta, typename Target, typename PT, std::size_t... I>
   inline constexpr bool can_query<Meta, Target, PT, std::index_sequence<I...>> =
-    Meta<Target, std::tuple_element_t<I, PT>...>::value != kumi::_::invalid{};
+    !std::same_as<Meta<Target, std::tuple_element_t<I, PT>...>, kumi::_::invalid>;
 }

@@ -58,47 +58,40 @@ TTS_CASE("Check field type coherence through field_name")
   TTS_EQUAL(c.value, 1);
 };
 
-/*TTS_CASE("Check kumi::tuple behavior with fields")
+struct custom_id : kumi::identifier<custom_id>
+{
+  using parent = kumi::identifier<custom_id>;
+  using parent::operator=;
+
+  friend constexpr auto to_str(custom_id) { return kumi::str{"Identifier name"}; }
+};
+
+// A custom field whose identifier displays "Identifier name" but which carries its own label
+struct custom_field
+{
+  using type = int;
+  using identifier_type = custom_id;
+
+  static constexpr auto label() { return kumi::str{"Custom label"}; }
+
+  int value{};
+
+  constexpr int& operator()(identifier_type) & noexcept { return value; }
+
+  constexpr int const& operator()(identifier_type) const& noexcept { return value; }
+};
+
+TTS_CASE("Check kumi::label_of agrees with string lookup for custom fields")
 {
   using namespace kumi::literals;
 
-  int x = 1;
-  int const y = 2;
-  int&& z = std::move(x);
+  using kf = kumi::field<kumi::name<"x">, int>;
+  using cf = custom_field;
 
-  using f = kumi::field<kumi::name<"a">, int>;
-  using fc = kumi::field<kumi::name<"b">, int>;
-  using fref = kumi::field<kumi::name<"c">, int&>;
-  using fcref = kumi::field<kumi::name<"d">, int const&>;
-  using furef = kumi::field<kumi::name<"e">, int>;
+  // kumi::field displays its identifier; a field with a label() displays the label
+  TTS_CONSTEXPR_EQUAL((kumi::label_of<kf>() == kumi::str{"x"}), true);
+  TTS_CONSTEXPR_EQUAL((kumi::label_of<cf>() == kumi::str{"Custom label"}), true);
 
-  using tpl = kumi::tuple<f, fc, fref, fcref, furef>;
-
-  auto t = kumi::tuple{"a"_id = x, "b"_id = y, "c"_id = kumi::test::ref(x), "d"_id = kumi::test::cref(y), "e"_id = z};
-  auto nl = kumi::tuple{"a"_id, "b"_id, "c"_id, "d"_id, "e"_id};
-  auto ll = kumi::tuple{kumi::str{"a"}, kumi::str{"b"}, kumi::str{"c"}, kumi::str{"d"}, kumi::str{"e"}};
-
-  auto pt = kumi::tuple{"a"_id = x, y, kumi::test::ref(x), "d"_id = kumi::test::cref(y), z};
-  auto ptnl = kumi::tuple{"a"_id, kumi::unknown{}, kumi::unknown{}, "d"_id, kumi::unknown{}};
-  kumi::str unknown_str = kumi::unknown{};
-  auto ptll = kumi::tuple{kumi::str{"a"}, unknown_str, unknown_str, kumi::str{"d"}, unknown_str};
-
-  constexpr auto dup = kumi::tuple{"a"_id = 3, "a"_id = 8};
-  constexpr auto uni = kumi::tuple{"a"_id = 3, "b"_id = 8};
-
-  TTS_TYPE_IS(tpl, decltype(t));
-  TTS_TYPE_IS(decltype(t.identifiers()), decltype(nl));
-  TTS_TYPE_IS(decltype(pt.identifiers()), decltype(ptnl));
-  TTS_TYPE_IS(decltype(t.labels()), decltype(ll));
-  TTS_TYPE_IS(decltype(pt.labels()), decltype(ptll));
-
-  TTS_EQUAL(t.identifiers(), nl);
-  TTS_EQUAL(pt.identifiers(), ptnl);
-
-  TTS_EQUAL(t.labels(), ll);
-  TTS_EQUAL(pt.labels(), ptll);
-
-  TTS_EXPECT_NOT_COMPILES(dup, { get<"a"_id>(dup); });
-  TTS_EXPECT_COMPILES(uni, { get<"a"_id>(uni); });
+  kumi::tuple<cf> t{cf{42}};
+  TTS_EQUAL(kumi::field_value_of(kumi::get<"Custom label">(t)), 42);
 };
-*/
