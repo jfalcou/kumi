@@ -7,6 +7,7 @@
 //======================================================================================================================
 #include <tuple>
 #include "payload.hpp"
+#include "common/cartesian_product.hpp"
 
 template<typename T, typename U, std::size_t... K> auto product(T const& t, U const& u, std::index_sequence<K...>)
 {
@@ -16,15 +17,6 @@ template<typename T, typename U, std::size_t... K> auto product(T const& t, U co
 #else
   return std::make_tuple(std::make_tuple(std::get<K % n>(t), std::get<K / n>(u))...);
 #endif
-}
-
-template<std::size_t... I> auto run(std::index_sequence<I...>)
-{
-  product_of<element<I>...> t;
-  other_of<element<0>, element<1>> u;
-  auto r = product(t, u, std::make_index_sequence<sizeof...(I) * 2>{});
-
-  return std::get<0>(std::get<0>(r)).value + int(std::tuple_size_v<decltype(r)>);
 }
 
 int main()

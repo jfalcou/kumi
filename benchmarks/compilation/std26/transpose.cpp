@@ -7,6 +7,7 @@
 //======================================================================================================================
 #include <tuple>
 #include "payload.hpp"
+#include "common/transpose.hpp"
 
 template<std::size_t J, typename T> auto column(T const& t)
 {
@@ -26,14 +27,6 @@ template<typename T, std::size_t... J> auto transpose(T const& t, std::index_seq
 #else
   return std::make_tuple(column<J>(t)...);
 #endif
-}
-
-template<std::size_t... I> auto run(std::index_sequence<I...>)
-{
-  product_of<pair_of<element<I>>...> t;
-  auto r = transpose(t, std::make_index_sequence<std::tuple_size_v<std::tuple_element_t<0, decltype(t)>>>{});
-
-  return std::get<0>(std::get<0>(r)).value;
 }
 
 int main()

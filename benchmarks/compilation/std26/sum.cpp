@@ -8,24 +8,7 @@
 #include <functional>
 #include <tuple>
 #include "payload.hpp"
-
-template<std::size_t I, std::size_t J>
-constexpr int operator+(elem<I> const& a, elem<J> const& b) // NOSONAR - elem is shared by every unit of the benchmark
-{
-  return a.value + b.value;
-}
-
-template<std::size_t I>
-constexpr int operator+(int a, elem<I> const& b) // NOSONAR - elem is shared by every unit of the benchmark
-{
-  return a + b.value;
-}
-
-template<std::size_t I>
-constexpr int operator+(elem<I> const& a, int b) // NOSONAR - elem is shared by every unit of the benchmark
-{
-  return a.value + b;
-}
+#include "common/sum.hpp"
 
 template<std::size_t... I> auto run(std::index_sequence<I...>)
 {
