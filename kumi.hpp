@@ -291,7 +291,6 @@ namespace kumi::_
   concept field = requires(O&& o) {
     typename std::remove_cvref_t<O>::type;
     typename std::remove_cvref_t<O>::identifier_type;
-    typename std::remove_cvref_t<O>::label_type;
     { o(typename std::remove_cvref_t<O>::identifier_type{}) };
     { std::remove_cvref_t<O>::label() };
   };
@@ -304,11 +303,6 @@ namespace kumi::_
   template<kumi::_::field T> struct type_of
   {
     using type = kumi::_::type_of_t<T>;
-  };
-  template<kumi::_::field T> using label_of_t = typename std::remove_cvref_t<T>::label_type;
-  template<kumi::_::field T> struct label_of
-  {
-    using type = kumi::_::label_of_t<T>;
   };
   template<typename T>
   concept identifier = requires(T&& t) { typename std::remove_cvref_t<T>::type; };
@@ -390,7 +384,7 @@ namespace kumi::_
     std::integral_constant<std::size_t, I> operator()(kumi::_::identifier_of_t<T> const&);
     template<kumi::_::label U>
     requires(U::value == std::remove_cvref_t<T>::label())
-    std::integral_constant<std::size_t, I> operator()(U const&);
+    kumi::_::identifier_of_t<T> operator()(U const&);
   };
   template<typename T, typename... Keys>
   concept is_set = requires { (void(static_cast<Keys&&>(kumi::declval<T>())), ...); };
@@ -419,12 +413,12 @@ namespace kumi::_
   template<typename Ref, typename... Fields>
   using index_of_tag = typename kumi::_::make_family<Fields...>::template type<kumi::_::tag_of_t<Ref>>;
   template<typename Ref, typename... Fields>
-  using index_of_label = typename kumi::_::make_family<Fields...>::template type<Ref>;
+  using identifier_of_label = typename kumi::_::make_family<Fields...>::template type<Ref>;
   template<template<typename...> typename Meta, typename Target, typename PT, typename Seq>
   inline constexpr bool can_query = false;
   template<template<typename...> typename Meta, typename Target, typename PT, std::size_t... I>
   inline constexpr bool can_query<Meta, Target, PT, std::index_sequence<I...>> =
-    Meta<Target, std::tuple_element_t<I, PT>...>::value != kumi::_::invalid{};
+    !std::same_as<Meta<Target, std::tuple_element_t<I, PT>...>, kumi::_::invalid>;
 }
 namespace kumi::_
 {
@@ -961,7 +955,8 @@ namespace kumi
       kumi::concepts::identifier<Name> && kumi::_::index_of_tag<Name, Ts...>::value != kumi::_::invalid{};
     template<typename Label, typename... Ts>
     concept contains_label =
-      kumi::_::label<Label> && kumi::_::index_of_label<std::remove_cvref_t<Label>, Ts...>::value != kumi::_::invalid{};
+      kumi::_::label<Label> &&
+      !std::same_as<kumi::_::identifier_of_label<std::remove_cvref_t<Label>, Ts...>, kumi::_::invalid>;
     template<typename T, typename U>
     concept equivalent = kumi::concepts::product_type<T> && kumi::concepts::product_type<U> &&
                          kumi::is_equivalent_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>>;
@@ -989,8 +984,8 @@ namespace kumi
       kumi::_::can_query<kumi::_::index_of_tag, Id, T, std::make_index_sequence<kumi::size_v<T>>>;
     template<typename L, typename T>
     concept queryable_by_label =
-      kumi::_::label<L> && kumi::concepts::product_type<T> &&
-      kumi::_::can_query<kumi::_::index_of_label, L, T, std::make_index_sequence<kumi::size_v<T>>>;
+      kumi::concepts::product_type<T> && kumi::_::label<L> &&
+      kumi::_::can_query<kumi::_::identifier_of_label, L, T, std::make_index_sequence<kumi::size_v<T>>>;
     template<typename... Ts>
     concept product_types = sizeof...(Ts) > 0 && (kumi::concepts::product_type<Ts> && ...);
     template<typename... Ts>
@@ -1374,7 +1369,6 @@ namespace kumi
     using type = T;
     using identifier_type = Id;
     using inner_type = std::type_identity<T>;
-    using label_type = std::integral_constant<kumi::str<label().size()>, label()>;
     T value;
     KUMI_HIDDEN_ABI constexpr T& operator()(identifier_type) & noexcept { return value; }
     KUMI_HIDDEN_ABI constexpr T&& operator()(identifier_type) && noexcept { return static_cast<T&&>(value); }
@@ -1387,13 +1381,6 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr T&& operator()(inner_type) && noexcept { return static_cast<T&&>(value); }
     KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return value; }
     KUMI_HIDDEN_ABI constexpr T const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<T const&&>(value);
-    }
-    KUMI_HIDDEN_ABI constexpr T& operator()(label_type) & noexcept { return value; }
-    KUMI_HIDDEN_ABI constexpr T&& operator()(label_type) && noexcept { return static_cast<T&&>(value); }
-    KUMI_HIDDEN_ABI constexpr T const& operator()(label_type) const& noexcept { return value; }
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(label_type) const&& noexcept
     {
       return static_cast<T const&&>(value);
     }
@@ -1411,7 +1398,6 @@ namespace kumi
     using type = T;
     using identifier_type = Id;
     using inner_type = std::type_identity<T>;
-    using label_type = std::integral_constant<kumi::str<label().size()>, label()>;
     KUMI_HIDDEN_ABI constexpr T& operator()(identifier_type) & noexcept { return *this; }
     KUMI_HIDDEN_ABI constexpr T&& operator()(identifier_type) && noexcept { return static_cast<T&&>(*this); }
     KUMI_HIDDEN_ABI constexpr T const& operator()(identifier_type) const& noexcept { return *this; }
@@ -1423,13 +1409,6 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr T&& operator()(inner_type) && noexcept { return static_cast<T&&>(*this); }
     KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return *this; }
     KUMI_HIDDEN_ABI constexpr T const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<T const&&>(*this);
-    }
-    KUMI_HIDDEN_ABI constexpr T& operator()(label_type) & noexcept { return *this; }
-    KUMI_HIDDEN_ABI constexpr T&& operator()(label_type) && noexcept { return static_cast<T&&>(*this); }
-    KUMI_HIDDEN_ABI constexpr T const& operator()(label_type) const& noexcept { return *this; }
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(label_type) const&& noexcept
     {
       return static_cast<T const&&>(*this);
     }
@@ -1454,7 +1433,7 @@ namespace kumi
   }
   template<typename T> [[nodiscard]] KUMI_ABI consteval kumi::_::str_like auto label_of() noexcept
   {
-    if constexpr (kumi::_::field<T>) return kumi::_::label_of_t<T>::value;
+    if constexpr (kumi::_::field<T>) return std::remove_cvref_t<T>::label();
     else return kumi::unknown::value;
   }
   template<typename T> [[nodiscard]] KUMI_ABI constexpr decltype(auto) field_value_of(T&& t) noexcept
@@ -1584,14 +1563,12 @@ namespace kumi
       if constexpr (std::integral<std::remove_cvref_t<decltype(N)>>) return false;
       else if constexpr (kumi::concepts::index<decltype(N)>) return false;
       else if constexpr (kumi::concepts::identifier<std::remove_cvref_t<decltype(N)>>) return false;
-      else return kumi::concepts::contains_identifier<kumi::name<N>, Ts...>;
-    }
-    template<auto N, typename... Ts> consteval auto contains_label()
-    {
-      if constexpr (std::integral<std::remove_cvref_t<decltype(N)>>) return false;
-      else if constexpr (kumi::concepts::index<decltype(N)>) return false;
       else if constexpr (!kumi::_::str_like<decltype(N)>) return false;
       else return kumi::concepts::contains_label<std::integral_constant<kumi::str<N.size()>, N>, Ts...>;
+    }
+    template<kumi::str N, typename T> consteval auto contains_labeled()
+    {
+      return kumi::concepts::queryable_by_label<std::integral_constant<kumi::str<N.size()>, N>, T>;
     }
   }
 }
@@ -1613,18 +1590,6 @@ namespace kumi
     constexpr inline operator std::integral_constant<std::size_t, N>() const noexcept { return {}; }
   };
   template<std::size_t N> inline constexpr kumi::index_t<N> index = {};
-  template<kumi::str Label> struct label_t
-  {
-    using type = decltype(Label);
-    static constexpr kumi::str value = Label;
-    constexpr inline operator type() const noexcept { return Label; }
-    template<typename CharT, typename Traits>
-    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, label_t const&) noexcept
-    {
-      return os << value;
-    }
-  };
-  template<str Label> inline constexpr kumi::label_t<Label> label = {};
   inline namespace literals
   {
     template<char... c> constexpr auto operator""_c() noexcept
@@ -1634,10 +1599,6 @@ namespace kumi
     template<kumi::str ID> constexpr auto operator""_id() noexcept
     {
       return kumi::name<ID>{};
-    }
-    template<kumi::str ID> constexpr auto operator""_l() noexcept
-    {
-      return kumi::label<ID>;
     }
   }
   template<template<class> class Pred> [[nodiscard]] constexpr auto predicate() noexcept
@@ -1661,11 +1622,12 @@ namespace kumi
     }(std::make_index_sequence<kumi::size_v<T>>{});
   }
   template<kumi::str L, kumi::concepts::product_type T>
-  KUMI_ABI consteval auto get_index_of_label()
-  requires(kumi::concepts::queryable_by_label<kumi::label_t<L>, T>)
+  KUMI_ABI consteval auto get_index_of_identifier()
+  requires(kumi::_::contains_labeled<L, T>())
   {
     return [&]<std::size_t... I>(std::index_sequence<I...>) {
-      return kumi::_::index_of_label<kumi::label_t<L>, kumi::element_t<I, T>...>::value;
+      using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, kumi::element_t<I, T>...>;
+      return kumi::get_index_of_field<id, T>();
     }(std::make_index_sequence<kumi::size_v<T>>{});
   }
 }
@@ -1889,30 +1851,6 @@ namespace kumi
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
       return impl(std::type_identity<T>{});
-    }
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::label_t<L> s) & noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<L.size()>, L>{});
-    }
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<L>) && noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return static_cast<binder_t&&>(impl)(std::integral_constant<kumi::str<L.size()>, L>{});
-    }
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<L>) const&& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return static_cast<binder_t const&&>(impl)(std::integral_constant<kumi::str<L.size()>, L>{});
-    }
-    template<kumi::str L>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<L>) const& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<L>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<L.size()>, L>{});
     }
     template<kumi::concepts::identifier Id>
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) & noexcept
@@ -2221,27 +2159,31 @@ namespace kumi
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return t[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return t[id{}];
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>&& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<tuple<Ts...>&&>(t)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<tuple<Ts...>&&>(t)[id{}];
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return t[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return t[id{}];
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const&& t) noexcept
-  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_label<L, Ts...>())
+  requires(kumi::concepts::uniquely_named<Ts...> && kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<tuple<Ts...> const&&>(t)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<tuple<Ts...> const&&>(t)[id{}];
   }
   template<kumi::concepts::identifier auto Id, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>& t) noexcept
@@ -2660,30 +2602,6 @@ namespace kumi
     {
       return impl(std::type_identity<T>{});
     }
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::label_t<Name> l) & noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<Name>) && noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return static_cast<set_t&&>(impl)(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<Name>) const&& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return static_cast<set_t const&&>(impl)(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
-    template<kumi::str Name>
-    KUMI_ABI constexpr decltype(auto) operator[](kumi::label_t<Name>) const& noexcept
-    requires(kumi::concepts::contains_label<kumi::label_t<Name>, Ts...>)
-    {
-      return impl(std::integral_constant<kumi::str<Name.size()>, Name>{});
-    }
     template<kumi::concepts::identifier Id>
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) & noexcept
     requires(kumi::concepts::contains_identifier<Id, Ts...>)
@@ -2908,27 +2826,31 @@ namespace kumi
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return r[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return r[id{}];
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>&& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<record<Ts...>&&>(r)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<record<Ts...>&&>(r)[id{}];
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return r[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return r[id{}];
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const&& r) noexcept
-  requires(kumi::_::contains_label<L, Ts...>())
+  requires(kumi::_::contains_identifier<L, Ts...>())
   {
-    return static_cast<record<Ts...> const&&>(r)[kumi::label<L>];
+    using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, Ts...>;
+    return static_cast<record<Ts...> const&&>(r)[id{}];
   }
   template<kumi::concepts::identifier auto Id, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>& r) noexcept
