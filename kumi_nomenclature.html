@@ -276,7 +276,7 @@ Field</h1>
 </div><!-- fragment --><hr  />
 <h1 class="doxsection"><a class="anchor" id="kumi_nomenclature_label"></a>
 Label</h1>
-<p>A <b>label</b> is the name of an identifier as a string known at compile time, of type <a class="el" href="structkumi_1_1str.html" title="Static string used to create named fields.">kumi::str</a>, which the function <span class="tt">label()</span> of a field returns. The library uses a label as a key, in the projection <span class="tt">get&lt;"x"&gt;</span> of a record and in the subscript of a record by a label that the literal <span class="tt">_l</span> builds, and in its diagnostics.</p>
+<p>A <b>label</b> is the name of an identifier as a string known at compile time, of type <a class="el" href="structkumi_1_1str.html" title="Static string used to create named fields.">kumi::str</a>, which the function <span class="tt">label()</span> of a field returns. The library uses a label as a key, in the projection <span class="tt">get&lt;"x"&gt;</span> of a record or a tuple, and in its diagnostics.</p>
 <p>A <span class="tt">const char*</span> cannot point to a string literal as a template argument, and <span class="tt">std::string_view</span> is not a structural type, which is why the structural class <a class="el" href="structkumi_1_1str.html" title="Static string used to create named fields.">kumi::str</a>, of fixed size, holds a label:</p>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -289,7 +289,8 @@ Label</h1>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// a label, a kumi::str, reads a field of a record by name</span></div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get</a>&lt;<span class="stringliteral">&quot;x&quot;</span>&gt;(r) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line">  std::cout &lt;&lt; r[<span class="stringliteral">&quot;y&quot;</span>_l] &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  <span class="comment">// an identifier reads a field through the subscript</span></div>
+<div class="line">  std::cout &lt;&lt; r[<span class="stringliteral">&quot;y&quot;</span>_id] &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line"> </div>
 <div class="line">  <span class="comment">// label() of a field type returns its label</span></div>
 <div class="line">  <span class="keyword">using </span>velocity = <span class="keyword">decltype</span>(<span class="stringliteral">&quot;velocity&quot;</span>_id = 1.f);</div>

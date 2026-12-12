@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['base_20optimization_0',['Empty Base Optimization',['../kumi_cpp_vocabulary.html#autotoc_md127',1,'']]],
-  ['bedazzling_20beryl_1',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md120',1,'']]],
-  ['beryl_2',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md120',1,'']]],
+  ['base_20optimization_0',['Empty Base Optimization',['../kumi_cpp_vocabulary.html#autotoc_md124',1,'']]],
+  ['bedazzling_20beryl_1',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md117',1,'']]],
+  ['beryl_2',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md117',1,'']]],
   ['bibliography_3',['Bibliography',['../kumi_references.html',1,'kumi_glossary']]],
-  ['breaking_20changes_4',['Breaking Changes',['../kumi_changelog.html#autotoc_md91',1,'Breaking Changes'],['../kumi_changelog.html#autotoc_md97',1,'Breaking Changes']]],
-  ['bug_20fixes_5',['Bug Fixes',['../kumi_changelog.html#autotoc_md109',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md114',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md118',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md123',1,'Bug Fixes']]]
+  ['breaking_20changes_4',['Breaking Changes',['../kumi_changelog.html#autotoc_md88',1,'Breaking Changes'],['../kumi_changelog.html#autotoc_md94',1,'Breaking Changes']]],
+  ['bug_20fixes_5',['Bug Fixes',['../kumi_changelog.html#autotoc_md106',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md111',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md115',1,'Bug Fixes'],['../kumi_changelog.html#autotoc_md120',1,'Bug Fixes']]]
 ];

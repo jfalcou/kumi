@@ -1,7 +1,7 @@
 {
-    "branch_covered": 890,
-    "branch_percent": 84.8,
-    "branch_total": 1050,
+    "branch_covered": 895,
+    "branch_percent": 84.9,
+    "branch_total": 1054,
     "files": [
         {
             "branch_covered": 4,
@@ -344,9 +344,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/detail/binder.hpp",
-            "function_covered": 480,
+            "function_covered": 481,
             "function_percent": 99.6,
-            "function_total": 482,
+            "function_total": 483,
             "line_covered": 7,
             "line_percent": 100.0,
             "line_total": 7
@@ -356,9 +356,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/detail/optimized.hpp",
-            "function_covered": 2094,
+            "function_covered": 2096,
             "function_percent": 98.8,
-            "function_total": 2120,
+            "function_total": 2122,
             "line_covered": 13,
             "line_percent": 100.0,
             "line_total": 13
@@ -479,9 +479,9 @@
             "function_covered": 119,
             "function_percent": 75.8,
             "function_total": 157,
-            "line_covered": 51,
+            "line_covered": 49,
             "line_percent": 100.0,
-            "line_total": 51
+            "line_total": 49
         },
         {
             "branch_covered": 121,
@@ -503,9 +503,9 @@
             "function_covered": 224,
             "function_percent": 68.3,
             "function_total": 328,
-            "line_covered": 64,
+            "line_covered": 63,
             "line_percent": 100.0,
-            "line_total": 64
+            "line_total": 63
         },
         {
             "branch_covered": 0,
@@ -536,24 +536,24 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/utils/ct_helpers.hpp",
-            "function_covered": 81,
-            "function_percent": 98.8,
-            "function_total": 82,
-            "line_covered": 11,
+            "function_covered": 76,
+            "function_percent": 98.7,
+            "function_total": 77,
+            "line_covered": 7,
             "line_percent": 100.0,
-            "line_total": 11
+            "line_total": 7
         },
         {
             "branch_covered": 0,
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/utils/field.hpp",
-            "function_covered": 575,
-            "function_percent": 94.4,
-            "function_total": 609,
-            "line_covered": 24,
+            "function_covered": 554,
+            "function_percent": 94.2,
+            "function_total": 588,
+            "line_covered": 21,
             "line_percent": 100.0,
-            "line_total": 24
+            "line_total": 21
         },
         {
             "branch_covered": 0,
@@ -580,16 +580,16 @@
             "line_total": 6
         },
         {
-            "branch_covered": 168,
-            "branch_percent": 73.7,
-            "branch_total": 228,
+            "branch_covered": 173,
+            "branch_percent": 74.6,
+            "branch_total": 232,
             "filename": "include/kumi/utils/str.hpp",
             "function_covered": 15,
             "function_percent": 100.0,
             "function_total": 15,
-            "line_covered": 84,
-            "line_percent": 97.7,
-            "line_total": 86
+            "line_covered": 88,
+            "line_percent": 97.8,
+            "line_total": 90
         },
         {
             "branch_covered": 0,
@@ -616,12 +616,12 @@
             "line_total": 3
         }
     ],
-    "function_covered": 9341,
+    "function_covered": 9318,
     "function_percent": 95.5,
-    "function_total": 9778,
+    "function_total": 9755,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 769,
+    "line_covered": 763,
     "line_percent": 99.7,
-    "line_total": 771,
+    "line_total": 765,
     "root": "../../.."
 }

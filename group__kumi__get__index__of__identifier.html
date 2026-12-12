@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="KUMI - The C++20 Compact Tuple Tools" />
 <meta name="twitter:description" content="KUMI is a fast-to-compile C++20 implementation of a tuple-like class. It offers a modern interface, algorithms on tuples, and record type handling." />
 <meta name="twitter:image" content="https://jfalcou.github.io/kumi/card.png" />
-<title>KUMI: kumi::get_index_of_label</title>
+<title>KUMI: kumi::get_index_of_identifier</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -106,7 +106,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group__kumi__get__index__of__label.html','',''); });
+$(function(){initNavTree('group__kumi__get__index__of__identifier.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -134,36 +134,36 @@ $(function(){initNavTree('group__kumi__get__index__of__label.html','',''); });
 <div class="header">
   <div class="summary">
 <a href="#func-members">Functions</a>  </div>
-  <div class="headertitle"><div class="title">kumi::get_index_of_label <div class="ingroups"><a class="el" href="group__kumi__utility.html">Utility Types and Functions</a></div></div></div>
+  <div class="headertitle"><div class="title">kumi::get_index_of_identifier <div class="ingroups"><a class="el" href="group__kumi__utility.html">Utility Types and Functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Helper to retrieve the index of a type in a product type by its identifier.  
+<p>Helper to retrieve the index of a field in a product type by its displayed label.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ga6c5b5c12c2baa75189a7d94e55fbfe17" id="r_ga6c5b5c12c2baa75189a7d94e55fbfe17"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> L, <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a> T&gt; <br />
-requires (<a class="el" href="conceptkumi_1_1concepts_1_1queryable__by__label.html">kumi::concepts::queryable_by_label</a>&lt;<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt;L&gt;, T&gt;)</td></tr>
-<tr class="memitem:ga6c5b5c12c2baa75189a7d94e55fbfe17 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#ga6c5b5c12c2baa75189a7d94e55fbfe17">kumi::get_index_of_label</a> ()</td></tr>
+<tr class="memitem:gac428556a66d6db6401d198e82c0278e9" id="r_gac428556a66d6db6401d198e82c0278e9"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> L, <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a> T&gt; <br />
+requires (kumi_implementation_defined())</td></tr>
+<tr class="memitem:gac428556a66d6db6401d198e82c0278e9 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#gac428556a66d6db6401d198e82c0278e9">kumi::get_index_of_identifier</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Helper to retrieve the index of a type in a product type by its identifier. </p>
+<div class="textblock"><p>Helper to retrieve the index of a field in a product type by its displayed label. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ga6c5b5c12c2baa75189a7d94e55fbfe17" name="ga6c5b5c12c2baa75189a7d94e55fbfe17"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga6c5b5c12c2baa75189a7d94e55fbfe17">&#9670;&#160;</a></span>get_index_of_label()</h2>
+<a id="gac428556a66d6db6401d198e82c0278e9" name="gac428556a66d6db6401d198e82c0278e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac428556a66d6db6401d198e82c0278e9">&#9670;&#160;</a></span>get_index_of_identifier()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> L, <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a> T&gt; <br />
-requires (<a class="el" href="conceptkumi_1_1concepts_1_1queryable__by__label.html">kumi::concepts::queryable_by_label</a>&lt;<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt;L&gt;, T&gt;)</div>
+requires (kumi_implementation_defined())</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">auto kumi::get_index_of_label </td>
+          <td class="memname">auto kumi::get_index_of_identifier </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -175,8 +175,8 @@ requires (<a class="el" href="conceptkumi_1_1concepts_1_1queryable__by__label.ht
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution if the product type has several instances of the same identifier or has no identifier at all.</dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>the index of the element whose identifier matches Id in the product type if it exists </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution if no field whose displayed label matches L is present in the product type; if several fields display L, the lookup is ill-formed, as with duplicate type or tag lookups.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the index of the element whose displayed label matches L in the product type if it exists </dd></dl>
 
 </div>
 </div>

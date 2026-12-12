@@ -11,6 +11,6 @@ var searchData=
   ['unit_20type_8',['Unit Type',['../kumi_identity.html#kumi_unit',1,'']]],
   ['unit_5ftype_9',['unit_type',['../conceptkumi_1_1concepts_1_1unit__type.html',1,'kumi::concepts']]],
   ['unknown_10',['unknown',['../structkumi_1_1unknown.html',1,'kumi']]],
-  ['upcoming_20version_11',['Upcoming version',['../kumi_changelog.html#autotoc_md90',1,'']]],
+  ['upcoming_20version_11',['Upcoming version',['../kumi_changelog.html#autotoc_md87',1,'']]],
   ['utility_20types_20and_20functions_12',['Utility Types and Functions',['../group__kumi__utility.html',1,'']]]
 ];

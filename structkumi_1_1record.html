@@ -208,7 +208,7 @@ Example:</h2>
 <div class="line">              &lt;&lt; grade3   &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
 <div class="line">              &lt;&lt; name3    &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__record__related_html_ga45b4db8f009ab12f62d938338d29d536"><div class="ttname"><a href="group__kumi__record__related.html#ga45b4db8f009ab12f62d938338d29d536">kumi::tie_as_record</a></div><div class="ttdeci">constexpr tie_as_record_t&lt; Fields... &gt; tie_as_record</div><div class="ttdoc">Creates a kumi::record of lvalue references to its arguments.</div><div class="ttdef"><b>Definition</b> record.hpp:500</div></div>
+<div class="ttc" id="agroup__kumi__record__related_html_ga45b4db8f009ab12f62d938338d29d536"><div class="ttname"><a href="group__kumi__record__related.html#ga45b4db8f009ab12f62d938338d29d536">kumi::tie_as_record</a></div><div class="ttdeci">constexpr tie_as_record_t&lt; Fields... &gt; tie_as_record</div><div class="ttdoc">Creates a kumi::record of lvalue references to its arguments.</div><div class="ttdef"><b>Definition</b> record.hpp:455</div></div>
 <div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:664</div></div>
 <div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
@@ -262,25 +262,6 @@ template&lt;typename T&gt; <br />
 requires (<a class="el" href="conceptkumi_1_1concepts_1_1uniquely__typed.html">kumi::concepts::uniquely_typed</a>&lt;kumi_implementation_defined...&gt; &amp;&amp; <a class="el" href="conceptkumi_1_1concepts_1_1contains__type.html">kumi::concepts::contains_type</a>&lt;T, kumi_implementation_defined...&gt;)</td></tr>
 <tr class="memitem:a247bf105ce5d9529452216eb27342779 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><b>operator[]</b> (<a class="el" href="structkumi_1_1as.html">kumi::as</a>&lt; T &gt;) const &amp;noexcept</td></tr>
 <tr class="memdesc:a247bf105ce5d9529452216eb27342779"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
-<tr class="memitem:a24420aaaf1ba42d322270296d094fbfa" id="r_a24420aaaf1ba42d322270296d094fbfa"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> Name&gt; <br />
-requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__label.html">kumi::concepts::contains_label</a>&lt;<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt;Name&gt;, Ts...&gt;)</td></tr>
-<tr class="memitem:a24420aaaf1ba42d322270296d094fbfa template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a24420aaaf1ba42d322270296d094fbfa">operator[]</a> (<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt; Name &gt; l) &amp;noexcept</td></tr>
-<tr class="memdesc:a24420aaaf1ba42d322270296d094fbfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts the element of the field labeled L from a <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a>.  <br /></td></tr>
-<tr class="memitem:a98043c2c63bf512d114f81d4b0364acb" id="r_a98043c2c63bf512d114f81d4b0364acb"><td class="memTemplParams" colspan="2"><a id="a98043c2c63bf512d114f81d4b0364acb" name="a98043c2c63bf512d114f81d4b0364acb"></a>
-template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> Name&gt; <br />
-requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__label.html">kumi::concepts::contains_label</a>&lt;<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt;Name&gt;, Ts...&gt;)</td></tr>
-<tr class="memitem:a98043c2c63bf512d114f81d4b0364acb template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><b>operator[]</b> (<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt; Name &gt;) &amp;&amp;noexcept</td></tr>
-<tr class="memdesc:a98043c2c63bf512d114f81d4b0364acb"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
-<tr class="memitem:a486114f35058ce5b0f34835c474a3c36" id="r_a486114f35058ce5b0f34835c474a3c36"><td class="memTemplParams" colspan="2"><a id="a486114f35058ce5b0f34835c474a3c36" name="a486114f35058ce5b0f34835c474a3c36"></a>
-template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> Name&gt; <br />
-requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__label.html">kumi::concepts::contains_label</a>&lt;<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt;Name&gt;, Ts...&gt;)</td></tr>
-<tr class="memitem:a486114f35058ce5b0f34835c474a3c36 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><b>operator[]</b> (<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt; Name &gt;) const &amp;&amp;noexcept</td></tr>
-<tr class="memdesc:a486114f35058ce5b0f34835c474a3c36"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
-<tr class="memitem:ac1d95daeb0db9e0733e2e79e65a8c991" id="r_ac1d95daeb0db9e0733e2e79e65a8c991"><td class="memTemplParams" colspan="2"><a id="ac1d95daeb0db9e0733e2e79e65a8c991" name="ac1d95daeb0db9e0733e2e79e65a8c991"></a>
-template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> Name&gt; <br />
-requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__label.html">kumi::concepts::contains_label</a>&lt;<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt;Name&gt;, Ts...&gt;)</td></tr>
-<tr class="memitem:ac1d95daeb0db9e0733e2e79e65a8c991 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><b>operator[]</b> (<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt; Name &gt;) const &amp;noexcept</td></tr>
-<tr class="memdesc:ac1d95daeb0db9e0733e2e79e65a8c991"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
 <tr class="memitem:a31c8f07c20352d38c51afd1ca872eec2" id="r_a31c8f07c20352d38c51afd1ca872eec2"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="conceptkumi_1_1concepts_1_1identifier.html">kumi::concepts::identifier</a> Id&gt; <br />
 requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__identifier.html">kumi::concepts::contains_identifier</a>&lt;Id, Ts...&gt;)</td></tr>
 <tr class="memitem:a31c8f07c20352d38c51afd1ca872eec2 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a31c8f07c20352d38c51afd1ca872eec2">operator[]</a> (Id const &amp;) &amp;noexcept</td></tr>
@@ -426,7 +407,7 @@ requires ( <a class="el" href="conceptkumi_1_1concepts_1_1equivalent.html">kumi:
 </div>
 </div>
 <a id="a31c8f07c20352d38c51afd1ca872eec2" name="a31c8f07c20352d38c51afd1ca872eec2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a31c8f07c20352d38c51afd1ca872eec2">&#9670;&#160;</a></span>operator[]() <span class="overload">[1/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a31c8f07c20352d38c51afd1ca872eec2">&#9670;&#160;</a></span>operator[]() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -462,7 +443,7 @@ requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__identifier.ht
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A reference to the selected element of current record.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -486,7 +467,7 @@ Example:</h2>
 </div>
 </div>
 <a id="a8d69c24669ea60edfb2253967a09009a" name="a8d69c24669ea60edfb2253967a09009a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d69c24669ea60edfb2253967a09009a">&#9670;&#160;</a></span>operator[]() <span class="overload">[2/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d69c24669ea60edfb2253967a09009a">&#9670;&#160;</a></span>operator[]() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -547,7 +528,7 @@ Example:</h2>
 </div>
 </div>
 <a id="afe22fa7b24c2c6257671ce28a566cce7" name="afe22fa7b24c2c6257671ce28a566cce7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe22fa7b24c2c6257671ce28a566cce7">&#9670;&#160;</a></span>operator[]() <span class="overload">[3/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afe22fa7b24c2c6257671ce28a566cce7">&#9670;&#160;</a></span>operator[]() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -603,79 +584,6 @@ Example:</h2>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; r[kumi::index&lt;3&gt;] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="a24420aaaf1ba42d322270296d094fbfa" name="a24420aaaf1ba42d322270296d094fbfa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24420aaaf1ba42d322270296d094fbfa">&#9670;&#160;</a></span>operator[]() <span class="overload">[4/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename... Ts&gt; </div>
-<div class="memtemplate">
-template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> Name&gt; <br />
-requires (<a class="el" href="conceptkumi_1_1concepts_1_1contains__label.html">kumi::concepts::contains_label</a>&lt;<a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt;Name&gt;, Ts...&gt;)</div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">decltype(auto) <a class="el" href="structkumi_1_1record.html">kumi::record</a>&lt; Ts &gt;::operator[] </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structkumi_1_1label__t.html">kumi::label_t</a>&lt; Name &gt;</td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
-          <td> &amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Extracts the element of the field labeled L from a <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a>. </p>
-<dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if the label is not present in the record</dd></dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">l</td><td>label of the field to access </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>A reference to the element of the selected field of current record.</dd></dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
-Example:</h2>
-<div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">struct </span>my_id : <a class="code hl_class" href="structkumi_1_1identifier.html">kumi::identifier</a>&lt;my_id&gt;</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using </span>parent = <a class="code hl_class" href="structkumi_1_1identifier.html">kumi::identifier&lt;my_id&gt;</a>;</div>
-<div class="line">  <span class="keyword">using </span>parent::operator=;</div>
-<div class="line"> </div>
-<div class="line">  <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_friend" href="structkumi_1_1identifier.html#a975f7d033f7f599bcdc6f2e049084a92">to_str</a>(my_id) { <span class="keywordflow">return</span> <a class="code hl_class" href="structkumi_1_1str.html">kumi::str</a>{<span class="stringliteral">&quot;mystery&quot;</span>}; }</div>
-<div class="line">};</div>
-<div class="line"> </div>
-<div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> my_id my_field{};</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> main()</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">using namespace </span>kumi::literals;</div>
-<div class="line"> </div>
-<div class="line">  <a class="code hl_class" href="structkumi_1_1record.html">kumi::record</a> r = { <span class="stringliteral">&quot;x&quot;</span>_id = 1, <span class="stringliteral">&quot;y&quot;</span>_id = 2.3, my_field = <span class="charliteral">&#39;@&#39;</span> };</div>
-<div class="line">  std::cout &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  std::cout &lt;&lt; r[<span class="stringliteral">&quot;x&quot;</span>_l] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; r[<span class="stringliteral">&quot;y&quot;</span>_l] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">  std::cout &lt;&lt; r[<span class="stringliteral">&quot;mystery&quot;</span>_l] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"> </div>
-<div class="line">  r[<span class="stringliteral">&quot;mystery&quot;</span>_l]++;</div>
-<div class="line">  std::cout &lt;&lt; r[<span class="stringliteral">&quot;mystery&quot;</span>_l] &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1identifier_html"><div class="ttname"><a href="structkumi_1_1identifier.html">kumi::identifier</a></div><div class="ttdoc">identifier definition class</div><div class="ttdef"><b>Definition</b> identifier.hpp:89</div></div>
-<div class="ttc" id="astructkumi_1_1identifier_html_a975f7d033f7f599bcdc6f2e049084a92"><div class="ttname"><a href="structkumi_1_1identifier.html#a975f7d033f7f599bcdc6f2e049084a92">kumi::identifier::to_str</a></div><div class="ttdeci">friend constexpr kumi_implementation_defined auto to_str(identifier const &amp;)</div><div class="ttdoc">A checked field str representation is the underlying type, checker is ignored.</div><div class="ttdef"><b>Definition</b> identifier.hpp:94</div></div>
-<div class="ttc" id="astructkumi_1_1str_html"><div class="ttname"><a href="structkumi_1_1str.html">kumi::str</a></div><div class="ttdoc">Static string used to create named fields.</div><div class="ttdef"><b>Definition</b> str.hpp:31</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -945,7 +853,7 @@ template&lt;<a class="el" href="structkumi_1_1str.html">kumi::str</a> L, typenam
 </div><div class="memdoc">
 
 <p>Extracts the element of the field labeled L from a <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> if it exists. </p>
-<dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if the names are not unique </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if no field is labeled L or if several fields are labeled L </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">L</td><td>Non type template parameter label of the field to access </td></tr>
@@ -990,6 +898,9 @@ Example:</h2>
 <div class="line">  <a class="code hl_function" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get</a>&lt;<span class="stringliteral">&quot;mystery&quot;</span>&gt;(r)++;</div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_function" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get</a>&lt;<span class="stringliteral">&quot;mystery&quot;</span>&gt;(r) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
+<div class="ttc" id="astructkumi_1_1identifier_html"><div class="ttname"><a href="structkumi_1_1identifier.html">kumi::identifier</a></div><div class="ttdoc">identifier definition class</div><div class="ttdef"><b>Definition</b> identifier.hpp:89</div></div>
+<div class="ttc" id="astructkumi_1_1identifier_html_a975f7d033f7f599bcdc6f2e049084a92"><div class="ttname"><a href="structkumi_1_1identifier.html#a975f7d033f7f599bcdc6f2e049084a92">kumi::identifier::to_str</a></div><div class="ttdeci">friend constexpr kumi_implementation_defined auto to_str(identifier const &amp;)</div><div class="ttdoc">A checked field str representation is the underlying type, checker is ignored.</div><div class="ttdef"><b>Definition</b> identifier.hpp:94</div></div>
+<div class="ttc" id="astructkumi_1_1str_html"><div class="ttname"><a href="structkumi_1_1str.html">kumi::str</a></div><div class="ttdoc">Static string used to create named fields.</div><div class="ttdef"><b>Definition</b> str.hpp:31</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['3_200_20delicious_20datolite_0',['Version 3.0 - Delicious Datolite',['../kumi_changelog.html#autotoc_md110',1,'']]],
-  ['3_201_20exquisite_20epidote_1',['Version 3.1 - Exquisite Epidote',['../kumi_changelog.html#autotoc_md105',1,'']]]
+  ['3_200_20delicious_20datolite_0',['Version 3.0 - Delicious Datolite',['../kumi_changelog.html#autotoc_md107',1,'']]],
+  ['3_201_20exquisite_20epidote_1',['Version 3.1 - Exquisite Epidote',['../kumi_changelog.html#autotoc_md102',1,'']]]
 ];

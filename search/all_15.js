@@ -20,8 +20,8 @@ var searchData=
   ['projection_17',['projection',['../conceptkumi_1_1concepts_1_1projection.html',1,'kumi::concepts']]],
   ['projection_5fmap_18',['projection_map',['../structkumi_1_1projection__map.html',1,'kumi::projection_map&lt; V &gt;'],['../conceptkumi_1_1concepts_1_1projection__map.html',1,'kumi::concepts'],['../group__kumi__projection__map.html#ga0ac9f243b64bbbabc2bad542ca03c035',1,'kumi::projection_map()']]],
   ['projections_19',['Projections',['../group__kumi__index__projections.html',1,'Index-wise Projections'],['../group__kumi__projections.html',1,'Projections'],['../group__kumi__type__projections.html',1,'Type-wise Projections']]],
-  ['protocol_20',['Protocol',['../kumi_compile_time.html#kumi_compile_time_protocol',1,'Protocol'],['../kumi_cpp_vocabulary.html#autotoc_md133',1,'Tuple Protocol']]],
-  ['public_20release_21',['First autonomous public release.',['../kumi_changelog.html#autotoc_md126',1,'']]],
+  ['protocol_20',['Protocol',['../kumi_compile_time.html#kumi_compile_time_protocol',1,'Protocol'],['../kumi_cpp_vocabulary.html#autotoc_md130',1,'Tuple Protocol']]],
+  ['public_20release_21',['First autonomous public release.',['../kumi_changelog.html#autotoc_md123',1,'']]],
   ['push_5fback_22',['push_back',['../group__kumi__push__back.html#ga2d60bb8eaba1c8c697b0d4f1e9bf7ce6',1,'kumi']]],
   ['push_5ffront_23',['push_front',['../group__kumi__push__front.html#gad4bd53f162f63af0cbfbd68d8adb5d5c',1,'kumi']]]
 ];

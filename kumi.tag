@@ -510,25 +510,6 @@
     </member>
   </compound>
   <compound kind="class">
-    <name>kumi::label_t</name>
-    <filename>structkumi_1_1label__t.html</filename>
-    <templarg>kumi::str Label</templarg>
-    <member kind="function">
-      <type>constexpr</type>
-      <name>operator type</name>
-      <anchorfile>structkumi_1_1label__t.html</anchorfile>
-      <anchor>a31674e0dba7b0039ef163b1c1ebce2fe</anchor>
-      <arglist>() const noexcept</arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr kumi::str</type>
-      <name>value</name>
-      <anchorfile>structkumi_1_1label__t.html</anchorfile>
-      <anchor>a872221f3e54f331778f4971e6e7407ed</anchor>
-      <arglist></arglist>
-    </member>
-  </compound>
-  <compound kind="class">
     <name>kumi::function::logical_and_t</name>
     <filename>structkumi_1_1function_1_1logical__and__t.html</filename>
     <member kind="variable" static="yes">
@@ -749,34 +730,6 @@
       <anchorfile>structkumi_1_1record.html</anchorfile>
       <anchor>a247bf105ce5d9529452216eb27342779</anchor>
       <arglist>(kumi::as&lt; T &gt;) const &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>a24420aaaf1ba42d322270296d094fbfa</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt; l) &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>a98043c2c63bf512d114f81d4b0364acb</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt;) &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>a486114f35058ce5b0f34835c474a3c36</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt;) const &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>ac1d95daeb0db9e0733e2e79e65a8c991</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt;) const &amp;noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr decltype(auto)</type>
@@ -1008,34 +961,6 @@
       <anchorfile>structkumi_1_1record.html</anchorfile>
       <anchor>a247bf105ce5d9529452216eb27342779</anchor>
       <arglist>(kumi::as&lt; T &gt;) const &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>a24420aaaf1ba42d322270296d094fbfa</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt; l) &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>a98043c2c63bf512d114f81d4b0364acb</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt;) &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>a486114f35058ce5b0f34835c474a3c36</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt;) const &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1record.html</anchorfile>
-      <anchor>ac1d95daeb0db9e0733e2e79e65a8c991</anchor>
-      <arglist>(kumi::label_t&lt; Name &gt;) const &amp;noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr decltype(auto)</type>
@@ -1366,34 +1291,6 @@
       <type>constexpr decltype(auto)</type>
       <name>operator[]</name>
       <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>a0bbd24629b0ebd7b833364a72e604a67</anchor>
-      <arglist>(kumi::label_t&lt; L &gt; s) &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>ac9f408ae6b7545cce710931bd4fc970b</anchor>
-      <arglist>(kumi::label_t&lt; L &gt;) &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>ac1b37d5e96ae8c5fa355b9862c79ed0c</anchor>
-      <arglist>(kumi::label_t&lt; L &gt;) const &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>a361a7552ac0290826eedf4efe15e2859</anchor>
-      <arglist>(kumi::label_t&lt; L &gt;) const &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
       <anchor>a18682a7418347e139227e26868486eca</anchor>
       <arglist>(Id const &amp;) &amp;noexcept</arglist>
     </member>
@@ -1690,34 +1587,6 @@
       <anchorfile>structkumi_1_1tuple.html</anchorfile>
       <anchor>ab187f8ddffa548d7bc17f39bbbcf4b50</anchor>
       <arglist>(kumi::as&lt; T &gt;) const &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>a0bbd24629b0ebd7b833364a72e604a67</anchor>
-      <arglist>(kumi::label_t&lt; L &gt; s) &amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>ac9f408ae6b7545cce710931bd4fc970b</anchor>
-      <arglist>(kumi::label_t&lt; L &gt;) &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>ac1b37d5e96ae8c5fa355b9862c79ed0c</anchor>
-      <arglist>(kumi::label_t&lt; L &gt;) const &amp;&amp;noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr decltype(auto)</type>
-      <name>operator[]</name>
-      <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>a361a7552ac0290826eedf4efe15e2859</anchor>
-      <arglist>(kumi::label_t&lt; L &gt;) const &amp;noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr decltype(auto)</type>
@@ -2121,7 +1990,6 @@
     <class kind="struct">kumi::field&lt; Id, T &gt;</class>
     <class kind="class">kumi::identifier</class>
     <class kind="class">kumi::index_t</class>
-    <class kind="class">kumi::label_t</class>
     <class kind="struct">kumi::map_traits</class>
     <class kind="class">kumi::name</class>
     <class kind="class">kumi::projection_map</class>
@@ -2202,9 +2070,9 @@
     </member>
     <member kind="function">
       <type>consteval auto</type>
-      <name>get_index_of_label</name>
-      <anchorfile>group__kumi__get__index__of__label.html</anchorfile>
-      <anchor>ga6c5b5c12c2baa75189a7d94e55fbfe17</anchor>
+      <name>get_index_of_identifier</name>
+      <anchorfile>group__kumi__get__index__of__identifier.html</anchorfile>
+      <anchor>gac428556a66d6db6401d198e82c0278e9</anchor>
       <arglist>()</arglist>
     </member>
     <member kind="function">
@@ -2261,13 +2129,6 @@
       <name>operator&quot;&quot;_id</name>
       <anchorfile>group__kumi__utility.html</anchorfile>
       <anchor>ga10f2338fc8867a50a4295325873f3de4</anchor>
-      <arglist>() noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>operator&quot;&quot;_l</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga1eb529eb7ccadf0b5e632c132c2b9750</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
@@ -3903,13 +3764,12 @@
     <subgroup>kumi_field_cast</subgroup>
     <subgroup>kumi_field_value_of</subgroup>
     <subgroup>kumi_get_index_of_field</subgroup>
-    <subgroup>kumi_get_index_of_label</subgroup>
+    <subgroup>kumi_get_index_of_identifier</subgroup>
     <subgroup>kumi_get_index_of_type</subgroup>
     <subgroup>kumi_identifier_of</subgroup>
     <subgroup>kumi_identifiers</subgroup>
     <subgroup>kumi_index</subgroup>
     <subgroup>kumi_indexes</subgroup>
-    <subgroup>kumi_label</subgroup>
     <subgroup>kumi_label_of</subgroup>
     <subgroup>kumi_make_indexes</subgroup>
     <subgroup>kumi_members_of</subgroup>
@@ -3922,7 +3782,6 @@
     <class kind="class">kumi::field</class>
     <class kind="class">kumi::identifier</class>
     <class kind="class">kumi::index_t</class>
-    <class kind="class">kumi::label_t</class>
     <class kind="class">kumi::name</class>
     <class kind="class">kumi::projection_map</class>
     <class kind="class">kumi::str</class>
@@ -3947,13 +3806,6 @@
       <name>kumi::literals::operator&quot;&quot;_id</name>
       <anchorfile>group__kumi__utility.html</anchorfile>
       <anchor>ga10f2338fc8867a50a4295325873f3de4</anchor>
-      <arglist>() noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>kumi::literals::operator&quot;&quot;_l</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga1eb529eb7ccadf0b5e632c132c2b9750</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
@@ -4824,14 +4676,14 @@
     </member>
   </compound>
   <compound kind="group">
-    <name>kumi_get_index_of_label</name>
-    <title>kumi::get_index_of_label</title>
-    <filename>group__kumi__get__index__of__label.html</filename>
+    <name>kumi_get_index_of_identifier</name>
+    <title>kumi::get_index_of_identifier</title>
+    <filename>group__kumi__get__index__of__identifier.html</filename>
     <member kind="function">
       <type>consteval auto</type>
-      <name>kumi::get_index_of_label</name>
-      <anchorfile>group__kumi__get__index__of__label.html</anchorfile>
-      <anchor>ga6c5b5c12c2baa75189a7d94e55fbfe17</anchor>
+      <name>kumi::get_index_of_identifier</name>
+      <anchorfile>group__kumi__get__index__of__identifier.html</anchorfile>
+      <anchor>gac428556a66d6db6401d198e82c0278e9</anchor>
       <arglist>()</arglist>
     </member>
   </compound>
@@ -5067,11 +4919,6 @@
       <anchor>ga75612200d87c3aa30f068205aa882e2a</anchor>
       <arglist></arglist>
     </member>
-  </compound>
-  <compound kind="group">
-    <name>kumi_label</name>
-    <title>kumi::label</title>
-    <filename>group__kumi__label.html</filename>
   </compound>
   <compound kind="group">
     <name>kumi_label_of</name>
