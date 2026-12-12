@@ -87,8 +87,10 @@ if(KUMI_BUILD_DOCUMENTATION)
   if(KUMI_BENCHMARK_DOCUMENTATION)
     add_custom_target(
       kumi-bench-documentation
-      COMMAND ${Python3_EXECUTABLE} "${PROJECT_SOURCE_DIR}/benchmarks/compilation/plot.py"
-              "https://raw.githubusercontent.com/jfalcou/kumi/ct-bench/latest.json" "${PROJECT_BINARY_DIR}/doc/bench"
+      COMMAND
+        ${Python3_EXECUTABLE} "${PROJECT_SOURCE_DIR}/benchmarks/compilation/plot.py"
+        "https://raw.githubusercontent.com/jfalcou/kumi/ct-bench/latest.json" "${PROJECT_BINARY_DIR}/doc/bench"
+        "https://raw.githubusercontent.com/jfalcou/kumi/ct-bench/cxx26/latest.json"
       COMMENT "[KUMI] - Drawing the last measurement of the compilation benchmark"
       VERBATIM)
     add_dependencies(kumi-doxygen kumi-bench-documentation)

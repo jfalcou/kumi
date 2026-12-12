@@ -6,7 +6,7 @@
 ##======================================================================================================================
 """Draw the measurement of collect.py into the HTML blocks of the compile-time page of the documentation.
 
-    plot.py <results.json, its URL, or nothing for placeholders> <dir>
+    plot.py <results.json, its URL, or nothing for placeholders> <dir> [<C++26 results.json or its URL>]
 """
 import html
 import json
@@ -15,11 +15,18 @@ import pathlib
 import sys
 import urllib.request
 
-KUMI, STD, TUPLE = "#8e5bb5", "#e09f3e", "#3f8f8a"
+KUMI, STD, STD26, TUPLE = "#8e5bb5", "#e09f3e", "#3d7cc9", "#3f8f8a"
 KINDS = (("Tuple", (("kumi_hetero", "KUMI, heterogeneous", KUMI, ""), ("std_hetero", "std, heterogeneous", STD, ""),
                     ("kumi_homo", "KUMI, homogeneous", KUMI, "5 4"), ("std_homo", "std, homogeneous", STD, "5 4"))),
          ("Power type", (("kumi_array", "kumi::array", KUMI, ""), ("std_array", "std::array", STD, ""))),
          ("Record", (("kumi_record", "kumi::record", KUMI, ""), ("kumi_hetero", "kumi::tuple", TUPLE, ""))))
+KINDS26 = (("Tuple", (("kumi_hetero", "KUMI, heterogeneous", KUMI, ""), ("std_hetero", "std, heterogeneous", STD, ""),
+                      ("std26_hetero", "C++26 side, heterogeneous", STD26, ""),
+                      ("kumi_homo", "KUMI, homogeneous", KUMI, "5 4"), ("std_homo", "std, homogeneous", STD, "5 4"),
+                      ("std26_homo", "C++26 side, homogeneous", STD26, "5 4"))),
+           ("Power type", (("kumi_array", "kumi::array", KUMI, ""), ("std_array", "std::array", STD, ""),
+                           ("std26_array", "C++26 side", STD26, ""))))
+PAIRS26 = ((0, 2), (3, 5))
 HERE = pathlib.Path(__file__).parent
 WIDTH, HEIGHT = 640, 300
 LEFT, RIGHT, TOP, BOTTOM = 52, 16, 16, 46
@@ -27,6 +34,7 @@ INK = "#808080"
 TYPES = ("bindings", "compare", "get", "instantiate", "make")
 AXES = {"bindings": "BENCH_N", "instantiate": "BENCH_N"}
 ENTRIES = {"fold": "fold_left"}
+BENCHMARK = '<a class="el" href="kumi_compile_time.html">compilation benchmark</a>'
 
 
 def load(source):
@@ -151,11 +159,12 @@ def table_row(name, a, b):
             f"<td>{a[last] - a[0]:+.3f}</td><td>{b[last] - b[0]:+.3f}</td></tr>")
 
 
-def pair_table(results, title, series, mine, theirs):
+def pair_table(results, title, series, mine, theirs, suffix=""):
     (key, label, *_), (other, other_label, *_) = mine, theirs
     if title == "Tuple":
         (label, shape), other_label = label.split(", "), other_label.split(", ")[0]
         title = f"{title}, {shape}"
+    title += suffix
     head = (f"<tr><th>Operation</th><th>{label}</th><th>{other_label}</th><th>{other_label} / {label}</th>"
             f"<th>{label} growth</th><th>{other_label} growth</th></tr>")
     rows = [table_row(name, op[key]["cpu"], op[other]["cpu"])
@@ -163,9 +172,12 @@ def pair_table(results, title, series, mine, theirs):
     return title, f'<table class="markdownTable">{head}{"".join(rows)}</table>' if rows else None
 
 
-def table(results):
+def table(results, cxx26):
     tabs = [pair_table(results, title, series, mine, theirs)
             for title, series in KINDS for mine, theirs in zip(series[::2], series[1::2], strict=True)]
+    if cxx26:
+        tabs += [pair_table(cxx26, title, series, series[a], series[b], ", C++26")
+                 for title, series in KINDS26 for a, b in PAIRS26 if b < len(series)]
     return tabbed(tab for tab in tabs if tab[1])
 
 
@@ -190,7 +202,7 @@ def meta(results):
 
 def blocks():
     operations = sorted(path.stem for path in (HERE / "kumi").glob("*.cpp"))
-    return ("meta", "headers", "table", *operations)
+    return ("meta", "meta-cxx26", "headers", "headers-cxx26", "table", *operations)
 
 
 def write(out, block, text):
@@ -200,6 +212,22 @@ def write(out, block, text):
 def placeholders(out, text):
     for block in blocks():
         write(out, block, "" if block == "table" else f"<p>{text}</p>\n")
+
+
+def charts(name, op, sizes, kinds):
+    return tabbed((title, legend(series) + chart(name, op, sizes, series)) for title, series in kinds
+                  if measured(op, series))
+
+
+def load_cxx26(out):
+    write(out, "meta-cxx26", "<p>No C++26 measurement of the benchmark is published yet.</p>\n")
+    if len(sys.argv) < 4 or not sys.argv[3]:
+        return None
+    try:
+        return load(sys.argv[3])
+    except OSError as error:
+        print(f"plot.py: no C++26 measurement at {sys.argv[3]}: {error}", file=sys.stderr)
+        return None
 
 
 def main():
@@ -217,13 +245,21 @@ def main():
 
     placeholders(out, "This measurement does not include the operation.")
     write(out, "meta", meta(results))
+    cxx26 = load_cxx26(out)
+    if cxx26:
+        write(out, "meta-cxx26", meta(cxx26))
+        if cxx26.get("headers"):
+            write(out, "headers-cxx26", headers(cxx26))
     if results.get("headers"):
         write(out, "headers", headers(results))
-    write(out, "table", table(results))
+    write(out, "table", table(results, cxx26))
     for name, op in results["ops"].items():
-        tabs = [(title, legend(series) + chart(name, op, results["sizes"], series))
-                for title, series in KINDS if measured(op, series)]
-        write(out, name, tabbed(tabs))
+        text = charts(name, op, results["sizes"], KINDS)
+        if cxx26 and any(measured(cxx26["ops"].get(name, {}), series) for _, series in KINDS26):
+            text = (f"<p>Measured with clang at C++20 by the {BENCHMARK}:</p>\n{text}"
+                    "<p>Measured with g++ 16 at C++26, with the C++26 side, on a time scale of its own:</p>\n"
+                    + charts(name, cxx26["ops"][name], cxx26["sizes"], KINDS26))
+        write(out, name, text)
 
 
 if __name__ == "__main__":

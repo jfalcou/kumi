@@ -7,19 +7,21 @@
 //! library whenever it is compiled. The compilation benchmark of **KUMI** measures that cost on the inclusion of the
 //! headers and on 25 operations. The operations are written twice, once with **KUMI** and once with the standard
 //! library, on a tuple and on a power type. A power type is a product type whose elements all have one type. On a
-//! record, which the standard library lacks, the operations run on kumi::record and on kumi::tuple.
+//! record, which the standard library lacks, the operations run on kumi::record and on kumi::tuple. A second
+//! measurement adds a third side to 21 operations, which uses the standard library and the language of C++26.
 //!
 //! @section kumi_compile_time_protocol Protocol
 //!
 //! A push to the main branch of **KUMI** that changes the headers or the benchmark starts a measurement on the
-//! self-hosted runner of **KUMI**, an AMD Ryzen 9 5950X with 16 cores, which compiles all the units of the benchmark.
+//! self-hosted runner of **KUMI**, an AMD Ryzen 9 5950X with 16 cores, which compiles all the units of the benchmark
+//! with clang.
 //! The results come from the last measurement:
 //!
 //! @htmlinclude bench-meta.html
 //!
 //! - A point is a unit compiled at one size. A unit is compiled the number of times that Compilations per point
 //!   gives, and the time of a point is the median of these compilations.
-//! - The compiler reports the user CPU time and the peak memory of a compilation through `-fproc-stat-report`. The
+//! - clang reports the user CPU time and the peak memory of a compilation through `-fproc-stat-report`. The
 //!   tooltip of a point gives both.
 //! - The units are compiled in the Debug configuration, with `-g -std=gnu++20` and no optimization flag, so a time
 //!   includes the code generation and the debug information.
@@ -27,6 +29,20 @@
 //! - Nothing is run, and no time includes the link.
 //!
 //! The runner shares its machine with other CI jobs, so the times of a measurement compare only with one another.
+//!
+//! After the measurement of clang, the same push starts the C++26 measurement on the same runner, which compiles all
+//! the units again with g++ 16, together with the units of the [C++26 side](@ref kumi_compile_time_cxx26). The two
+//! lists give different commits when the C++26 measurement of the last push failed. The results come from the last
+//! C++26 measurement:
+//!
+//! @htmlinclude bench-meta-cxx26.html
+//!
+//! - `-fproc-stat-report` is an option of clang alone, so the script `measure.py` runs each compilation of g++ and
+//!   reads from `wait4` the user CPU time of g++ and of the processes it starts, `cc1plus` and the assembler, with the
+//!   largest of their peak memories.
+//! - The units are compiled with `-g -std=gnu++26`, 16 at a time, with the other flags of the measurement of clang.
+//! - The spread of `bindings` comes from its units compiled by g++, which have no chart, since `bindings` has no C++26
+//!   side.
 //!
 //! @section kumi_compile_time_workload Workload
 //!
@@ -103,7 +119,7 @@
 //!   is the cost of the class templates and of the headers. Its chart gives the time against `BENCH_N`, with 32 types
 //!   per unit of `BENCH_N`.
 //!
-//! The standard side computes the result of the **KUMI** side. Where the standard library has a function for the
+//! The standard side computes the same result as the **KUMI** side. Where the standard library has a function for the
 //! operation, the standard side calls it. Otherwise, the standard side writes the operation with `std::apply`,
 //! `std::get`, and an index sequence, and calls the callables through `std::invoke`, as the algorithms of **KUMI** use
 //! kumi::invoke.
@@ -194,6 +210,41 @@
 //! `transpose`           | kumi::transpose of pairs                   | `std::get` over two index sequences
 //! `zip`                 | kumi::zip of two product types             | `std::get` over one index sequence of pairs
 //!
+//! @section kumi_compile_time_cxx26 C++26 side
+//!
+//! The C++26 side writes 21 operations with the standard library and the language of C++26, under `std26/`. It keeps
+//! the headers, the functions, the callables, and the types of the standard side, and changes the language alone:
+//!
+//! - A structured binding pack, `auto const& [... e] = t;`, replaces `std::apply`, and an index sequence that only
+//!   enumerates the elements.
+//! - Pack indexing, `e...[I]`, replaces `std::get<I>` on the bound elements.
+//! - An expansion statement, `template for`, over `{e...}` replaces a fold of statements over a product type.
+//!
+//! A call that none of these constructs replaces stays, such as `std::tuple_cat`, so the C++26 side of `flatten` is
+//! its standard side. **KUMI** uses none of these constructs. `bindings`, `compare`,
+//! `instantiate`, and `make` have no C++26 side, since no construct changes them. A record has no C++26 side, as it
+//! has no standard side.
+//!
+//! clang 22 lacks `template for`, so the C++26 measurement compiles the three sides with g++ 16. Its charts compare the
+//! three sides, and its tables the C++26 side with **KUMI**. The compiler, the standard, the instrument of measure, and
+//! possibly the commit differ from the measurement of clang, so the times of the two measurements do not compare.
+//!
+//! Without the function `main`, the file of `apply` on the C++26 side is the following.
+//!
+//! @code
+//! #include <tuple>
+//! #include "payload.hpp"
+//!
+//! template<std::size_t... I> auto run(std::index_sequence<I...>)
+//! {
+//!   product_of<element<I>...> t;
+//!   auto f = [](auto const&... x) { return (x.value + ...); };
+//!   auto const& [... e] = t;
+//!
+//!   return f(e...);
+//! }
+//! @endcode
+//!
 //! @section kumi_compile_time_headers Headers
 //!
 //! A header unit includes a single header and builds nothing. It does not depend on `BENCH_N`, and is compiled in the
@@ -203,16 +254,22 @@
 //! An empty unit includes no header, and gives the fixed cost of a compilation in the benchmark. The time of a header
 //! unit less the time of the empty unit is the cost of the header alone.
 //!
-//! The length of a bar gives the CPU time of a unit, and its label gives the CPU time and the peak memory.
+//! The length of a bar gives the CPU time of a unit, and its label gives the CPU time and the peak memory. With clang
+//! at C++20:
 //!
 //! @htmlinclude bench-headers.html
+//!
+//! With g++ 16 at C++26:
+//!
+//! @htmlinclude bench-headers-cxx26.html
 //!
 //! @section kumi_compile_time_types Product types
 //!
 //! Five operations build, read, compare, decompose, or instantiate a product type, without an algorithm.
 //!
 //! A chart gives the median CPU time of an operation against the number of elements, or against `BENCH_N` for
-//! `bindings` and `instantiate`, in a tab per kind of product type.
+//! `bindings` and `instantiate`, in a tab per kind of product type. The charts of `get` also give the C++26
+//! measurement, below the charts of clang.
 //!
 //! @tab_begin
 //!
@@ -242,7 +299,8 @@
 //!
 //! The charts of the 20 algorithms are on their reference entries, linked from the table. Such a chart gives the median
 //! CPU time of a unit that calls the algorithm, headers included, against the number of elements, on a tuple and on a
-//! power type against the standard library, and on a record against kumi::tuple.
+//! power type against the standard library, and on a record against kumi::tuple. Under them, the charts of the C++26
+//! measurement give the three sides on a tuple and on a power type, on a time scale of their own.
 //!
 //! The tables give, in seconds, the times of the operations at the largest size and the growth of each time from the
 //! smallest size to the largest. They also give the ratio of the two times of each operation, computed on the times
@@ -252,13 +310,18 @@
 //!   ratio above 1 means that the unit of **KUMI** compiles faster.
 //! - On a record, a ratio divides the time of kumi::tuple by the time of kumi::record, so a ratio above 1 means that
 //!   the unit of the record compiles faster.
+//! - In the tables of the C++26 measurement, a ratio divides the time of the C++26 side by the time of **KUMI**, both
+//!   compiled by g++ 16.
+//!
+//! A growth smaller than the spread of `bindings` in the list of its measurement is within the noise of the
+//! measurement.
 //!
 //! A time is that of a whole unit, with the headers of its side. The [Headers](@ref kumi_compile_time_headers) section
 //! measures the headers of the product types and of the standard library. The cost of an operation without the
 //! headers is the growth of its time between two sizes, which the charts give at every size and the tables from the
 //! smallest size to the largest.
 //!
-//! On the standard side, `<functional>` adds a constant time to the 11 units that call `std::invoke`, about 0.1 s with
-//! clang 22 and libstdc++ 16. The ratios of these units include that time, and their growths do not.
+//! On the standard side, `<functional>` adds a constant time to the 11 units that call `std::invoke`, about 0.15 s with
+//! clang 22 and with g++ 16. The ratios of these units include that time, and their growths do not.
 //!
 //! @htmlinclude bench-table.html

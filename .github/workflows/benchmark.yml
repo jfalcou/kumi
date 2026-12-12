@@ -4,8 +4,8 @@
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What the compilation benchmark costs with kumi and with the standard library, measured on each push to main and kept
-## on the ct-bench branch, which the compile-time page of the documentation draws. Its C++26 version, measured with g++
-## 16 on a dispatch alone, stays an artifact of the run.
+## on the ct-bench branch, which the compile-time page of the documentation draws, with its C++26 version measured by
+## g++ 16.
 name: KUMI Compilation Benchmark
 on:
   push:
@@ -64,16 +64,18 @@ jobs:
 
   publish:
     name: Publish
-    needs: measure
+    needs: [measure, measure-cxx26]
+    if: ${{ !cancelled() && needs.measure.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Fetch the measurement
+      - name: Fetch the measurements
         uses: actions/download-artifact@v8
         with:
-          name: ct-bench
+          pattern: ct-bench*
           path: ct-bench
+          merge-multiple: true
 
       - name: Publish it on ct-bench
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
@@ -87,7 +89,7 @@ jobs:
   measure-cxx26:
     name: Measure C++26
     needs: measure
-    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    if: ${{ !cancelled() }}
     runs-on: [self-hosted, cuda]
     timeout-minutes: 180
     container:
@@ -111,14 +113,16 @@ jobs:
         env:
           SHA: ${{ github.sha }}
         run: |
-          mkdir -p cxx26
+          mkdir -p ct-bench/cxx26
           RELEASE=$(echo '#include <version>' | g++-16 -std=c++26 -x c++ -E -dM - | awk '$2 == "_GLIBCXX_RELEASE" { print $3 }')
           LIBRARY="libstdc++ $RELEASE"
-          python3 benchmarks/compilation/collect.py build/gcc-bench26 "cxx26/$SHA.json" --commit "$SHA" \
-            --compiler "$(g++-16 --version | head -n 1)" --library "$LIBRARY"
+          python3 benchmarks/compilation/collect.py build/gcc-bench26 "ct-bench/cxx26/$SHA.json" \
+            --commit "$SHA" --compiler "$(g++-16 --version | head -n 1)" --library "$LIBRARY"
+          cp "ct-bench/cxx26/$SHA.json" ct-bench/cxx26/latest.json
 
-      - name: Keep the measurement as an artifact
+      - name: Hand the measurement to the job that publishes it
         uses: actions/upload-artifact@v7
         with:
           name: ct-bench-cxx26
-          path: cxx26
+          path: ct-bench
+          retention-days: 1
