@@ -16,3 +16,4 @@ rows:
   - { name: "gcc16"         , preset: "gcc"           , image: "minimal-v1", setup: "./.github/scripts/g++-16.sh"  }
   - { name: "icpx"          , preset: "icpx"          , image: "sycl-v1"   , setup: "/opt/intel/oneapi/setvars.sh" }
   - { name: "wasm"          , preset: "wasm"          , image: "wasm-v1"   , wrapper: "emcmake" }
+  - { name: "Android"       , preset: "android-arm64" , image: "cross-v1"  , test: false }

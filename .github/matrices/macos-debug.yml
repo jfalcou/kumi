@@ -12,4 +12,3 @@ test-targets: unit|doc
 rows:
   - { name: "apple-clang"       , preset: "clang"         }
   - { name: "apple-clang libc++", preset: "clang-libc++"  }
-  - { name: "Android"           , preset: "android-arm64", test: false }
