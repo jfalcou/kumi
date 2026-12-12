@@ -30,7 +30,6 @@ namespace kumi
     using type = T;
     using identifier_type = Id;
     using inner_type = std::type_identity<T>;
-    using label_type = std::integral_constant<kumi::str<label().size()>, label()>;
 
     T value;
 
@@ -52,17 +51,6 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return value; }
 
     KUMI_HIDDEN_ABI constexpr T const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<T const&&>(value);
-    }
-
-    KUMI_HIDDEN_ABI constexpr T& operator()(label_type) & noexcept { return value; }
-
-    KUMI_HIDDEN_ABI constexpr T&& operator()(label_type) && noexcept { return static_cast<T&&>(value); }
-
-    KUMI_HIDDEN_ABI constexpr T const& operator()(label_type) const& noexcept { return value; }
-
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(label_type) const&& noexcept
     {
       return static_cast<T const&&>(value);
     }
@@ -90,7 +78,6 @@ namespace kumi
     using type = T;
     using identifier_type = Id;
     using inner_type = std::type_identity<T>;
-    using label_type = std::integral_constant<kumi::str<label().size()>, label()>;
 
     KUMI_HIDDEN_ABI constexpr T& operator()(identifier_type) & noexcept { return *this; }
 
@@ -110,17 +97,6 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return *this; }
 
     KUMI_HIDDEN_ABI constexpr T const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<T const&&>(*this);
-    }
-
-    KUMI_HIDDEN_ABI constexpr T& operator()(label_type) & noexcept { return *this; }
-
-    KUMI_HIDDEN_ABI constexpr T&& operator()(label_type) && noexcept { return static_cast<T&&>(*this); }
-
-    KUMI_HIDDEN_ABI constexpr T const& operator()(label_type) const& noexcept { return *this; }
-
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(label_type) const&& noexcept
     {
       return static_cast<T const&&>(*this);
     }
@@ -212,7 +188,7 @@ namespace kumi
   //====================================================================================================================
   template<typename T> [[nodiscard]] KUMI_ABI consteval kumi::_::str_like auto label_of() noexcept
   {
-    if constexpr (kumi::_::field<T>) return kumi::_::label_of_t<T>::value;
+    if constexpr (kumi::_::field<T>) return std::remove_cvref_t<T>::label();
     else return kumi::unknown::value;
   }
 

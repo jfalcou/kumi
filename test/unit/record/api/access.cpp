@@ -175,3 +175,46 @@ TTS_CASE("Check constexpr access to kumi::record with named fields via names")
   TTS_CONSTEXPR_EQUAL(get<"is_modal_"_id>(t5), t5["is_modal_"_id]);
   TTS_CONSTEXPR_EQUAL(get<unrolling{}>(t5), t5[unrolling{}]);
 };
+
+// same_label is a distinct identifier type from "x"_id that displays the same string; tagless defines
+// no to_str, so its label is displayed through kumi::typer.
+struct same_label : kumi::identifier<same_label>
+{
+  using parent = kumi::identifier<same_label>;
+  using parent::operator=;
+
+  friend constexpr auto to_str(same_label) { return kumi::str{"x"}; }
+};
+
+inline constexpr same_label same_label_x{};
+
+struct tagless : kumi::identifier<tagless>
+{
+  using parent = kumi::identifier<tagless>;
+  using parent::operator=;
+};
+
+inline constexpr tagless tagless_x{};
+
+TTS_CASE("Check kumi::record rejects fields whose distinct identifiers share a displayed label")
+{
+  using f1 = decltype("x"_id = 1);
+  using f2 = decltype(same_label_x = 2);
+
+  TTS_CONSTEXPR_EQUAL((std::is_same_v<decltype("x"_id), decltype(same_label_x)>), false);
+  TTS_CONSTEXPR_EQUAL((kumi::label_of<f1>() == kumi::label_of<f2>()), true);
+  TTS_CONSTEXPR_EQUAL((kumi::concepts::uniquely_labeled<f1, f2>), false);
+  TTS_CONSTEXPR_EQUAL((kumi::concepts::uniquely_labeled<decltype("x"_id = 1), decltype("y"_id = 2)>), true);
+};
+
+TTS_CASE("Check kumi::record string lookup reaches a field whose identifier has no to_str")
+{
+  kumi::record r = {tagless_x = 42, "x"_id = 1};
+  constexpr auto tagless_label = kumi::label_of<kumi::field<tagless, int>>();
+
+  TTS_EQUAL(kumi::field_value_of(kumi::get<tagless_label>(r)), 42);
+  TTS_EQUAL(kumi::get<0>(r.labels()), tagless_label);
+  TTS_EQUAL(kumi::field_value_of(r[tagless_x]), 42);
+  TTS_EQUAL(kumi::field_value_of(kumi::get<tagless_label>(r)), kumi::field_value_of(kumi::get<tagless_x>(r)));
+  TTS_EXPECT_NOT_COMPILES(r, { kumi::get<"nope"_str>(r); });
+};
