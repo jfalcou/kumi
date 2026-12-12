@@ -7,6 +7,8 @@
 //==================================================================================================
 #define TTS_MAIN
 #include <kumi/array.hpp>
+#include <kumi/algorithm/generate.hpp>
+#include <kumi/algorithm/reverse.hpp>
 #include <kumi/algorithm/scan.hpp>
 #include <tts/tts.hpp>
 
@@ -96,4 +98,15 @@ TTS_CASE("Check array::exclusive_scan_left constexpr behavior")
 
   constexpr auto sum = kumi::exclusive_scan_left([](auto acc, auto m) { return acc + m; }, t, 0);
   TTS_CONSTEXPR_EQUAL(sum, (kumi::array{0, 1, 3, 6}));
+};
+
+TTS_CASE("Check scans of 128 elements")
+{
+  auto add = [](int a, int b) { return a + b; };
+  auto ones = kumi::fill<128>(1);
+
+  TTS_EQUAL(kumi::inclusive_scan_left(add, ones, 0), kumi::iota<128>(1));
+  TTS_EQUAL(kumi::exclusive_scan_left(add, ones, 0), kumi::iota<128>(0));
+  TTS_EQUAL(kumi::inclusive_scan_right(add, ones, 0), kumi::reverse(kumi::iota<128>(1)));
+  TTS_EQUAL(kumi::exclusive_scan_right(add, ones, 0), kumi::reverse(kumi::iota<128>(0)));
 };

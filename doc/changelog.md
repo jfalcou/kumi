@@ -39,11 +39,16 @@ Change Log {#kumi_changelog}
   ([#329](https://github.com/jfalcou/kumi/pull/329)).
 * Compile [`kumi::cartesian_product`](@ref kumi::cartesian_product) of an empty product type without a warning on
   unused parameters ([#346](https://github.com/jfalcou/kumi/pull/346)).
+* Compile the [inclusive and exclusive scans](@ref kumi::inclusive_scan_left) of a product type of more than 90
+  elements, and of elements without a copy constructor ([#350](https://github.com/jfalcou/kumi/pull/350)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
   [`kumi::array`](@ref kumi::array) from a hidden friend to a function template at namespace scope
   ([#320](https://github.com/jfalcou/kumi/pull/320)).
+* Reduce the compile time and the compile memory of the
+  [inclusive and exclusive scans](@ref kumi::inclusive_scan_left)
+  ([#350](https://github.com/jfalcou/kumi/pull/350)).
 
 ### Documentation
 * Compare the compile time of **KUMI** with the standard library on the inclusion of the headers and on 25 operations
