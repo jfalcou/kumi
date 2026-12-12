@@ -27,6 +27,12 @@ TTS_CASE("Check cartesian_product() behavior")
   TTS_EQUAL(kumi::cartesian_product(), kumi::tuple<>{});
 };
 
+TTS_CASE("Check cartesian_product(empty array) behavior")
+{
+  TTS_EQUAL(kumi::cartesian_product(kumi::array<int, 0>{}), kumi::tuple<>{});
+  TTS_EQUAL(kumi::cartesian_product(kumi::array{1, 2}, kumi::array<int, 0>{}), kumi::tuple<>{});
+};
+
 TTS_CASE("Check cartesian_product(arrays...) behavior")
 {
   using kumi::array;
