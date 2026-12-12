@@ -11,28 +11,20 @@ namespace kumi
 {
   namespace _
   {
-    template<typename Seq, typename... Ts> struct multiset;
+    // Whether the type E is one of the stored element types of the product type P, at the positions of Seq.
+    template<typename E, typename P, typename Seq> inline constexpr bool present_in_v = false;
 
-    template<std::size_t I, typename T> struct multiset<std::index_sequence<I>, T>
-    {
-      consteval auto operator()(std::type_identity<T>) const noexcept
-      {
-        return std::integral_constant<std::size_t, I>{};
-      }
-    };
+    template<typename E, typename P, std::size_t... I>
+    inline constexpr bool present_in_v<E, P, std::index_sequence<I...>> =
+      (std::is_same_v<E, kumi::stored_element_t<I, P>> || ...);
 
-    template<std::size_t I, std::size_t... Is, typename T, typename... Ts>
-    struct multiset<std::index_sequence<I, Is...>, T, Ts...> : kumi::_::multiset<std::index_sequence<Is...>, Ts...>
-    {
-      consteval auto operator()(std::type_identity<T>) const noexcept
-      {
-        return std::integral_constant<std::size_t, I>{};
-      }
+    // The number of the sources at the positions of Seq in List that store the type E.
+    template<typename E, typename List, typename Seq> inline constexpr std::size_t present_in_list_v = 0;
 
-      using kumi::_::multiset<std::index_sequence<Is...>, Ts...>::operator();
-    };
-
-    template<typename... Ts> using make_multiset_t = typename kumi::_::multiset<Ts...>;
+    template<typename E, typename List, std::size_t... K>
+    inline constexpr std::size_t present_in_list_v<E, List, std::index_sequence<K...>> =
+      (kumi::_::present_in_v<E, kumi::element_t<K, List>, kumi::function::indexes_for<kumi::element_t<K, List>>> + ... +
+       0);
 
     template<typename T, bool... Bs>
     extern T unique_index_sequence; // NOSONAR - S5421: Extern template partial specialization cannot be const
@@ -170,5 +162,26 @@ namespace kumi
     template<bool... Bs>
     using adjacent_index_sequence =
       decltype(kumi::_::adjacent_index_sequence<std::make_index_sequence<(Bs + ... + 0)>, Bs...>);
+  }
+
+  // Index projections of the set algorithms
+  namespace _
+  {
+    // Index projection of the target (position Tgt of List), keeping the elements whose types are found in a
+    // single source: the target itself, since every element of the target is stored in the target.
+    template<typename List, std::size_t Tgt, typename Seq>
+    extern std::index_sequence<> diff_proj; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
+    template<typename List, std::size_t Tgt, std::size_t... I>
+    extern kumi::function::select_index_sequence<(
+      kumi::_::present_in_list_v<kumi::stored_element_t<I, kumi::element_t<Tgt, List>>,
+                                 List,
+                                 kumi::function::indexes_for<List>> == 1)...>
+      diff_proj<List, Tgt, std::index_sequence<I...>>; // NOSONAR - S5421: Extern template partial specialization cannot
+                                                       // be const
+
+    template<typename List, std::size_t Tgt>
+    using difference_proj_t =
+      decltype(kumi::_::diff_proj<List, Tgt, kumi::function::indexes_for<kumi::element_t<Tgt, List>>>);
   }
 }
