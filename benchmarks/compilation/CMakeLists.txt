@@ -28,6 +28,18 @@ add_library(kumi_bench INTERFACE)
 target_compile_features(kumi_bench INTERFACE cxx_std_20)
 target_include_directories(kumi_bench INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
+set(BENCH_SIDES kumi std)
+if(KUMI_BENCH_CXX26)
+  if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_VERSION VERSION_LESS 16)
+    message(FATAL_ERROR "[KUMI] - KUMI_BENCH_CXX26 requires g++ 16 or later, found ${CMAKE_CXX_COMPILER_ID} "
+                        "${CMAKE_CXX_COMPILER_VERSION}")
+  endif()
+
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  list(APPEND BENCH_SIDES std26)
+  target_compile_features(kumi_bench INTERFACE cxx_std_26)
+endif()
+
 ## The kumi side sees the library, the standard side must not: a header it does not include is a header it does not pay
 ## for, and that is the whole measurement.
 add_library(kumi_bench_kumi INTERFACE)
@@ -36,16 +48,24 @@ target_include_directories(kumi_bench_kumi INTERFACE ${PROJECT_SOURCE_DIR}/inclu
 
 add_custom_target(kumi-bench COMMENT "[KUMI] - Building every compilation benchmark")
 
+## Compile a unit through measure.py, which writes its user CPU time and peak memory next to its object.
+function(kumi_bench_measure target)
+  if(KUMI_BENCH_CXX26)
+    set(launcher ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/measure.py)
+    set_target_properties(${target} PROPERTIES CXX_COMPILER_LAUNCHER "${launcher}")
+  endif()
+endfunction()
+
 ## One generated source per size, so that the cost report carries a line for each: three lines of the same file share
 ## a path, and the report would sum them into one.
-foreach(side IN ITEMS kumi std)
+foreach(side IN LISTS BENCH_SIDES)
   file(GLOB sources CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/${side} ${side}/*.cpp)
 
   foreach(source IN LISTS sources)
     cmake_path(GET source STEM name)
 
     foreach(shape IN LISTS BENCH_SHAPES)
-      if(shape STREQUAL "record" AND (side STREQUAL "std" OR name IN_LIST BENCH_NO_RECORD))
+      if(shape STREQUAL "record" AND (side MATCHES "^std" OR name IN_LIST BENCH_NO_RECORD))
         continue()
       endif()
 
@@ -82,6 +102,7 @@ foreach(side IN ITEMS kumi std)
             target_link_libraries(${BENCH_TARGET} PRIVATE kumi_bench)
           endif()
 
+          kumi_bench_measure(${BENCH_TARGET})
           add_dependencies(kumi-bench ${BENCH_TARGET})
         endforeach()
       endforeach()
@@ -112,6 +133,7 @@ foreach(source IN LISTS headers)
       target_link_libraries(${BENCH_TARGET} PRIVATE kumi_bench)
     endif()
 
+    kumi_bench_measure(${BENCH_TARGET})
     add_dependencies(kumi-bench ${BENCH_TARGET})
   endforeach()
 endforeach()

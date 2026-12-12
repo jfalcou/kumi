@@ -4,7 +4,8 @@
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What the compilation benchmark costs with kumi and with the standard library, measured on each push to main and kept
-## on the ct-bench branch, which the compile-time page of the documentation draws.
+## on the ct-bench branch, which the compile-time page of the documentation draws. Its C++26 version, measured with g++
+## 16 on a dispatch alone, stays an artifact of the run.
 name: KUMI Compilation Benchmark
 on:
   push:
@@ -82,3 +83,42 @@ jobs:
           publish_dir: ./ct-bench
           keep_files: true
           commit_message: "Benchmark of ${{ github.sha }}"
+
+  measure-cxx26:
+    name: Measure C++26
+    needs: measure
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    runs-on: [self-hosted, cuda]
+    timeout-minutes: 180
+    container:
+      image: ghcr.io/jfalcou/compilers:v11
+    permissions:
+      contents: read
+    steps:
+      - name: Fetch current branch
+        uses: actions/checkout@v7
+
+      - name: Compile every benchmark unit
+        shell: bash
+        env:
+          CMAKE_BUILD_PARALLEL_LEVEL: 16
+        run: |
+          cmake --preset gcc-bench26
+          cmake --build --preset gcc-bench26
+
+      - name: Collect the measurement
+        shell: bash
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          mkdir -p cxx26
+          RELEASE=$(echo '#include <version>' | g++-16 -std=c++26 -x c++ -E -dM - | awk '$2 == "_GLIBCXX_RELEASE" { print $3 }')
+          LIBRARY="libstdc++ $RELEASE"
+          python3 benchmarks/compilation/collect.py build/gcc-bench26 "cxx26/$SHA.json" --commit "$SHA" \
+            --compiler "$(g++-16 --version | head -n 1)" --library "$LIBRARY"
+
+      - name: Keep the measurement as an artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ct-bench-cxx26
+          path: cxx26

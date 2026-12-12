@@ -7,16 +7,32 @@
 """Turn the compile cost of the benchmark units into the measurement that plot.py draws.
 
     collect.py <kumi-bench-compile-cost.csv> <results.json> --commit <sha> --compiler <version> --library <version>
+    collect.py <build directory> <results.json> --commit <sha> --compiler <version> --library <version>
+
+The CSV is the report of clang, and a build directory has the .time files measure.py writes.
 """
 import argparse
 import csv
 import datetime
 import json
+import pathlib
 import re
 import statistics
 
-UNIT = re.compile(r"/(kumi|std)/(hetero|homo|array|record)/(\w+)\.(\d+)\.(\d+)\.cpp\.o$")
+UNIT = re.compile(r"/(kumi|std|std26)/(hetero|homo|array|record)/(\w+)\.(\d+)\.(\d+)\.cpp\.o$")
 HEADER = re.compile(r"/headers/(\w+)\.(\d+)\.cpp\.o$")
+
+
+def units(source):
+    if pathlib.Path(source).is_dir():
+        for path in sorted(pathlib.Path(source).rglob("*.o.time")):
+            cpu, rss = path.read_text().split()  # NOSONAR - the build passes the paths of its own tree
+            yield str(path.with_suffix("")), int(cpu), int(rss)
+        return
+    with open(source, newline="") as f:  # NOSONAR - the build passes the paths of its own tree
+        for row in csv.reader(f):
+            if len(row) == 5 and "clang" in row[0]:
+                yield row[1], int(row[3]), int(row[4])
 
 
 def summary(measures):
@@ -27,7 +43,7 @@ def summary(measures):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("csv")
+    parser.add_argument("source")
     parser.add_argument("output")
     parser.add_argument("--commit", required=True)
     parser.add_argument("--compiler", required=True)
@@ -35,16 +51,12 @@ def main():
     args = parser.parse_args()
 
     runs, includes = {}, {}
-    with open(args.csv, newline="") as f:  # NOSONAR - the build passes the paths of its own tree
-        for row in csv.reader(f):
-            if len(row) != 5 or "clang" not in row[0]:
-                continue
-            measure = (int(row[3]), int(row[4]))
-            if match := UNIT.search(row[1]):
-                side, shape, op, size, _ = match.groups()
-                runs.setdefault((op, f"{side}_{shape}", int(size)), []).append(measure)
-            elif match := HEADER.search(row[1]):
-                includes.setdefault(match.group(1), []).append(measure)
+    for unit, cpu, rss in units(args.source):
+        if match := UNIT.search(unit):
+            side, shape, op, size, _ = match.groups()
+            runs.setdefault((op, f"{side}_{shape}", int(size)), []).append((cpu, rss))
+        elif match := HEADER.search(unit):
+            includes.setdefault(match.group(1), []).append((cpu, rss))
 
     sizes = sorted({size for _, _, size in runs})
     ops = {}
