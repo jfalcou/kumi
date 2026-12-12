@@ -38,7 +38,7 @@ Change Log {#kumi_changelog}
   empty types took two bytes and an array of three empty elements ended before its last one
   ([#329](https://github.com/jfalcou/kumi/pull/329)).
 * Compile [`kumi::cartesian_product`](@ref kumi::cartesian_product) of an empty product type without a warning on
-  unused parameters ([#345](https://github.com/jfalcou/kumi/pull/345)).
+  unused parameters ([#346](https://github.com/jfalcou/kumi/pull/346)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
