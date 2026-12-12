@@ -53,43 +53,6 @@ namespace kumi
 
   //====================================================================================================================
   /**
-    @ingroup kumi_utility
-    @class label_t
-    @brief Literal constant type
-
-    Defines a Literal constant wrapper used to carry compile-time strings through API
-  **/
-  //====================================================================================================================
-  template<kumi::str Label> struct label_t
-  {
-    using type = decltype(Label);
-
-    /// Value stored by the constant
-    static constexpr kumi::str value = Label;
-
-    /// Conversion operator to kumi::str
-    constexpr inline operator type() const noexcept { return Label; }
-
-    template<typename CharT, typename Traits>
-    friend std::basic_ostream<CharT, Traits>& operator<<(std::basic_ostream<CharT, Traits>& os, label_t const&) noexcept
-    {
-      return os << value;
-    }
-  };
-
-  //====================================================================================================================
-  //! @defgroup kumi_label kumi::label
-  //! @ingroup kumi_utility
-  //! @brief Inline literal constant value for kumi::label_t
-  //====================================================================================================================
-  /**
-    @ingroup kumi_label
-  **/
-  //====================================================================================================================
-  template<str Label> inline constexpr kumi::label_t<Label> label = {};
-
-  //====================================================================================================================
-  /**
     @namespace literals
     @brief **KUMI** literals namespace
   **/
@@ -122,24 +85,6 @@ namespace kumi
     template<kumi::str ID> constexpr auto operator""_id() noexcept
     {
       return kumi::name<ID>{};
-    }
-
-    //==================================================================================================================
-    /**
-      @ingroup kumi_utility
-      @brief Forms a constant string literal of the desired value.
-      @return An instance of kumi::label for the specified string
-
-      @note It differs from the ""_id operator on the type and the overload that it will pick up. An identifier
-      and a label are two different parts of a field. Label represents the value that is displayed.
-
-      ##Example:
-      @include doc/infra/label.cpp
-    **/
-    //==================================================================================================================
-    template<kumi::str ID> constexpr auto operator""_l() noexcept
-    {
-      return kumi::label<ID>;
     }
   }
 
@@ -203,25 +148,27 @@ namespace kumi
   }
 
   //====================================================================================================================
-  //! @defgroup kumi_get_index_of_label kumi::get_index_of_label
+  //! @defgroup kumi_get_index_of_identifier kumi::get_index_of_identifier
   //! @ingroup kumi_utility
-  //! @brief Helper to retrieve the index of a type in a product type by its identifier
+  //! @brief Helper to retrieve the index of a field in a product type by its displayed label
   //====================================================================================================================
   /**
-    @ingroup kumi_get_index_of_label
+    @ingroup kumi_get_index_of_identifier
 
-    @note This function does not participate in overload resolution if the product type has several instances of the
-          same identifier or has no identifier at all.
+    @note This function does not participate in overload resolution if no field whose displayed label matches L is
+          present in the product type; if several fields display L, the lookup is ill-formed, as with duplicate type
+          or tag lookups.
 
-    @return the index of the element whose identifier matches Id in the product type if it exists
+    @return the index of the element whose displayed label matches L in the product type if it exists
   **/
   //====================================================================================================================
   template<kumi::str L, kumi::concepts::product_type T>
-  KUMI_ABI consteval auto get_index_of_label()
-  requires(kumi::concepts::queryable_by_label<kumi::label_t<L>, T>)
+  KUMI_ABI consteval auto get_index_of_identifier()
+  requires(kumi::_::contains_labeled<L, T>())
   {
     return [&]<std::size_t... I>(std::index_sequence<I...>) {
-      return kumi::_::index_of_label<kumi::label_t<L>, kumi::element_t<I, T>...>::value;
+      using id = kumi::_::identifier_of_label<std::integral_constant<kumi::str<L.size()>, L>, kumi::element_t<I, T>...>;
+      return kumi::get_index_of_field<id, T>();
     }(std::make_index_sequence<kumi::size_v<T>>{});
   }
 }

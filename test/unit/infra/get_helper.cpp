@@ -36,7 +36,7 @@ namespace udt
 
     template<kumi::str L> friend constexpr auto get(particle const& p)
     {
-      constexpr auto idx = kumi::get_index_of_label<L, particle>();
+      constexpr auto idx = kumi::get_index_of_identifier<L, particle>();
       return get<idx>(p);
     }
 

@@ -209,15 +209,15 @@ namespace kumi
       if constexpr (std::integral<std::remove_cvref_t<decltype(N)>>) return false;
       else if constexpr (kumi::concepts::index<decltype(N)>) return false;
       else if constexpr (kumi::concepts::identifier<std::remove_cvref_t<decltype(N)>>) return false;
-      else return kumi::concepts::contains_identifier<kumi::name<N>, Ts...>;
-    }
-
-    template<auto N, typename... Ts> consteval auto contains_label()
-    {
-      if constexpr (std::integral<std::remove_cvref_t<decltype(N)>>) return false;
-      else if constexpr (kumi::concepts::index<decltype(N)>) return false;
       else if constexpr (!kumi::_::str_like<decltype(N)>) return false;
       else return kumi::concepts::contains_label<std::integral_constant<kumi::str<N.size()>, N>, Ts...>;
+    }
+
+    // EDG 26.3 workaround: materialises the integral_constant<str> key in an ordinary consteval body, never in a
+    // requires clause.
+    template<kumi::str N, typename T> consteval auto contains_labeled()
+    {
+      return kumi::concepts::queryable_by_label<std::integral_constant<kumi::str<N.size()>, N>, T>;
     }
   }
 }

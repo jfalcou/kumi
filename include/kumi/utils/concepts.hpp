@@ -375,14 +375,14 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying if the label of a type modeling kumi::concepts::identifier is present in the parameter
-      pack. The label is considered present if a type in Ts modeling kumi::concepts::field is labeled with the same
-      tag as the given identifier.
+      @brief Concept specifying if a label is present in the parameter pack. The label is considered present if a
+      unique type in Ts modeling kumi::concepts::field displays it.
     **/
     //==================================================================================================================
     template<typename Label, typename... Ts>
     concept contains_label =
-      kumi::_::label<Label> && kumi::_::index_of_label<std::remove_cvref_t<Label>, Ts...>::value != kumi::_::invalid{};
+      kumi::_::label<Label> &&
+      !std::same_as<kumi::_::identifier_of_label<std::remove_cvref_t<Label>, Ts...>, kumi::_::invalid>;
 
     //==================================================================================================================
     /**
@@ -495,15 +495,14 @@ namespace kumi
       @ingroup kumi_concepts
       @brief Concept specifying if a product type can be queried via a `get<label>`
 
-      A type `T` models `queryable_by_label` if it's a kumi::concepts::product_type with its elements modeling
-      kumi::concepts::uniquely_named and a field with the same label as the template parameter `L` can be found
-      inside.
+      A type `T` models `queryable_by_label` if it's a kumi::concepts::product_type and a unique field displaying
+      the template parameter `L` can be found inside.
     **/
     //==================================================================================================================
     template<typename L, typename T>
     concept queryable_by_label =
-      kumi::_::label<L> && kumi::concepts::product_type<T> &&
-      kumi::_::can_query<kumi::_::index_of_label, L, T, std::make_index_sequence<kumi::size_v<T>>>;
+      kumi::concepts::product_type<T> && kumi::_::label<L> &&
+      kumi::_::can_query<kumi::_::identifier_of_label, L, T, std::make_index_sequence<kumi::size_v<T>>>;
 
     //==================================================================================================================
     /**

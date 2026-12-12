@@ -47,7 +47,6 @@ namespace kumi::_
   concept field = requires(O&& o) {
     typename std::remove_cvref_t<O>::type;
     typename std::remove_cvref_t<O>::identifier_type;
-    typename std::remove_cvref_t<O>::label_type;
     { o(typename std::remove_cvref_t<O>::identifier_type{}) };
     { std::remove_cvref_t<O>::label() };
   };
@@ -65,13 +64,6 @@ namespace kumi::_
   template<kumi::_::field T> struct type_of
   {
     using type = kumi::_::type_of_t<T>;
-  };
-
-  template<kumi::_::field T> using label_of_t = typename std::remove_cvref_t<T>::label_type;
-
-  template<kumi::_::field T> struct label_of
-  {
-    using type = kumi::_::label_of_t<T>;
   };
 
   //====================================================================================================================

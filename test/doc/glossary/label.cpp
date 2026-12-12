@@ -13,7 +13,8 @@ int main()
 
   // a label, a kumi::str, reads a field of a record by name
   std::cout << kumi::get<"x">(r) << '\n';
-  std::cout << r["y"_l] << '\n';
+  // an identifier reads a field through the subscript
+  std::cout << r["y"_id] << '\n';
 
   // label() of a field type returns its label
   using velocity = decltype("velocity"_id = 1.f);

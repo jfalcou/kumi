@@ -317,3 +317,17 @@ TTS_CASE("Check constexpr access to kumi::tuple with named fields via names")
   TTS_CONSTEXPR_EQUAL(get<"is_modal_"_id>(t6), t6["is_modal_"_id]);
   TTS_CONSTEXPR_EQUAL(get<unrolling{}>(t6), t6[unrolling{}]);
 };
+
+TTS_CASE("Check kumi::tuple string lookup with raw name elements")
+{
+  using namespace kumi::literals;
+
+  // a raw kumi::name element is not a field, so it does not match a string lookup
+  kumi::tuple t1 = {kumi::name<"x">{}, "x"_id = 7};
+  TTS_EQUAL(kumi::field_value_of(kumi::get<"x">(t1)), 7);
+  TTS_EQUAL(kumi::field_value_of(kumi::get<"x">(t1)), kumi::field_value_of(kumi::get<1_c>(t1)));
+
+  // no field displays "x": string lookup does not participate in overload resolution
+  kumi::tuple t2 = {kumi::name<"x">{}, 1};
+  TTS_EXPECT_NOT_COMPILES(t2, { kumi::get<"x">(t2); });
+};

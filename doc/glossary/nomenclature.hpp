@@ -77,8 +77,8 @@
 //! @section kumi_nomenclature_label Label
 //!
 //! A **label** is the name of an identifier as a string known at compile time, of type kumi::str, which the function
-//! `label()` of a field returns. The library uses a label as a key, in the projection `get<"x">` of a record and in the
-//! subscript of a record by a label that the literal `_l` builds, and in its diagnostics.
+//! `label()` of a field returns. The library uses a label as a key, in the projection `get<"x">` of a record or a
+//! tuple, and in its diagnostics.
 //!
 //! A `const char*` cannot point to a string literal as a template argument, and `std::string_view` is not a structural
 //! type, which is why the structural class kumi::str, of fixed size, holds a label:
