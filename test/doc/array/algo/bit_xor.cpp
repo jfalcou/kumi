@@ -8,7 +8,7 @@
 
 int main()
 {
-  auto t = kumi::array{1,8,4};
+  auto t = kumi::array{1,9,4};
 
   std::cout << kumi::bit_xor(t, 0) << "\n";
   std::cout << kumi::bit_xor(t) << "\n";

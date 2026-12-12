@@ -8,9 +8,9 @@
 
 int main()
 {
-  std::cout << kumi::push_front( kumi::tuple{}, 63.21)  << "\n";
+  std::cout << kumi::push_front(kumi::array<double, 0>{}, 63.21) << "\n";
 
-  kumi::tuple t{1,2.,3.4f};
-  std::cout << t                          << "\n";
-  std::cout << kumi::push_front(t, 'Z')   << "\n";
+  kumi::array t{1, 2, 3};
+  std::cout << t                     << "\n";
+  std::cout << kumi::push_front(t, 0) << "\n";
 }

@@ -178,7 +178,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/max.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/max.cpp}
+
     @tab_end
+
+    @compile_time{max}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr max_t max{};
@@ -237,6 +242,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/max_flat.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/max_flat.cpp}
 
     @tab_end
   **/
@@ -301,7 +309,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/min.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/min.cpp}
+
     @tab_end
+
+    @compile_time{min}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr min_t min{};
@@ -360,6 +373,9 @@ namespace kumi
 
     @tab{Record}
     @godbolt{doc/record/algo/min_flat.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/min_flat.cpp}
 
     @tab_end
   **/

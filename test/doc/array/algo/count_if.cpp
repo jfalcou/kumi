@@ -5,11 +5,9 @@
 **/
 #include <kumi/kumi.hpp>
 #include <iostream>
-#include <type_traits>
 
 int main()
 {
-  auto t = kumi::tuple{1, 2., 3.f, 'z'};
-  std::cout << std::boolalpha
-            << kumi::count_if( t, kumi::predicate<std::is_floating_point>() ) << "\n";
+  auto t = kumi::array{1, 2, 3, 4, 5};
+  std::cout << kumi::count_if(t, [](auto e) { return e % 2 == 0; }) << "\n";
 }

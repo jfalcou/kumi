@@ -13,8 +13,8 @@ int main()
   std::cout << kumi::front(x) << "\n";
   std::cout << kumi::back(x)  << "\n";
 
-  kumi::front(x) = 2;
-  kumi::back(x)  = 5;
+  kumi::front(x) = 98;
+  kumi::back(x)  = 66;
 
   std::cout << x << "\n";
 }

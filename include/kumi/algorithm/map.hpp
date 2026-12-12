@@ -145,7 +145,12 @@ namespace kumi
     @tab{Record}
     @godbolt{doc/record/algo/map.cpp}
 
+    @tab{Array}
+    @godbolt{doc/array/algo/map.cpp}
+
     @tab_end
+
+    @compile_time{map}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr map_t map{};
@@ -163,8 +168,8 @@ namespace kumi
     Applies the given function to all the product types passed as arguments along with their indexes and stores the
   result in another product type, keeping the original elements order.
 
-    @note Does not participate in overload resolution if tuples' size are not equal or if `f`
-          can't be called on each tuple's elements and their indexes.
+    @note Does not participate in overload resolution if product types' size are not equal or if `f`
+          can't be called on each product type's elements and their indexes.
 
     @qualifier nodiscard
     @qualifier inline
@@ -204,9 +209,19 @@ namespace kumi
     @see kumi::map
     @see kumi::map_field
 
-    @groupheader{Example}
+    @groupheader{Examples}
 
+    @tab_begin
+
+    @tab{Tuple}
     @godbolt{doc/tuple/algo/map_index.cpp}
+
+    @tab{Array}
+    @godbolt{doc/array/algo/map_index.cpp}
+
+    @tab_end
+
+    @compile_time{map_index}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr map_index_t map_index{};

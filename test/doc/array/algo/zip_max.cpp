@@ -8,10 +8,9 @@
 
 int main()
 {
-  auto nbrs  = kumi::tuple{1,2,3,4,5,6};
-  auto ltrs  = kumi::tuple{'a','b','c'};
-  auto ratio = kumi::tuple{0.1,0.01,0.001,0.0001};
+  auto lhs = kumi::array{1, 2, 3};
+  auto rhs = kumi::array{10, 20};
 
-  auto r = kumi::zip_max( nbrs, ltrs, ratio );
+  auto r = kumi::zip_max(lhs, rhs);
   std::cout << r << "\n";
 }

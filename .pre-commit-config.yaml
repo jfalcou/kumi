@@ -22,3 +22,10 @@ repos:
   hooks:
   - id: cmake-format
   - id: cmake-lint
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.5
+  hooks:
+  - id: ruff-check
+    exclude: ^\.cmake-format\.py$
+    args: ["--select=E,F,W,I,C4,C90,PERF,SIM,UP,B,PLW,Q", "--ignore=C416", "--line-length=120",
+           "--config=lint.mccabe.max-complexity=15"]
