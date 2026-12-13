@@ -21,7 +21,8 @@ namespace kumi
     }
 
     template<typename T, typename Sizes, typename Elts, typename Strides, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto cartesian_product_(T&& t, Sizes s, Elts e, Strides st, std::index_sequence<I...>)
+    KUMI_HIDDEN_ABI constexpr auto cartesian_product_(
+      T&& t, [[maybe_unused]] Sizes s, [[maybe_unused]] Elts e, [[maybe_unused]] Strides st, std::index_sequence<I...>)
     {
       return kumi::make_tuple(cartesian_element_<I>(KUMI_FWD(t), s, e, st)...);
     }
