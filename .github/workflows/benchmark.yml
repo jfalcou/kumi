@@ -62,6 +62,11 @@ jobs:
           path: ct-bench
           retention-days: 1
 
+      - name: Empty the workspace, whose files belong to root
+        if: ${{ always() }}
+        shell: bash
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -delete
+
   publish:
     name: Publish
     needs: [measure, measure-cxx26]
@@ -126,3 +131,8 @@ jobs:
           name: ct-bench-cxx26
           path: ct-bench
           retention-days: 1
+
+      - name: Empty the workspace, whose files belong to root
+        if: ${{ always() }}
+        shell: bash
+        run: find "$GITHUB_WORKSPACE" -mindepth 1 -delete
