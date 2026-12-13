@@ -1345,7 +1345,7 @@ namespace kumi
 }
 #ifdef KUMI_DOXYGEN_INVOKED
 auto as_streamable(auto e);
-kumi::str constexpr to_str(auto e);
+constexpr auto to_str(auto const& e);
 #endif
 namespace kumi::_
 {
