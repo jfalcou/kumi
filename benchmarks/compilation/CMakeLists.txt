@@ -56,37 +56,40 @@ function(kumi_bench_measure target)
   endif()
 endfunction()
 
-## One generated source per size, so that the cost report carries a line for each: three lines of the same file share
-## a path, and the report would sum them into one.
-foreach(side IN LISTS BENCH_SIDES)
-  file(GLOB sources CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/${side} ${side}/*.cpp)
+file(GLOB headers CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/headers headers/*.cpp)
+math(EXPR last_repeat "${BENCH_REPEATS} - 1")
 
-  foreach(source IN LISTS sources)
-    cmake_path(GET source STEM name)
+## The whole benchmark is compiled once per repeat, every side in turn: a slow period of the machine then touches the
+## same repeat of every point, and the median leaves it out.
+foreach(repeat RANGE 0 ${last_repeat} 1)
+  ## One generated source per size, so that the cost report carries a line for each: three lines of the same file share
+  ## a path, and the report would sum them into one.
+  foreach(side IN LISTS BENCH_SIDES)
+    file(GLOB sources CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/${side} ${side}/*.cpp)
 
-    foreach(shape IN LISTS BENCH_SHAPES)
-      if(shape STREQUAL "record" AND (side MATCHES "^std" OR name IN_LIST BENCH_NO_RECORD))
-        continue()
-      endif()
+    foreach(source IN LISTS sources)
+      cmake_path(GET source STEM name)
 
-      foreach(size IN LISTS BENCH_SIZES)
-        math(EXPR last_repeat "${BENCH_REPEATS} - 1")
+      foreach(shape IN LISTS BENCH_SHAPES)
+        if(shape STREQUAL "record" AND (side MATCHES "^std" OR name IN_LIST BENCH_NO_RECORD))
+          continue()
+        endif()
 
-        foreach(repeat RANGE 0 ${last_repeat} 1)
+        set(BENCH_SHAPE_DEFINE "")
+        if(side STREQUAL "kumi")
+          string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_KUMI\n")
+        endif()
+        if(shape STREQUAL "homo")
+          string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_HOMOGENEOUS\n")
+        elseif(shape STREQUAL "array")
+          string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_HOMOGENEOUS\n#define BENCH_ARRAY\n")
+        elseif(shape STREQUAL "record")
+          string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_RECORD\n")
+        endif()
+
+        foreach(size IN LISTS BENCH_SIZES)
           set(BENCH_TARGET bench.${side}.${shape}.${name}.${size}.${repeat}.exe)
           set(BENCH_GENERATED ${CMAKE_CURRENT_BINARY_DIR}/${side}/${shape}/${name}.${size}.${repeat}.cpp)
-
-          set(BENCH_SHAPE_DEFINE "")
-          if(side STREQUAL "kumi")
-            string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_KUMI\n")
-          endif()
-          if(shape STREQUAL "homo")
-            string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_HOMOGENEOUS\n")
-          elseif(shape STREQUAL "array")
-            string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_HOMOGENEOUS\n#define BENCH_ARRAY\n")
-          elseif(shape STREQUAL "record")
-            string(APPEND BENCH_SHAPE_DEFINE "#define BENCH_RECORD\n")
-          endif()
 
           file(WRITE ${BENCH_GENERATED}
                "#define BENCH_N ${size}\n" "#define BENCH_REPEAT ${repeat}\n" "${BENCH_SHAPE_DEFINE}"
@@ -108,15 +111,9 @@ foreach(side IN LISTS BENCH_SIDES)
       endforeach()
     endforeach()
   endforeach()
-endforeach()
 
-file(GLOB headers CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/headers headers/*.cpp)
-math(EXPR last_repeat "${BENCH_REPEATS} - 1")
-
-foreach(source IN LISTS headers)
-  cmake_path(GET source STEM name)
-
-  foreach(repeat RANGE 0 ${last_repeat} 1)
+  foreach(source IN LISTS headers)
+    cmake_path(GET source STEM name)
     set(BENCH_TARGET bench.headers.${name}.${repeat}.exe)
     set(BENCH_GENERATED ${CMAKE_CURRENT_BINARY_DIR}/headers/${name}.${repeat}.cpp)
 
