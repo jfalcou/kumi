@@ -10,9 +10,12 @@
 namespace kumi
 {
   //====================================================================================================================
+  //! @defgroup kumi_is_product_type_v kumi::is_product_type_v
+  //! @ingroup kumi_generic_traits
+  //! @brief Detects if a type follows the tuple protocol.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief  Detects if a type follows the tuple protocol.
+    @ingroup kumi_is_product_type_v
 
     @tparam T Type to inspect
 
@@ -75,14 +78,18 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_is_power_type_v kumi::is_power_type_v
+  //! @ingroup kumi_generic_traits
+  //! @brief Detects if a type behaves like a kumi::concepts::power_type.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief Traits detecting types behaving like a kumi::concepts::power_type
+    @ingroup kumi_is_power_type_v
 
     @tparam T Type to inspect
 
-    A user-defined type is a power type if it supports structured bindings, exposes a `value_type` alias, and all its
-    elements have one type, equal to `value_type` up to cv-qualifiers and reference. No specialization is needed.
+    A user-defined type is a power type if it follows the tuple protocol, exposes a `value_type` alias, and all its
+    elements have one type, equal to `value_type` up to cv-qualifiers and reference. No specialization of
+    kumi::is_power_type_v is needed.
 
     ## Helper type-trait
     @code
@@ -103,13 +110,16 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_size_v kumi::size_v
+  //! @ingroup kumi_generic_traits
+  //! @brief Computes the number of elements of a kumi::concepts::product_type.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief Computes the number of elements of a kumi::product_type
+    @ingroup kumi_size_v
 
-    @tparam T kumi::product_type to inspect
+    @tparam T kumi::concepts::product_type to inspect
 
-    ## Helper type_trait
+    ## Helper type-trait
     @code
     namespace kumi
     {
@@ -126,12 +136,19 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_element_t kumi::element_t
+  //! @ingroup kumi_generic_traits
+  //! @brief Provides indexed access to the types of the elements of a kumi::concepts::product_type.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief Provides indexed access to the types of the elements of a kumi::product_type.
+    @ingroup kumi_element_t
+
+    The references and cv-qualifiers of the type of the element are kept.
+
+    @note The type of an element of a record type is a kumi::field, whose value type is given by kumi::stored_element_t.
 
     @tparam I Index of the type to retrieve
-    @tparam T kumi::product_type to access
+    @tparam T kumi::concepts::product_type to access
 
     ## Helper type-trait
     @code
@@ -150,12 +167,18 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_member_t kumi::member_t
+  //! @ingroup kumi_generic_traits
+  //! @brief Computes the return type of a call to kumi::get.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief Computes the return type of a call to kumi::get
+    @ingroup kumi_member_t
+
+    @note On a record type, this type is a reference to a kumi::field, and kumi::stored_member_t gives the type of its
+          value.
 
     @tparam I Index of the type to retrieve
-    @tparam T kumi::product_type to access
+    @tparam T kumi::concepts::product_type to access
 
     ## Helper type-trait
     @code
@@ -174,12 +197,17 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_field_of_t kumi::field_of_t
+  //! @ingroup kumi_generic_traits
+  //! @brief Computes the return type of a call to kumi::get with the identifier of a field.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief   The type of the value of `T` selected by the field `Field`, resolved by name the same way as
-             `kumi::member` resolves by index (going through `kumi::get`).
+    @ingroup kumi_field_of_t
 
-    @tparam Field A kumi::field describing the sought identifier
+    The identifier of `Field` selects the element of `T` by name, as the index of kumi::stored_member_t selects
+    it by position.
+
+    @tparam Field A kumi::field describing the sought identifier, its value type being ignored
     @tparam T     The product type to inspect
 
     ## Helper type-trait
@@ -286,11 +314,16 @@ namespace kumi
   }
 
   //====================================================================================================================
+  //! @defgroup kumi_container_size_v kumi::container_size_v
+  //! @ingroup kumi_generic_traits
+  //! @brief Returns the statically known number of elements of a kumi::concepts::container.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief Returns the statically known number of elements of a kumi::container.
+    @ingroup kumi_container_size_v
 
-    @tparam T kumi::container to inspect
+    The result is meaningful only if kumi::has_static_size_v is true for `T`.
+
+    @tparam T kumi::concepts::container to inspect
 
     ## Helper type-trait
     @code
@@ -321,9 +354,14 @@ namespace kumi
   }
 
   //====================================================================================================================
+  //! @defgroup kumi_container_type_t kumi::container_type_t
+  //! @ingroup kumi_generic_traits
+  //! @brief Provides access to the type of the elements of a kumi::concepts::container.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief Provides access to the type of the elements of a kumi::concepts::container.
+    @ingroup kumi_container_type_t
+
+    The result is the `value_type` of the container, or the type of the elements of a C array without cv-qualifiers.
 
     @tparam T kumi::concepts::container to access
 
@@ -460,19 +498,23 @@ namespace kumi
   }
 
   //====================================================================================================================
+  //! @defgroup kumi_stored_member_t kumi::stored_member_t
+  //! @ingroup kumi_generic_traits
+  //! @brief Computes the return type of a call to kumi::get, with the field of a record type unwrapped.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief Computes the return type of a call to kumi::get on a kumi::tuple and unwrap the
-           field returned by kumi::get on a kumi::record
+    @ingroup kumi_stored_member_t
+
+    @note Is equivalent to kumi::member_t on product types that are not record types.
 
     @tparam I Index of the type to retrieve
-    @tparam T kumi::product_type to access
+    @tparam T kumi::concepts::product_type to access
 
-    ## Helper type
+    ## Helper type-trait
     @code
     namespace kumi
     {
-      template<std::size_t I, typename T> using stored_member_t = typename stored_member<I,T>::type;
+      template<std::size_t I, typename T> struct stored_member;
     }
     @endcode
   **/
@@ -495,22 +537,25 @@ namespace kumi
   }
 
   //====================================================================================================================
+  //! @defgroup kumi_stored_element_t kumi::stored_element_t
+  //! @ingroup kumi_record_traits
+  //! @brief Provides indexed access to the element types of a product type, with the field of a record type unwrapped.
+  //====================================================================================================================
   /**
-    @ingroup kumi_record_traits
-    @brief  Provides indexed access to the types of the elements of a product type and
-            unwraps the returned `field` for record type.
+    @ingroup kumi_stored_element_t
 
-    @note Is equivalent to element_t on product types that are not record types.
+    The references and cv-qualifiers of the type of the element are kept.
+
+    @note Is equivalent to kumi::element_t on product types that are not record types.
 
     @tparam I Index of the type to retrieve
-    @tparam T Product type to access
+    @tparam T kumi::concepts::product_type to access
 
-    ## Helper type
+    ## Helper type-trait
     @code
     namespace kumi
     {
-      template<std::size_t I, typename T>
-      using stored_element_t = typename stored_element<I,T>::type;
+      template<std::size_t I, typename T> struct stored_element;
     }
     @endcode
   **/
@@ -523,13 +568,18 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_is_instance_of_v kumi::is_instance_of_v
+  //! @ingroup kumi_generic_traits
+  //! @brief Checks if two types are instances of the same template.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
+    @ingroup kumi_is_instance_of_v
 
-    @brief Checks if a type is an instance of a specific template.
+    The parameters of the template are either all types or all values. The result is false for a template that mixes
+    them, such as `std::array`, and for a type `T` or `U` with a reference or a cv-qualifier.
 
     @tparam T The type to inspect
-    @tparam U the target template
+    @tparam U An instance of the target template
 
     ## Helper type-trait
     @code
@@ -597,17 +647,20 @@ namespace kumi
   template<typename... Ts> using common_product_type_t = typename common_product_type<Ts...>::type;
 
   //====================================================================================================================
+  //! @defgroup kumi_all_uniques_v kumi::all_uniques_v
+  //! @ingroup kumi_generic_traits
+  //! @brief Checks if a parameter pack only contains distinct types.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief   Checks if a parameter pack only contains distinct types.
+    @ingroup kumi_all_uniques_v
 
-    @tparam Ts   The types to access
+    @tparam Ts The types to inspect
 
     ## Helper type-trait
     @code
     namespace kumi
     {
-      template<typename T> struct all_uniques;
+      template<typename... Ts> struct all_uniques;
     }
     @endcode
   **/
@@ -620,18 +673,24 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_all_unique_names_v kumi::all_unique_names_v
+  //! @ingroup kumi_generic_traits
+  //! @brief Checks if the kumi::field types of a parameter pack have distinct identifiers.
+  //====================================================================================================================
   /**
-    @ingroup kumi_generic_traits
-    @brief   Checks if a parameter pack only contains distinct kumi::field names.
-             Evaluates to false if no type is a kumi::field.
+    @ingroup kumi_all_unique_names_v
 
-    @tparam Ts The types to access
+    A type that is not a kumi::field is ignored, and a pack without any kumi::field evaluates to true.
+
+    @note Distinct identifiers can have the same label, which kumi::concepts::uniquely_labeled detects.
+
+    @tparam Ts The types to inspect
 
     ## Helper type-trait
     @code
     namespace kumi
     {
-      template<typename T> struct all_unique_names;
+      template<typename... Ts> struct all_unique_names;
     }
     @endcode
   **/
