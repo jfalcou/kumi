@@ -10,9 +10,10 @@ configs: [Debug]
 build-targets: unit.exe doc.exe
 test-targets: unit|doc
 rows:
-  - { name: "gcc"           , preset: "gcc"           , image: "v11" }
-  - { name: "clang"         , preset: "clang"         , image: "v11" }
-  - { name: "clang libc++"  , preset: "clang-libc++"  , image: "v11" }
-  - { name: "gcc16"         , preset: "gcc"           , image: "v11"    , setup: "./.github/scripts/g++-16.sh"  }
-  - { name: "icpx"          , preset: "icpx"          , image: "sycl-v1", setup: "/opt/intel/oneapi/setvars.sh" }
-  - { name: "wasm"          , preset: "wasm"          , image: "v11"    , wrapper: "emcmake" }
+  - { name: "gcc"           , preset: "gcc"           , image: "minimal-v1" }
+  - { name: "clang"         , preset: "clang"         , image: "minimal-v1" }
+  - { name: "clang libc++"  , preset: "clang-libc++"  , image: "minimal-v1" }
+  - { name: "gcc16"         , preset: "gcc"           , image: "minimal-v1", setup: "./.github/scripts/g++-16.sh"  }
+  - { name: "icpx"          , preset: "icpx"          , image: "sycl-v1"   , setup: "/opt/intel/oneapi/setvars.sh" }
+  - { name: "wasm"          , preset: "wasm"          , image: "wasm-v1"   , wrapper: "emcmake" }
+  - { name: "Android"       , preset: "android-arm64" , image: "cross-v1"  , test: false }

@@ -31,5 +31,5 @@ jobs:
     with:
       project: kumi
       coverage: true
-      image: ghcr.io/jfalcou/compilers:v11
+      image: ghcr.io/jfalcou/compilers:doc-v1
       deploy-options: -DKUMI_BENCHMARK_DOCUMENTATION=ON
