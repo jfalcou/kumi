@@ -34,10 +34,16 @@ namespace kumi
   template<typename T> inline constexpr kumi::only_t<T> only = {};
 
   //====================================================================================================================
+  //! @defgroup kumi_if_ kumi::if_
+  //! @ingroup kumi_utility
+  //! @brief Option restricting an identifier to accept values whose type satisfies the trait `Traits`.
+  //====================================================================================================================
   /**
-    @ingroup kumi_utility
-    @brief  Option restricting an identifier to accept values whose type satisfies the trait `Traits`.
-    @tparam Traits Traits that the parametrized identifier will use to validate its value.
+    @ingroup kumi_if_
+
+    `Traits` is applied to the type deduced from the value, which is an lvalue reference when the value is an lvalue.
+
+    @tparam Traits Traits that the parameterized identifier will use to validate its value.
 
     @include doc/infra/checked.cpp
   **/

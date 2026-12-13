@@ -9,13 +9,17 @@
 
 #ifdef KUMI_DOXYGEN_INVOKED
 //======================================================================================================================
+//! @defgroup kumi_as_streamable as_streamable
+//! @ingroup kumi_utility
+//! @brief Provides an extension point to output types with no stream operator defined.
+//======================================================================================================================
 /**
-  @ingroup kumi_utility
-  @brief    Provides an extension point `as_streamable` in order to output types with no stream
-            operator defined.
+  @ingroup kumi_as_streamable
 
-  This function does not exist in the kumi namespace, it is supposed to be found via Argument Dependant Lookup for
-  user defined types.
+  This function is found by Argument Dependent Lookup for user-defined types, and does not exist in the kumi namespace.
+
+  The stream operators of product types and of kumi::field call it on an element whose type has no stream operator.
+  An element whose type has neither is displayed as kumi::unknown.
 
   @param    e The value of the element to output.
   @return   A value that can be passed to an output stream.
@@ -27,23 +31,28 @@
 auto as_streamable(auto e);
 
 //======================================================================================================================
+//! @defgroup kumi_to_str to_str
+//! @ingroup kumi_utility
+//! @brief Provides an extension point to define the textual representation of an identifier.
+//======================================================================================================================
 /**
-  @ingroup kumi_utility
-  @brief Provides an extension point `to_str` in order to output types with no textual
-         representation defined.
+  @ingroup kumi_to_str
 
-  This function does not exist in the kumi namespace, it is supposed to be found via Argument Dependant Lookup for
-  user defined types. It is used in order to handle identifiers/fields display and manipulations.
-   to_str needs to be constexpr callable, if not some concepts might fail unexpectedly.
+  This function is found by Argument Dependent Lookup for user-defined types, and does not exist in the kumi namespace.
 
-  @param    e The value of the element to output.
-  @return   A kumi::str representing the input type
+  The representation is the label of the identifier, displayed with its field and used to access the field by name.
+  An identifier without this function is represented by the name of its type.
+
+  A call to this function must be a constant expression. Otherwise, a kumi::field with this identifier does not compile.
+
+  @param    e The identifier to represent.
+  @return   A kumi::str representing the identifier
 
   ## Example:
   @include doc/infra/to_str.cpp
 **/
 //======================================================================================================================
-kumi::str constexpr to_str(auto e);
+constexpr auto to_str(auto const& e);
 #endif
 
 namespace kumi::_

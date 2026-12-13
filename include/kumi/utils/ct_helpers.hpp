@@ -60,9 +60,15 @@ namespace kumi
   inline namespace literals
   {
     //==================================================================================================================
+    //! @defgroup kumi_literals_c kumi::literals::operator""_c
+    //! @ingroup kumi_utility
+    //! @brief Forms an integral constant literal of the desired value.
+    //==================================================================================================================
     /**
-      @ingroup kumi_utility
-      @brief Forms a integral constant literal of the desired value.
+      @ingroup kumi_literals_c
+
+      The literal is an integer written in decimal.
+
       @return An instance of kumi::index_t for the specified integral value
       ## Example:
       @include doc/infra/index.cpp
@@ -74,11 +80,14 @@ namespace kumi
     }
 
     //==================================================================================================================
+    //! @defgroup kumi_literals_id kumi::literals::operator""_id
+    //! @ingroup kumi_utility
+    //! @brief Forms a kumi::name from a string literal.
+    //==================================================================================================================
     /**
-      @ingroup kumi_utility
-      @brief Forms a constant string literal of the desired value.
+      @ingroup kumi_literals_id
       @return An instance of kumi::name for the specified string
-      ##Example:
+      ## Example:
       @include doc/infra/name.cpp
     **/
     //==================================================================================================================
@@ -89,11 +98,14 @@ namespace kumi
   }
 
   //====================================================================================================================
+  //! @defgroup kumi_predicate kumi::predicate
+  //! @ingroup kumi_utility
+  //! @brief Converts a unary template meta-program into a callable predicate.
+  //====================================================================================================================
   /**
-    @ingroup kumi_utility
-    @brief Convert a unary template meta-program in a running predicate
-    @tparam Pred Unary template meta-program to convert.
-    @return A Callable Object applying Pred to the type of its arguments
+    @ingroup kumi_predicate
+    @tparam Pred Unary template meta-program to convert, which provides a `value` member
+    @return A Callable Object applying Pred to the type of its argument, without reference and `const`
   **/
   //====================================================================================================================
   template<template<class> class Pred> [[nodiscard]] constexpr auto predicate() noexcept

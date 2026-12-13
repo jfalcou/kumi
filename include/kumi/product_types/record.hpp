@@ -411,11 +411,14 @@ namespace kumi
   };
 
   //====================================================================================================================
+  //! @defgroup kumi_tie_as_record kumi::tie_as_record
+  //! @ingroup kumi_record_related
+  //! @brief Creates a kumi::record of lvalue references to its arguments.
+  //====================================================================================================================
   /**
-    @ingroup kumi_record_related
+    @ingroup kumi_tie_as_record
 
     @var tie_as_record
-    @brief Creates a kumi::record of lvalue references to its arguments.
 
     @qualifier inline
     @qualifier constexpr
@@ -438,7 +441,7 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `Fields` : Non type template parameters names to associate with each element.
+      - `Fields` : Distinct identifiers, one for each argument, passed as non-type template parameters.
       - `ts`: Zero or more lvalue arguments to construct the record from.
 
     @subgroupheader{Return value}

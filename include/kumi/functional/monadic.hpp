@@ -89,22 +89,25 @@ namespace kumi::function
   }
 
   //====================================================================================================================
+  //! @defgroup kumi_function_element_or_t kumi::function::element_or_t
+  //! @ingroup kumi_functional
+  //! @brief Computes the Ith element type of a kumi::concepts::product_type, or a fallback type `U`.
+  //====================================================================================================================
   /**
-    @ingroup kumi_functional
-    @brief    Computes the Ith element type of a kumi::product_type, or a fallback type `U` otherwise.
+    @ingroup kumi_function_element_or_t
 
-    If `T` is a kumi::product_type and `I` is within its size, this alias resolves to `element_t<I,T>`, otherwise it
-    resolves to `U`.
+    If `T` is a kumi::concepts::product_type and `I` is within its size, this alias resolves to `element_t<I,T>`,
+    otherwise it resolves to `U`. References and cv-qualifiers are removed from the result.
 
     @tparam I Index of the element type to retrieve
     @tparam T Type to access
     @tparam U Fallback type
 
-    ## Helper type
+    ## Helper type-trait
     @code
-    namespace kumi
+    namespace kumi::function
     {
-      template<std::size_t I, typename T, typename U> using element_or_t = typename element_or<I,T,U>::type;
+      template<std::size_t I, typename T, typename U> struct element_or;
     }
     @endcode
   **/

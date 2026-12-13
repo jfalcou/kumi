@@ -22,17 +22,22 @@ namespace kumi
 {
   template<typename T> using declfn_t = auto (*)() noexcept -> T;
   //====================================================================================================================
+  //! @defgroup kumi_declval kumi::declval
+  //! @ingroup kumi_utility
+  //! @brief Converts a type `T` to a reference type for use in unevaluated contexts.
+  //====================================================================================================================
   /**
-    @ingroup kumi_utility
+    @ingroup kumi_declval
 
-    @fn declval
-    @brief Converts a type `T` to an rvalue reference type for use in unevaluated contexts.
+    @var declval
 
     @groupheader{Call Signature}
 
     @code
-    template<class T>
-    constexpr std::add_rvalue_reference_t<T> declval() noexcept;
+    namespace kumi
+    {
+      template<typename T> constexpr std::add_rvalue_reference_t<T> declval() noexcept;
+    }
     @endcode
 
     @groupheader{Examples}
@@ -47,7 +52,7 @@ namespace kumi
     @endcode
 
     @note The function has no defined body because it is only used in unevaluated contexts.
-    Attempting to call it results in a linker error
+    Attempting to call it results in a linker error.
   **/
   //====================================================================================================================
   template<typename T, typename...> extern kumi::declfn_t<T&&> declval;
