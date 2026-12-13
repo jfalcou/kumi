@@ -12,30 +12,60 @@ namespace kumi
 
   namespace _
   {
-    template<typename T, typename V, typename F, typename O, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto inclusive_scan_left_(T&& t, V v, F f, O o, std::index_sequence<I...>)
+    template<bool Left, bool Inclusive, typename F, typename T, typename V> struct scan_steps
     {
-      return (kumi::function::scannable{o, kumi::invoke(f, v, get<0>(KUMI_FWD(t)))} >> ... >>
-              kumi::bind_back(f, get<I + 1>(KUMI_FWD(t))))();
-    }
+      using function = F;
+      using input = T;
+      using init = V;
 
-    template<typename T, typename V, typename F, typename O, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto exclusive_scan_left_(T&& t, V v, F f, O o, std::index_sequence<I...>)
-    {
-      return (kumi::function::scannable{o, v} >> ... >> kumi::bind_back(f, get<I>(KUMI_FWD(t))))();
-    }
+      template<std::size_t I, typename Acc>
+      KUMI_HIDDEN_ABI static constexpr decltype(auto) call([[maybe_unused]] F& f, Acc& acc, [[maybe_unused]] T&& t)
+      {
+        constexpr auto pos = Inclusive ? I : I - 1;
+        if constexpr (!Inclusive && I == 0) return static_cast<std::unwrap_ref_decay_t<Acc>>(acc);
+        else if constexpr (Left) return kumi::invoke(f, acc, get<pos>(KUMI_FWD(t)));
+        else return kumi::invoke(f, get<kumi::size_v<T> - 1 - pos>(KUMI_FWD(t)), acc);
+      }
+    };
 
-    template<typename T, typename V, typename F, typename O, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto inclusive_scan_right_(T&& t, V v, F f, O o, std::index_sequence<I...>)
-    {
-      return (kumi::bind_front(f, get<I>(KUMI_FWD(t)))
-              << ... << kumi::function::scannable{o, kumi::invoke(f, get<kumi::size_v<T> - 1>(KUMI_FWD(t)), v)})();
-    }
+    inline constexpr auto scan_init = static_cast<std::size_t>(-1);
 
-    template<typename T, typename V, typename F, typename O, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto exclusive_scan_right_(T&& t, V v, F f, O o, std::index_sequence<I...>)
+    template<typename Steps, std::size_t I> struct scan_slot
     {
-      return (kumi::bind_front(f, get<I + 1>(KUMI_FWD(t))) << ... << kumi::function::scannable{o, v})();
+      using type = std::unwrap_ref_decay_t<decltype(Steps::template call<I>(
+        kumi::declval<typename Steps::function&>(),
+        kumi::declval<typename scan_slot<Steps, I - 1>::type&>(),
+        kumi::declval<typename Steps::input>()))>;
+      type value;
+    };
+
+    template<typename Steps> struct scan_slot<Steps, scan_init>
+    {
+      using type = typename Steps::init;
+      type value;
+    };
+
+    template<typename Steps, typename ISeq> struct scan_state;
+
+    template<typename Steps, std::size_t... I>
+    struct scan_state<Steps, std::index_sequence<I...>> : scan_slot<Steps, scan_init>, scan_slot<Steps, I>...
+    {
+      template<typename F, typename T, typename V>
+      KUMI_HIDDEN_ABI constexpr scan_state(F& f, T&& t, V& v)
+        : scan_slot<Steps, scan_init>{KUMI_MOVE(v)},
+          scan_slot<Steps, I>{
+            Steps::template call<I>(f, static_cast<scan_slot<Steps, I - 1>&>(*this).value, KUMI_FWD(t))}...
+      {
+      }
+    };
+
+    template<bool Left, bool Inclusive, typename F, typename T, typename V, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto scan_(F f, T&& t, V v, std::index_sequence<I...> seq)
+    {
+      using steps = kumi::_::scan_steps<Left, Inclusive, F, T, V>;
+      kumi::_::scan_state<steps, decltype(seq)> s{f, KUMI_FWD(t), v};
+      return kumi::_::make_as<T>{}(
+        KUMI_FWD(static_cast<scan_slot<steps, Left ? I : sizeof...(I) - 1 - I>&>(s).value)...);
     }
   }
 
@@ -46,13 +76,7 @@ namespace kumi
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(f, kumi::values_of(KUMI_FWD(t)), init);
       else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>)
-        return kumi::_::make_as<T>{}(kumi::invoke(f, init, get<0>(KUMI_FWD(t))));
-      else
-      {
-        return kumi::_::inclusive_scan_left_(KUMI_FWD(t), init, f, kumi::_::make_as<T>{},
-                                             std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
+      else return kumi::_::scan_<true, true>(f, KUMI_FWD(t), init, std::make_index_sequence<kumi::size_v<T>>{});
     }
 
     template<kumi::concepts::monoid M, kumi::concepts::sized_product_type_or_more<1> T>
@@ -70,12 +94,7 @@ namespace kumi
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(f, kumi::values_of(KUMI_FWD(t)), init);
       else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::_::make_as<T>{}(init);
-      else
-      {
-        return kumi::_::exclusive_scan_left_(KUMI_FWD(t), init, f, kumi::_::make_as<T>{},
-                                             std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
+      else return kumi::_::scan_<true, false>(f, KUMI_FWD(t), init, std::make_index_sequence<kumi::size_v<T>>{});
     }
 
     template<kumi::concepts::monoid M, kumi::concepts::sized_product_type_or_more<1> T>
@@ -93,13 +112,7 @@ namespace kumi
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(KUMI_FWD(f), kumi::values_of(KUMI_FWD(t)), init);
       else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>)
-        return kumi::_::make_as<T>{}(kumi::invoke(f, get<0>(KUMI_FWD(t)), init));
-      else
-      {
-        return kumi::_::inclusive_scan_right_(KUMI_FWD(t), init, f, kumi::_::make_as<T>{},
-                                              std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
+      else return kumi::_::scan_<false, true>(f, KUMI_FWD(t), init, std::make_index_sequence<kumi::size_v<T>>{});
     }
 
     template<kumi::concepts::monoid M, kumi::concepts::sized_product_type_or_more<1> T>
@@ -117,12 +130,7 @@ namespace kumi
     {
       if constexpr (kumi::concepts::record_type<T>) return (*this)(KUMI_FWD(f), kumi::values_of(KUMI_FWD(t)), init);
       else if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::_::make_as<T>{}(init);
-      else
-      {
-        return kumi::_::exclusive_scan_right_(KUMI_FWD(t), init, f, kumi::_::make_as<T>{},
-                                              std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
+      else return kumi::_::scan_<false, false>(f, KUMI_FWD(t), init, std::make_index_sequence<kumi::size_v<T>>{});
     }
 
     template<kumi::concepts::monoid M, kumi::concepts::sized_product_type_or_more<1> T>
@@ -136,8 +144,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_inclusive_scan_left kumi::inclusive_scan_left
   //! @ingroup kumi_reductions
-  //! @brief Callable object computing the inclusive prefix scan of all elements of a product type using a tail
-  //!   recursive call.
+  //! @brief Callable object computing the inclusive prefix scan of all elements of a product type.
   //====================================================================================================================
   /**
     @ingroup kumi_inclusive_scan_left
@@ -213,8 +220,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_exclusive_scan_left kumi::exclusive_scan_left
   //! @ingroup kumi_reductions
-  //! @brief Callable object computing the exclusive prefix scan of all elements of a product type using a tail
-  //!   recursive call.
+  //! @brief Callable object computing the exclusive prefix scan of all elements of a product type.
   //====================================================================================================================
   /**
     @ingroup kumi_exclusive_scan_left
@@ -288,8 +294,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_inclusive_scan_right kumi::inclusive_scan_right
   //! @ingroup kumi_reductions
-  //! @brief Callable object computing the inclusive suffix scan of all elements of a product type using a non-tail
-  //!   recursive call.
+  //! @brief Callable object computing the inclusive suffix scan of all elements of a product type.
   //====================================================================================================================
   /**
     @ingroup kumi_inclusive_scan_right
@@ -363,8 +368,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_exclusive_scan_right kumi::exclusive_scan_right
   //! @ingroup kumi_reductions
-  //! @brief Callable object computing the exclusive suffix scan of all elements of a product type using a non-tail
-  //!   recursive call.
+  //! @brief Callable object computing the exclusive suffix scan of all elements of a product type.
   //====================================================================================================================
   /**
     @ingroup kumi_exclusive_scan_right

@@ -225,3 +225,47 @@ TTS_CASE("Check scans of one element with a kumi::tuple as initial value")
   TTS_EQUAL(kumi::inclusive_scan_left(first, kumi::tuple{1}, init), (kumi::tuple<kumi::tuple<int, int>>{init}));
   TTS_EQUAL(kumi::inclusive_scan_right(last, kumi::tuple{1}, init), (kumi::tuple<kumi::tuple<int, int>>{init}));
 };
+
+TTS_CASE("Check scans whose accumulation changes type along the elements")
+{
+  auto add = [](auto a, auto b) { return a + b; };
+  auto t = kumi::tuple{1, 2.f, 3.};
+  auto u = kumi::tuple{3., 2.f, 1};
+
+  auto inclusive_left = kumi::inclusive_scan_left(add, t, 0);
+  auto exclusive_left = kumi::exclusive_scan_left(add, t, 0);
+  auto inclusive_right = kumi::inclusive_scan_right(add, u, 0);
+  auto exclusive_right = kumi::exclusive_scan_right(add, u, 0);
+
+  TTS_TYPE_IS(decltype(inclusive_left), (kumi::tuple<int, float, double>));
+  TTS_TYPE_IS(decltype(exclusive_left), (kumi::tuple<int, int, float>));
+  TTS_TYPE_IS(decltype(inclusive_right), (kumi::tuple<double, float, int>));
+  TTS_TYPE_IS(decltype(exclusive_right), (kumi::tuple<float, int, int>));
+
+  TTS_EQUAL(inclusive_left, (kumi::tuple{1, 3.f, 6.}));
+  TTS_EQUAL(exclusive_left, (kumi::tuple{0, 1, 3.f}));
+  TTS_EQUAL(inclusive_right, (kumi::tuple{6., 3.f, 1}));
+  TTS_EQUAL(exclusive_right, (kumi::tuple{3.f, 1, 0}));
+};
+
+struct pinned
+{
+  constexpr explicit pinned(int v) : value{v} {}
+
+  pinned(pinned const&) = delete;
+  pinned& operator=(pinned const&) = delete;
+
+  int value;
+};
+
+TTS_CASE("Check scans of elements without a copy constructor")
+{
+  auto left = [](int acc, pinned const& p) { return acc + p.value; };
+  auto right = [](pinned const& p, int acc) { return acc + p.value; };
+  auto t = kumi::tuple<pinned, pinned, pinned>{pinned{1}, pinned{2}, pinned{3}};
+
+  TTS_EQUAL(kumi::inclusive_scan_left(left, t, 0), (kumi::tuple{1, 3, 6}));
+  TTS_EQUAL(kumi::exclusive_scan_left(left, t, 0), (kumi::tuple{0, 1, 3}));
+  TTS_EQUAL(kumi::inclusive_scan_right(right, t, 0), (kumi::tuple{6, 5, 3}));
+  TTS_EQUAL(kumi::exclusive_scan_right(right, t, 0), (kumi::tuple{5, 3, 0}));
+};
