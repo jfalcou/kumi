@@ -68,51 +68,22 @@
 #define KUMI_PP_IDENTITY(I, ...) I
 
 //======================================================================================================================
-// Macro to define one member of a tuple with specific operators
+// Macro to define one member of a tuple
 //======================================================================================================================
 #define KUMI_MEMBERS(N, _)                                                                                             \
-  KUMI_NO_UNIQUE_ADDRESS T##N member##N;                                                                               \
-  using index##N = std::integral_constant<std::size_t, N>;                                                             \
-  KUMI_HIDDEN_ABI constexpr auto& operator()(index##N) & noexcept                                                      \
-  {                                                                                                                    \
-    return member##N;                                                                                                  \
-  }                                                                                                                    \
-  KUMI_HIDDEN_ABI constexpr auto&& operator()(index##N) && noexcept                                                    \
-  {                                                                                                                    \
-    return static_cast<T##N&&>(member##N);                                                                             \
-  }                                                                                                                    \
-  KUMI_HIDDEN_ABI constexpr auto const&& operator()(index##N) const&& noexcept                                         \
-  {                                                                                                                    \
-    return static_cast<T##N const&&>(member##N);                                                                       \
-  }                                                                                                                    \
-  KUMI_HIDDEN_ABI constexpr auto const& operator()(index##N) const& noexcept                                           \
-  {                                                                                                                    \
-    return member##N;                                                                                                  \
-  }
+  KUMI_NO_UNIQUE_ADDRESS T##N member##N;
 
 //======================================================================================================================
-// Macros for specific getter functions
+// Macros for the get<I> dispatch of the optimized binders
 //======================================================================================================================
-#define KUMI_GET_TYPE_LVALUE(N, T)                                                                                     \
-  if constexpr (std::same_as<T, T##N>) return member##N;
+#define KUMI_GET_INDEX_LVALUE(N, _)                                                                                    \
+  if constexpr (I == N) return member##N;
 
-#define KUMI_GET_TYPE_RVALUE(N, T)                                                                                     \
-  if constexpr (std::same_as<T, T##N>) return static_cast<T##N&&>(member##N);
+#define KUMI_GET_INDEX_RVALUE(N, _)                                                                                    \
+  if constexpr (I == N) return static_cast<T##N&&>(member##N);
 
-#define KUMI_GET_TYPE_CONST_RVALUE(N, T)                                                                               \
-  if constexpr (std::same_as<T, T##N>) return static_cast<T##N const&&>(member##N);
-
-#define KUMI_GET_NAME_LVALUE(N, I)                                                                                     \
-  if constexpr (kumi::_::field<T##N> && requires { member##N(I{}); })                                                  \
-    return member##N(kumi::_::identifier_of_t<T##N>{});
-
-#define KUMI_GET_NAME_RVALUE(N, I)                                                                                     \
-  if constexpr (kumi::_::field<T##N> && requires { member##N(I{}); })                                                  \
-    return static_cast<T##N&&>(member##N)(kumi::_::identifier_of_t<T##N>{});
-
-#define KUMI_GET_NAME_CONST_RVALUE(N, I)                                                                               \
-  if constexpr (kumi::_::field<T##N> && requires { member##N(I{}); })                                                  \
-    return static_cast<T##N const&&>(member##N)(kumi::_::identifier_of_t<T##N>{});
+#define KUMI_GET_INDEX_CONST_RVALUE(N, _)                                                                              \
+  if constexpr (I == N) return static_cast<T##N const&&>(member##N);
 
 //======================================================================================================================
 // Macro used to define the optimized inner structure of a product type
@@ -127,45 +98,24 @@
     static constexpr bool is_homogeneous = (N == 1);                                                                   \
     KUMI_PP_REPEAT(N, KUMI_MEMBERS, _)                                                                                 \
                                                                                                                        \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto& operator()(std::type_identity<T>) & noexcept                  \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto& get() & noexcept                                          \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_LVALUE, T)                                                                       \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_LVALUE, _)                                                                      \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto&& operator()(std::type_identity<T>) && noexcept                \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto&& get() && noexcept                                        \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_RVALUE, T)                                                                       \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_RVALUE, _)                                                                      \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto const&& operator()(std::type_identity<T>) const&& noexcept     \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto&& get() const&& noexcept                                   \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_CONST_RVALUE, T)                                                                 \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_CONST_RVALUE, _)                                                                \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto const& operator()(std::type_identity<T>) const& noexcept       \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto& get() const& noexcept                                     \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_LVALUE, T)                                                                       \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-                                                                                                                       \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto& operator()(I) & noexcept                           \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_LVALUE, I)                                                                       \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto&& operator()(I) && noexcept                         \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_RVALUE, I)                                                                       \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto const&& operator()(I) const&& noexcept              \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_CONST_RVALUE, I)                                                                 \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto const& operator()(I) const& noexcept                \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_LVALUE, I)                                                                       \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_LVALUE, _)                                                                      \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
   };

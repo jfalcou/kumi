@@ -116,3 +116,26 @@ TTS_CASE("Check kumi::apply edge cases with std::ref")
   TTS_EXPECT_NOT_COMPILES(f0, { kumi::apply(std::ref(f0), kumi::tuple{}); });
   TTS_EXPECT_COMPILES(f1, { kumi::apply(std::ref(f1), kumi::tuple{}); });
 };
+
+TTS_CASE("Check kumi::element_t and std::tuple_element in-range access")
+{
+  using namespace kumi::literals;
+
+  using T = kumi::tuple<int, double, float>;
+  using A = kumi::array<int, 4>;
+  using R = decltype(kumi::make_record("a"_id = 1, "b"_id = 2.5));
+
+  // kumi::element_t works on the product type and strips cv/ref qualifiers
+  TTS_TYPE_IS((kumi::element_t<0, T>), int);
+  TTS_TYPE_IS((kumi::element_t<2, T>), float);
+  TTS_TYPE_IS((kumi::element_t<1, T const>), double);
+  TTS_TYPE_IS((kumi::element_t<1, T&&>), double);
+  TTS_TYPE_IS((kumi::element_t<1, A>), int);
+  TTS_TYPE_IS((kumi::element_t<3, A const>), int);
+  TTS_TYPE_IS((kumi::element_t<0, R>), (kumi::field<kumi::name<"a">, int>));
+  TTS_TYPE_IS((kumi::element_t<1, R&>), (kumi::field<kumi::name<"b">, double>));
+
+  TTS_TYPE_IS((std::tuple_element_t<0, T>), int);
+  TTS_TYPE_IS((std::tuple_element_t<1, T>), double);
+  TTS_TYPE_IS((std::tuple_element_t<2, T const>), float const);
+};

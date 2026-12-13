@@ -62,7 +62,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::index_t<I> i) & noexcept
     requires(I < sizeof...(Ts))
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
 
     /// @overload
@@ -70,7 +70,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) && noexcept
     requires(I < sizeof...(Ts))
     {
-      return static_cast<binder_t&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t&&>(impl).template get<I>();
     }
 
     /// @overload
@@ -78,7 +78,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const&& noexcept
     requires(I < sizeof...(Ts))
     {
-      return static_cast<binder_t const&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t const&&>(impl).template get<I>();
     }
 
     /// @overload
@@ -86,7 +86,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const& noexcept
     requires(I < sizeof...(Ts))
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
 
     //==================================================================================================================
@@ -107,7 +107,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::as<T> type) & noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return impl(std::type_identity<T>{});
+      return impl.template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
 
     /// @overload
@@ -115,7 +115,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::as<T>) && noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return static_cast<binder_t&&>(impl)(std::type_identity<T>{});
+      return static_cast<binder_t&&>(impl).template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
 
     /// @overload
@@ -123,7 +123,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::as<T>) const&& noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return static_cast<binder_t const&&>(impl)(std::type_identity<T>{});
+      return static_cast<binder_t const&&>(impl).template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
 
     /// @overload
@@ -131,7 +131,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::as<T>) const& noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return impl(std::type_identity<T>{});
+      return impl.template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
 
     //==================================================================================================================
@@ -151,7 +151,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) & noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return impl(kumi::_::tag_of_t<Id>{});
+      return impl.template get<kumi::_::index_of_tag<Id, Ts...>::value>()(kumi::_::tag_of_t<Id>{});
     }
 
     /// @overload
@@ -159,7 +159,8 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) && noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return static_cast<binder_t&&>(impl)(kumi::_::tag_of_t<Id>{});
+      return static_cast<binder_t&&>(impl).template get<kumi::_::index_of_tag<Id, Ts...>::value>()(
+        kumi::_::tag_of_t<Id>{});
     }
 
     /// @overload
@@ -167,7 +168,8 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) const&& noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return static_cast<binder_t const&&>(impl)(kumi::_::tag_of_t<Id>{});
+      return static_cast<binder_t const&&>(impl).template get<kumi::_::index_of_tag<Id, Ts...>::value>()(
+        kumi::_::tag_of_t<Id>{});
     }
 
     /// @overload
@@ -175,7 +177,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) const& noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return impl(kumi::_::tag_of_t<Id>{});
+      return impl.template get<kumi::_::index_of_tag<Id, Ts...>::value>()(kumi::_::tag_of_t<Id>{});
     }
 
     //==================================================================================================================
@@ -984,7 +986,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>& t) noexcept
   requires(I < sizeof...(Ts))
   {
-    return t[kumi::index<I>];
+    return t.impl.template get<I>();
   }
 
   /// @related tuple
@@ -993,7 +995,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>&& arg) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<tuple<Ts...>&&>(arg)[kumi::index<I>];
+    return static_cast<tuple<Ts...>&&>(arg).impl.template get<I>();
   }
 
   /// @related tuple
@@ -1002,7 +1004,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const& arg) noexcept
   requires(I < sizeof...(Ts))
   {
-    return arg[kumi::index<I>];
+    return arg.impl.template get<I>();
   }
 
   /// @related tuple
@@ -1011,7 +1013,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const&& arg) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<tuple<Ts...> const&&>(arg)[kumi::index<I>];
+    return static_cast<tuple<Ts...> const&&>(arg).impl.template get<I>();
   }
 
   //====================================================================================================================

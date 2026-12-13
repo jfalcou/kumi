@@ -18,24 +18,13 @@ namespace kumi::_
     using index = std::integral_constant<std::size_t, N>;
     using inner_type = std::type_identity<T>;
 
-    KUMI_HIDDEN_ABI constexpr T& operator()(index) & noexcept { return value; }
+    KUMI_HIDDEN_ABI constexpr T& get() & noexcept { return value; }
 
-    KUMI_HIDDEN_ABI constexpr T&& operator()(index) && noexcept { return static_cast<T&&>(value); }
+    KUMI_HIDDEN_ABI constexpr T&& get() && noexcept { return static_cast<T&&>(value); }
 
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(index) const&& noexcept { return static_cast<T const&&>(value); }
+    KUMI_HIDDEN_ABI constexpr T const&& get() const&& noexcept { return static_cast<T const&&>(value); }
 
-    KUMI_HIDDEN_ABI constexpr T const& operator()(index) const& noexcept { return value; }
-
-    KUMI_HIDDEN_ABI constexpr T& operator()(inner_type) & noexcept { return value; }
-
-    KUMI_HIDDEN_ABI constexpr T&& operator()(inner_type) && noexcept { return static_cast<T&&>(value); }
-
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<T const&&>(value);
-    }
-
-    KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return value; }
+    KUMI_HIDDEN_ABI constexpr T const& get() const& noexcept { return value; }
   };
 
 #if !defined(_MSC_VER)
@@ -48,27 +37,13 @@ namespace kumi::_
     using index = std::integral_constant<std::size_t, N>;
     using inner_type = std::type_identity<base>;
 
-    KUMI_HIDDEN_ABI constexpr base& operator()(index) & noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base& get() & noexcept { return *this; }
 
-    KUMI_HIDDEN_ABI constexpr base&& operator()(index) && noexcept { return static_cast<base&&>(*this); }
+    KUMI_HIDDEN_ABI constexpr base&& get() && noexcept { return static_cast<base&&>(*this); }
 
-    KUMI_HIDDEN_ABI constexpr base const&& operator()(index) const&& noexcept
-    {
-      return static_cast<base const&&>(*this);
-    }
+    KUMI_HIDDEN_ABI constexpr base const&& get() const&& noexcept { return static_cast<base const&&>(*this); }
 
-    KUMI_HIDDEN_ABI constexpr base const& operator()(index) const& noexcept { return *this; }
-
-    KUMI_HIDDEN_ABI constexpr base& operator()(inner_type) & noexcept { return *this; }
-
-    KUMI_HIDDEN_ABI constexpr base&& operator()(inner_type) && noexcept { return static_cast<base&&>(*this); }
-
-    KUMI_HIDDEN_ABI constexpr base const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<base const&&>(*this);
-    }
-
-    KUMI_HIDDEN_ABI constexpr base const& operator()(inner_type) const& noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base const& get() const& noexcept { return *this; }
   };
 #endif
 
@@ -78,16 +53,13 @@ namespace kumi::_
     using base::operator();
     using index = std::integral_constant<std::size_t, N>;
 
-    KUMI_HIDDEN_ABI constexpr base& operator()(index) & noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base& get() & noexcept { return *this; }
 
-    KUMI_HIDDEN_ABI constexpr base&& operator()(index) && noexcept { return static_cast<base&&>(*this); }
+    KUMI_HIDDEN_ABI constexpr base&& get() && noexcept { return static_cast<base&&>(*this); }
 
-    KUMI_HIDDEN_ABI constexpr base const&& operator()(index) const&& noexcept
-    {
-      return static_cast<base const&&>(*this);
-    }
+    KUMI_HIDDEN_ABI constexpr base const&& get() const&& noexcept { return static_cast<base const&&>(*this); }
 
-    KUMI_HIDDEN_ABI constexpr base const& operator()(index) const& noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base const& get() const& noexcept { return *this; }
   };
 
   // Specializable binder type constructor
@@ -98,14 +70,56 @@ namespace kumi::_
   struct binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
   {
     static constexpr bool is_homogeneous = false;
-    using kumi::_::leaf<Is, Ts>::operator()...;
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t&>(*this).get();
+    }
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t const&>(*this).get();
+    }
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t&&>(*this).get();
+    }
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t const&&>(*this).get();
+    }
   };
 
   // Specific case for a single type
   template<std::size_t... Is, typename T> struct binder<std::index_sequence<Is...>, T> : kumi::_::leaf<Is, T>...
   {
     static constexpr bool is_homogeneous = true;
-    using kumi::_::leaf<Is, T>::operator()...;
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T>&>(*this).get();
+    }
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T> const&>(*this).get();
+    }
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T>&&>(*this).get();
+    }
+
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T> const&&>(*this).get();
+    }
   };
 
   template<typename ISeq, typename... Ts> using make_binder_t = kumi::_::binder<ISeq, Ts...>;

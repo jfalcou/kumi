@@ -45,26 +45,16 @@ namespace kumi::_
     static constexpr bool is_homogeneous = true;
     type members[N];
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto& operator()(std::integral_constant<std::size_t, I>) & noexcept
-    {
-      return members[I];
-    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept { return members[I]; }
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const& operator()(std::integral_constant<std::size_t, I>) const& noexcept
-    {
-      return members[I];
-    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept { return members[I]; }
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto&& operator()(std::integral_constant<std::size_t, I>) && noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
     {
       return static_cast<type&&>(members[I]);
     }
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const&& operator()(std::integral_constant<std::size_t, I>) const&& noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
     {
       return static_cast<type const&&>(members[I]);
     }
@@ -84,26 +74,16 @@ namespace kumi::_
     static constexpr bool is_homogeneous = true;
     T data[N];
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto& operator()(std::integral_constant<std::size_t, I>) & noexcept
-    {
-      return data[I];
-    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept { return data[I]; }
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const& operator()(std::integral_constant<std::size_t, I>) const& noexcept
-    {
-      return data[I];
-    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept { return data[I]; }
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto&& operator()(std::integral_constant<std::size_t, I>) && noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
     {
       return static_cast<T&&>(data[I]);
     }
 
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const&& operator()(std::integral_constant<std::size_t, I>) const&& noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
     {
       return static_cast<T const&&>(data[I]);
     }

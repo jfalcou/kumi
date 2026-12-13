@@ -24,6 +24,42 @@ namespace kumi::_
   //====================================================================================================================
   template<typename...> struct undefined;
 
+  template<std::size_t I, typename T> struct tuple_element;
+
+#if defined(KUMI_HAS_TYPE_PACK_ELEMENT)
+  template<std::size_t I, typename... Ts> struct tuple_element<I, kumi::tuple<Ts...>>
+  {
+    using type = __type_pack_element<I, Ts...>;
+  };
+
+  template<std::size_t I, typename... Ts> struct tuple_element<I, kumi::record<Ts...>>
+  {
+    using type = __type_pack_element<I, Ts...>;
+  };
+#else
+  template<typename Head, typename... Tail> struct tuple_element<0, kumi::tuple<Head, Tail...>>
+  {
+    using type = Head;
+  };
+
+  template<std::size_t I, typename Head, typename... Tail> struct tuple_element<I, kumi::tuple<Head, Tail...>>
+  {
+    using type = typename tuple_element<I - 1, kumi::tuple<Tail...>>::type;
+  };
+
+  template<std::size_t I, typename... Ts> struct tuple_element<I, kumi::record<Ts...>>
+  {
+    using type = typename tuple_element<I, kumi::tuple<Ts...>>::type;
+  };
+#endif
+
+  template<std::size_t I, typename T, std::size_t N> struct tuple_element<I, kumi::array<T, N>>
+  {
+    using type = T;
+  };
+
+  template<std::size_t I, typename T> using tuple_element_t = typename tuple_element<I, T>::type;
+
   //====================================================================================================================
   // Helpers for uniqueness checking
   //====================================================================================================================
