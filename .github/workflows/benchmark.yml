@@ -24,7 +24,7 @@ concurrency:
 jobs:
   measure:
     name: Measure
-    runs-on: [self-hosted, cuda]
+    runs-on: ubuntu-latest
     timeout-minutes: 180
     container:
       image: ghcr.io/jfalcou/compilers:minimal-v1
@@ -37,7 +37,7 @@ jobs:
       - name: Compile every benchmark unit
         shell: bash
         env:
-          CMAKE_BUILD_PARALLEL_LEVEL: 16
+          CMAKE_BUILD_PARALLEL_LEVEL: 4
         run: |
           cmake --preset clang-bench
           cmake --build --preset clang-bench --target kumi-bench-compile-cost
@@ -61,11 +61,6 @@ jobs:
           name: ct-bench
           path: ct-bench
           retention-days: 1
-
-      - name: Empty the workspace, whose files belong to root
-        if: ${{ always() }}
-        shell: bash
-        run: find "$GITHUB_WORKSPACE" -mindepth 1 -delete
 
   publish:
     name: Publish
@@ -93,9 +88,7 @@ jobs:
 
   measure-cxx26:
     name: Measure C++26
-    needs: measure
-    if: ${{ !cancelled() }}
-    runs-on: [self-hosted, cuda]
+    runs-on: ubuntu-latest
     timeout-minutes: 180
     container:
       image: ghcr.io/jfalcou/compilers:minimal-v1
@@ -108,7 +101,7 @@ jobs:
       - name: Compile every benchmark unit
         shell: bash
         env:
-          CMAKE_BUILD_PARALLEL_LEVEL: 16
+          CMAKE_BUILD_PARALLEL_LEVEL: 4
         run: |
           cmake --preset gcc-bench26
           cmake --build --preset gcc-bench26
@@ -131,8 +124,3 @@ jobs:
           name: ct-bench-cxx26
           path: ct-bench
           retention-days: 1
-
-      - name: Empty the workspace, whose files belong to root
-        if: ${{ always() }}
-        shell: bash
-        run: find "$GITHUB_WORKSPACE" -mindepth 1 -delete
