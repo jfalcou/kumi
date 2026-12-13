@@ -135,9 +135,6 @@ $(function(){initNavTree('group__kumi__elementwise.html','',''); });
   <div class="headertitle"><div class="title">Element-wise operators </div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Free operators applying a binary operation element-wise to two product types, a compound assignment in place on the first one, or a unary one to a single product type.  
-</p>
 <div class="textblock"><p>Free operators applying a binary operation element-wise to two product types, a compound assignment in place on the first one, or a unary one to a single product type. </p>
 <p>The <span class="tt">kumi::elementwise</span> namespace provides the <span class="tt">+</span>, <span class="tt">-</span>, <span class="tt">*</span>, <span class="tt">/</span>, <span class="tt">%</span>, <span class="tt">&lt;&lt;</span>, <span class="tt">&gt;&gt;</span>, <span class="tt">&amp;</span>, <span class="tt">|</span>, <span class="tt">^</span>, <span class="tt">&amp;&amp;</span> and <span class="tt">||</span> binary operators, the <span class="tt">+</span>, <span class="tt">-</span>, <span class="tt">~</span> and <span class="tt">!</span> unary ones, and the compound assignment forms of <span class="tt">+ - * / % &lt;&lt; &gt;&gt; &amp; | ^</span>. Each operator applies the underlying C++ operation on every pair of elements and rebuilds a product type with the layout — and, for records, the field names — of the first operand. The compound assignment forms instead apply in place to the first operand and return a reference to it.</p>
 <p>Operators are only visible after <span class="tt">using namespace kumi::elementwise;</span> and do not pollute <span class="tt">namespace <a class="el" href="namespacekumi.html" title="Main KUMI namespace.">kumi</a></span>.</p>
