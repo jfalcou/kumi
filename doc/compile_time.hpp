@@ -12,10 +12,10 @@
 //!
 //! @section kumi_compile_time_protocol Protocol
 //!
-//! A push to the main branch of **KUMI** that changes the headers or the benchmark starts a measurement on the
-//! self-hosted runner of **KUMI**, an AMD Ryzen 9 5950X with 16 cores, which compiles all the units of the benchmark
-//! with clang.
-//! The results come from the last measurement:
+//! A push to the main branch of **KUMI** that changes the headers or the benchmark starts a measurement on a
+//! [GitHub-hosted runner](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), a virtual
+//! machine with 4 cores, which compiles all the units of the benchmark with clang. The results come from the last
+//! measurement:
 //!
 //! @htmlinclude bench-meta.html
 //!
@@ -25,22 +25,23 @@
 //!   tooltip of a point gives both.
 //! - The units are compiled in the Debug configuration, with `-g -std=gnu++20` and no optimization flag, so a time
 //!   includes the code generation and the debug information.
-//! - The runner compiles 16 units at a time.
+//! - The runner compiles 4 units at a time, and every unit once before any unit a second time, so a slowdown of the
+//!   runner affects all the sides of an operation.
 //! - Nothing is run, and no time includes the link.
 //!
-//! The runner shares its machine with other CI jobs, so the times of a measurement compare only with one another.
+//! The processor of the runner can change from one measurement to the next, so the times of a measurement compare only
+//! with one another.
 //!
-//! After the measurement of clang, the same push starts the C++26 measurement on the same runner, which compiles all
-//! the units again with g++ 16, together with the units of the [C++26 side](@ref kumi_compile_time_cxx26). The two
-//! lists give different commits when the C++26 measurement of the last push failed. The results come from the last
-//! C++26 measurement:
+//! The same push starts the C++26 measurement on a second runner, which compiles all the units again with g++ 16,
+//! together with the units of the [C++26 side](@ref kumi_compile_time_cxx26). The two lists give different commits when
+//! the C++26 measurement of the last push failed. The results come from the last C++26 measurement:
 //!
 //! @htmlinclude bench-meta-cxx26.html
 //!
 //! - `-fproc-stat-report` is an option of clang alone, so the script `measure.py` runs each compilation of g++ and
 //!   reads from `wait4` the user CPU time of g++ and of the processes it starts, `cc1plus` and the assembler, with the
 //!   largest of their peak memories.
-//! - The units are compiled with `-g -std=gnu++26`, 16 at a time, with the other flags of the measurement of clang.
+//! - The units are compiled with `-g -std=gnu++26`, 4 at a time, with the other flags of the measurement of clang.
 //! - The spread of `bindings` comes from its units compiled by g++, which have no chart, since `bindings` has no C++26
 //!   side.
 //!
