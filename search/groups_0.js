@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['algorithms_0',['Algorithms',['../group__kumi__algorithm.html',1,'']]],
-  ['and_20associated_20functions_1',['and associated Functions',['../group__kumi__array__related.html',1,'Power Types and associated Functions'],['../group__kumi__record__related.html',1,'Record Types and associated Functions'],['../group__kumi__tuple__related.html',1,'Tuple Types and associated Functions']]],
-  ['and_20functions_2',['Utility Types and Functions',['../group__kumi__utility.html',1,'']]],
-  ['associated_20functions_3',['associated Functions',['../group__kumi__array__related.html',1,'Power Types and associated Functions'],['../group__kumi__record__related.html',1,'Record Types and associated Functions'],['../group__kumi__tuple__related.html',1,'Tuple Types and associated Functions']]]
+  ['_5fc_0',['kumi::literals::operator&quot;&quot;_c',['../group__kumi__literals__c.html',1,'']]],
+  ['_5fid_1',['kumi::literals::operator&quot;&quot;_id',['../group__kumi__literals__id.html',1,'']]]
 ];

@@ -1,7 +1,27 @@
 var searchData=
 [
-  ['queries_0',['Queries',['../group__kumi__queries.html',1,'']]],
-  ['queryable_5fby_5fidentifier_1',['queryable_by_identifier',['../conceptkumi_1_1concepts_1_1queryable__by__identifier.html',1,'kumi::concepts']]],
-  ['queryable_5fby_5flabel_2',['queryable_by_label',['../conceptkumi_1_1concepts_1_1queryable__by__label.html',1,'kumi::concepts']]],
-  ['queryable_5fby_5ftype_3',['queryable_by_type',['../conceptkumi_1_1concepts_1_1queryable__by__type.html',1,'kumi::concepts']]]
+  ['partition_0',['partition',['../group__kumi__partition.html#ga4643116b2dc0dfbd0d15fee408a9c18c',1,'kumi']]],
+  ['pop_5fback_1',['pop_back',['../group__kumi__pop__back.html#ga397f7c5161b7a3ace25c406e83af98fb',1,'kumi']]],
+  ['pop_5ffront_2',['pop_front',['../group__kumi__pop__front.html#ga38d1ddeb5090405e79e9b7d898a85133',1,'kumi']]],
+  ['power_20type_3',['Power Type',['../kumi_product.html#kumi_power_type',1,'']]],
+  ['power_20types_20and_20associated_20functions_4',['Power Types and associated Functions',['../group__kumi__array__related.html',1,'']]],
+  ['power_5ftype_5',['power_type',['../conceptkumi_1_1concepts_1_1power__type.html',1,'kumi::concepts']]],
+  ['power_5ftypes_6',['power_types',['../conceptkumi_1_1concepts_1_1power__types.html',1,'kumi::concepts']]],
+  ['pre_20requisites_7',['Pre-requisites',['../kumi_setup.html#prerequisites',1,'']]],
+  ['predicate_8',['predicate',['../group__kumi__predicate.html#ga9c8c29e8a2f4f5e8a663200559fdc983',1,'kumi']]],
+  ['primary_20texts_9',['Primary Texts',['../kumi_references.html#references_texts',1,'']]],
+  ['prod_10',['prod',['../group__kumi__prod.html#ga6c139ebafaebc0f7dbca2fd57aee943c',1,'kumi']]],
+  ['product_20constructions_11',['Product Constructions',['../kumi_product.html#product_construction',1,'']]],
+  ['product_20type_12',['Product Type',['../kumi_product.html#kumi_product_type',1,'']]],
+  ['product_20types_13',['Product Types',['../kumi_product.html',1,'kumi_glossary']]],
+  ['product_20types_14',['Product types',['../kumi_compile_time.html#kumi_compile_time_types',1,'']]],
+  ['product_5ftype_15',['product_type',['../conceptkumi_1_1concepts_1_1product__type.html',1,'kumi::concepts']]],
+  ['product_5ftypes_16',['product_types',['../conceptkumi_1_1concepts_1_1product__types.html',1,'kumi::concepts']]],
+  ['projection_17',['projection',['../conceptkumi_1_1concepts_1_1projection.html',1,'kumi::concepts']]],
+  ['projection_5fmap_18',['projection_map',['../structkumi_1_1projection__map.html',1,'kumi::projection_map&lt; V &gt;'],['../conceptkumi_1_1concepts_1_1projection__map.html',1,'kumi::concepts'],['../group__kumi__projection__map.html#ga0ac9f243b64bbbabc2bad542ca03c035',1,'kumi::projection_map()']]],
+  ['projections_19',['Projections',['../group__kumi__index__projections.html',1,'Index-wise Projections'],['../group__kumi__projections.html',1,'Projections'],['../group__kumi__type__projections.html',1,'Type-wise Projections']]],
+  ['protocol_20',['Protocol',['../kumi_compile_time.html#kumi_compile_time_protocol',1,'Protocol'],['../kumi_cpp_vocabulary.html#autotoc_md130',1,'Tuple Protocol']]],
+  ['public_20release_21',['First autonomous public release.',['../kumi_changelog.html#autotoc_md123',1,'']]],
+  ['push_5fback_22',['push_back',['../group__kumi__push__back.html#ga2d60bb8eaba1c8c697b0d4f1e9bf7ce6',1,'kumi']]],
+  ['push_5ffront_23',['push_front',['../group__kumi__push__front.html#gad4bd53f162f63af0cbfbd68d8adb5d5c',1,'kumi']]]
 ];

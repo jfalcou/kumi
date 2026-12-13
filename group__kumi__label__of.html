@@ -186,7 +186,7 @@ Helper type</h2>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt; <span class="keyword">using </span>label_of_t = <span class="keyword">typename</span> <a class="code hl_function" href="#ga83a3a02d003803934382a94c4f126264">label_of&lt;T&gt;::type</a>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__label__of_html_ga83a3a02d003803934382a94c4f126264"><div class="ttname"><a href="#ga83a3a02d003803934382a94c4f126264">kumi::label_of</a></div><div class="ttdeci">consteval kumi_implementation_defined auto label_of() noexcept</div><div class="ttdef"><b>Definition</b> field.hpp:189</div></div>
+<div class="ttc" id="agroup__kumi__label__of_html_ga83a3a02d003803934382a94c4f126264"><div class="ttname"><a href="#ga83a3a02d003803934382a94c4f126264">kumi::label_of</a></div><div class="ttdeci">consteval kumi_implementation_defined auto label_of() noexcept</div><div class="ttdef"><b>Definition</b> field.hpp:187</div></div>
 </div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#ga83a3a02d003803934382a94c4f126264">kumi::label_of</a></p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Example:</h2>
@@ -197,7 +197,7 @@ Example:</h2>
 <div class="line"><span class="keyword">struct </span>my_id : <a class="code hl_class" href="structkumi_1_1identifier.html">kumi::identifier</a>&lt;my_id&gt;</div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">using </span><a class="code hl_class" href="structkumi_1_1identifier.html">kumi::identifier</a>&lt;my_id&gt;::operator=; </div>
-<div class="line">  <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__kumi__utility.html#gaf4584fa9d1d39f32081265df16e00364">to_str</a>(my_id) { <span class="keywordflow">return</span> <a class="code hl_class" href="structkumi_1_1str.html">kumi::str</a>{<span class="stringliteral">&quot;Specific label&quot;</span>}; }</div>
+<div class="line">  <span class="keyword">friend</span> <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_function" href="group__kumi__to__str.html#gab7040f7a822d687b726a2293e76d912f">to_str</a>(my_id) { <span class="keywordflow">return</span> <a class="code hl_class" href="structkumi_1_1str.html">kumi::str</a>{<span class="stringliteral">&quot;Specific label&quot;</span>}; }</div>
 <div class="line">};</div>
 <div class="line"><span class="keyword">inline</span> <span class="keyword">constexpr</span> my_id my_kw{};</div>
 <div class="line"> </div>
@@ -218,9 +218,9 @@ Example:</h2>
 <div class="line">  std::cout &lt;&lt; custom &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; kumi::label_of&lt;decltype(custom)&gt;() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__utility_html_gaf4584fa9d1d39f32081265df16e00364"><div class="ttname"><a href="group__kumi__utility.html#gaf4584fa9d1d39f32081265df16e00364">to_str</a></div><div class="ttdeci">kumi::str constexpr to_str(auto e)</div><div class="ttdoc">Provides an extension point to_str in order to output types with no textual representation defined.</div></div>
+<div class="ttc" id="agroup__kumi__to__str_html_gab7040f7a822d687b726a2293e76d912f"><div class="ttname"><a href="group__kumi__to__str.html#gab7040f7a822d687b726a2293e76d912f">to_str</a></div><div class="ttdeci">constexpr auto to_str(auto const &amp;e)</div></div>
 <div class="ttc" id="astructkumi_1_1field_html"><div class="ttname"><a href="structkumi_1_1field.html">kumi::field</a></div><div class="ttdoc">Named wrapper over a type.</div><div class="ttdef"><b>Definition</b> field.hpp:26</div></div>
-<div class="ttc" id="astructkumi_1_1identifier_html"><div class="ttname"><a href="structkumi_1_1identifier.html">kumi::identifier</a></div><div class="ttdoc">identifier definition class</div><div class="ttdef"><b>Definition</b> identifier.hpp:89</div></div>
+<div class="ttc" id="astructkumi_1_1identifier_html"><div class="ttname"><a href="structkumi_1_1identifier.html">kumi::identifier</a></div><div class="ttdoc">identifier definition class</div><div class="ttdef"><b>Definition</b> identifier.hpp:95</div></div>
 <div class="ttc" id="astructkumi_1_1str_html"><div class="ttname"><a href="structkumi_1_1str.html">kumi::str</a></div><div class="ttdoc">Static string used to create named fields.</div><div class="ttdef"><b>Definition</b> str.hpp:31</div></div>
 </div><!-- fragment --> 
 </div>

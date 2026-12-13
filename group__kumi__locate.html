@@ -196,11 +196,11 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">auto</span> t = <a class="code hl_class" href="structkumi_1_1tuple.html">kumi::tuple</a>{1, 2., 0ULL, 3.f, <span class="charliteral">&#39;z&#39;</span>};</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::boolalpha</div>
-<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>( t, <a class="code hl_function" href="group__kumi__utility.html#ga9c8c29e8a2f4f5e8a663200559fdc983">kumi::predicate&lt;std::is_floating_point&gt;</a>() ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>( t, <a class="code hl_function" href="group__kumi__predicate.html#ga9c8c29e8a2f4f5e8a663200559fdc983">kumi::predicate&lt;std::is_floating_point&gt;</a>() ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>( t, [](<span class="keyword">auto</span> e) { <span class="keywordflow">return</span> e &gt; 3; } ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__utility_html_ga9c8c29e8a2f4f5e8a663200559fdc983"><div class="ttname"><a href="group__kumi__utility.html#ga9c8c29e8a2f4f5e8a663200559fdc983">kumi::predicate</a></div><div class="ttdeci">constexpr auto predicate() noexcept</div><div class="ttdoc">Convert a unary template meta-program in a running predicate.</div><div class="ttdef"><b>Definition</b> ct_helpers.hpp:99</div></div>
+<div class="ttc" id="agroup__kumi__predicate_html_ga9c8c29e8a2f4f5e8a663200559fdc983"><div class="ttname"><a href="group__kumi__predicate.html#ga9c8c29e8a2f4f5e8a663200559fdc983">kumi::predicate</a></div><div class="ttdeci">constexpr auto predicate() noexcept</div><div class="ttdef"><b>Definition</b> ct_helpers.hpp:111</div></div>
 <div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
@@ -214,7 +214,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">auto</span> r = <a class="code hl_class" href="structkumi_1_1record.html">kumi::record</a>{<span class="stringliteral">&quot;a&quot;</span>_id = 1, <span class="stringliteral">&quot;b&quot;</span>_id = 2., <span class="stringliteral">&quot;c&quot;</span>_id = 0ULL, <span class="stringliteral">&quot;d&quot;</span>_id = 3.f, <span class="stringliteral">&quot;e&quot;</span>_id = <span class="charliteral">&#39;z&#39;</span>};</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::boolalpha</div>
-<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>( r, <a class="code hl_function" href="group__kumi__utility.html#ga9c8c29e8a2f4f5e8a663200559fdc983">kumi::predicate&lt;std::is_floating_point&gt;</a>() ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">            &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>( r, <a class="code hl_function" href="group__kumi__predicate.html#ga9c8c29e8a2f4f5e8a663200559fdc983">kumi::predicate&lt;std::is_floating_point&gt;</a>() ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; std::boolalpha &lt;&lt; <a class="code hl_variable" href="#ga39f807d6c2b8909a712d431acde4153e">kumi::locate</a>( r, [](<span class="keyword">auto</span> e) { <span class="keywordflow">return</span> e &gt; 3; } ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>

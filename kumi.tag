@@ -359,8 +359,8 @@
     <member kind="friend">
       <type>friend std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
       <name>operator&lt;&lt;</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga34969da06ac58348bc220ebf522233f1</anchor>
+      <anchorfile>structkumi_1_1field.html</anchorfile>
+      <anchor>a34969da06ac58348bc220ebf522233f1</anchor>
       <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, field const &amp;w) noexcept</arglist>
     </member>
   </compound>
@@ -393,8 +393,8 @@
     <member kind="friend">
       <type>friend std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
       <name>operator&lt;&lt;</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga34969da06ac58348bc220ebf522233f1</anchor>
+      <anchorfile>structkumi_1_1field_3_01Id_00_01T_01_4.html</anchorfile>
+      <anchor>a34969da06ac58348bc220ebf522233f1</anchor>
       <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, field const &amp;w) noexcept</arglist>
     </member>
   </compound>
@@ -2001,42 +2001,42 @@
     <member kind="typedef">
       <type>decltype(kumi_implementation_defined)</type>
       <name>container_type_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__container__type__t.html</anchorfile>
       <anchor>gacf63a95bf29987c5639c10ce15e6937b</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>std::tuple_element_t&lt; I, std::remove_cvref_t&lt; T &gt; &gt;</type>
       <name>element_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__element__t.html</anchorfile>
       <anchor>ga8ba508c6d1dfb63ff6fec24deb84d66e</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>decltype(get&lt; kumi_implementation_defined{}&gt;(kumi::declval&lt; T &amp;&amp; &gt;()))</type>
       <name>field_of_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__field__of__t.html</anchorfile>
       <anchor>gac18bf5bcf32dd14d3ef490e3251ad7cf</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>decltype(get&lt; I &gt;(kumi::declval&lt; T &amp;&amp; &gt;()))</type>
       <name>member_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__member__t.html</anchorfile>
       <anchor>gad546d78e5079e691e577af3b840d4fce</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>decltype(kumi_implementation_defined)</type>
       <name>stored_element_t</name>
-      <anchorfile>group__kumi__record__traits.html</anchorfile>
+      <anchorfile>group__kumi__stored__element__t.html</anchorfile>
       <anchor>gaa957535657d5741421f09c44c5faaa62</anchor>
       <arglist></arglist>
     </member>
     <member kind="typedef">
       <type>decltype(kumi_implementation_defined)</type>
       <name>stored_member_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__stored__member__t.html</anchorfile>
       <anchor>ga17e8e213d54b65fdd4de0ec25916d3e6</anchor>
       <arglist></arglist>
     </member>
@@ -2120,14 +2120,14 @@
     <member kind="function">
       <type>constexpr auto</type>
       <name>operator&quot;&quot;_c</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
+      <anchorfile>group__kumi__literals__c.html</anchorfile>
       <anchor>ga60825dffaa5ee2c50e1d1a24057bdcf1</anchor>
       <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto</type>
       <name>operator&quot;&quot;_id</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
+      <anchorfile>group__kumi__literals__id.html</anchorfile>
       <anchor>ga10f2338fc8867a50a4295325873f3de4</anchor>
       <arglist>() noexcept</arglist>
     </member>
@@ -2141,7 +2141,7 @@
     <member kind="function">
       <type>constexpr auto</type>
       <name>predicate</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
+      <anchorfile>group__kumi__predicate.html</anchorfile>
       <anchor>ga9c8c29e8a2f4f5e8a663200559fdc983</anchor>
       <arglist>() noexcept</arglist>
     </member>
@@ -2169,14 +2169,14 @@
     <member kind="variable">
       <type>constexpr bool</type>
       <name>all_unique_names_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__all__unique__names__v.html</anchorfile>
       <anchor>ga29ec70c788b9f655ef3b0f013ad63cec</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr bool</type>
       <name>all_uniques_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__all__uniques__v.html</anchorfile>
       <anchor>ga070181668492faff7e8b283ced082df3</anchor>
       <arglist></arglist>
     </member>
@@ -2274,7 +2274,7 @@
     <member kind="variable">
       <type>constexpr std::size_t</type>
       <name>container_size_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__container__size__v.html</anchorfile>
       <anchor>gad9f0e77ce97f1a124d20a378a8bf3c57</anchor>
       <arglist></arglist>
     </member>
@@ -2323,7 +2323,7 @@
     <member kind="variable">
       <type>kumi::declfn_t&lt; T &amp;&amp; &gt;</type>
       <name>declval</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
+      <anchorfile>group__kumi__declval.html</anchorfile>
       <anchor>gaeb8631f5a745442b660b4b3776773e69</anchor>
       <arglist></arglist>
     </member>
@@ -2484,7 +2484,7 @@
     <member kind="variable">
       <type>constexpr traits_check&lt; Traits &gt;</type>
       <name>if_</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
+      <anchorfile>group__kumi__if__.html</anchorfile>
       <anchor>gacadc026868e6654e80c57432643c804a</anchor>
       <arglist></arglist>
     </member>
@@ -2568,7 +2568,7 @@
     <member kind="variable">
       <type>constexpr bool</type>
       <name>is_instance_of_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__is__instance__of__v.html</anchorfile>
       <anchor>gaf70c64a5b0d21e1bcc3e51077c06d18d</anchor>
       <arglist></arglist>
     </member>
@@ -2582,14 +2582,14 @@
     <member kind="variable">
       <type>constexpr bool</type>
       <name>is_power_type_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__is__power__type__v.html</anchorfile>
       <anchor>gaa1989d911d3452c800cd62f0c9d78607</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
       <type>constexpr bool</type>
       <name>is_product_type_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__is__product__type__v.html</anchorfile>
       <anchor>ga543f9adb09ce98ab19a15e3a90c52656</anchor>
       <arglist></arglist>
     </member>
@@ -2827,7 +2827,7 @@
     <member kind="variable">
       <type>constexpr std::size_t</type>
       <name>size_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
+      <anchorfile>group__kumi__size__v.html</anchorfile>
       <anchor>ga4dd894f30adf7e5f7ae95124f66d8adb</anchor>
       <arglist></arglist>
     </member>
@@ -2855,7 +2855,7 @@
     <member kind="variable">
       <type>constexpr tie_as_record_t&lt; Fields... &gt;</type>
       <name>tie_as_record</name>
-      <anchorfile>group__kumi__record__related.html</anchorfile>
+      <anchorfile>group__kumi__tie__as__record.html</anchorfile>
       <anchor>ga45b4db8f009ab12f62d938338d29d536</anchor>
       <arglist></arglist>
     </member>
@@ -3413,6 +3413,7 @@
     <subgroup>kumi_function_cartesian_strides</subgroup>
     <subgroup>kumi_function_cat_index_sequence</subgroup>
     <subgroup>kumi_function_divides</subgroup>
+    <subgroup>kumi_function_element_or_t</subgroup>
     <subgroup>kumi_function_fill_index_sequence</subgroup>
     <subgroup>kumi_function_get_or</subgroup>
     <subgroup>kumi_function_indexes_for</subgroup>
@@ -3459,13 +3460,6 @@
     <class kind="class">kumi::function::shift_left_t</class>
     <class kind="class">kumi::function::shift_right_t</class>
     <class kind="class">kumi::function::unary_plus_t</class>
-    <member kind="typedef">
-      <type>std::remove_cvref_t&lt; decltype(kumi::function::get_or&lt; I &gt;(kumi::declval&lt; T &gt;(), kumi::declval&lt; U &gt;()))&gt;</type>
-      <name>kumi::function::element_or_t</name>
-      <anchorfile>group__kumi__functional.html</anchorfile>
-      <anchor>ga6873d41c13eb4d4c359209131f6327fb</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>kumi_reductions</name>
@@ -3505,102 +3499,30 @@
     <name>kumi_generic_traits</name>
     <title>Generic Traits</title>
     <filename>group__kumi__generic__traits.html</filename>
+    <subgroup>kumi_all_unique_names_v</subgroup>
+    <subgroup>kumi_all_uniques_v</subgroup>
     <subgroup>kumi_are_uniform_product_types_v</subgroup>
+    <subgroup>kumi_container_size_v</subgroup>
+    <subgroup>kumi_container_type_t</subgroup>
+    <subgroup>kumi_element_t</subgroup>
+    <subgroup>kumi_field_of_t</subgroup>
     <subgroup>kumi_has_static_size_v</subgroup>
     <subgroup>kumi_is_comparable_v</subgroup>
     <subgroup>kumi_is_container_v</subgroup>
     <subgroup>kumi_is_equality_comparable_v</subgroup>
     <subgroup>kumi_is_equivalent_v</subgroup>
+    <subgroup>kumi_is_instance_of_v</subgroup>
     <subgroup>kumi_is_ordered_v</subgroup>
+    <subgroup>kumi_is_power_type_v</subgroup>
+    <subgroup>kumi_is_product_type_v</subgroup>
     <subgroup>kumi_is_projection_map_v</subgroup>
     <subgroup>kumi_is_record_type_v</subgroup>
+    <subgroup>kumi_member_t</subgroup>
+    <subgroup>kumi_size_v</subgroup>
+    <subgroup>kumi_stored_member_t</subgroup>
     <class kind="struct">kumi::apply_traits</class>
     <class kind="struct">kumi::common_product_type</class>
     <class kind="struct">kumi::map_traits</class>
-    <member kind="typedef">
-      <type>decltype(kumi_implementation_defined)</type>
-      <name>kumi::container_type_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>gacf63a95bf29987c5639c10ce15e6937b</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>std::tuple_element_t&lt; I, std::remove_cvref_t&lt; T &gt; &gt;</type>
-      <name>kumi::element_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>ga8ba508c6d1dfb63ff6fec24deb84d66e</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>decltype(get&lt; kumi_implementation_defined{}&gt;(kumi::declval&lt; T &amp;&amp; &gt;()))</type>
-      <name>kumi::field_of_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>gac18bf5bcf32dd14d3ef490e3251ad7cf</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>decltype(get&lt; I &gt;(kumi::declval&lt; T &amp;&amp; &gt;()))</type>
-      <name>kumi::member_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>gad546d78e5079e691e577af3b840d4fce</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="typedef">
-      <type>decltype(kumi_implementation_defined)</type>
-      <name>kumi::stored_member_t</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>ga17e8e213d54b65fdd4de0ec25916d3e6</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr bool</type>
-      <name>kumi::all_unique_names_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>ga29ec70c788b9f655ef3b0f013ad63cec</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr bool</type>
-      <name>kumi::all_uniques_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>ga070181668492faff7e8b283ced082df3</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr std::size_t</type>
-      <name>kumi::container_size_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>gad9f0e77ce97f1a124d20a378a8bf3c57</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr bool</type>
-      <name>kumi::is_instance_of_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>gaf70c64a5b0d21e1bcc3e51077c06d18d</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr bool</type>
-      <name>kumi::is_power_type_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>gaa1989d911d3452c800cd62f0c9d78607</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr bool</type>
-      <name>kumi::is_product_type_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>ga543f9adb09ce98ab19a15e3a90c52656</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr std::size_t</type>
-      <name>kumi::size_v</name>
-      <anchorfile>group__kumi__generic__traits.html</anchorfile>
-      <anchor>ga4dd894f30adf7e5f7ae95124f66d8adb</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>kumi_index_projections</name>
@@ -3668,13 +3590,7 @@
     <name>kumi_record_traits</name>
     <title>Record Related Traits</title>
     <filename>group__kumi__record__traits.html</filename>
-    <member kind="typedef">
-      <type>decltype(kumi_implementation_defined)</type>
-      <name>kumi::stored_element_t</name>
-      <anchorfile>group__kumi__record__traits.html</anchorfile>
-      <anchor>gaa957535657d5741421f09c44c5faaa62</anchor>
-      <arglist></arglist>
-    </member>
+    <subgroup>kumi_stored_element_t</subgroup>
   </compound>
   <compound kind="group">
     <name>kumi_record_related</name>
@@ -3683,15 +3599,9 @@
     <subgroup>kumi_forward_as_record</subgroup>
     <subgroup>kumi_from_record</subgroup>
     <subgroup>kumi_make_record</subgroup>
+    <subgroup>kumi_tie_as_record</subgroup>
     <subgroup>kumi_to_record</subgroup>
     <class kind="class">kumi::record</class>
-    <member kind="variable">
-      <type>constexpr tie_as_record_t&lt; Fields... &gt;</type>
-      <name>kumi::tie_as_record</name>
-      <anchorfile>group__kumi__record__related.html</anchorfile>
-      <anchor>ga45b4db8f009ab12f62d938338d29d536</anchor>
-      <arglist></arglist>
-    </member>
   </compound>
   <compound kind="group">
     <name>kumi_restructurings</name>
@@ -3760,7 +3670,9 @@
     <name>kumi_utility</name>
     <title>Utility Types and Functions</title>
     <filename>group__kumi__utility.html</filename>
+    <subgroup>kumi_as_streamable</subgroup>
     <subgroup>kumi_capture_field</subgroup>
+    <subgroup>kumi_declval</subgroup>
     <subgroup>kumi_field_cast</subgroup>
     <subgroup>kumi_field_value_of</subgroup>
     <subgroup>kumi_get_index_of_field</subgroup>
@@ -3768,15 +3680,20 @@
     <subgroup>kumi_get_index_of_type</subgroup>
     <subgroup>kumi_identifier_of</subgroup>
     <subgroup>kumi_identifiers</subgroup>
+    <subgroup>kumi_if_</subgroup>
     <subgroup>kumi_index</subgroup>
     <subgroup>kumi_indexes</subgroup>
     <subgroup>kumi_label_of</subgroup>
+    <subgroup>kumi_literals_c</subgroup>
+    <subgroup>kumi_literals_id</subgroup>
     <subgroup>kumi_make_indexes</subgroup>
     <subgroup>kumi_members_of</subgroup>
     <subgroup>kumi_none</subgroup>
     <subgroup>kumi_only</subgroup>
+    <subgroup>kumi_predicate</subgroup>
     <subgroup>kumi_projection_map</subgroup>
     <subgroup>kumi_values_of</subgroup>
+    <subgroup>kumi_to_str</subgroup>
     <class kind="class">kumi::as</class>
     <class kind="class">kumi::builder</class>
     <class kind="class">kumi::field</class>
@@ -3787,68 +3704,17 @@
     <class kind="class">kumi::str</class>
     <class kind="class">kumi::unit</class>
     <class kind="class">kumi::unknown</class>
+  </compound>
+  <compound kind="group">
+    <name>kumi_as_streamable</name>
+    <title>as_streamable</title>
+    <filename>group__kumi__as__streamable.html</filename>
     <member kind="function">
       <type>auto</type>
       <name>as_streamable</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
+      <anchorfile>group__kumi__as__streamable.html</anchorfile>
       <anchor>gae8a72b55c5e0a89b70663342e2c36eaf</anchor>
       <arglist>(auto e)</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>kumi::literals::operator&quot;&quot;_c</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga60825dffaa5ee2c50e1d1a24057bdcf1</anchor>
-      <arglist>() noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>kumi::literals::operator&quot;&quot;_id</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga10f2338fc8867a50a4295325873f3de4</anchor>
-      <arglist>() noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>constexpr auto</type>
-      <name>kumi::predicate</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga9c8c29e8a2f4f5e8a663200559fdc983</anchor>
-      <arglist>() noexcept</arglist>
-    </member>
-    <member kind="function">
-      <type>kumi::str constexpr</type>
-      <name>to_str</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>gaf4584fa9d1d39f32081265df16e00364</anchor>
-      <arglist>(auto e)</arglist>
-    </member>
-    <member kind="friend">
-      <type>friend std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
-      <name>kumi::field::operator&lt;&lt;</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga34969da06ac58348bc220ebf522233f1</anchor>
-      <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, field const &amp;w) noexcept</arglist>
-    </member>
-    <member kind="friend">
-      <type>friend std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
-      <name>kumi::field&lt; Id, T &gt;::operator&lt;&lt;</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>ga34969da06ac58348bc220ebf522233f1</anchor>
-      <arglist>(std::basic_ostream&lt; CharT, Traits &gt; &amp;os, field const &amp;w) noexcept</arglist>
-    </member>
-    <member kind="variable">
-      <type>kumi::declfn_t&lt; T &amp;&amp; &gt;</type>
-      <name>kumi::declval</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>gaeb8631f5a745442b660b4b3776773e69</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable">
-      <type>constexpr traits_check&lt; Traits &gt;</type>
-      <name>kumi::if_</name>
-      <anchorfile>group__kumi__utility.html</anchorfile>
-      <anchor>gacadc026868e6654e80c57432643c804a</anchor>
-      <arglist></arglist>
     </member>
   </compound>
   <compound kind="group">
@@ -3872,6 +3738,30 @@
       <name>kumi::all_unique</name>
       <anchorfile>group__kumi__all__unique.html</anchorfile>
       <anchor>ga71bbbe8da94919e242bd3ded80ab6776</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_all_unique_names_v</name>
+    <title>kumi::all_unique_names_v</title>
+    <filename>group__kumi__all__unique__names__v.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>kumi::all_unique_names_v</name>
+      <anchorfile>group__kumi__all__unique__names__v.html</anchorfile>
+      <anchor>ga29ec70c788b9f655ef3b0f013ad63cec</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_all_uniques_v</name>
+    <title>kumi::all_uniques_v</title>
+    <filename>group__kumi__all__uniques__v.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>kumi::all_uniques_v</name>
+      <anchorfile>group__kumi__all__uniques__v.html</anchorfile>
+      <anchor>ga070181668492faff7e8b283ced082df3</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4068,6 +3958,30 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_container_size_v</name>
+    <title>kumi::container_size_v</title>
+    <filename>group__kumi__container__size__v.html</filename>
+    <member kind="variable">
+      <type>constexpr std::size_t</type>
+      <name>kumi::container_size_v</name>
+      <anchorfile>group__kumi__container__size__v.html</anchorfile>
+      <anchor>gad9f0e77ce97f1a124d20a378a8bf3c57</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_container_type_t</name>
+    <title>kumi::container_type_t</title>
+    <filename>group__kumi__container__type__t.html</filename>
+    <member kind="typedef">
+      <type>decltype(kumi_implementation_defined)</type>
+      <name>kumi::container_type_t</name>
+      <anchorfile>group__kumi__container__type__t.html</anchorfile>
+      <anchor>gacf63a95bf29987c5639c10ce15e6937b</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_contains</name>
     <title>kumi::contains</title>
     <filename>group__kumi__contains.html</filename>
@@ -4140,6 +4054,30 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_declval</name>
+    <title>kumi::declval</title>
+    <filename>group__kumi__declval.html</filename>
+    <member kind="variable">
+      <type>kumi::declfn_t&lt; T &amp;&amp; &gt;</type>
+      <name>kumi::declval</name>
+      <anchorfile>group__kumi__declval.html</anchorfile>
+      <anchor>gaeb8631f5a745442b660b4b3776773e69</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_element_t</name>
+    <title>kumi::element_t</title>
+    <filename>group__kumi__element__t.html</filename>
+    <member kind="typedef">
+      <type>std::tuple_element_t&lt; I, std::remove_cvref_t&lt; T &gt; &gt;</type>
+      <name>kumi::element_t</name>
+      <anchorfile>group__kumi__element__t.html</anchorfile>
+      <anchor>ga8ba508c6d1dfb63ff6fec24deb84d66e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_exclusive_scan_left</name>
     <title>kumi::exclusive_scan_left</title>
     <filename>group__kumi__exclusive__scan__left.html</filename>
@@ -4185,6 +4123,18 @@
       <anchorfile>group__kumi__field__cast.html</anchorfile>
       <anchor>ga59477c1d8542af2601f493e3320434ee</anchor>
       <arglist>(T &amp;&amp;t) noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_field_of_t</name>
+    <title>kumi::field_of_t</title>
+    <filename>group__kumi__field__of__t.html</filename>
+    <member kind="typedef">
+      <type>decltype(get&lt; kumi_implementation_defined{}&gt;(kumi::declval&lt; T &amp;&amp; &gt;()))</type>
+      <name>kumi::field_of_t</name>
+      <anchorfile>group__kumi__field__of__t.html</anchorfile>
+      <anchor>gac18bf5bcf32dd14d3ef490e3251ad7cf</anchor>
+      <arglist></arglist>
     </member>
   </compound>
   <compound kind="group">
@@ -4465,6 +4415,18 @@
     <filename>group__kumi__function__divides.html</filename>
   </compound>
   <compound kind="group">
+    <name>kumi_function_element_or_t</name>
+    <title>kumi::function::element_or_t</title>
+    <filename>group__kumi__function__element__or__t.html</filename>
+    <member kind="typedef">
+      <type>std::remove_cvref_t&lt; decltype(kumi::function::get_or&lt; I &gt;(kumi::declval&lt; T &gt;(), kumi::declval&lt; U &gt;()))&gt;</type>
+      <name>kumi::function::element_or_t</name>
+      <anchorfile>group__kumi__function__element__or__t.html</anchorfile>
+      <anchor>ga6873d41c13eb4d4c359209131f6327fb</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_function_fill_index_sequence</name>
     <title>kumi::function::fill_index_sequence</title>
     <filename>group__kumi__function__fill__index__sequence.html</filename>
@@ -4736,6 +4698,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_if_</name>
+    <title>kumi::if_</title>
+    <filename>group__kumi__if__.html</filename>
+    <member kind="variable">
+      <type>constexpr traits_check&lt; Traits &gt;</type>
+      <name>kumi::if_</name>
+      <anchorfile>group__kumi__if__.html</anchorfile>
+      <anchor>gacadc026868e6654e80c57432643c804a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_inclusive_scan_left</name>
     <title>kumi::inclusive_scan_left</title>
     <filename>group__kumi__inclusive__scan__left.html</filename>
@@ -4885,6 +4859,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_is_instance_of_v</name>
+    <title>kumi::is_instance_of_v</title>
+    <filename>group__kumi__is__instance__of__v.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>kumi::is_instance_of_v</name>
+      <anchorfile>group__kumi__is__instance__of__v.html</anchorfile>
+      <anchor>gaf70c64a5b0d21e1bcc3e51077c06d18d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_is_ordered_v</name>
     <title>kumi::is_ordered_v</title>
     <filename>group__kumi__is__ordered__v.html</filename>
@@ -4893,6 +4879,30 @@
       <name>kumi::is_ordered_v</name>
       <anchorfile>group__kumi__is__ordered__v.html</anchorfile>
       <anchor>ga88b0cafd09ba2a1bbc6e301f70d9ba17</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_is_power_type_v</name>
+    <title>kumi::is_power_type_v</title>
+    <filename>group__kumi__is__power__type__v.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>kumi::is_power_type_v</name>
+      <anchorfile>group__kumi__is__power__type__v.html</anchorfile>
+      <anchor>gaa1989d911d3452c800cd62f0c9d78607</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_is_product_type_v</name>
+    <title>kumi::is_product_type_v</title>
+    <filename>group__kumi__is__product__type__v.html</filename>
+    <member kind="variable">
+      <type>constexpr bool</type>
+      <name>kumi::is_product_type_v</name>
+      <anchorfile>group__kumi__is__product__type__v.html</anchorfile>
+      <anchor>ga543f9adb09ce98ab19a15e3a90c52656</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -4929,6 +4939,30 @@
       <name>kumi::label_of</name>
       <anchorfile>group__kumi__label__of.html</anchorfile>
       <anchor>ga83a3a02d003803934382a94c4f126264</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_literals_c</name>
+    <title>kumi::literals::operator&quot;&quot;_c</title>
+    <filename>group__kumi__literals__c.html</filename>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>kumi::literals::operator&quot;&quot;_c</name>
+      <anchorfile>group__kumi__literals__c.html</anchorfile>
+      <anchor>ga60825dffaa5ee2c50e1d1a24057bdcf1</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_literals_id</name>
+    <title>kumi::literals::operator&quot;&quot;_id</title>
+    <filename>group__kumi__literals__id.html</filename>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>kumi::literals::operator&quot;&quot;_id</name>
+      <anchorfile>group__kumi__literals__id.html</anchorfile>
+      <anchor>ga10f2338fc8867a50a4295325873f3de4</anchor>
       <arglist>() noexcept</arglist>
     </member>
   </compound>
@@ -5077,6 +5111,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_member_t</name>
+    <title>kumi::member_t</title>
+    <filename>group__kumi__member__t.html</filename>
+    <member kind="typedef">
+      <type>decltype(get&lt; I &gt;(kumi::declval&lt; T &amp;&amp; &gt;()))</type>
+      <name>kumi::member_t</name>
+      <anchorfile>group__kumi__member__t.html</anchorfile>
+      <anchor>gad546d78e5079e691e577af3b840d4fce</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_members_of</name>
     <title>kumi::members_of</title>
     <filename>group__kumi__members__of.html</filename>
@@ -5175,6 +5221,18 @@
       <anchorfile>group__kumi__pop__front.html</anchorfile>
       <anchor>ga38d1ddeb5090405e79e9b7d898a85133</anchor>
       <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_predicate</name>
+    <title>kumi::predicate</title>
+    <filename>group__kumi__predicate.html</filename>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>kumi::predicate</name>
+      <anchorfile>group__kumi__predicate.html</anchorfile>
+      <anchor>ga9c8c29e8a2f4f5e8a663200559fdc983</anchor>
+      <arglist>() noexcept</arglist>
     </member>
   </compound>
   <compound kind="group">
@@ -5322,6 +5380,18 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_size_v</name>
+    <title>kumi::size_v</title>
+    <filename>group__kumi__size__v.html</filename>
+    <member kind="variable">
+      <type>constexpr std::size_t</type>
+      <name>kumi::size_v</name>
+      <anchorfile>group__kumi__size__v.html</anchorfile>
+      <anchor>ga4dd894f30adf7e5f7ae95124f66d8adb</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_split</name>
     <title>kumi::split</title>
     <filename>group__kumi__split.html</filename>
@@ -5330,6 +5400,30 @@
       <name>kumi::split</name>
       <anchorfile>group__kumi__split.html</anchorfile>
       <anchor>gadb81f4533e81830674c3fc9577d3de93</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_stored_element_t</name>
+    <title>kumi::stored_element_t</title>
+    <filename>group__kumi__stored__element__t.html</filename>
+    <member kind="typedef">
+      <type>decltype(kumi_implementation_defined)</type>
+      <name>kumi::stored_element_t</name>
+      <anchorfile>group__kumi__stored__element__t.html</anchorfile>
+      <anchor>gaa957535657d5741421f09c44c5faaa62</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_stored_member_t</name>
+    <title>kumi::stored_member_t</title>
+    <filename>group__kumi__stored__member__t.html</filename>
+    <member kind="typedef">
+      <type>decltype(kumi_implementation_defined)</type>
+      <name>kumi::stored_member_t</name>
+      <anchorfile>group__kumi__stored__member__t.html</anchorfile>
+      <anchor>ga17e8e213d54b65fdd4de0ec25916d3e6</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -5354,6 +5448,18 @@
       <name>kumi::tie</name>
       <anchorfile>group__kumi__tie.html</anchorfile>
       <anchor>ga79c564af50f6eb1c4aa6dac7f08337cf</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_tie_as_record</name>
+    <title>kumi::tie_as_record</title>
+    <filename>group__kumi__tie__as__record.html</filename>
+    <member kind="variable">
+      <type>constexpr tie_as_record_t&lt; Fields... &gt;</type>
+      <name>kumi::tie_as_record</name>
+      <anchorfile>group__kumi__tie__as__record.html</anchorfile>
+      <anchor>ga45b4db8f009ab12f62d938338d29d536</anchor>
       <arglist></arglist>
     </member>
   </compound>
@@ -5499,6 +5605,18 @@
       <anchorfile>group__kumi__zip__min.html</anchorfile>
       <anchor>gaf4b9aea3cee7c30fc6a516c632805423</anchor>
       <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_to_str</name>
+    <title>to_str</title>
+    <filename>group__kumi__to__str.html</filename>
+    <member kind="function">
+      <type>constexpr auto</type>
+      <name>to_str</name>
+      <anchorfile>group__kumi__to__str.html</anchorfile>
+      <anchor>gab7040f7a822d687b726a2293e76d912f</anchor>
+      <arglist>(auto const &amp;e)</arglist>
     </member>
   </compound>
   <compound kind="page">

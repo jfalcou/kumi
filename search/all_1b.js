@@ -1,15 +1,16 @@
 var searchData=
 [
-  ['value_0',['value',['../group__kumi__function__size__or__v.html#autotoc_md0',1,'Helper value'],['../structkumi_1_1index__t.html#ab659f5d62c79ae49fe525448df86765b',1,'kumi::index_t::value']]],
-  ['values_1',['values',['../structkumi_1_1record.html#a9b9b96d4aae04575e8c2ff5ab515b594',1,'kumi::record::values() noexcept'],['../structkumi_1_1record.html#aed4f570ae92586a34d7f03b4bc584ebc',1,'kumi::record::values() const noexcept']]],
-  ['values_5fof_2',['values_of',['../group__kumi__values__of.html#gaa217e07b135cc3295e25689ac4ac2933',1,'kumi']]],
-  ['version_3',['Upcoming version',['../kumi_changelog.html#autotoc_md87',1,'']]],
-  ['version_201_200_20amazing_20amethyst_4',['Version 1.0 - Amazing Amethyst',['../kumi_changelog.html#autotoc_md122',1,'']]],
-  ['version_202_200_20bedazzling_20beryl_5',['Version 2.0 - Bedazzling Beryl',['../kumi_changelog.html#autotoc_md117',1,'']]],
-  ['version_202_201_20charming_20chrysoprase_6',['Version 2.1 - Charming Chrysoprase',['../kumi_changelog.html#autotoc_md113',1,'']]],
-  ['version_203_200_20delicious_20datolite_7',['Version 3.0 - Delicious Datolite',['../kumi_changelog.html#autotoc_md107',1,'']]],
-  ['version_203_201_20exquisite_20epidote_8',['Version 3.1 - Exquisite Epidote',['../kumi_changelog.html#autotoc_md102',1,'']]],
-  ['version_204_200_20flawless_20fluorite_9',['Version 4.0 - Flawless Fluorite',['../kumi_changelog.html#autotoc_md98',1,'']]],
-  ['version_205_200_20gorgeous_20garnet_10',['Version 5.0 - Gorgeous Garnet',['../kumi_changelog.html#autotoc_md93',1,'']]],
-  ['vocabulary_11',['C++ Vocabulary',['../kumi_cpp_vocabulary.html',1,'kumi_glossary']]]
+  ['unary_5fplus_5ft_0',['unary_plus_t',['../structkumi_1_1function_1_1unary__plus__t.html',1,'kumi::function']]],
+  ['uniform_5fproduct_5ftypes_1',['uniform_product_types',['../conceptkumi_1_1concepts_1_1uniform__product__types.html',1,'kumi::concepts']]],
+  ['unique_2',['unique',['../group__kumi__unique.html#ga6479cba59ee95d4a0779e94993ab55a9',1,'kumi']]],
+  ['unique_5findex_5fsequence_3',['unique_index_sequence',['../group__kumi__function__unique__index__sequence.html#ga41fc6fa7af3a69b712e76929faa994d5',1,'kumi::function']]],
+  ['uniquely_5flabeled_4',['uniquely_labeled',['../conceptkumi_1_1concepts_1_1uniquely__labeled.html',1,'kumi::concepts']]],
+  ['uniquely_5fnamed_5',['uniquely_named',['../conceptkumi_1_1concepts_1_1uniquely__named.html',1,'kumi::concepts']]],
+  ['uniquely_5ftyped_6',['uniquely_typed',['../conceptkumi_1_1concepts_1_1uniquely__typed.html',1,'kumi::concepts']]],
+  ['unit_7',['unit',['../structkumi_1_1unit.html',1,'kumi']]],
+  ['unit_20type_8',['Unit Type',['../kumi_identity.html#kumi_unit',1,'']]],
+  ['unit_5ftype_9',['unit_type',['../conceptkumi_1_1concepts_1_1unit__type.html',1,'kumi::concepts']]],
+  ['unknown_10',['unknown',['../structkumi_1_1unknown.html',1,'kumi']]],
+  ['upcoming_20version_11',['Upcoming version',['../kumi_changelog.html#autotoc_md87',1,'']]],
+  ['utility_20types_20and_20functions_12',['Utility Types and Functions',['../group__kumi__utility.html',1,'']]]
 ];

@@ -1,6 +1,10 @@
 var searchData=
 [
-  ['zip_0',['zip',['../group__kumi__zip.html#ga71c21174289ba175a8d3d4b170cec05f',1,'kumi']]],
-  ['zip_5fmax_1',['zip_max',['../group__kumi__zip__max.html#ga0ce4823febfb00cfb197f73332ba7309',1,'kumi']]],
-  ['zip_5fmin_2',['zip_min',['../group__kumi__zip__min.html#gaf4b9aea3cee7c30fc6a516c632805423',1,'kumi']]]
+  ['what_20s_20changed_0',['What s Changed',['../kumi_changelog.html#autotoc_md103',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md108',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md114',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md118',1,'What&apos;s Changed']]],
+  ['windows_1',['windows',['../group__kumi__windows.html#gade96292292ae11da69415a778ef45ad0',1,'kumi']]],
+  ['wise_20operators_2',['Element-wise operators',['../group__kumi__elementwise.html',1,'']]],
+  ['wise_20projections_3',['wise Projections',['../group__kumi__index__projections.html',1,'Index-wise Projections'],['../group__kumi__type__projections.html',1,'Type-wise Projections']]],
+  ['wise_20transformations_4',['wise Transformations',['../group__kumi__generic__transforms.html',1,'Element-wise Transformations'],['../group__kumi__record__transforms.html',1,'Field-wise Transformations'],['../group__kumi__tuple__transforms.html',1,'Index-wise Transformations']]],
+  ['with_20kumi_5',['Correspondence with KUMI',['../kumi_introduction.html#kumi_correspondence',1,'']]],
+  ['workload_6',['Workload',['../kumi_compile_time.html#kumi_compile_time_workload',1,'']]]
 ];
