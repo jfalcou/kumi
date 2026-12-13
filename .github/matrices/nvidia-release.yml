@@ -3,9 +3,10 @@
 ##  Copyright : KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's matrix.yml: the nvidia jobs in Release. Two files for one platform because the documentation
-## examples are built and run in Debug only, and a file carries one target list.
+## Read by copacabana's architectures.yml: the nvidia rows in Release, in one job. Two files for one platform because
+## the documentation examples are built and run in Debug only, and a file carries one target list.
 runs-on: cuda
+slots: 8
 configs: [Release]
 build-targets: unit.exe
 test-targets: ^unit\.
