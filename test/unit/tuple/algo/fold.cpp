@@ -116,3 +116,38 @@ TTS_CASE("Check tuple::fold_left constexpr behavior")
 
   TTS_CONSTEXPR_EQUAL(accumulated, (std::array<int, 4>{8, 4, 2, 1}));
 };
+
+struct pinned
+{
+  constexpr explicit pinned(int v) : value{v} {}
+
+  pinned(pinned const&) = delete;
+  pinned& operator=(pinned const&) = delete;
+
+  int value;
+};
+
+TTS_CASE("Check folds of elements without a copy constructor")
+{
+  auto t = kumi::tuple<pinned, pinned, pinned>{pinned{1}, pinned{2}, pinned{3}};
+
+  TTS_EQUAL(kumi::fold_left([](int acc, pinned const& p) { return 10 * acc + p.value; }, t, 0), 123);
+  TTS_EQUAL(kumi::fold_right([](pinned const& p, int acc) { return 10 * acc + p.value; }, t, 0), 321);
+};
+
+struct shifter
+{
+  template<typename T> constexpr shifter operator<<(T&&) const { return {0}; }
+
+  template<typename T> friend constexpr shifter operator>>(T&&, shifter const&) { return {0}; }
+
+  int value;
+};
+
+TTS_CASE("Check folds of elements with their own shift operators")
+{
+  auto const t = kumi::tuple{shifter{1}, shifter{2}, shifter{3}};
+
+  TTS_EQUAL(kumi::fold_left([](int acc, shifter const& s) { return 10 * acc + s.value; }, t, 0), 123);
+  TTS_EQUAL(kumi::fold_right([](shifter const& s, int acc) { return 10 * acc + s.value; }, t, 0), 321);
+};

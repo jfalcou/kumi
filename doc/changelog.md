@@ -44,6 +44,9 @@ Change Log {#kumi_changelog}
 * Compile [`kumi::bind_front`](@ref kumi::bind_front) and [`kumi::bind_back`](@ref kumi::bind_back) with an empty
   binding that shares the callable or the arguments of the new one
   ([#351](https://github.com/jfalcou/kumi/pull/351)).
+* Compile [`kumi::fold_left`](@ref kumi::fold_left) and [`kumi::fold_right`](@ref kumi::fold_right) of elements
+  without a copy constructor when the call gives an initial value
+  ([#352](https://github.com/jfalcou/kumi/pull/352)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
@@ -52,6 +55,9 @@ Change Log {#kumi_changelog}
 * Reduce the compile time and the compile memory of the
   [inclusive and exclusive scans](@ref kumi::inclusive_scan_left)
   ([#350](https://github.com/jfalcou/kumi/pull/350)).
+* Reduce the compile time and the compile memory of [`kumi::fold_left`](@ref kumi::fold_left) and
+  [`kumi::fold_right`](@ref kumi::fold_right) on elements of distinct types
+  ([#352](https://github.com/jfalcou/kumi/pull/352)).
 
 ### Documentation
 * Compare the compile time of **KUMI** with the standard library on the inclusion of the headers and on 25 operations

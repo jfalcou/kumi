@@ -14,13 +14,13 @@ namespace kumi
     template<typename F, typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto fold_left_(F f, T&& t, V v, std::index_sequence<I...>)
     {
-      return (kumi::function::foldable{v} >> ... >> kumi::bind_back(f, get<I>(KUMI_FWD(t))))();
+      return (kumi::_::fold_state{f, v} >> ... >> kumi::_::fold_operand{get<I>(KUMI_FWD(t))}).value;
     }
 
     template<typename F, typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto fold_right_(F f, T&& t, V v, std::index_sequence<I...>)
     {
-      return (kumi::bind_front(f, get<I>(KUMI_FWD(t))) << ... << kumi::function::foldable{v})();
+      return (kumi::_::fold_operand{get<I>(KUMI_FWD(t))} << ... << kumi::_::fold_state{f, v}).value;
     }
   }
 

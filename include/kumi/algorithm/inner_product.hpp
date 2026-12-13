@@ -16,12 +16,14 @@ namespace kumi
       T&& t, U&& u, V init, Sum sum, Prod prod, std::index_sequence<I...>) noexcept
     {
       if constexpr (kumi::concepts::record_type<T>)
-        return (kumi::function::foldable{init} >> ... >>
-                kumi::bind_back(sum, kumi::invoke(prod, get<kumi::identifier_of<kumi::element_t<I, T>>()>(KUMI_FWD(t)),
-                                                  get<kumi::identifier_of<kumi::element_t<I, U>>()>(KUMI_FWD(u)))))();
+        return (kumi::_::fold_state{sum, init} >> ... >>
+                kumi::_::fold_operand{kumi::invoke(prod, get<kumi::identifier_of<kumi::element_t<I, T>>()>(KUMI_FWD(t)),
+                                                   get<kumi::identifier_of<kumi::element_t<I, U>>()>(KUMI_FWD(u)))})
+          .value;
       else
-        return (kumi::function::foldable{init} >> ... >>
-                kumi::bind_back(sum, kumi::invoke(prod, get<I>(KUMI_FWD(t)), get<I>(KUMI_FWD(u)))))();
+        return (kumi::_::fold_state{sum, init} >> ... >>
+                kumi::_::fold_operand{kumi::invoke(prod, get<I>(KUMI_FWD(t)), get<I>(KUMI_FWD(u)))})
+          .value;
     }
 
     template<typename T, typename U, typename V, std::size_t... I>
