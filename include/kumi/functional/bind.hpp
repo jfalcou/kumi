@@ -18,8 +18,8 @@ namespace kumi
     };
 
     template<Binding D, typename F, typename... Bound>
-    struct bind_t : leaf<static_cast<std::size_t>(-1), F>,
-                    make_binder_t<std::make_index_sequence<sizeof...(Bound)>, Bound...>
+    struct bind_t final : leaf<static_cast<std::size_t>(-1), F>,
+                          make_binder_t<std::make_index_sequence<sizeof...(Bound)>, Bound...>
     {
       static constexpr auto function_index = static_cast<std::size_t>(-1);
       static constexpr auto seq = std::make_index_sequence<sizeof...(Bound)>{};

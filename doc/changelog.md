@@ -41,6 +41,9 @@ Change Log {#kumi_changelog}
   unused parameters ([#346](https://github.com/jfalcou/kumi/pull/346)).
 * Compile the [inclusive and exclusive scans](@ref kumi::inclusive_scan_left) of a product type of more than 90
   elements, and of elements without a copy constructor ([#350](https://github.com/jfalcou/kumi/pull/350)).
+* Compile [`kumi::bind_front`](@ref kumi::bind_front) and [`kumi::bind_back`](@ref kumi::bind_back) with an empty
+  binding that shares the callable or the arguments of the new one
+  ([#351](https://github.com/jfalcou/kumi/pull/351)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
