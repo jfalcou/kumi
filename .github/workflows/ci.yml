@@ -119,26 +119,16 @@ jobs:
     with:
       file: .github/matrices/windows-release.yml
 
-  nvidia-debug-tests:
-    name: Nvidia
+  architectures:
+    name: Architectures
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@39bc073d522268fd195ba150b67787276d3554d2
     with:
-      file: .github/matrices/nvidia-debug.yml
-
-  nvidia-release-tests:
-    name: Nvidia
-    needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2
-    with:
-      file: .github/matrices/nvidia-release.yml
-
-  ##################################################################################################
-  ## Device tests - kumi inside real kernels, on the card the self-hosted runner carries
-  ##################################################################################################
-  nvidia-device-tests:
-    name: Device
-    needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@39bc073d522268fd195ba150b67787276d3554d2
-    with:
-      file: .github/matrices/nvidia-device.yml
+      runs-on: avx512
+      files: |
+        .github/matrices/nvidia-debug.yml
+        .github/matrices/nvidia-release.yml
+        .github/matrices/nvidia-device.yml
