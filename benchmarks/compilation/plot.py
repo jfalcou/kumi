@@ -110,13 +110,16 @@ def chart(name, op, sizes, series):
 
 def legend_item(label, color, dash):
     dashes = f' stroke-dasharray="{dash}"' if dash else ""
-    return (f'<span style="margin-right:1.5em;white-space:nowrap"><svg width="28" height="10">'
-            f'<line x1="0" x2="28" y1="5" y2="5" stroke="{color}" stroke-width="2"{dashes}/></svg> '
-            f'{html.escape(label)}</span>')
+    return (f'<span style="display:flex;align-items:center;gap:0.4em"><svg width="28" height="10" style="flex:none">'
+            f'<line x1="0" x2="28" y1="5" y2="5" stroke="{color}" stroke-width="2"{dashes}/></svg>'
+            f'<span>{html.escape(label)}</span></span>')
 
 
 def legend(series):
-    return f'<p>{"".join(legend_item(label, color, dash) for _, label, color, dash in series)}</p>\n'
+    sides = len({color for _, _, color, _ in series})
+    items = "".join(legend_item(label, color, dash) for _, label, color, dash in series)
+    return (f'<p style="display:grid;grid-template-columns:repeat({sides},minmax(0,max-content));gap:0.2em 1em;'
+            f'overflow-wrap:anywhere">{items}</p>\n')
 
 
 def entry(name):
