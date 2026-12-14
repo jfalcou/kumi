@@ -47,6 +47,8 @@ Change Log {#kumi_changelog}
 * Compile [`kumi::fold_left`](@ref kumi::fold_left) and [`kumi::fold_right`](@ref kumi::fold_right) of elements
   without a copy constructor when the call gives an initial value
   ([#352](https://github.com/jfalcou/kumi/pull/352)).
+* Disable the unit tests by default when **KUMI** is built from another project
+  ([#365](https://github.com/jfalcou/kumi/pull/365)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
