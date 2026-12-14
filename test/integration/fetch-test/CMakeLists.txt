@@ -15,9 +15,6 @@ include(FetchContent)
 # Retrieve KUMI from relative git directory
 FetchContent_Declare(kumi GIT_REPOSITORY "https://github.com/jfalcou/kumi.git" GIT_TAG ${GIT_BRANCH})
 
-## FetchContent has no per-package OPTIONS: what kumi reads is pinned here.
-set(KUMI_BUILD_TEST OFF CACHE BOOL "" FORCE)
-
 # make available
 FetchContent_MakeAvailable(kumi)
 
