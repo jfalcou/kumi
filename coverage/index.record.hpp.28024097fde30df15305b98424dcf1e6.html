@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-15 09:18:39</td>
+      <td>2026-12-17 11:15:50</td>
     </tr>
   </table>
 </div>
@@ -41,8 +41,8 @@
     </tr>
     <tr>
       <th scope="row">Lines:</th>
-      <td>49</td>
-      <td>49</td>
+      <td>48</td>
+      <td>48</td>
       <td class="coverage-high">100.0%</td>
     </tr>
     <tr>
@@ -717,7 +717,7 @@
       <td class="lineno"><a id="l68" href="#l68">68</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">1571</td>
+      <td class="linecount coveredLine">31</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&amp;&gt;</span><span class="p">(</span><span class="n">impl</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -780,7 +780,7 @@
       <td class="lineno"><a id="l77" href="#l77">77</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">698</td>
+      <td class="linecount coveredLine">1</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">set_t</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">impl</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
@@ -843,8 +843,8 @@
       <td class="lineno"><a id="l86" href="#l86">86</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">13</td>
-      <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">set_t</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">impl</span><span class="p">));</span></td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">set_t</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">impl</span><span class="p">));</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l87" href="#l87">87</a></td>
@@ -906,7 +906,7 @@
       <td class="lineno"><a id="l95" href="#l95">95</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">912</td>
+      <td class="linecount coveredLine">15</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">(</span><span class="n">impl</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
@@ -5616,7 +5616,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">1540</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">kumi</span><span class="o">::</span><span class="n">index</span><span class="o">&lt;</span><span class="n">I</span><span class="o">&gt;</span><span class="p">];</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">kumi</span><span class="o">::</span><span class="n">element_t</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">kumi</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;&gt;&amp;&gt;</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">impl</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l744" href="#l744">744</a></td>
@@ -5679,7 +5679,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">697</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">record</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;&amp;&amp;&gt;</span><span class="p">(</span><span class="n">r</span><span class="p">)[</span><span class="n">kumi</span><span class="o">::</span><span class="n">index</span><span class="o">&lt;</span><span class="n">I</span><span class="o">&gt;</span><span class="p">];</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">kumi</span><span class="o">::</span><span class="n">element_t</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">kumi</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;&gt;&amp;&amp;&gt;</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">record</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;&amp;&amp;&gt;</span><span class="p">(</span><span class="n">r</span><span class="p">).</span><span class="n">impl</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l753" href="#l753">753</a></td>
@@ -5742,7 +5742,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">897</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">kumi</span><span class="o">::</span><span class="n">index</span><span class="o">&lt;</span><span class="n">I</span><span class="o">&gt;</span><span class="p">];</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">kumi</span><span class="o">::</span><span class="n">element_t</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">kumi</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">impl</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l762" href="#l762">762</a></td>
@@ -5805,7 +5805,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount coveredLine">13</td>
-      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">record</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">r</span><span class="p">)[</span><span class="n">kumi</span><span class="o">::</span><span class="n">index</span><span class="o">&lt;</span><span class="n">I</span><span class="o">&gt;</span><span class="p">];</span></td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">kumi</span><span class="o">::</span><span class="n">element_t</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">kumi</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">record</span><span class="o">&lt;</span><span class="n">Ts</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">r</span><span class="p">).</span><span class="n">impl</span><span class="p">);</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l771" href="#l771">771</a></td>
