@@ -27,7 +27,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     permissions:
       contents: write
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@39bc073d522268fd195ba150b67787276d3554d2
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
     with:
       project: kumi
       coverage: true
