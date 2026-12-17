@@ -62,7 +62,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::index_t<I> i) & noexcept
     requires(I < N)
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
 
     /// @overload
@@ -70,7 +70,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) && noexcept
     requires(I < N)
     {
-      return static_cast<binder_t&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t&&>(impl).template get<I>();
     }
 
     /// @overload
@@ -78,7 +78,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const&& noexcept
     requires(I < N)
     {
-      return static_cast<binder_t const&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t const&&>(impl).template get<I>();
     }
 
     /// @overload
@@ -86,7 +86,7 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const& noexcept
     requires(I < N)
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
 
     //==================================================================================================================
@@ -664,7 +664,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N>& t) noexcept
   requires(I < N)
   {
-    return t[kumi::index<I>];
+    return t.impl.template get<I>();
   }
 
   /// @related array
@@ -673,7 +673,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N>&& arg) noexcept
   requires(I < N)
   {
-    return static_cast<array<T, N>&&>(arg)[kumi::index<I>];
+    return static_cast<array<T, N>&&>(arg).impl.template get<I>();
   }
 
   /// @related array
@@ -682,7 +682,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N> const& arg) noexcept
   requires(I < N)
   {
-    return arg[kumi::index<I>];
+    return arg.impl.template get<I>();
   }
 
   /// @related array
@@ -691,7 +691,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N> const&& arg) noexcept
   requires(I < N)
   {
-    return static_cast<array<T, N> const&&>(arg)[kumi::index<I>];
+    return static_cast<array<T, N> const&&>(arg).impl.template get<I>();
   }
 
   //====================================================================================================================

@@ -52,15 +52,13 @@ namespace kumi
       {
         if constexpr (D == Binding::front)
         {
-          return kumi::invoke(KUMI_FWD(s).func_t::operator()(std::integral_constant<size_t, function_index>{}),
-                              KUMI_FWD(s).binder_t::operator()(std::integral_constant<std::size_t, Is>{})...,
+          return kumi::invoke(KUMI_FWD(s).func_t::get(), KUMI_FWD(s).binder_t::template get<Is>()...,
                               KUMI_FWD(args)...);
         }
         else
         {
-          return kumi::invoke(KUMI_FWD(s).func_t::operator()(std::integral_constant<size_t, function_index>{}),
-                              KUMI_FWD(args)...,
-                              KUMI_FWD(s).binder_t::operator()(std::integral_constant<std::size_t, Is>{})...);
+          return kumi::invoke(KUMI_FWD(s).func_t::get(), KUMI_FWD(args)...,
+                              KUMI_FWD(s).binder_t::template get<Is>()...);
         }
       }
     };

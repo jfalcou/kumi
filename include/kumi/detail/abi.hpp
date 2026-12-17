@@ -169,6 +169,21 @@
 #endif
 
 //======================================================================================================================
+/**
+  KUMI_HAS_TYPE_PACK_ELEMENT : the compiler provides the __type_pack_element builtin.
+
+  When available, kumi::_::tuple_element resolves an index-to-type lookup in O(1) instead of a
+  recursive walk of the pack, which speeds up the compilation of element access and of the
+  algorithms that use it.
+**/
+//======================================================================================================================
+#if defined(__has_builtin)
+#if __has_builtin(__type_pack_element)
+#define KUMI_HAS_TYPE_PACK_ELEMENT
+#endif
+#endif
+
+//======================================================================================================================
 // Diagnostics
 //======================================================================================================================
 #if defined(KUMI_FRONTEND_CLANG)

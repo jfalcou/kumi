@@ -740,7 +740,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return r[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>>&>(r.impl);
   }
 
   /// @related record
@@ -749,7 +749,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>&& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<record<Ts...>&&>(r)[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>>&&>(static_cast<record<Ts...>&&>(r).impl);
   }
 
   /// @related record
@@ -758,7 +758,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return r[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>> const&>(r.impl);
   }
 
   /// @related record
@@ -767,7 +767,7 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const&& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<record<Ts...> const&&>(r)[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>> const&&>(static_cast<record<Ts...> const&&>(r).impl);
   }
 
   //====================================================================================================================
