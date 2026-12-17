@@ -97,6 +97,11 @@ namespace kumi
 #else
 #define KUMI_NO_UNIQUE_ADDRESS
 #endif
+#if defined(__has_builtin)
+#if __has_builtin(__type_pack_element)
+#define KUMI_HAS_TYPE_PACK_ELEMENT
+#endif
+#endif
 #if defined(KUMI_FRONTEND_CLANG)
 #pragma clang diagnostic ignored "-Wmissing-braces"
 #endif
@@ -180,39 +185,13 @@ namespace kumi::_
 #define KUMI_PP_TAC(P, S) KUMI_PP_CAT_(S, P)
 #define KUMI_PP_IDENTITY(I, ...) I
 #define KUMI_MEMBERS(N, _)                                                                                             \
-  KUMI_NO_UNIQUE_ADDRESS T##N member##N;                                                                               \
-  using index##N = std::integral_constant<std::size_t, N>;                                                             \
-  KUMI_HIDDEN_ABI constexpr auto& operator()(index##N) & noexcept                                                      \
-  {                                                                                                                    \
-    return member##N;                                                                                                  \
-  }                                                                                                                    \
-  KUMI_HIDDEN_ABI constexpr auto&& operator()(index##N) && noexcept                                                    \
-  {                                                                                                                    \
-    return static_cast<T##N&&>(member##N);                                                                             \
-  }                                                                                                                    \
-  KUMI_HIDDEN_ABI constexpr auto const&& operator()(index##N) const&& noexcept                                         \
-  {                                                                                                                    \
-    return static_cast<T##N const&&>(member##N);                                                                       \
-  }                                                                                                                    \
-  KUMI_HIDDEN_ABI constexpr auto const& operator()(index##N) const& noexcept                                           \
-  {                                                                                                                    \
-    return member##N;                                                                                                  \
-  }
-#define KUMI_GET_TYPE_LVALUE(N, T)                                                                                     \
-  if constexpr (std::same_as<T, T##N>) return member##N;
-#define KUMI_GET_TYPE_RVALUE(N, T)                                                                                     \
-  if constexpr (std::same_as<T, T##N>) return static_cast<T##N&&>(member##N);
-#define KUMI_GET_TYPE_CONST_RVALUE(N, T)                                                                               \
-  if constexpr (std::same_as<T, T##N>) return static_cast<T##N const&&>(member##N);
-#define KUMI_GET_NAME_LVALUE(N, I)                                                                                     \
-  if constexpr (kumi::_::field<T##N> && requires { member##N(I{}); })                                                  \
-    return member##N(kumi::_::identifier_of_t<T##N>{});
-#define KUMI_GET_NAME_RVALUE(N, I)                                                                                     \
-  if constexpr (kumi::_::field<T##N> && requires { member##N(I{}); })                                                  \
-    return static_cast<T##N&&>(member##N)(kumi::_::identifier_of_t<T##N>{});
-#define KUMI_GET_NAME_CONST_RVALUE(N, I)                                                                               \
-  if constexpr (kumi::_::field<T##N> && requires { member##N(I{}); })                                                  \
-    return static_cast<T##N const&&>(member##N)(kumi::_::identifier_of_t<T##N>{});
+  KUMI_NO_UNIQUE_ADDRESS T##N member##N;
+#define KUMI_GET_INDEX_LVALUE(N, _)                                                                                    \
+  if constexpr (I == N) return member##N;
+#define KUMI_GET_INDEX_RVALUE(N, _)                                                                                    \
+  if constexpr (I == N) return static_cast<T##N&&>(member##N);
+#define KUMI_GET_INDEX_CONST_RVALUE(N, _)                                                                              \
+  if constexpr (I == N) return static_cast<T##N const&&>(member##N);
 #define KUMI_BINDER(N)                                                                                                 \
   template<KUMI_PP_ENUM(N, KUMI_PP_TAC, typename T)>                                                                   \
   requires((kumi::_::empty_members || kumi::_::no_empty<KUMI_PP_ENUM(N, KUMI_PP_TAC, T)>) &&                           \
@@ -223,45 +202,24 @@ namespace kumi::_
     static constexpr bool is_homogeneous = (N == 1);                                                                   \
     KUMI_PP_REPEAT(N, KUMI_MEMBERS, _)                                                                                 \
                                                                                                                        \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto& operator()(std::type_identity<T>) & noexcept                  \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto& get() & noexcept                                          \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_LVALUE, T)                                                                       \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_LVALUE, _)                                                                      \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto&& operator()(std::type_identity<T>) && noexcept                \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto&& get() && noexcept                                        \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_RVALUE, T)                                                                       \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_RVALUE, _)                                                                      \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto const&& operator()(std::type_identity<T>) const&& noexcept     \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto&& get() const&& noexcept                                   \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_CONST_RVALUE, T)                                                                 \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_CONST_RVALUE, _)                                                                \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
-    template<typename T> KUMI_HIDDEN_ABI constexpr auto const& operator()(std::type_identity<T>) const& noexcept       \
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr auto& get() const& noexcept                                     \
     {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_TYPE_LVALUE, T)                                                                       \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-                                                                                                                       \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto& operator()(I) & noexcept                           \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_LVALUE, I)                                                                       \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto&& operator()(I) && noexcept                         \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_RVALUE, I)                                                                       \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto const&& operator()(I) const&& noexcept              \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_CONST_RVALUE, I)                                                                 \
-      KUMI_UNREACHABLE();                                                                                              \
-    }                                                                                                                  \
-    template<kumi::_::identifier I> KUMI_HIDDEN_ABI constexpr auto const& operator()(I) const& noexcept                \
-    {                                                                                                                  \
-      KUMI_PP_REPEAT(N, KUMI_GET_NAME_LVALUE, I)                                                                       \
+      KUMI_PP_REPEAT(N, KUMI_GET_INDEX_LVALUE, _)                                                                      \
       KUMI_UNREACHABLE();                                                                                              \
     }                                                                                                                  \
   };
@@ -358,6 +316,35 @@ namespace kumi::_
     field
   };
   template<typename...> struct undefined;
+  template<std::size_t I, typename T> struct tuple_element;
+#if defined(KUMI_HAS_TYPE_PACK_ELEMENT)
+  template<std::size_t I, typename... Ts> struct tuple_element<I, kumi::tuple<Ts...>>
+  {
+    using type = __type_pack_element<I, Ts...>;
+  };
+  template<std::size_t I, typename... Ts> struct tuple_element<I, kumi::record<Ts...>>
+  {
+    using type = __type_pack_element<I, Ts...>;
+  };
+#else
+  template<typename Head, typename... Tail> struct tuple_element<0, kumi::tuple<Head, Tail...>>
+  {
+    using type = Head;
+  };
+  template<std::size_t I, typename Head, typename... Tail> struct tuple_element<I, kumi::tuple<Head, Tail...>>
+  {
+    using type = typename tuple_element<I - 1, kumi::tuple<Tail...>>::type;
+  };
+  template<std::size_t I, typename... Ts> struct tuple_element<I, kumi::record<Ts...>>
+  {
+    using type = typename tuple_element<I, kumi::tuple<Ts...>>::type;
+  };
+#endif
+  template<std::size_t I, typename T, std::size_t N> struct tuple_element<I, kumi::array<T, N>>
+  {
+    using type = T;
+  };
+  template<std::size_t I, typename T> using tuple_element_t = typename tuple_element<I, T>::type;
   template<std::size_t I, typename T>
   extern std::integral_constant<std::size_t, I> index_or_key;
   template<std::size_t I, kumi::_::field T> extern kumi::_::identifier_of_t<T> index_or_key<I, T>;
@@ -427,17 +414,10 @@ namespace kumi::_
     T value;
     using index = std::integral_constant<std::size_t, N>;
     using inner_type = std::type_identity<T>;
-    KUMI_HIDDEN_ABI constexpr T& operator()(index) & noexcept { return value; }
-    KUMI_HIDDEN_ABI constexpr T&& operator()(index) && noexcept { return static_cast<T&&>(value); }
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(index) const&& noexcept { return static_cast<T const&&>(value); }
-    KUMI_HIDDEN_ABI constexpr T const& operator()(index) const& noexcept { return value; }
-    KUMI_HIDDEN_ABI constexpr T& operator()(inner_type) & noexcept { return value; }
-    KUMI_HIDDEN_ABI constexpr T&& operator()(inner_type) && noexcept { return static_cast<T&&>(value); }
-    KUMI_HIDDEN_ABI constexpr T const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<T const&&>(value);
-    }
-    KUMI_HIDDEN_ABI constexpr T const& operator()(inner_type) const& noexcept { return value; }
+    KUMI_HIDDEN_ABI constexpr T& get() & noexcept { return value; }
+    KUMI_HIDDEN_ABI constexpr T&& get() && noexcept { return static_cast<T&&>(value); }
+    KUMI_HIDDEN_ABI constexpr T const&& get() const&& noexcept { return static_cast<T const&&>(value); }
+    KUMI_HIDDEN_ABI constexpr T const& get() const& noexcept { return value; }
   };
 #if !defined(_MSC_VER)
   template<std::size_t N, typename T>
@@ -447,20 +427,10 @@ namespace kumi::_
     using base = std::remove_cvref_t<T>;
     using index = std::integral_constant<std::size_t, N>;
     using inner_type = std::type_identity<base>;
-    KUMI_HIDDEN_ABI constexpr base& operator()(index) & noexcept { return *this; }
-    KUMI_HIDDEN_ABI constexpr base&& operator()(index) && noexcept { return static_cast<base&&>(*this); }
-    KUMI_HIDDEN_ABI constexpr base const&& operator()(index) const&& noexcept
-    {
-      return static_cast<base const&&>(*this);
-    }
-    KUMI_HIDDEN_ABI constexpr base const& operator()(index) const& noexcept { return *this; }
-    KUMI_HIDDEN_ABI constexpr base& operator()(inner_type) & noexcept { return *this; }
-    KUMI_HIDDEN_ABI constexpr base&& operator()(inner_type) && noexcept { return static_cast<base&&>(*this); }
-    KUMI_HIDDEN_ABI constexpr base const&& operator()(inner_type) const&& noexcept
-    {
-      return static_cast<base const&&>(*this);
-    }
-    KUMI_HIDDEN_ABI constexpr base const& operator()(inner_type) const& noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base& get() & noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base&& get() && noexcept { return static_cast<base&&>(*this); }
+    KUMI_HIDDEN_ABI constexpr base const&& get() const&& noexcept { return static_cast<base const&&>(*this); }
+    KUMI_HIDDEN_ABI constexpr base const& get() const& noexcept { return *this; }
   };
 #endif
   template<std::size_t N, kumi::_::field T> struct leaf<N, T> : std::remove_cvref_t<T>
@@ -468,25 +438,56 @@ namespace kumi::_
     using base = std::remove_cvref_t<T>;
     using base::operator();
     using index = std::integral_constant<std::size_t, N>;
-    KUMI_HIDDEN_ABI constexpr base& operator()(index) & noexcept { return *this; }
-    KUMI_HIDDEN_ABI constexpr base&& operator()(index) && noexcept { return static_cast<base&&>(*this); }
-    KUMI_HIDDEN_ABI constexpr base const&& operator()(index) const&& noexcept
-    {
-      return static_cast<base const&&>(*this);
-    }
-    KUMI_HIDDEN_ABI constexpr base const& operator()(index) const& noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base& get() & noexcept { return *this; }
+    KUMI_HIDDEN_ABI constexpr base&& get() && noexcept { return static_cast<base&&>(*this); }
+    KUMI_HIDDEN_ABI constexpr base const&& get() const&& noexcept { return static_cast<base const&&>(*this); }
+    KUMI_HIDDEN_ABI constexpr base const& get() const& noexcept { return *this; }
   };
   template<typename ISeq, typename... Ts> struct binder;
   template<std::size_t... Is, typename... Ts>
   struct binder<std::index_sequence<Is...>, Ts...> : kumi::_::leaf<Is, Ts>...
   {
     static constexpr bool is_homogeneous = false;
-    using kumi::_::leaf<Is, Ts>::operator()...;
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t&>(*this).get();
+    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t const&>(*this).get();
+    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t&&>(*this).get();
+    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
+    {
+      using leaf_t = kumi::_::leaf<I, kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>>;
+      return static_cast<leaf_t const&&>(*this).get();
+    }
   };
   template<std::size_t... Is, typename T> struct binder<std::index_sequence<Is...>, T> : kumi::_::leaf<Is, T>...
   {
     static constexpr bool is_homogeneous = true;
-    using kumi::_::leaf<Is, T>::operator()...;
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T>&>(*this).get();
+    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T> const&>(*this).get();
+    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T>&&>(*this).get();
+    }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
+    {
+      return static_cast<kumi::_::leaf<I, T> const&&>(*this).get();
+    }
   };
   template<typename ISeq, typename... Ts> using make_binder_t = kumi::_::binder<ISeq, Ts...>;
   template<typename... Ts> using make_set_t = kumi::_::set<Ts...>;
@@ -510,23 +511,13 @@ namespace kumi::_
     static constexpr std::size_t N = sizeof...(Is);
     static constexpr bool is_homogeneous = true;
     type members[N];
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto& operator()(std::integral_constant<std::size_t, I>) & noexcept
-    {
-      return members[I];
-    }
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const& operator()(std::integral_constant<std::size_t, I>) const& noexcept
-    {
-      return members[I];
-    }
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto&& operator()(std::integral_constant<std::size_t, I>) && noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept { return members[I]; }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept { return members[I]; }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
     {
       return static_cast<type&&>(members[I]);
     }
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const&& operator()(std::integral_constant<std::size_t, I>) const&& noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
     {
       return static_cast<type const&&>(members[I]);
     }
@@ -538,23 +529,13 @@ namespace kumi::_
     static constexpr std::size_t N = sizeof...(Is);
     static constexpr bool is_homogeneous = true;
     T data[N];
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto& operator()(std::integral_constant<std::size_t, I>) & noexcept
-    {
-      return data[I];
-    }
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const& operator()(std::integral_constant<std::size_t, I>) const& noexcept
-    {
-      return data[I];
-    }
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto&& operator()(std::integral_constant<std::size_t, I>) && noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() & noexcept { return data[I]; }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const& noexcept { return data[I]; }
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() && noexcept
     {
       return static_cast<T&&>(data[I]);
     }
-    template<std::size_t I>
-    KUMI_HIDDEN_ABI constexpr auto const&& operator()(std::integral_constant<std::size_t, I>) const&& noexcept
+    template<std::size_t I> KUMI_HIDDEN_ABI constexpr decltype(auto) get() const&& noexcept
     {
       return static_cast<T const&&>(data[I]);
     }
@@ -1693,24 +1674,10 @@ namespace kumi
   }
 }
 #if !defined(KUMI_DOXYGEN_INVOKED)
-namespace kumi::_
-{
-  template<std::size_t I, typename T>
-  extern kumi::_::undefined<T> tuple_element;
-  template<template<class...> class Box, typename Head, typename... Tail>
-  extern std::type_identity<Head>
-    tuple_element<0, Box<Head, Tail...>>;
-  template<std::size_t I, template<class...> typename Box, typename Head, typename... Tail>
-  extern decltype(kumi::_::tuple_element<I - 1, Box<Tail...>>)
-    tuple_element<I, Box<Head, Tail...>>;
-  template<std::size_t I, template<class...> typename Box, typename... Ts>
-  extern decltype(kumi::_::tuple_element<I, Box<Ts...>>)
-    const tuple_element<I, Box<Ts...> const>;
-}
 template<std::size_t I, typename... Ts> struct std::tuple_element<I, kumi::tuple<Ts...>>
 {
   static_assert(I < sizeof...(Ts), "[KUMI] - Tuple index must be in range");
-  using type = typename decltype(kumi::_::tuple_element<I, kumi::tuple<Ts...>>)::type;
+  using type = kumi::_::tuple_element_t<I, kumi::tuple<Ts...>>;
 };
 template<typename... Ts> struct std::tuple_size<kumi::tuple<Ts...>> : std::integral_constant<std::size_t, sizeof...(Ts)>
 {
@@ -1718,7 +1685,7 @@ template<typename... Ts> struct std::tuple_size<kumi::tuple<Ts...>> : std::integ
 template<std::size_t I, typename... Ts> struct std::tuple_element<I, kumi::record<Ts...>>
 {
   static_assert(I < sizeof...(Ts), "[KUMI] - Record index must be in range");
-  using type = typename decltype(kumi::_::tuple_element<I, kumi::record<Ts...>>)::type;
+  using type = kumi::_::tuple_element_t<I, kumi::record<Ts...>>;
 };
 template<typename... Ts>
 struct std::tuple_size<kumi::record<Ts...>> : std::integral_constant<std::size_t, sizeof...(Ts)>
@@ -1727,7 +1694,7 @@ struct std::tuple_size<kumi::record<Ts...>> : std::integral_constant<std::size_t
 template<std::size_t I, typename T, std::size_t N> struct std::tuple_element<I, kumi::array<T, N>>
 {
   static_assert(I < N, "[KUMI] - Array index must be in range");
-  using type = T;
+  using type = kumi::_::tuple_element_t<I, kumi::array<T, N>>;
 };
 template<std::size_t I, typename T, std::size_t N> struct std::tuple_element<I, kumi::array<T, N> const>
 {
@@ -1808,73 +1775,75 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::index_t<I> i) & noexcept
     requires(I < sizeof...(Ts))
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
     template<std::size_t I>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) && noexcept
     requires(I < sizeof...(Ts))
     {
-      return static_cast<binder_t&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t&&>(impl).template get<I>();
     }
     template<std::size_t I>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const&& noexcept
     requires(I < sizeof...(Ts))
     {
-      return static_cast<binder_t const&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t const&&>(impl).template get<I>();
     }
     template<std::size_t I>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const& noexcept
     requires(I < sizeof...(Ts))
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
     template<typename T>
     KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::as<T> type) & noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return impl(std::type_identity<T>{});
+      return impl.template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
     template<typename T>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::as<T>) && noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return static_cast<binder_t&&>(impl)(std::type_identity<T>{});
+      return static_cast<binder_t&&>(impl).template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
     template<typename T>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::as<T>) const&& noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return static_cast<binder_t const&&>(impl)(std::type_identity<T>{});
+      return static_cast<binder_t const&&>(impl).template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
     template<typename T>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::as<T>) const& noexcept
     requires(kumi::concepts::uniquely_typed<Ts...> && kumi::concepts::contains_type<T, Ts...>)
     {
-      return impl(std::type_identity<T>{});
+      return impl.template get<kumi::_::index_of_type<T, Ts...>::value>();
     }
     template<kumi::concepts::identifier Id>
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) & noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return impl(kumi::_::tag_of_t<Id>{});
+      return impl.template get<kumi::_::index_of_tag<Id, Ts...>::value>()(kumi::_::tag_of_t<Id>{});
     }
     template<kumi::concepts::identifier Id>
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) && noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return static_cast<binder_t&&>(impl)(kumi::_::tag_of_t<Id>{});
+      return static_cast<binder_t&&>(impl).template get<kumi::_::index_of_tag<Id, Ts...>::value>()(
+        kumi::_::tag_of_t<Id>{});
     }
     template<kumi::concepts::identifier Id>
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) const&& noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return static_cast<binder_t const&&>(impl)(kumi::_::tag_of_t<Id>{});
+      return static_cast<binder_t const&&>(impl).template get<kumi::_::index_of_tag<Id, Ts...>::value>()(
+        kumi::_::tag_of_t<Id>{});
     }
     template<kumi::concepts::identifier Id>
     KUMI_ABI constexpr decltype(auto) operator[](Id const&) const& noexcept
     requires(kumi::concepts::uniquely_named<Ts...> && kumi::concepts::contains_identifier<Id, Ts...>)
     {
-      return impl(kumi::_::tag_of_t<Id>{});
+      return impl.template get<kumi::_::index_of_tag<Id, Ts...>::value>()(kumi::_::tag_of_t<Id>{});
     }
     [[nodiscard]] KUMI_ABI static constexpr auto size() noexcept { return sizeof...(Ts); }
     [[nodiscard]] KUMI_ABI static constexpr bool empty() noexcept { return sizeof...(Ts) == 0; }
@@ -2137,25 +2106,25 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>& t) noexcept
   requires(I < sizeof...(Ts))
   {
-    return t[kumi::index<I>];
+    return t.impl.template get<I>();
   }
   template<std::size_t I, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>&& arg) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<tuple<Ts...>&&>(arg)[kumi::index<I>];
+    return static_cast<tuple<Ts...>&&>(arg).impl.template get<I>();
   }
   template<std::size_t I, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const& arg) noexcept
   requires(I < sizeof...(Ts))
   {
-    return arg[kumi::index<I>];
+    return arg.impl.template get<I>();
   }
   template<std::size_t I, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...> const&& arg) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<tuple<Ts...> const&&>(arg)[kumi::index<I>];
+    return static_cast<tuple<Ts...> const&&>(arg).impl.template get<I>();
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(tuple<Ts...>& t) noexcept
@@ -2272,25 +2241,25 @@ namespace kumi
     KUMI_ABI constexpr decltype(auto) operator[]([[maybe_unused]] kumi::index_t<I> i) & noexcept
     requires(I < N)
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
     template<std::size_t I>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) && noexcept
     requires(I < N)
     {
-      return static_cast<binder_t&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t&&>(impl).template get<I>();
     }
     template<std::size_t I>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const&& noexcept
     requires(I < N)
     {
-      return static_cast<binder_t const&&>(impl)(std::integral_constant<std::size_t, I>{});
+      return static_cast<binder_t const&&>(impl).template get<I>();
     }
     template<std::size_t I>
     KUMI_ABI constexpr decltype(auto) operator[](kumi::index_t<I>) const& noexcept
     requires(I < N)
     {
-      return impl(std::integral_constant<std::size_t, I>{});
+      return impl.template get<I>();
     }
     static constexpr bool is_homogeneous = true;
     static constexpr auto size() noexcept { return N; }
@@ -2480,25 +2449,25 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N>& t) noexcept
   requires(I < N)
   {
-    return t[kumi::index<I>];
+    return t.impl.template get<I>();
   }
   template<std::size_t I, typename T, std::size_t N>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N>&& arg) noexcept
   requires(I < N)
   {
-    return static_cast<array<T, N>&&>(arg)[kumi::index<I>];
+    return static_cast<array<T, N>&&>(arg).impl.template get<I>();
   }
   template<std::size_t I, typename T, std::size_t N>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N> const& arg) noexcept
   requires(I < N)
   {
-    return arg[kumi::index<I>];
+    return arg.impl.template get<I>();
   }
   template<std::size_t I, typename T, std::size_t N>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(array<T, N> const&& arg) noexcept
   requires(I < N)
   {
-    return static_cast<array<T, N> const&&>(arg)[kumi::index<I>];
+    return static_cast<array<T, N> const&&>(arg).impl.template get<I>();
   }
 #ifndef KUMI_DOXYGEN_INVOKED
   template<std::size_t I, typename T>
@@ -2804,25 +2773,25 @@ namespace kumi
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return r[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>>&>(r.impl);
   }
   template<std::size_t I, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>&& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<record<Ts...>&&>(r)[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>>&&>(static_cast<record<Ts...>&&>(r).impl);
   }
   template<std::size_t I, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return r[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>> const&>(r.impl);
   }
   template<std::size_t I, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...> const&& r) noexcept
   requires(I < sizeof...(Ts))
   {
-    return static_cast<record<Ts...> const&&>(r)[kumi::index<I>];
+    return static_cast<kumi::element_t<I, kumi::tuple<Ts...>> const&&>(static_cast<record<Ts...> const&&>(r).impl);
   }
   template<kumi::str L, typename... Ts>
   [[nodiscard]] KUMI_ABI constexpr decltype(auto) get(record<Ts...>& r) noexcept
@@ -3037,15 +3006,13 @@ namespace kumi
       {
         if constexpr (D == Binding::front)
         {
-          return kumi::invoke(KUMI_FWD(s).func_t::operator()(std::integral_constant<size_t, function_index>{}),
-                              KUMI_FWD(s).binder_t::operator()(std::integral_constant<std::size_t, Is>{})...,
+          return kumi::invoke(KUMI_FWD(s).func_t::get(), KUMI_FWD(s).binder_t::template get<Is>()...,
                               KUMI_FWD(args)...);
         }
         else
         {
-          return kumi::invoke(KUMI_FWD(s).func_t::operator()(std::integral_constant<size_t, function_index>{}),
-                              KUMI_FWD(args)...,
-                              KUMI_FWD(s).binder_t::operator()(std::integral_constant<std::size_t, Is>{})...);
+          return kumi::invoke(KUMI_FWD(s).func_t::get(), KUMI_FWD(args)...,
+                              KUMI_FWD(s).binder_t::template get<Is>()...);
         }
       }
     };
