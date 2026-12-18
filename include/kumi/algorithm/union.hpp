@@ -9,22 +9,29 @@
 
 namespace kumi
 {
-  struct left_union_t
+  namespace _
   {
-    template<kumi::concepts::product_type... Ts>
-    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
-    requires(kumi::concepts::follows_same_semantic<Ts...>)
+    template<bool Right> struct union_t
     {
-      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
-      else
+      template<kumi::concepts::product_type... Ts>
+      [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+      requires(kumi::concepts::follows_same_semantic<Ts...>)
       {
-        using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
-        using order_t = kumi::function::indexes_for<list_t>;
-        return kumi::_::builder(kumi::forward_as_tuple(KUMI_FWD(ts)...),
-                                kumi::_::union_inner_t<false, list_t, order_t>{},
-                                kumi::_::union_outer_t<false, list_t, order_t>{});
+        if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+        else
+        {
+          using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
+          using order_t = kumi::function::indexes_for<list_t>;
+          return kumi::_::builder(kumi::forward_as_tuple(KUMI_FWD(ts)...),
+                                  kumi::_::union_inner_t<Right, list_t, order_t>{},
+                                  kumi::_::union_outer_t<Right, list_t, order_t>{});
+        }
       }
-    }
+    };
+  }
+
+  struct left_union_t : kumi::_::union_t<false>
+  {
   };
 
   //====================================================================================================================
@@ -93,22 +100,8 @@ namespace kumi
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr left_union_t left_union{};
 
-  struct right_union_t
+  struct right_union_t : kumi::_::union_t<true>
   {
-    template<kumi::concepts::product_type... Ts>
-    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
-    requires(kumi::concepts::follows_same_semantic<Ts...>)
-    {
-      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
-      else
-      {
-        using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
-        using order_t = kumi::function::indexes_for<list_t>;
-        return kumi::_::builder(kumi::forward_as_tuple(KUMI_FWD(ts)...),
-                                kumi::_::union_inner_t<true, list_t, order_t>{},
-                                kumi::_::union_outer_t<true, list_t, order_t>{});
-      }
-    }
   };
 
   //====================================================================================================================
