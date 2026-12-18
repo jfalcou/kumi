@@ -28,7 +28,7 @@ jobs:
   ##################################################################################################
   precommit:
     name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
 
   ##======================================================================================================================
   ## Ensure Standalone is viable
@@ -57,7 +57,7 @@ jobs:
   ##################################################################################################
   sanitizer-tests:
     name: Sanitizers
-    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/sanitizers.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       build-targets: unit.exe doc.exe
       test-targets: unit|doc
@@ -68,7 +68,7 @@ jobs:
   ##################################################################################################
   coverage-report:
     name: Coverage
-    uses: jfalcou/copacabana/.github/workflows/coverage.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/coverage.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       project: kumi
       build-targets: kumi-test
@@ -80,28 +80,28 @@ jobs:
   linux-debug-tests:
     name: Linux
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/linux-debug.yml
 
   linux-release-tests:
     name: Linux
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/linux-release.yml
 
   windows-debug-tests:
     name: Windows
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/windows-debug.yml
 
   windows-release-tests:
     name: Windows
     needs: [precommit, standalone-generation, sanitizer-tests]
-    uses: jfalcou/copacabana/.github/workflows/matrix.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/matrix.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       file: .github/matrices/windows-release.yml
 
@@ -111,7 +111,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/architectures.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       runs-on: avx512
       files: |
