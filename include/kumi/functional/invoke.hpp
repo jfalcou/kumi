@@ -11,29 +11,117 @@ namespace kumi
 {
   namespace _
   {
+    // T, without reference, is a possibly cv-qualified std::reference_wrapper if unwrapping it changes it
     template<typename T>
     inline constexpr bool is_reference_wrapper_v =
-      !std::is_same_v<std::decay_t<typename std::unwrap_reference<T&&>::type>,
-                      typename std::unwrap_ref_decay<T&&>::type>;
+      !std::is_same_v<std::unwrap_reference_t<std::remove_cv_t<T>>, std::remove_cv_t<T>>;
 
-    template<typename C, typename T> KUMI_HIDDEN_ABI constexpr decltype(auto) unwrap_memptr(T&& obj)
+    // Calls through a member pointer, selected by whether it points to a member function, and whether the object is
+    // given directly, through a std::reference_wrapper, or through a pointer, smart or not
+    template<bool Function, bool Object, bool Wrapped> struct invoke_fn;
+
+    template<> struct invoke_fn<false, true, false>
     {
-      using U = std::remove_cvref_t<T>;
+      // EDG (nvc++, nvcc) does not see KUMI_FWD(t) as dependent on T before .*, so the object is cast to T&& by name
+      template<typename M, typename T>
+      KUMI_HIDDEN_ABI constexpr auto operator()(M m, T&& t) const noexcept(noexcept(static_cast<T&&>(t).*m))
+        -> decltype((static_cast<T&&>(t).*m))
+      {
+        return (static_cast<T&&>(t).*m);
+      }
+    };
 
-      if constexpr (std::is_base_of_v<C, U>) return KUMI_FWD(obj);
-      else if constexpr (is_reference_wrapper_v<U>) return KUMI_FWD(obj).get();
-      else return *KUMI_FWD(obj);
-    }
-
-    template<typename C, typename P, typename O, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr decltype(auto) invoke_memptr(P C::* member, O&& o, Ts&&... ts)
+    template<> struct invoke_fn<false, false, true>
     {
-      using callable_t = P C::*;
+      template<typename M, typename T>
+      KUMI_HIDDEN_ABI constexpr auto operator()(M m, T t) const noexcept(noexcept(t.get().*m)) -> decltype((t.get().*m))
+      {
+        return (t.get().*m);
+      }
+    };
 
-      if constexpr (std::is_member_object_pointer_v<callable_t>) return unwrap_memptr<C>(KUMI_FWD(o)).*member;
-      else return (unwrap_memptr<C>(KUMI_FWD(o)).*member)(KUMI_FWD(ts)...);
-    }
+    template<> struct invoke_fn<false, false, false>
+    {
+      template<typename M, typename T>
+      KUMI_HIDDEN_ABI constexpr auto operator()(M m, T&& t) const noexcept(noexcept((*KUMI_FWD(t)).*m))
+        -> decltype(((*KUMI_FWD(t)).*m))
+      {
+        return ((*KUMI_FWD(t)).*m);
+      }
+    };
+
+    template<> struct invoke_fn<true, true, false>
+    {
+      // EDG (nvc++, nvcc) does not see KUMI_FWD(t) as dependent on T before .*, so the object is cast to T&& by name
+      template<typename M, typename T, typename... Ts>
+      KUMI_HIDDEN_ABI constexpr auto operator()(M m, T&& t, Ts&&... ts) const
+        noexcept(noexcept((static_cast<T&&>(t).*m)(KUMI_FWD(ts)...)))
+          -> decltype((static_cast<T&&>(t).*m)(KUMI_FWD(ts)...))
+      {
+        return (static_cast<T&&>(t).*m)(KUMI_FWD(ts)...);
+      }
+    };
+
+    template<> struct invoke_fn<true, false, true>
+    {
+      template<typename M, typename T, typename... Ts>
+      KUMI_HIDDEN_ABI constexpr auto operator()(M m, T t, Ts&&... ts) const
+        noexcept(noexcept((t.get().*m)(KUMI_FWD(ts)...))) -> decltype((t.get().*m)(KUMI_FWD(ts)...))
+      {
+        return (t.get().*m)(KUMI_FWD(ts)...);
+      }
+    };
+
+    template<> struct invoke_fn<true, false, false>
+    {
+      template<typename M, typename T, typename... Ts>
+      KUMI_HIDDEN_ABI constexpr auto operator()(M m, T&& t, Ts&&... ts) const
+        noexcept(noexcept(((*KUMI_FWD(t)).*m)(KUMI_FWD(ts)...))) -> decltype(((*KUMI_FWD(t)).*m)(KUMI_FWD(ts)...))
+      {
+        return ((*KUMI_FWD(t)).*m)(KUMI_FWD(ts)...);
+      }
+    };
+
+    template<typename P, typename C, typename T>
+    using invoke_fn_t = invoke_fn<std::is_function_v<P>,
+                                  std::is_base_of_v<C, std::remove_reference_t<T>>,
+                                  is_reference_wrapper_v<std::remove_reference_t<T>>>;
   }
+
+  //====================================================================================================================
+  //! @defgroup kumi_callable kumi::callable
+  //! @ingroup kumi_functional
+  //! @brief Concepts checking that an object can be called directly with a pack of arguments.
+  //====================================================================================================================
+  /**
+    @ingroup kumi_callable
+
+    `kumi::callable<F, Args...>` holds if an object of type `F` can be called directly with arguments of types
+    `Args...`, without going through a member pointer. `kumi::nothrow_callable<F, Args...>` also requires that call
+    to not throw. `kumi::callable_result_t<F, Args...>` is the type that call returns.
+
+    @groupheader{Header file}
+    @code
+    #include <kumi/functional/invoke.hpp>
+    @endcode
+
+    @groupheader{Examples}
+
+    @godbolt{doc/functional/callable.cpp}
+  **/
+  //====================================================================================================================
+  template<typename F, typename... Args>
+  concept callable = requires(F&& f, Args&&... args) { KUMI_FWD(f)(KUMI_FWD(args)...); };
+
+  /// @ingroup kumi_callable
+  template<typename F, typename... Args>
+  concept nothrow_callable = requires(F&& f, Args&&... args) {
+    { KUMI_FWD(f)(KUMI_FWD(args)...) } noexcept;
+  };
+
+  /// @ingroup kumi_callable
+  template<typename F, typename... Args>
+  using callable_result_t = decltype(kumi::declval<F>()(kumi::declval<Args>()...));
 
   //====================================================================================================================
   //! @defgroup kumi_invoke kumi::invoke
@@ -93,12 +181,20 @@ namespace kumi
   struct invoke_t
   {
     template<typename C, typename... Ts>
-    KUMI_ABI constexpr decltype(auto) operator()(C&& c, Ts&&... ts) const
-      noexcept(std::is_nothrow_invocable_v<C, Ts...>)
-    requires(std::is_invocable_v<C, Ts...>)
+    KUMI_ABI constexpr kumi::callable_result_t<C, Ts...> operator()(C&& c, Ts&&... ts) const
+      noexcept(kumi::nothrow_callable<C, Ts...>)
+    requires(kumi::callable<C, Ts...>)
     {
-      if constexpr (std::is_member_pointer_v<std::decay_t<C>>) return kumi::_::invoke_memptr(c, KUMI_FWD(ts)...);
-      else return KUMI_FWD(c)(KUMI_FWD(ts)...);
+      return KUMI_FWD(c)(KUMI_FWD(ts)...);
+    }
+
+    template<typename P, typename C, typename T, typename... Ts>
+    KUMI_ABI constexpr kumi::callable_result_t<kumi::_::invoke_fn_t<P, C, T>, P C::*, T, Ts...> operator()(
+      P C::* m, T&& t, Ts&&... ts) const
+      noexcept(kumi::nothrow_callable<kumi::_::invoke_fn_t<P, C, T>, P C::*, T, Ts...>)
+    requires(kumi::callable<kumi::_::invoke_fn_t<P, C, T>, P C::*, T, Ts...>)
+    {
+      return kumi::_::invoke_fn_t<P, C, T>{}(m, KUMI_FWD(t), KUMI_FWD(ts)...);
     }
   };
 

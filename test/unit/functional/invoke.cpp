@@ -55,6 +55,8 @@ TTS_CASE("invoke: SFINAE compliance")
   TTS_EXPECT_COMPILES(obj, { kumi::invoke(&MemPtr::get, obj); });
   TTS_EXPECT_COMPILES(obj, { kumi::invoke(&MemPtr::set, obj, 42); });
   TTS_EXPECT_NOT_COMPILES(cal, { kumi::invoke(&MemPtr::get, cal); });
+  TTS_EXPECT_NOT_COMPILES(i, { kumi::invoke(&MemPtr::get, i); });
+  TTS_EXPECT_NOT_COMPILES(obj, { kumi::invoke(&MemPtr::value, obj, 1); });
 
   // callable: arity matters
   TTS_EXPECT_COMPILES(cal, { kumi::invoke(cal, 1, 2); });
@@ -159,4 +161,28 @@ TTS_CASE("result::invoke_t and result::invoke_r_t behavior")
 
   TTS_TYPE_IS((kumi::result::invoke_r_t<int, Callable, int, int>), int);
   TTS_TYPE_IS((kumi::result::invoke_r_t<void, decltype(&MemPtr::get), MemPtr>), void);
+};
+
+struct throwing
+{
+  int operator()(int x) const { return x; }
+};
+
+TTS_CASE("callable, nothrow_callable and callable_result_t")
+{
+  TTS_CONSTEXPR_EXPECT((kumi::callable<Callable, int, int>));
+  TTS_CONSTEXPR_EXPECT_NOT((kumi::callable<Callable, int>));
+  TTS_CONSTEXPR_EXPECT_NOT((kumi::callable<decltype(&MemPtr::get), MemPtr>));
+  TTS_CONSTEXPR_EXPECT_NOT((kumi::nothrow_callable<throwing, int>));
+  TTS_TYPE_IS((kumi::callable_result_t<throwing, int>), int);
+  TTS_TYPE_IS((kumi::callable_result_t<Callable, int, int>), (kumi::result::invoke_t<Callable, int, int>));
+};
+
+TTS_CASE("invoke: noexcept follows the call")
+{
+  TTS_CONSTEXPR_EXPECT_NOT(noexcept(kumi::invoke(throwing{}, 1)));
+  TTS_CONSTEXPR_EXPECT(noexcept(kumi::invoke([](int x) noexcept { return x; }, 1)));
+  TTS_CONSTEXPR_EXPECT_NOT(noexcept(kumi::invoke(&MemPtr::get, MemPtr{})));
+  TTS_CONSTEXPR_EXPECT(noexcept(kumi::invoke(&MemPtr::value, MemPtr{})));
+  TTS_TYPE_IS(decltype(kumi::invoke(&MemPtr::value, MemPtr{})), int&&);
 };
