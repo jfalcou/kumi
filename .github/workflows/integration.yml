@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   integration:
-    uses: jfalcou/copacabana/.github/workflows/integration.yml@b008ece7487f0fad697b08ed5d586df9cc22b587
+    uses: jfalcou/copacabana/.github/workflows/integration.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
     with:
       project: kumi
       cxx-compiler: clang++
