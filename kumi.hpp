@@ -3187,24 +3187,15 @@ namespace kumi
 {
   namespace _
   {
-    template<typename Seq, typename... Ts> struct multiset;
-    template<std::size_t I, typename T> struct multiset<std::index_sequence<I>, T>
-    {
-      consteval auto operator()(std::type_identity<T>) const noexcept
-      {
-        return std::integral_constant<std::size_t, I>{};
-      }
-    };
-    template<std::size_t I, std::size_t... Is, typename T, typename... Ts>
-    struct multiset<std::index_sequence<I, Is...>, T, Ts...> : kumi::_::multiset<std::index_sequence<Is...>, Ts...>
-    {
-      consteval auto operator()(std::type_identity<T>) const noexcept
-      {
-        return std::integral_constant<std::size_t, I>{};
-      }
-      using kumi::_::multiset<std::index_sequence<Is...>, Ts...>::operator();
-    };
-    template<typename... Ts> using make_multiset_t = typename kumi::_::multiset<Ts...>;
+    template<typename E, typename P, typename Seq> inline constexpr bool present_in_v = false;
+    template<typename E, typename P, std::size_t... I>
+    inline constexpr bool present_in_v<E, P, std::index_sequence<I...>> =
+      (std::is_same_v<E, kumi::stored_element_t<I, P>> || ...);
+    template<typename E, typename List, typename Seq> inline constexpr std::size_t present_in_list_v = 0;
+    template<typename E, typename List, std::size_t... K>
+    inline constexpr std::size_t present_in_list_v<E, List, std::index_sequence<K...>> =
+      (kumi::_::present_in_v<E, kumi::element_t<K, List>, kumi::function::indexes_for<kumi::element_t<K, List>>> + ... +
+       0);
     template<typename T, bool... Bs>
     extern T unique_index_sequence;
     template<std::size_t... I, bool... Bs>
@@ -3236,6 +3227,98 @@ namespace kumi
     template<bool... Bs>
     using adjacent_index_sequence =
       decltype(kumi::_::adjacent_index_sequence<std::make_index_sequence<(Bs + ... + 0)>, Bs...>);
+  }
+  namespace _
+  {
+    template<typename List, std::size_t Tgt, typename Seq>
+    extern std::index_sequence<> diff_proj;
+    template<typename List, std::size_t Tgt, std::size_t... I>
+    extern kumi::function::select_index_sequence<(
+      kumi::_::present_in_list_v<kumi::stored_element_t<I, kumi::element_t<Tgt, List>>,
+                                 List,
+                                 kumi::function::indexes_for<List>> == 1)...>
+      diff_proj<List, Tgt, std::index_sequence<I...>>;
+    template<typename List, std::size_t Tgt>
+    using difference_proj_t =
+      decltype(kumi::_::diff_proj<List, Tgt, kumi::function::indexes_for<kumi::element_t<Tgt, List>>>);
+    template<typename List, std::size_t Tgt, typename Seq>
+    extern std::index_sequence<>
+      intersection_proj;
+    template<typename List, std::size_t Tgt, std::size_t... I>
+    extern kumi::function::select_index_sequence<(
+      kumi::_::present_in_list_v<kumi::stored_element_t<I, kumi::element_t<Tgt, List>>,
+                                 List,
+                                 kumi::function::indexes_for<List>> == kumi::size_v<List>)...>
+      intersection_proj<List, Tgt, std::index_sequence<I...>>;
+    template<typename List, std::size_t Tgt>
+    using intersection_proj_t =
+      decltype(kumi::_::intersection_proj<List, Tgt, kumi::function::indexes_for<kumi::element_t<Tgt, List>>>);
+    template<bool Right, typename List, std::size_t S, std::size_t I>
+    inline constexpr bool union_kept_v =
+      kumi::_::present_in_list_v<
+        kumi::stored_element_t<I, kumi::element_t<S, List>>,
+        List,
+        kumi::function::slice_index_sequence<Right ? S + 1 : 0, Right ? kumi::size_v<List> : S>> == 0;
+    template<bool Right, typename List, std::size_t S, typename Seq>
+    extern std::index_sequence<> union_proj;
+    template<bool Right, typename List, std::size_t S, std::size_t... I>
+    extern kumi::function::select_index_sequence<union_kept_v<Right, List, S, I>...>
+      union_proj<Right, List, S, std::index_sequence<I...>>;
+    template<bool Right, typename List, std::size_t S>
+    using union_proj_t =
+      decltype(kumi::_::union_proj<Right, List, S, kumi::function::indexes_for<kumi::element_t<S, List>>>);
+    template<bool Right, typename List, typename Seq>
+    extern std::index_sequence<> union_inner;
+    template<bool Right, typename List, std::size_t... V>
+    extern kumi::function::cat_index_sequence<union_proj_t<Right, List, V>...>
+      union_inner<Right, List, std::index_sequence<V...>>;
+    template<bool Right, typename List, typename Seq>
+    using union_inner_t = decltype(kumi::_::union_inner<Right, List, Seq>);
+    template<bool Right, typename List, typename Seq>
+    extern std::index_sequence<> union_outer;
+    template<bool Right, typename List, std::size_t... V>
+    extern kumi::function::cat_index_sequence<
+      kumi::function::fill_index_sequence<V, union_proj_t<Right, List, V>::size()>...>
+      union_outer<Right, List, std::index_sequence<V...>>;
+    template<bool Right, typename List, typename Seq>
+    using union_outer_t = decltype(kumi::_::union_outer<Right, List, Seq>);
+    template<typename List, std::size_t S, std::size_t I>
+    inline constexpr bool symdiff_kept_v =
+      kumi::_::present_in_list_v<kumi::stored_element_t<I, kumi::element_t<S, List>>,
+                                 List,
+                                 kumi::function::indexes_for<List>> %
+        2u !=
+      0u;
+    template<typename List, std::size_t S, typename Seq>
+    extern std::index_sequence<>
+      symdiff_proj;
+    template<typename List, std::size_t S, std::size_t... I>
+    extern kumi::function::select_index_sequence<symdiff_kept_v<List, S, I>...>
+      symdiff_proj<List, S, std::index_sequence<I...>>;
+    template<typename List, std::size_t S>
+    using symdiff_proj_t =
+      decltype(kumi::_::symdiff_proj<List, S, kumi::function::indexes_for<kumi::element_t<S, List>>>);
+    template<typename List, typename Seq>
+    extern std::index_sequence<>
+      symdiff_inner;
+    template<typename List, std::size_t... V>
+    extern kumi::function::cat_index_sequence<symdiff_proj_t<List, V>...>
+      symdiff_inner<List, std::index_sequence<V...>>;
+    template<typename List, typename Seq> using symdiff_inner_t = decltype(kumi::_::symdiff_inner<List, Seq>);
+    template<typename List, typename Seq>
+    extern std::index_sequence<>
+      symdiff_outer;
+    template<typename List, std::size_t... V>
+    extern kumi::function::cat_index_sequence<
+      kumi::function::fill_index_sequence<V, symdiff_proj_t<List, V>::size()>...>
+      symdiff_outer<List, std::index_sequence<V...>>;
+    template<typename List, typename Seq> using symdiff_outer_t = decltype(kumi::_::symdiff_outer<List, Seq>);
+    template<typename Seq>
+    extern Seq symdiff_right_order;
+    template<std::size_t... K>
+    extern std::index_sequence<1, 0, K...>
+      symdiff_right_order<std::index_sequence<0, 1, K...>>;
+    template<typename Seq> using symdiff_right_order_t = decltype(kumi::_::symdiff_right_order<Seq>);
   }
 }
 namespace kumi
@@ -3856,6 +3939,57 @@ namespace kumi
 }
 namespace kumi
 {
+  struct left_difference_t
+  {
+    template<kumi::concepts::product_type... Ts>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+    requires(kumi::concepts::follows_same_semantic<Ts...>)
+    {
+      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+      else
+      {
+        using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
+        return kumi::_::builder(kumi::get<0>(kumi::forward_as_tuple(KUMI_FWD(ts)...)),
+                                kumi::_::difference_proj_t<list_t, 0>{});
+      }
+    }
+  };
+  KUMI_VARIABLE_ABI constexpr left_difference_t left_difference{};
+  struct right_difference_t
+  {
+    template<kumi::concepts::product_type... Ts>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+    requires(kumi::concepts::follows_same_semantic<Ts...>)
+    {
+      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+      else
+      {
+        using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
+        constexpr std::size_t tgt = (sizeof...(Ts) > 1) ? 1 : 0;
+        return kumi::_::builder(kumi::get<tgt>(kumi::forward_as_tuple(KUMI_FWD(ts)...)),
+                                kumi::_::difference_proj_t<list_t, tgt>{});
+      }
+    }
+  };
+  KUMI_VARIABLE_ABI constexpr right_difference_t right_difference{};
+  namespace result
+  {
+    template<kumi::concepts::product_type... Ts>
+    using left_difference_t = decltype(kumi::left_difference(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct left_difference
+    {
+      using type = kumi::result::left_difference_t<Ts...>;
+    };
+    template<kumi::concepts::product_type... Ts>
+    using right_difference_t = decltype(kumi::right_difference(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct right_difference
+    {
+      using type = kumi::result::right_difference_t<Ts...>;
+    };
+  }
+}
+namespace kumi
+{
   struct extract_t
   {
     template<kumi::concepts::product_type T, std::size_t B, std::size_t E, std::size_t S>
@@ -4321,6 +4455,55 @@ namespace kumi
     struct inner_product
     {
       using type = kumi::result::inner_product_t<S1, S2, T, Operators...>;
+    };
+  }
+}
+namespace kumi
+{
+  struct left_intersection_t
+  {
+    template<kumi::concepts::product_type... Ts>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+    requires(kumi::concepts::follows_same_semantic<Ts...>)
+    {
+      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+      else
+      {
+        return kumi::_::builder(kumi::get<0>(kumi::forward_as_tuple(KUMI_FWD(ts)...)),
+                                kumi::_::intersection_proj_t<kumi::tuple<std::remove_cvref_t<Ts>...>, 0>{});
+      }
+    }
+  };
+  KUMI_VARIABLE_ABI constexpr left_intersection_t left_intersection{};
+  struct right_intersection_t
+  {
+    template<kumi::concepts::product_type... Ts>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+    requires(kumi::concepts::follows_same_semantic<Ts...>)
+    {
+      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+      else
+      {
+        constexpr std::size_t tgt = (sizeof...(Ts) > 1) ? 1 : 0;
+        return kumi::_::builder(kumi::get<tgt>(kumi::forward_as_tuple(KUMI_FWD(ts)...)),
+                                kumi::_::intersection_proj_t<kumi::tuple<std::remove_cvref_t<Ts>...>, tgt>{});
+      }
+    }
+  };
+  KUMI_VARIABLE_ABI constexpr right_intersection_t right_intersection{};
+  namespace result
+  {
+    template<kumi::concepts::product_type... Ts>
+    using left_intersection_t = decltype(kumi::left_intersection(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct left_intersection
+    {
+      using type = kumi::result::left_intersection_t<Ts...>;
+    };
+    template<kumi::concepts::product_type... Ts>
+    using right_intersection_t = decltype(kumi::right_intersection(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct right_intersection
+    {
+      using type = kumi::result::right_intersection_t<Ts...>;
     };
   }
 }
@@ -5406,6 +5589,58 @@ namespace kumi
 }
 namespace kumi
 {
+  struct left_symmetric_difference_t
+  {
+    template<kumi::concepts::product_type... Ts>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+    requires(kumi::concepts::follows_same_semantic<Ts...>)
+    {
+      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+      else
+      {
+        using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
+        using order_t = kumi::function::indexes_for<list_t>;
+        return kumi::_::builder(kumi::forward_as_tuple(KUMI_FWD(ts)...), kumi::_::symdiff_inner_t<list_t, order_t>{},
+                                kumi::_::symdiff_outer_t<list_t, order_t>{});
+      }
+    }
+  };
+  KUMI_VARIABLE_ABI constexpr left_symmetric_difference_t left_symmetric_difference{};
+  struct right_symmetric_difference_t
+  {
+    template<kumi::concepts::product_type... Ts>
+    [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+    requires(kumi::concepts::follows_same_semantic<Ts...>)
+    {
+      if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+      else
+      {
+        using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
+        using order_t = kumi::_::symdiff_right_order_t<kumi::function::indexes_for<list_t>>;
+        return kumi::_::builder(kumi::forward_as_tuple(KUMI_FWD(ts)...), kumi::_::symdiff_inner_t<list_t, order_t>{},
+                                kumi::_::symdiff_outer_t<list_t, order_t>{});
+      }
+    }
+  };
+  KUMI_VARIABLE_ABI constexpr right_symmetric_difference_t right_symmetric_difference{};
+  namespace result
+  {
+    template<kumi::concepts::product_type... Ts>
+    using left_symmetric_difference_t = decltype(kumi::left_symmetric_difference(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct left_symmetric_difference
+    {
+      using type = kumi::result::left_symmetric_difference_t<Ts...>;
+    };
+    template<kumi::concepts::product_type... Ts>
+    using right_symmetric_difference_t = decltype(kumi::right_symmetric_difference(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct right_symmetric_difference
+    {
+      using type = kumi::result::right_symmetric_difference_t<Ts...>;
+    };
+  }
+}
+namespace kumi
+{
   namespace _
   {
     template<typename T, std::size_t... I> KUMI_HIDDEN_ABI constexpr auto to_ref_(T&& t, std::index_sequence<I...>)
@@ -5522,13 +5757,61 @@ namespace kumi
 {
   namespace _
   {
-    template<typename T, std::size_t... I>
-    KUMI_HIDDEN_ABI consteval auto all_unique_(std::index_sequence<I...>) noexcept
+    template<bool Right> struct union_t
     {
-      using set = kumi::_::make_multiset_t<std::index_sequence<I...>, kumi::stored_element_t<I, T>...>;
-      return kumi::function::unique_index_sequence<(set{}(std::type_identity<kumi::stored_element_t<I, T>>{}) ==
-                                                    I)...>{};
-    }
+      template<kumi::concepts::product_type... Ts>
+      [[nodiscard]] KUMI_ABI constexpr auto operator()(Ts&&... ts) const
+      requires(kumi::concepts::follows_same_semantic<Ts...>)
+      {
+        if constexpr (sizeof...(Ts) == 0) return kumi::tuple{};
+        else
+        {
+          using list_t = kumi::tuple<std::remove_cvref_t<Ts>...>;
+          using order_t = kumi::function::indexes_for<list_t>;
+          return kumi::_::builder(kumi::forward_as_tuple(KUMI_FWD(ts)...),
+                                  kumi::_::union_inner_t<Right, list_t, order_t>{},
+                                  kumi::_::union_outer_t<Right, list_t, order_t>{});
+        }
+      }
+    };
+  }
+  struct left_union_t : kumi::_::union_t<false>
+  {
+  };
+  KUMI_VARIABLE_ABI constexpr left_union_t left_union{};
+  struct right_union_t : kumi::_::union_t<true>
+  {
+  };
+  KUMI_VARIABLE_ABI constexpr right_union_t right_union{};
+  namespace result
+  {
+    template<kumi::concepts::product_type... Ts>
+    using left_union_t = decltype(kumi::left_union(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct left_union
+    {
+      using type = kumi::result::left_union_t<Ts...>;
+    };
+    template<kumi::concepts::product_type... Ts>
+    using right_union_t = decltype(kumi::right_union(kumi::declval<Ts>()...));
+    template<kumi::concepts::product_type... Ts> struct right_union
+    {
+      using type = kumi::result::right_union_t<Ts...>;
+    };
+  }
+}
+namespace kumi
+{
+  namespace _
+  {
+    template<typename T, typename Seq>
+    extern std::index_sequence<>
+      all_unique_proj;
+    template<typename T, std::size_t... I>
+    extern kumi::function::unique_index_sequence<(
+      !kumi::_::present_in_v<kumi::stored_element_t<I, T>, T, std::make_index_sequence<I>>)...>
+      all_unique_proj<T, std::index_sequence<I...>>;
+    template<typename T>
+    using all_unique_proj_t = decltype(kumi::_::all_unique_proj<T, kumi::function::indexes_for<T>>);
     template<typename T, std::size_t... I> KUMI_HIDDEN_ABI consteval auto unique_(std::index_sequence<I...>) noexcept
     {
       return kumi::function::adjacent_index_sequence<
@@ -5553,11 +5836,7 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return t;
-      else
-      {
-        constexpr auto proj = kumi::_::all_unique_<T>(kumi::function::indexes_for<T>{});
-        return kumi::_::builder(KUMI_FWD(t), proj);
-      }
+      else return kumi::_::builder(KUMI_FWD(t), kumi::_::all_unique_proj_t<T>{});
     }
   };
   KUMI_VARIABLE_ABI constexpr unique_t unique{};
