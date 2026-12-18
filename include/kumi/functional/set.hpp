@@ -249,5 +249,67 @@ namespace kumi
 
     template<bool Right, typename List, typename Seq>
     using union_outer_t = decltype(kumi::_::union_outer<Right, List, Seq>);
+
+    // True if the type of the element at position I of the source at position S of List is found in an
+    // odd number of the sources.
+    template<typename List, std::size_t S, std::size_t I>
+    inline constexpr bool symdiff_kept_v =
+      kumi::_::present_in_list_v<kumi::stored_element_t<I, kumi::element_t<S, List>>,
+                                 List,
+                                 kumi::function::indexes_for<List>> %
+        2u !=
+      0u;
+
+    // Index projection of the source at position S of List, keeping the elements whose types are
+    // found in an odd number of the sources.
+    template<typename List, std::size_t S, typename Seq>
+    extern std::index_sequence<>
+      symdiff_proj; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
+    template<typename List, std::size_t S, std::size_t... I>
+    extern kumi::function::select_index_sequence<symdiff_kept_v<List, S, I>...>
+      symdiff_proj<List, S, std::index_sequence<I...>>; // NOSONAR - S5421: Extern template partial specialization
+                                                        // cannot be const
+
+    template<typename List, std::size_t S>
+    using symdiff_proj_t =
+      decltype(kumi::_::symdiff_proj<List, S, kumi::function::indexes_for<kumi::element_t<S, List>>>);
+
+    // Final index sequence of the kept elements of the sources of List visited at the positions of Seq.
+    template<typename List, typename Seq>
+    extern std::index_sequence<>
+      symdiff_inner; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
+    template<typename List, std::size_t... V>
+    extern kumi::function::cat_index_sequence<symdiff_proj_t<List, V>...>
+      symdiff_inner<List, std::index_sequence<V...>>; // NOSONAR - S5421: Extern template partial specialization
+                                                      // cannot be const
+
+    template<typename List, typename Seq> using symdiff_inner_t = decltype(kumi::_::symdiff_inner<List, Seq>);
+
+    // Source position of each kept element of the sources of List visited at the positions of Seq.
+    template<typename List, typename Seq>
+    extern std::index_sequence<>
+      symdiff_outer; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
+    template<typename List, std::size_t... V>
+    extern kumi::function::cat_index_sequence<
+      kumi::function::fill_index_sequence<V, symdiff_proj_t<List, V>::size()>...>
+      symdiff_outer<List, std::index_sequence<V...>>; // NOSONAR - S5421: Extern template partial specialization
+                                                      // cannot be const
+
+    template<typename List, typename Seq> using symdiff_outer_t = decltype(kumi::_::symdiff_outer<List, Seq>);
+
+    // Visit order of the right_ variant: the second argument is visited first, then the first one,
+    // then the remaining ones in order. A single argument keeps its order.
+    template<typename Seq>
+    extern Seq symdiff_right_order; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
+    template<std::size_t... K>
+    extern std::index_sequence<1, 0, K...>
+      symdiff_right_order<std::index_sequence<0, 1, K...>>; // NOSONAR - S5421: Extern template partial specialization
+                                                            // cannot be const
+
+    template<typename Seq> using symdiff_right_order_t = decltype(kumi::_::symdiff_right_order<Seq>);
   }
 }
