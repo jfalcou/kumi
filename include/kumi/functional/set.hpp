@@ -183,5 +183,23 @@ namespace kumi
     template<typename List, std::size_t Tgt>
     using difference_proj_t =
       decltype(kumi::_::diff_proj<List, Tgt, kumi::function::indexes_for<kumi::element_t<Tgt, List>>>);
+
+    // Index projection of the target (position Tgt of List), keeping the elements whose types are found in
+    // every source: the target is one of them and stores every element of the target.
+    template<typename List, std::size_t Tgt, typename Seq>
+    extern std::index_sequence<>
+      intersection_proj; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
+    template<typename List, std::size_t Tgt, std::size_t... I>
+    extern kumi::function::select_index_sequence<(
+      kumi::_::present_in_list_v<kumi::stored_element_t<I, kumi::element_t<Tgt, List>>,
+                                 List,
+                                 kumi::function::indexes_for<List>> == kumi::size_v<List>)...>
+      intersection_proj<List, Tgt, std::index_sequence<I...>>; // NOSONAR - S5421: Extern template partial
+                                                               // specialization cannot be const
+
+    template<typename List, std::size_t Tgt>
+    using intersection_proj_t =
+      decltype(kumi::_::intersection_proj<List, Tgt, kumi::function::indexes_for<kumi::element_t<Tgt, List>>>);
   }
 }
