@@ -11,13 +11,19 @@ namespace kumi
 {
   namespace _
   {
+    // Index projection of T, keeping the first occurrence of each stored element type.
+    template<typename T, typename Seq>
+    extern std::index_sequence<>
+      all_unique_proj; // NOSONAR - S5421: Extern template partial specialization cannot be const
+
     template<typename T, std::size_t... I>
-    KUMI_HIDDEN_ABI consteval auto all_unique_(std::index_sequence<I...>) noexcept
-    {
-      using set = kumi::_::make_multiset_t<std::index_sequence<I...>, kumi::stored_element_t<I, T>...>;
-      return kumi::function::unique_index_sequence<(set{}(std::type_identity<kumi::stored_element_t<I, T>>{}) ==
-                                                    I)...>{};
-    }
+    extern kumi::function::unique_index_sequence<(
+      !kumi::_::present_in_v<kumi::stored_element_t<I, T>, T, std::make_index_sequence<I>>)...>
+      all_unique_proj<T, std::index_sequence<I...>>; // NOSONAR - S5421: Extern template partial specialization cannot
+                                                     // be const
+
+    template<typename T>
+    using all_unique_proj_t = decltype(kumi::_::all_unique_proj<T, kumi::function::indexes_for<T>>);
 
     template<typename T, std::size_t... I> KUMI_HIDDEN_ABI consteval auto unique_(std::index_sequence<I...>) noexcept
     {
@@ -45,11 +51,7 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return t;
-      else
-      {
-        constexpr auto proj = kumi::_::all_unique_<T>(kumi::function::indexes_for<T>{});
-        return kumi::_::builder(KUMI_FWD(t), proj);
-      }
+      else return kumi::_::builder(KUMI_FWD(t), kumi::_::all_unique_proj_t<T>{});
     }
   };
 

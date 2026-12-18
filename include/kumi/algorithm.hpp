@@ -62,6 +62,7 @@ namespace kumi
 #include <kumi/algorithm/cast.hpp>
 #include <kumi/algorithm/cat.hpp>
 #include <kumi/algorithm/contains.hpp>
+#include <kumi/algorithm/difference.hpp>
 #include <kumi/algorithm/extract.hpp>
 #include <kumi/algorithm/for_each.hpp>
 #include <kumi/algorithm/find.hpp>
