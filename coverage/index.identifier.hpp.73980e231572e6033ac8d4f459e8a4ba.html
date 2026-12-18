@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-18 17:42:41</td>
+      <td>2026-12-18 22:52:48</td>
     </tr>
   </table>
 </div>
@@ -131,7 +131,7 @@
     <tr><td><a href="#l188">kumi::field&lt;kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;, std::unwrap_ref_decay&lt;double&amp;&gt;::type&gt; kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;::operator=&lt;double&amp;&gt;(double&amp;) const (line 188)</a></td><td>called 15 times, returned 15 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l188">kumi::field&lt;kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;, std::unwrap_ref_decay&lt;float&amp;&gt;::type&gt; kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;::operator=&lt;float&amp;&gt;(float&amp;) const (line 188)</a></td><td>called 4 times, returned 4 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l188">kumi::field&lt;kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;, std::unwrap_ref_decay&lt;float&gt;::type&gt; kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;::operator=&lt;float&gt;(float&amp;&amp;) const (line 188)</a></td><td>called 3 times, returned 3 times</td><td>100.0%</td></tr>
-    <tr><td><a href="#l188">kumi::field&lt;kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;, std::unwrap_ref_decay&lt;int*&gt;::type&gt; kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;::operator=&lt;int*&gt;(int*&amp;&amp;) const (line 188)</a></td><td>called 2 times, returned 2 times</td><td>100.0%</td></tr>
+    <tr><td><a href="#l188">kumi::field&lt;kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;, std::unwrap_ref_decay&lt;int*&gt;::type&gt; kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;::operator=&lt;int*&gt;(int*&amp;&amp;) const (line 188)</a></td><td>called 10 times, returned 10 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l188">kumi::field&lt;kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;, std::unwrap_ref_decay&lt;int&gt;::type&gt; kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;::operator=&lt;int&gt;(int&amp;&amp;) const (line 188)</a></td><td>called 4 times, returned 4 times</td><td>100.0%</td></tr>
     <tr><td><a href="#l188">kumi::field&lt;kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;, std::unwrap_ref_decay&lt;ns::price&amp;&gt;::type&gt; kumi::name&lt;kumi::str&lt;1ul&gt;{char [2]{(char)99}}&gt;::operator=&lt;ns::price&amp;&gt;(ns::price&amp;) const (line 188)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
     <tr><td><a href="#l63">kumi::field&lt;kumi::name&lt;kumi::str&lt;4ul&gt;{char [5]{(char)110, (char)97, (char)109, (char)101}}&gt;, std::unwrap_ref_decay&lt;std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; &gt;::type&gt; kumi::identifier&lt;kumi::name&lt;kumi::str&lt;4ul&gt;{char [5]{(char)110, (char)97, (char)109, (char)101}}&gt;, void&gt;::operator=&lt;std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; &gt;(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;&amp;&amp;) const (line 63)</a></td><td>called 1 time, returned 1 time</td><td>100.0%</td></tr>
@@ -1472,7 +1472,7 @@
       <td class="lineno"><a id="l188" href="#l188">188</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">380</td>
+      <td class="linecount coveredLine">388</td>
       <td class="src coveredLine"><span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">kumi</span><span class="o">::</span><span class="n">field</span><span class="o">&lt;</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unwrap_ref_decay_t</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span></td>
     </tr>
     <tr class="source-line">
@@ -1486,7 +1486,7 @@
       <td class="lineno"><a id="l190" href="#l190">190</a></td>
       <td class="linebranch">
       </td>
-      <td class="linecount coveredLine">380</td>
+      <td class="linecount coveredLine">388</td>
       <td class="src coveredLine"><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="n">KUMI_FWD</span><span class="p">(</span><span class="n">v</span><span class="p">)};</span></td>
     </tr>
     <tr class="source-line">

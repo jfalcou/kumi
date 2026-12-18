@@ -22,7 +22,11 @@ var searchData=
   ['restructurings_19',['Restructurings',['../group__kumi__restructurings.html',1,'']]],
   ['reverse_20',['reverse',['../group__kumi__reverse.html#ga48f6e5775e61dca804eda8b0bd354d6f',1,'kumi']]],
   ['reverse_5findex_5fsequence_21',['reverse_index_sequence',['../group__kumi__function__reverse__index__sequence.html#ga885127642ae710479faebf90f37ba6b8',1,'kumi::function']]],
-  ['rotate_5findex_5fsequence_22',['rotate_index_sequence',['../group__kumi__function__rotate__index__sequence.html#gaf80ca8e67a8eec3669b6e67c1a3c09ae',1,'kumi::function']]],
-  ['rotate_5fleft_23',['rotate_left',['../group__kumi__rotate__left.html#gadbc56977f82e2eaefe486c0a9457f01c',1,'kumi']]],
-  ['rotate_5fright_24',['rotate_right',['../group__kumi__rotate__right.html#gaffd5dbb36e1c70d2fc058ffe03afef3e',1,'kumi']]]
+  ['right_5fdifference_22',['right_difference',['../group__kumi__right__difference.html#ga012455d28c6aa921c8e61a588da80379',1,'kumi']]],
+  ['right_5fintersection_23',['right_intersection',['../group__kumi__right__intersection.html#ga5241bf8d2efc12bac900bdc41273c84d',1,'kumi']]],
+  ['right_5fsymmetric_5fdifference_24',['right_symmetric_difference',['../group__kumi__right__symmetric__difference.html#ga610ea1e244084b6cc61dde6aab0deb11',1,'kumi']]],
+  ['right_5funion_25',['right_union',['../group__kumi__right__union.html#gac4a63c5717251bfc04ec19485fad963c',1,'kumi']]],
+  ['rotate_5findex_5fsequence_26',['rotate_index_sequence',['../group__kumi__function__rotate__index__sequence.html#gaf80ca8e67a8eec3669b6e67c1a3c09ae',1,'kumi::function']]],
+  ['rotate_5fleft_27',['rotate_left',['../group__kumi__rotate__left.html#gadbc56977f82e2eaefe486c0a9457f01c',1,'kumi']]],
+  ['rotate_5fright_28',['rotate_right',['../group__kumi__rotate__right.html#gaffd5dbb36e1c70d2fc058ffe03afef3e',1,'kumi']]]
 ];

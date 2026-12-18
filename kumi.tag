@@ -2613,6 +2613,34 @@
       <arglist></arglist>
     </member>
     <member kind="variable">
+      <type>constexpr left_difference_t</type>
+      <name>left_difference</name>
+      <anchorfile>group__kumi__left__difference.html</anchorfile>
+      <anchor>ga0bd9b75e602e7e780943b1a623e7781a</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr left_intersection_t</type>
+      <name>left_intersection</name>
+      <anchorfile>group__kumi__left__intersection.html</anchorfile>
+      <anchor>gab3982a5e1a9f61c44606a48ced5682bd</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr left_symmetric_difference_t</type>
+      <name>left_symmetric_difference</name>
+      <anchorfile>group__kumi__left__symmetric__difference.html</anchorfile>
+      <anchor>ga56ae7d4f509448d561722b4165cf9b15</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr left_union_t</type>
+      <name>left_union</name>
+      <anchorfile>group__kumi__left__union.html</anchorfile>
+      <anchor>ga71aa0e7e230a545c2512dc7fcb24399e</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
       <type>constexpr locate_t</type>
       <name>locate</name>
       <anchorfile>group__kumi__locate.html</anchorfile>
@@ -2813,6 +2841,34 @@
       <name>reverse</name>
       <anchorfile>group__kumi__reverse.html</anchorfile>
       <anchor>ga48f6e5775e61dca804eda8b0bd354d6f</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr right_difference_t</type>
+      <name>right_difference</name>
+      <anchorfile>group__kumi__right__difference.html</anchorfile>
+      <anchor>ga012455d28c6aa921c8e61a588da80379</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr right_intersection_t</type>
+      <name>right_intersection</name>
+      <anchorfile>group__kumi__right__intersection.html</anchorfile>
+      <anchor>ga5241bf8d2efc12bac900bdc41273c84d</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr right_symmetric_difference_t</type>
+      <name>right_symmetric_difference</name>
+      <anchorfile>group__kumi__right__symmetric__difference.html</anchorfile>
+      <anchor>ga610ea1e244084b6cc61dde6aab0deb11</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr right_union_t</type>
+      <name>right_union</name>
+      <anchorfile>group__kumi__right__union.html</anchorfile>
+      <anchor>gac4a63c5717251bfc04ec19485fad963c</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -3669,7 +3725,15 @@
     <subgroup>kumi_all_unique</subgroup>
     <subgroup>kumi_filter</subgroup>
     <subgroup>kumi_filter_not</subgroup>
+    <subgroup>kumi_left_difference</subgroup>
+    <subgroup>kumi_left_intersection</subgroup>
+    <subgroup>kumi_left_symmetric_difference</subgroup>
+    <subgroup>kumi_left_union</subgroup>
     <subgroup>kumi_partition</subgroup>
+    <subgroup>kumi_right_difference</subgroup>
+    <subgroup>kumi_right_intersection</subgroup>
+    <subgroup>kumi_right_symmetric_difference</subgroup>
+    <subgroup>kumi_right_union</subgroup>
     <subgroup>kumi_unique</subgroup>
   </compound>
   <compound kind="group">
@@ -4955,6 +5019,54 @@
     </member>
   </compound>
   <compound kind="group">
+    <name>kumi_left_difference</name>
+    <title>kumi::left_difference</title>
+    <filename>group__kumi__left__difference.html</filename>
+    <member kind="variable">
+      <type>constexpr left_difference_t</type>
+      <name>kumi::left_difference</name>
+      <anchorfile>group__kumi__left__difference.html</anchorfile>
+      <anchor>ga0bd9b75e602e7e780943b1a623e7781a</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_left_intersection</name>
+    <title>kumi::left_intersection</title>
+    <filename>group__kumi__left__intersection.html</filename>
+    <member kind="variable">
+      <type>constexpr left_intersection_t</type>
+      <name>kumi::left_intersection</name>
+      <anchorfile>group__kumi__left__intersection.html</anchorfile>
+      <anchor>gab3982a5e1a9f61c44606a48ced5682bd</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_left_symmetric_difference</name>
+    <title>kumi::left_symmetric_difference</title>
+    <filename>group__kumi__left__symmetric__difference.html</filename>
+    <member kind="variable">
+      <type>constexpr left_symmetric_difference_t</type>
+      <name>kumi::left_symmetric_difference</name>
+      <anchorfile>group__kumi__left__symmetric__difference.html</anchorfile>
+      <anchor>ga56ae7d4f509448d561722b4165cf9b15</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_left_union</name>
+    <title>kumi::left_union</title>
+    <filename>group__kumi__left__union.html</filename>
+    <member kind="variable">
+      <type>constexpr left_union_t</type>
+      <name>kumi::left_union</name>
+      <anchorfile>group__kumi__left__union.html</anchorfile>
+      <anchor>ga71aa0e7e230a545c2512dc7fcb24399e</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
     <name>kumi_literals_c</name>
     <title>kumi::literals::operator&quot;&quot;_c</title>
     <filename>group__kumi__literals__c.html</filename>
@@ -5364,6 +5476,54 @@
       <name>kumi::reverse</name>
       <anchorfile>group__kumi__reverse.html</anchorfile>
       <anchor>ga48f6e5775e61dca804eda8b0bd354d6f</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_right_difference</name>
+    <title>kumi::right_difference</title>
+    <filename>group__kumi__right__difference.html</filename>
+    <member kind="variable">
+      <type>constexpr right_difference_t</type>
+      <name>kumi::right_difference</name>
+      <anchorfile>group__kumi__right__difference.html</anchorfile>
+      <anchor>ga012455d28c6aa921c8e61a588da80379</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_right_intersection</name>
+    <title>kumi::right_intersection</title>
+    <filename>group__kumi__right__intersection.html</filename>
+    <member kind="variable">
+      <type>constexpr right_intersection_t</type>
+      <name>kumi::right_intersection</name>
+      <anchorfile>group__kumi__right__intersection.html</anchorfile>
+      <anchor>ga5241bf8d2efc12bac900bdc41273c84d</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_right_symmetric_difference</name>
+    <title>kumi::right_symmetric_difference</title>
+    <filename>group__kumi__right__symmetric__difference.html</filename>
+    <member kind="variable">
+      <type>constexpr right_symmetric_difference_t</type>
+      <name>kumi::right_symmetric_difference</name>
+      <anchorfile>group__kumi__right__symmetric__difference.html</anchorfile>
+      <anchor>ga610ea1e244084b6cc61dde6aab0deb11</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_right_union</name>
+    <title>kumi::right_union</title>
+    <filename>group__kumi__right__union.html</filename>
+    <member kind="variable">
+      <type>constexpr right_union_t</type>
+      <name>kumi::right_union</name>
+      <anchorfile>group__kumi__right__union.html</anchorfile>
+      <anchor>gac4a63c5717251bfc04ec19485fad963c</anchor>
       <arglist></arglist>
     </member>
   </compound>
