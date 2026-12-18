@@ -1833,6 +1833,10 @@
     <filename>structkumi_1_1unknown.html</filename>
   </compound>
   <compound kind="concept">
+    <name>kumi::callable</name>
+    <filename>conceptkumi_1_1callable.html</filename>
+  </compound>
+  <compound kind="concept">
     <name>kumi::concepts::compatible_product_types</name>
     <filename>conceptkumi_1_1concepts_1_1compatible__product__types.html</filename>
   </compound>
@@ -1998,6 +2002,7 @@
     <class kind="class">kumi::tuple</class>
     <class kind="class">kumi::unit</class>
     <class kind="class">kumi::unknown</class>
+    <concept>kumi::callable</concept>
     <member kind="typedef">
       <type>decltype(kumi_implementation_defined)</type>
       <name>container_type_t</name>
@@ -3405,6 +3410,7 @@
     <filename>group__kumi__functional.html</filename>
     <subgroup>kumi_bind_back</subgroup>
     <subgroup>kumi_bind_front</subgroup>
+    <subgroup>kumi_callable</subgroup>
     <subgroup>kumi_function_adjacent_index_sequence</subgroup>
     <subgroup>kumi_function_bit_and</subgroup>
     <subgroup>kumi_function_bit_not</subgroup>
@@ -3896,6 +3902,12 @@
       <anchor>ga2797c81f32afec2f2ce4856a5155807c</anchor>
       <arglist></arglist>
     </member>
+  </compound>
+  <compound kind="group">
+    <name>kumi_callable</name>
+    <title>kumi::callable</title>
+    <filename>group__kumi__callable.html</filename>
+    <concept>kumi::callable</concept>
   </compound>
   <compound kind="group">
     <name>kumi_capture_field</name>
