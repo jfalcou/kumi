@@ -29,6 +29,8 @@
 <script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
 <script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
 <script type="text/javascript" src="doxygen-awesome-tabs.js"></script>
+<script type="text/javascript" src="highlight.min.js"></script>
+<script type="text/javascript" src="cmake.min.js"></script>
 <script type="text/javascript" src="copacabana.js"></script>
 <script type="text/javascript">
   DoxygenAwesomeParagraphLink.init()
@@ -36,6 +38,7 @@
   DoxygenAwesomeFragmentCopyButton.init()
   SendToGodbolt.init(GODBOLT_LIBRARIES, GODBOLT_COMPILER, GODBOLT_OPTIONS)
   Copacabana.hideImplementationDefined()
+  Copacabana.highlight()
 </script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="navtreedata.js"></script>
@@ -67,7 +70,7 @@ MathJax.Hub.Config({
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.svg"/></td>
+  <td id="projectlogo"><a href="index.html"><img alt="Logo" src="logo.svg"/></a></td>
   <td id="projectalign">
    <div id="projectname">KUMI<span id="projectnumber">&#160;v5.0.0</span>
    </div>
@@ -208,7 +211,7 @@ As a CMake dependency</h1>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><p class="startli"><b class="tab-title">FetchContent</b></p>
 <p class="startli">You can also use CMake FetchContent operation and use the <span class="tt">kumi::kumi</span> library target that our CMake exports.</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">##==================================================================================================</div>
 <div class="line">## Your project setup</div>
 <div class="line">##==================================================================================================</div>
 <div class="line">cmake_minimum_required(VERSION 3.28)</div>
@@ -223,7 +226,7 @@ As a CMake dependency</h1>
 </div><!-- fragment --></li>
 <li><p class="startli"><b class="tab-title">CPM</b></p>
 <p class="startli">The <b>KUMI</b> library can be setup using <a href="https://github.com/cpm-cmake/CPM.cmake">CPM</a>:</p>
-<div class="fragment"><div class="line">##==================================================================================================</div>
+<div data-language="cmake"></div><div class="fragment"><div class="line">##==================================================================================================</div>
 <div class="line">## Your project setup</div>
 <div class="line">##==================================================================================================</div>
 <div class="line">cmake_minimum_required(VERSION 3.28)</div>

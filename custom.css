@@ -86,10 +86,39 @@ div.code-output, pre.code-output {
     font-size: var(--code-font-size) !important;
 }
 
+a > code, a > span.tt {
+    color: var(--link-color);
+}
+
 code, div.code-output, pre.code-output {
     border-radius: var(--border-radius-small);
     border: 1px solid var(--separator-color);
     overflow: hidden;
+}
+
+.fragment .line.hljs {
+    padding-left: 0;
+    text-indent: 0;
+}
+
+.fragment .hljs-title, .fragment .hljs-attr, .fragment .hljs-built_in {
+    color: var(--fragment-keyword);
+}
+
+.fragment .hljs-keyword, .fragment .hljs-literal {
+    color: var(--fragment-keywordtype);
+}
+
+.fragment .hljs-variable, .fragment .hljs-number, .fragment .hljs-meta {
+    color: var(--fragment-preprocessor);
+}
+
+.fragment .hljs-string {
+    color: var(--fragment-token);
+}
+
+.fragment .hljs-comment {
+    color: var(--fragment-comment);
 }
 
 dl.compiler {
