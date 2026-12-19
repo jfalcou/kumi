@@ -7,6 +7,9 @@ Change Log {#kumi_changelog}
 * Return a [`kumi::array`](@ref kumi::array) in place of a `kumi::tuple` from `generate`, `fill`, `iota`, and the
   algorithms on power types when the components of the result share one type
   ([#321](https://github.com/jfalcou/kumi/pull/321)).
+* Call one instance of `f` for every element of [`kumi::map`](@ref kumi::map),
+  [`kumi::map_index`](@ref kumi::map_index), and [`kumi::map_field`](@ref kumi::map_field), in an unspecified order
+  ([#373](https://github.com/jfalcou/kumi/pull/373)).
 
 ### New Features
 * Select the product type built by `generate`, `fill`, and `iota` with a [`kumi::as`](@ref kumi::as) argument, and
@@ -60,6 +63,9 @@ Change Log {#kumi_changelog}
 * Reduce the compile time and the compile memory of [`kumi::fold_left`](@ref kumi::fold_left) and
   [`kumi::fold_right`](@ref kumi::fold_right) on elements of distinct types
   ([#352](https://github.com/jfalcou/kumi/pull/352)).
+* Reduce the compile time and the compile memory of [`kumi::map`](@ref kumi::map) and
+  [`kumi::map_index`](@ref kumi::map_index) on up to three product types
+  ([#373](https://github.com/jfalcou/kumi/pull/373)).
 
 ### Documentation
 * Compare the compile time of **KUMI** with the standard library on the inclusion of the headers and on 25 operations
