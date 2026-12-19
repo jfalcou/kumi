@@ -16,7 +16,7 @@ namespace kumi
       if constexpr (kumi::concepts::record_type<T>)
       {
         using res_t = kumi::builder_make_t<
-          T, kumi::field<decltype(kumi::identifier_of<kumi::element_t<I, T>>()), kumi::stored_member_t<I, T>&&>...>;
+          T, kumi::field<kumi::_::identifier_of_t<kumi::element_t<I, T>>, kumi::stored_member_t<I, T>&&>...>;
         return res_t{kumi::field_value_of(get<I>(KUMI_FWD(t)))...};
       }
       else

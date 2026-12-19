@@ -114,7 +114,7 @@ namespace kumi
     }
   };
 
-  struct flatten_all_t : private kumi::flatten_t
+  struct flatten_all_t
   {
     template<kumi::concepts::product_type T, typename Func>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, Func f) const
@@ -122,8 +122,9 @@ namespace kumi
       if constexpr (kumi::concepts::empty_product_type<T>) return KUMI_FWD(t);
       else
       {
-        return this->flatten_t::operator()(
-          kumi::_::flatten_all_(KUMI_FWD(t), kumi::_::flatten_all_case, f, (*this), kumi::function::indexes_for<T>{}));
+        auto r =
+          kumi::_::flatten_all_(KUMI_FWD(t), kumi::_::flatten_all_case, f, (*this), kumi::function::indexes_for<T>{});
+        return kumi::_::flatten_(KUMI_MOVE(r), kumi::_::flatten_case, kumi::function::indexes_for<decltype(r)>{});
       }
     }
 

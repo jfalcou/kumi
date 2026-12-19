@@ -21,7 +21,7 @@ namespace kumi::_
     if constexpr (kumi::concepts::record_type<T>)                                                                      \
     {                                                                                                                  \
       return kumi::builder<T>::make(                                                                                   \
-        kumi::capture_field<kumi::identifier_of<kumi::element_t<I, T>>()>(                                             \
+        kumi::capture_field<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(                                        \
           kumi::field_value_of(get<I>(KUMI_FWD(t)))                                                                    \
             op kumi::field_value_of(get<I>(KUMI_FWD(u))))...);                                                         \
     }                                                                                                                  \

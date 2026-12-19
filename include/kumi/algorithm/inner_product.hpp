@@ -17,8 +17,9 @@ namespace kumi
     {
       if constexpr (kumi::concepts::record_type<T>)
         return (kumi::_::fold_state{sum, init} >> ... >>
-                kumi::_::fold_operand{kumi::invoke(prod, get<kumi::identifier_of<kumi::element_t<I, T>>()>(KUMI_FWD(t)),
-                                                   get<kumi::identifier_of<kumi::element_t<I, U>>()>(KUMI_FWD(u)))})
+                kumi::_::fold_operand{
+                  kumi::invoke(prod, get<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(KUMI_FWD(t)),
+                               get<kumi::_::identifier_of_t<kumi::element_t<I, U>>{}>(KUMI_FWD(u)))})
           .value;
       else
         return (kumi::_::fold_state{sum, init} >> ... >>
@@ -31,8 +32,8 @@ namespace kumi
     {
       if constexpr (kumi::concepts::record_type<T>)
         return (init + ... +
-                (get<kumi::identifier_of<kumi::element_t<I, T>>()>(KUMI_FWD(t)) *
-                 get<kumi::identifier_of<kumi::element_t<I, U>>()>(KUMI_FWD(u))));
+                (get<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(KUMI_FWD(t)) *
+                 get<kumi::_::identifier_of_t<kumi::element_t<I, U>>{}>(KUMI_FWD(u))));
 
       else return (init + ... + (get<I>(KUMI_FWD(t)) * get<I>(KUMI_FWD(u))));
     }

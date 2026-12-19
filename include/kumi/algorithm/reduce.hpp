@@ -14,7 +14,8 @@ namespace kumi
     template<std::size_t L, std::size_t R, typename M, typename T> KUMI_HIDDEN_ABI constexpr auto reduce_(M&& m, T&& t)
     {
       constexpr auto N = R - L;
-      if constexpr (N == 1) return get<L>(KUMI_FWD(t));
+      if constexpr (N == 1 && kumi::concepts::record_type<T>) return kumi::field_value_of(get<L>(KUMI_FWD(t)));
+      else if constexpr (N == 1) return get<L>(KUMI_FWD(t));
       else
         return kumi::invoke(KUMI_FWD(m), reduce_<L, L + (N / 2)>(KUMI_FWD(m), KUMI_FWD(t)),
                             reduce_<L + (N / 2), R>(KUMI_FWD(m), KUMI_FWD(t)));
@@ -24,7 +25,9 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr auto map_reduce_(M&& m, T&& t, F f)
     {
       constexpr auto N = R - L;
-      if constexpr (N == 1) return kumi::invoke(f, get<L>(KUMI_FWD(t)));
+      if constexpr (N == 1 && kumi::concepts::record_type<T>)
+        return kumi::invoke(f, kumi::field_value_of(get<L>(KUMI_FWD(t))));
+      else if constexpr (N == 1) return kumi::invoke(f, get<L>(KUMI_FWD(t)));
       else
         return kumi::invoke(KUMI_FWD(m), map_reduce_<L, L + (N / 2)>(KUMI_FWD(m), KUMI_FWD(t), f),
                             map_reduce_<L + (N / 2), R>(KUMI_FWD(m), KUMI_FWD(t), f));
@@ -37,8 +40,6 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(M&& m, T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return m.identity;
-      else if constexpr (kumi::concepts::record_type<T>) return (*this)(KUMI_FWD(m), kumi::values_of(KUMI_FWD(t)));
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return get<0>(KUMI_FWD(t));
       else return kumi::_::reduce_<0, kumi::size_v<T>>(KUMI_FWD(m), KUMI_FWD(t));
     }
 
@@ -56,8 +57,6 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, M&& m, T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return m.identity;
-      else if constexpr (kumi::concepts::record_type<T>) return (*this)(f, KUMI_FWD(m), kumi::values_of(KUMI_FWD(t)));
-      else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::invoke(f, get<0>(KUMI_FWD(t)));
       else return kumi::_::map_reduce_<0, kumi::size_v<T>>(KUMI_FWD(m), KUMI_FWD(t), f);
     }
 
@@ -69,73 +68,90 @@ namespace kumi
     }
   };
 
-  struct sum_t : private kumi::reduce_t
+  struct sum_t
   {
     template<kumi::concepts::product_type T, typename Value>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, Value init) const
     {
-      return this->reduce_t::operator()(kumi::function::plus, KUMI_FWD(t), init);
+      if constexpr (kumi::concepts::empty_product_type<T>) return init;
+      else return kumi::function::plus(init, kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::plus, KUMI_FWD(t)));
     }
 
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      return this->reduce_t::operator()(kumi::function::plus, KUMI_FWD(t));
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::function::plus.identity;
+      else return kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::plus, KUMI_FWD(t));
     }
   };
 
-  struct prod_t : private kumi::reduce_t
+  struct prod_t
   {
     template<kumi::concepts::product_type T, typename Value>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, Value init) const
     {
-      return this->reduce_t::operator()(kumi::function::multiplies, KUMI_FWD(t), init);
+      if constexpr (kumi::concepts::empty_product_type<T>) return init;
+      else
+        return kumi::function::multiplies(
+          init, kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::multiplies, KUMI_FWD(t)));
     }
 
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      return this->reduce_t::operator()(kumi::function::multiplies, KUMI_FWD(t));
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::function::multiplies.identity;
+      else return kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::multiplies, KUMI_FWD(t));
     }
   };
 
-  struct bit_and_t : private kumi::reduce_t
+  struct bit_and_t
   {
     template<kumi::concepts::product_type T, typename Value>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, Value init) const
     {
-      return this->reduce_t::operator()(kumi::function::bit_and, KUMI_FWD(t), init);
+      if constexpr (kumi::concepts::empty_product_type<T>) return init;
+      else
+        return kumi::function::bit_and(init,
+                                       kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::bit_and, KUMI_FWD(t)));
     }
 
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      return this->reduce_t::operator()(kumi::function::bit_and, KUMI_FWD(t));
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::function::bit_and.identity;
+      else return kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::bit_and, KUMI_FWD(t));
     }
   };
 
-  struct bit_or_t : private kumi::reduce_t
+  struct bit_or_t
   {
     template<kumi::concepts::product_type T, typename Value>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, Value init) const
     {
-      return this->reduce_t::operator()(kumi::function::bit_or, KUMI_FWD(t), init);
+      if constexpr (kumi::concepts::empty_product_type<T>) return init;
+      else
+        return kumi::function::bit_or(init, kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::bit_or, KUMI_FWD(t)));
     }
 
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      return this->reduce_t::operator()(kumi::function::bit_or, KUMI_FWD(t));
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::function::bit_or.identity;
+      else return kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::bit_or, KUMI_FWD(t));
     }
   };
 
-  struct bit_xor_t : private kumi::reduce_t
+  struct bit_xor_t
   {
     template<kumi::concepts::product_type T, typename Value>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, Value init) const
     {
-      return this->reduce_t::operator()(kumi::function::bit_xor, KUMI_FWD(t), init);
+      if constexpr (kumi::concepts::empty_product_type<T>) return init;
+      else
+        return kumi::function::bit_xor(init,
+                                       kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::bit_xor, KUMI_FWD(t)));
     }
 
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      return this->reduce_t::operator()(kumi::function::bit_xor, KUMI_FWD(t));
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::function::bit_xor.identity;
+      else return kumi::_::reduce_<0, kumi::size_v<T>>(kumi::function::bit_xor, KUMI_FWD(t));
     }
   };
 

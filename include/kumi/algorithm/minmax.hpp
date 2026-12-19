@@ -25,21 +25,39 @@ namespace kumi
     template<typename F, typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto minmax_(F f, T&& t, V v, std::index_sequence<I...>)
     {
-      return (kumi::_::fold_state{f, v} >> ... >> kumi::_::fold_operand{get<I + 1>(KUMI_FWD(t))}).value;
+      if constexpr (kumi::concepts::record_type<T>)
+        return (kumi::_::fold_state{f, v} >> ... >>
+                kumi::_::fold_operand{kumi::field_value_of(get<I + 1>(KUMI_FWD(t)))})
+          .value;
+      else return (kumi::_::fold_state{f, v} >> ... >> kumi::_::fold_operand{get<I + 1>(KUMI_FWD(t))}).value;
     }
 
     template<typename M, typename F, typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto map_minmax_(M m, F f, T&& t, V v, std::index_sequence<I...>)
     {
-      return (kumi::_::fold_state{f, kumi::invoke(m, v)} >> ... >>
-              kumi::_::fold_operand{kumi::invoke(m, get<I + 1>(KUMI_FWD(t)))})
-        .value;
+      if constexpr (kumi::concepts::record_type<T>)
+        return (kumi::_::fold_state{f, kumi::invoke(m, v)} >> ... >>
+                kumi::_::fold_operand{kumi::invoke(m, kumi::field_value_of(get<I + 1>(KUMI_FWD(t))))})
+          .value;
+      else
+        return (kumi::_::fold_state{f, kumi::invoke(m, v)} >> ... >>
+                kumi::_::fold_operand{kumi::invoke(m, get<I + 1>(KUMI_FWD(t)))})
+          .value;
     }
 
-    template<typename T, typename V, typename F, typename S, std::size_t... I>
-    KUMI_HIDDEN_ABI constexpr auto minmax_flat_(T&& t, V visitor, F f, S self, std::index_sequence<I...>) noexcept
+    // The greatest or smallest of the results of f on the elements, the nested product types being searched through
+    template<typename M, typename T, typename F, typename S, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto minmax_flat_(M m, T&& t, F f, S self, std::index_sequence<I...>) noexcept
     {
-      return kumi::make_tuple(visitor(get<I>(KUMI_FWD(t)), f, self)...);
+      if constexpr (kumi::concepts::record_type<T>)
+        return (kumi::_::fold_state{m, kumi::_::minmax_case(kumi::field_value_of(get<0>(KUMI_FWD(t))), f, self)} >>
+                ... >>
+                kumi::_::fold_operand{kumi::_::minmax_case(kumi::field_value_of(get<I + 1>(KUMI_FWD(t))), f, self)})
+          .value;
+      else
+        return (kumi::_::fold_state{m, kumi::_::minmax_case(get<0>(KUMI_FWD(t)), f, self)} >> ... >>
+                kumi::_::fold_operand{kumi::_::minmax_case(get<I + 1>(KUMI_FWD(t)), f, self)})
+          .value;
     }
   }
 
@@ -47,38 +65,45 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const noexcept
     {
-      if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)));
+      if constexpr (kumi::concepts::sized_product_type<T, 1> && kumi::concepts::record_type<T>)
+        return kumi::field_value_of(get<0>(KUMI_FWD(t)));
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return get<0>(KUMI_FWD(t));
+      else if constexpr (kumi::concepts::record_type<T>)
+        return kumi::_::minmax_(kumi::function::max, KUMI_FWD(t), kumi::field_value_of(get<0>(KUMI_FWD(t))),
+                                std::make_index_sequence<kumi::size_v<T> - 1>{});
       else
-      {
         return kumi::_::minmax_(kumi::function::max, KUMI_FWD(t), get<0>(KUMI_FWD(t)),
                                 std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
     }
 
     template<kumi::concepts::product_type T, typename F>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, F f) const noexcept
     {
-      if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)), f);
+      if constexpr (kumi::concepts::sized_product_type<T, 1> && kumi::concepts::record_type<T>)
+        return kumi::invoke(f, kumi::field_value_of(get<0>(KUMI_FWD(t))));
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return invoke(f, get<0>(KUMI_FWD(t)));
+      else if constexpr (kumi::concepts::record_type<T>)
+        return kumi::_::map_minmax_(f, kumi::function::max, KUMI_FWD(t), kumi::field_value_of(get<0>(KUMI_FWD(t))),
+                                    std::make_index_sequence<kumi::size_v<T> - 1>{});
       else
-      {
         return kumi::_::map_minmax_(f, kumi::function::max, KUMI_FWD(t), get<0>(KUMI_FWD(t)),
                                     std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
     }
   };
 
-  struct max_flat_t : private kumi::max_t
+  struct max_flat_t
   {
     template<kumi::concepts::product_type T, typename F>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, F f) const noexcept
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return 0;
-      else if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)), f);
+      else if constexpr (kumi::concepts::sized_product_type<T, 1> && kumi::concepts::record_type<T>)
+        return kumi::_::minmax_case(kumi::field_value_of(get<0>(KUMI_FWD(t))), f, (*this));
+      else if constexpr (kumi::concepts::sized_product_type<T, 1>)
+        return kumi::_::minmax_case(get<0>(KUMI_FWD(t)), f, (*this));
       else
-        return this->max_t::operator()(
-          kumi::_::minmax_flat_(KUMI_FWD(t), kumi::_::minmax_case, f, (*this), kumi::function::indexes_for<T>{}));
+        return kumi::_::minmax_flat_(kumi::function::max, KUMI_FWD(t), f, (*this),
+                                     std::make_index_sequence<kumi::size_v<T> - 1>{});
     }
   };
 
@@ -86,38 +111,45 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const noexcept
     {
-      if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)));
+      if constexpr (kumi::concepts::sized_product_type<T, 1> && kumi::concepts::record_type<T>)
+        return kumi::field_value_of(get<0>(KUMI_FWD(t)));
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return get<0>(KUMI_FWD(t));
+      else if constexpr (kumi::concepts::record_type<T>)
+        return kumi::_::minmax_(kumi::function::min, KUMI_FWD(t), kumi::field_value_of(get<0>(KUMI_FWD(t))),
+                                std::make_index_sequence<kumi::size_v<T> - 1>{});
       else
-      {
         return kumi::_::minmax_(kumi::function::min, KUMI_FWD(t), get<0>(KUMI_FWD(t)),
                                 std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
     }
 
     template<kumi::concepts::product_type T, typename F>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, F f) const noexcept
     {
-      if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)), f);
+      if constexpr (kumi::concepts::sized_product_type<T, 1> && kumi::concepts::record_type<T>)
+        return kumi::invoke(f, kumi::field_value_of(get<0>(KUMI_FWD(t))));
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return kumi::invoke(f, get<0>(KUMI_FWD(t)));
+      else if constexpr (kumi::concepts::record_type<T>)
+        return kumi::_::map_minmax_(f, kumi::function::min, KUMI_FWD(t), kumi::field_value_of(get<0>(KUMI_FWD(t))),
+                                    std::make_index_sequence<kumi::size_v<T> - 1>{});
       else
-      {
         return kumi::_::map_minmax_(f, kumi::function::min, KUMI_FWD(t), get<0>(KUMI_FWD(t)),
                                     std::make_index_sequence<kumi::size_v<T> - 1>{});
-      }
     }
   };
 
-  struct min_flat_t : private kumi::min_t
+  struct min_flat_t
   {
     template<kumi::concepts::product_type T, typename F>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, F f) const noexcept
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return 0;
-      else if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)), f);
+      else if constexpr (kumi::concepts::sized_product_type<T, 1> && kumi::concepts::record_type<T>)
+        return kumi::_::minmax_case(kumi::field_value_of(get<0>(KUMI_FWD(t))), f, (*this));
+      else if constexpr (kumi::concepts::sized_product_type<T, 1>)
+        return kumi::_::minmax_case(get<0>(KUMI_FWD(t)), f, (*this));
       else
-        return this->min_t::operator()(
-          kumi::_::minmax_flat_(KUMI_FWD(t), kumi::_::minmax_case, f, (*this), kumi::function::indexes_for<T>{}));
+        return kumi::_::minmax_flat_(kumi::function::min, KUMI_FWD(t), f, (*this),
+                                     std::make_index_sequence<kumi::size_v<T> - 1>{});
     }
   };
 

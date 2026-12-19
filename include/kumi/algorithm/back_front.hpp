@@ -14,7 +14,7 @@ namespace kumi
     template<kumi::concepts::non_empty_product_type T>
     [[nodiscard]] KUMI_ABI constexpr decltype(auto) operator()(T&& t) const
     {
-      if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)));
+      if constexpr (kumi::concepts::record_type<T>) return kumi::field_value_of(get<0>(KUMI_FWD(t)));
       else return get<0>(KUMI_FWD(t));
     }
   };
@@ -24,7 +24,7 @@ namespace kumi
     template<kumi::concepts::non_empty_product_type T>
     [[nodiscard]] KUMI_ABI constexpr decltype(auto) operator()(T&& t) const
     {
-      if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)));
+      if constexpr (kumi::concepts::record_type<T>) return kumi::field_value_of(get<kumi::size_v<T> - 1>(KUMI_FWD(t)));
       else return get<kumi::size_v<T> - 1>(KUMI_FWD(t));
     }
   };

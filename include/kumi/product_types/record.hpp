@@ -272,6 +272,22 @@ namespace kumi
     }
   };
 
+  namespace _
+  {
+    template<typename R, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr void record_swap_(R& a, R& b, std::index_sequence<I...>)
+    {
+      using std::swap;
+      ((swap(kumi::field_value_of(get<I>(a)), kumi::field_value_of(get<I>(b)))), ...);
+    }
+
+    template<typename R, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto record_equal_(R const& a, R const& b, std::index_sequence<I...>)
+    {
+      return ((kumi::field_value_of(get<I>(a)) == kumi::field_value_of(get<I>(b))) && ...);
+    }
+  }
+
   //====================================================================================================================
   /**
     @related kumi::record
@@ -284,8 +300,7 @@ namespace kumi
     noexcept((std::is_nothrow_swappable_v<kumi::_::type_of_t<Ts>> && ...))
   requires(sizeof...(Ts) > 0) && ((std::is_swappable_v<kumi::_::type_of_t<Ts>> && ...))
   {
-    using std::swap;
-    ((swap(get<kumi::identifier_of<Ts>()>(a), get<kumi::identifier_of<Ts>()>(b))), ...);
+    kumi::_::record_swap_(a, b, std::index_sequence_for<Ts...>{});
   }
 
   //==================================================================================================================
@@ -299,10 +314,15 @@ namespace kumi
   /// @brief Compares a record with another for equality
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator==(record<Ts...> const& self, record<Us...> const& other) noexcept
-  requires((kumi::is_comparable_v<std::remove_reference_t<kumi::field_of_t<Us, record<Ts...>>>, typename Us::type> &&
+  requires((std::is_same_v<record<Ts...>, record<Us...>> &&
+            (kumi::is_comparable_v<std::remove_reference_t<typename Ts::type>, typename Ts::type> && ...)) ||
+           (kumi::is_comparable_v<std::remove_reference_t<kumi::field_of_t<Us, record<Ts...>>>, typename Us::type> &&
             ...))
   {
-    return ((get<kumi::identifier_of<Ts>()>(self) == get<kumi::identifier_of<Ts>()>(other)) && ...);
+    // Two records of the same type are compared field by field, without looking the names up
+    if constexpr (std::is_same_v<record<Ts...>, record<Us...>>)
+      return kumi::_::record_equal_(self, other, std::index_sequence_for<Ts...>{});
+    else return ((get<kumi::_::identifier_of_t<Ts>{}>(self) == get<kumi::_::identifier_of_t<Ts>{}>(other)) && ...);
   }
 
   /// @brief Compares a record with another for inequality
@@ -582,7 +602,7 @@ namespace kumi
     template<typename... Ts, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr Type impl(record<Ts...> const& r, std::index_sequence<I...>) const
     {
-      return Type{get<kumi::identifier_of<kumi::element_t<I, Type>>()>(r)...};
+      return Type{get<kumi::_::identifier_of_t<kumi::element_t<I, Type>>{}>(r)...};
     }
 
   public:
@@ -652,8 +672,8 @@ namespace kumi
     {
       if constexpr (sizeof...(I) == 0) return kumi::record{};
       else
-        return kumi::record{kumi::capture_field<kumi::identifier_of<kumi::element_t<I, R>>()>(
-          get<kumi::identifier_of<kumi::element_t<I, R>>()>(KUMI_FWD(r)))...};
+        return kumi::record{kumi::capture_field<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(
+          get<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(KUMI_FWD(r)))...};
     }
 
   public:

@@ -15,7 +15,17 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr decltype(auto) apply_(F&& f, T&& t, std::index_sequence<I...>)
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return kumi::invoke(KUMI_FWD(f));
+      else if constexpr (kumi::concepts::record_type<T>)
+        return kumi::invoke(KUMI_FWD(f), kumi::field_value_of(get<I>(KUMI_FWD(t)))...);
       else return kumi::invoke(KUMI_FWD(f), get<I>(KUMI_FWD(t))...);
+    }
+
+    // The fields of the record themselves, not their values
+    template<typename F, typename R, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr decltype(auto) apply_field_(F&& f, R&& r, std::index_sequence<I...>)
+    {
+      if constexpr (kumi::concepts::empty_product_type<R>) return kumi::invoke(KUMI_FWD(f));
+      else return kumi::invoke(KUMI_FWD(f), get<I>(KUMI_FWD(r))...);
     }
   }
 
@@ -26,8 +36,7 @@ namespace kumi
       noexcept(kumi::_::supports_nothrow_apply<Function&&, T&&>)
     requires(kumi::_::supports_apply<Function, T>)
     {
-      if constexpr (kumi::concepts::record_type<T>) return (*this)(KUMI_FWD(f), kumi::values_of(KUMI_FWD(t)));
-      else return kumi::_::apply_(KUMI_FWD(f), KUMI_FWD(t), kumi::function::indexes_for<T>{});
+      return kumi::_::apply_(KUMI_FWD(f), KUMI_FWD(t), kumi::function::indexes_for<T>{});
     }
   };
 
@@ -36,7 +45,7 @@ namespace kumi
     template<typename Function, kumi::concepts::record_type R>
     KUMI_ABI constexpr decltype(auto) operator()(Function&& f, R&& t) const
     {
-      return kumi::_::apply_(KUMI_FWD(f), KUMI_FWD(t), kumi::function::indexes_for<R>{});
+      return kumi::_::apply_field_(KUMI_FWD(f), KUMI_FWD(t), kumi::function::indexes_for<R>{});
     }
   };
 

@@ -15,8 +15,12 @@ namespace kumi
     KUMI_HIDDEN_ABI constexpr std::size_t locate_(Pred p, T&& t, std::index_sequence<I...>) noexcept
     {
       std::size_t idx = kumi::size_v<T>;
-      ((kumi::invoke(p, get<I>(KUMI_FWD(t))) && ((idx = I), true)) ||
-       ...); // NOSONAR - S912: Intended side effect accumulating index from fold expression
+      if constexpr (kumi::concepts::record_type<T>)
+        ((kumi::invoke(p, kumi::field_value_of(get<I>(KUMI_FWD(t)))) && ((idx = I), true)) ||
+         ...); // NOSONAR - S912: Intended side effect accumulating index from fold expression
+      else
+        ((kumi::invoke(p, get<I>(KUMI_FWD(t))) && ((idx = I), true)) ||
+         ...); // NOSONAR - S912: Intended side effect accumulating index from fold expression
       return idx;
     }
   }
@@ -27,7 +31,6 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr std::size_t operator()(T&& t, Pred p) const noexcept
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return 0;
-      else if constexpr (kumi::concepts::record_type<T>) return (*this)(kumi::values_of(KUMI_FWD(t)), p);
       else return kumi::_::locate_(p, KUMI_FWD(t), kumi::function::indexes_for<T>{});
     }
   };
