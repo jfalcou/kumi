@@ -11,34 +11,35 @@ namespace kumi
 {
   namespace _
   {
-    template<kumi::_::case_ Case, typename F, typename T, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr void for_each_switch(auto N, F f, T&& t, Ts&&... ts)
+    template<typename F, std::size_t... I, typename T, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr void for_each_(F& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
-      if constexpr (Case == kumi::_::case_::normal)
-      {
-        if constexpr (kumi::concepts::record_type<T>)
-        {
-          constexpr auto field = kumi::identifier_of<kumi::element_t<N, T>>();
-          kumi::invoke(f, get<field>(KUMI_FWD(t)), get<field>(KUMI_FWD(ts))...);
-        }
-        else kumi::invoke(f, get<N>(KUMI_FWD(t)), get<N>(KUMI_FWD(ts))...);
-      }
-      else if constexpr (Case == kumi::_::case_::indexed)
-      {
-        kumi::invoke(f, N, get<N>(KUMI_FWD(t)), get<N>(KUMI_FWD(ts))...);
-      }
-      else if constexpr (Case == kumi::_::case_::field)
-      {
-        constexpr auto field = kumi::identifier_of<kumi::element_t<N, T>>();
-        kumi::invoke(f, kumi::_::make_str(field), get<field>(KUMI_FWD(t)), get<field>(KUMI_FWD(ts))...);
-      }
+      if constexpr (kumi::concepts::record_type<T> && sizeof...(Ts) == 0)
+        (kumi::invoke(f, get<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(KUMI_FWD(t))), ...);
+      else if constexpr (kumi::concepts::record_type<T>)
+        (kumi::_::call_at<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(f, KUMI_FWD(t), KUMI_FWD(ts)...), ...);
+      else if constexpr (sizeof...(Ts) == 0) (kumi::invoke(f, get<I>(KUMI_FWD(t))), ...);
+      else (kumi::_::call_at<I>(f, KUMI_FWD(t), KUMI_FWD(ts)...), ...);
     }
 
-    template<kumi::_::case_ Case, typename F, std::size_t... I, typename T, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr void for_each_(F&& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
+    template<typename F, std::size_t... I, typename T, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr void for_each_index_(F& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
-      if constexpr (sizeof...(I) == 0) return;
-      else ((for_each_switch<Case>(kumi::index<I>, KUMI_FWD(f), KUMI_FWD(t), KUMI_FWD(ts)...)), ...);
+      if constexpr (sizeof...(Ts) == 0) (kumi::invoke(f, kumi::index<I>, get<I>(KUMI_FWD(t))), ...);
+      else (kumi::_::call_with_at<I>(f, kumi::index<I>, KUMI_FWD(t), KUMI_FWD(ts)...), ...);
+    }
+
+    template<typename F, std::size_t... I, typename R, typename... Rs>
+    KUMI_HIDDEN_ABI constexpr void for_each_field_(F& f, std::index_sequence<I...>, R&& r, Rs&&... rs)
+    {
+      if constexpr (sizeof...(Rs) == 0)
+        (kumi::invoke(f, kumi::_::make_str(kumi::_::identifier_of_t<kumi::element_t<I, R>>{}),
+                      get<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(KUMI_FWD(r))),
+         ...);
+      else
+        (kumi::_::call_with_at<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(
+           f, kumi::_::make_str(kumi::_::identifier_of_t<kumi::element_t<I, R>>{}), KUMI_FWD(r), KUMI_FWD(rs)...),
+         ...);
     }
   }
 
@@ -48,9 +49,7 @@ namespace kumi
     KUMI_ABI constexpr void operator()(Function f, T&& t, Ts&&... ts) const
     requires(kumi::concepts::compatible_product_types<T, Ts...>) && (kumi::_::supports_call<Function&, T, Ts...>)
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return;
-      else
-        kumi::_::for_each_<kumi::_::case_::normal>(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
+      kumi::_::for_each_(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
     }
   };
 
@@ -60,9 +59,7 @@ namespace kumi
     KUMI_ABI constexpr void operator()(Function f, T&& t, Ts&&... ts) const
     requires(!kumi::concepts::record_type<T> && (!kumi::concepts::record_type<Ts> && ...))
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return;
-      else
-        kumi::_::for_each_<kumi::_::case_::indexed>(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
+      kumi::_::for_each_index_(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
     }
   };
 
@@ -72,8 +69,7 @@ namespace kumi
     KUMI_ABI constexpr void operator()(Function f, R&& r, Rs&&... rs) const
     requires(kumi::concepts::compatible_product_types<R, Rs...>)
     {
-      if constexpr (kumi::concepts::empty_product_type<R>) return;
-      else kumi::_::for_each_<kumi::_::case_::field>(f, kumi::function::indexes_for<R>{}, KUMI_FWD(r), KUMI_FWD(rs)...);
+      kumi::_::for_each_field_(f, kumi::function::indexes_for<R>{}, KUMI_FWD(r), KUMI_FWD(rs)...);
     }
   };
 
@@ -210,7 +206,6 @@ namespace kumi
     @note This function does not take part in overload resolution if `f` can't be applied to the
           elements of `t` and/or `ts` and a field or if the product types are not compatible.
           @see kumi::concepts::compatible_product_types
-
 
     This function can only be applied to record types.
     The function needs to be defined to handle types modeling kumi::concepts::field.

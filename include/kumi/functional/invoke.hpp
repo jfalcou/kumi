@@ -292,4 +292,20 @@ namespace kumi
 
     //! [invoke_r_t]
   }
+
+  namespace _
+  {
+    // Calls f on the element K of each product type. The call for one element needs its own function: in a single
+    // expression, the expansion over the product types would also expand K
+    template<auto K, typename F, typename... Ts> KUMI_HIDDEN_ABI constexpr decltype(auto) call_at(F& f, Ts&&... ts)
+    {
+      return kumi::invoke(f, get<K>(KUMI_FWD(ts))...);
+    }
+
+    template<auto K, typename F, typename P, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr decltype(auto) call_with_at(F& f, P p, Ts&&... ts)
+    {
+      return kumi::invoke(f, p, get<K>(KUMI_FWD(ts))...);
+    }
+  }
 }
