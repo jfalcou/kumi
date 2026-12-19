@@ -12,7 +12,7 @@ namespace kumi
   namespace _
   {
     template<kumi::_::case_ Case, typename F, typename T, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr decltype(auto) map_switch(auto N, F f, T&& t, Ts&&... ts)
+    KUMI_HIDDEN_ABI constexpr decltype(auto) map_switch(auto N, F& f, T&& t, Ts&&... ts)
     {
       if constexpr (Case == kumi::_::case_::normal)
       {
@@ -35,10 +35,38 @@ namespace kumi
       }
     }
 
+    template<kumi::_::case_ Case, typename F, std::size_t... I, typename T>
+    KUMI_HIDDEN_ABI constexpr decltype(auto) map_direct(F& f, std::index_sequence<I...>, T&& t)
+    {
+      if constexpr (Case == kumi::_::case_::indexed)
+        return kumi::_::make_as<T>{}(kumi::invoke(f, kumi::index<I>, get<I>(KUMI_FWD(t)))...);
+      else return kumi::_::make_as<T>{}(kumi::invoke(f, get<I>(KUMI_FWD(t)))...);
+    }
+
+    template<kumi::_::case_ Case, typename F, std::size_t... I, typename T, typename U>
+    KUMI_HIDDEN_ABI constexpr decltype(auto) map_direct(F& f, std::index_sequence<I...>, T&& t, U&& u)
+    {
+      if constexpr (Case == kumi::_::case_::indexed)
+        return kumi::_::make_as<T>{}(kumi::invoke(f, kumi::index<I>, get<I>(KUMI_FWD(t)), get<I>(KUMI_FWD(u)))...);
+      else return kumi::_::make_as<T>{}(kumi::invoke(f, get<I>(KUMI_FWD(t)), get<I>(KUMI_FWD(u)))...);
+    }
+
+    template<kumi::_::case_ Case, typename F, std::size_t... I, typename T, typename U, typename V>
+    KUMI_HIDDEN_ABI constexpr decltype(auto) map_direct(F& f, std::index_sequence<I...>, T&& t, U&& u, V&& v)
+    {
+      if constexpr (Case == kumi::_::case_::indexed)
+        return kumi::_::make_as<T>{}(
+          kumi::invoke(f, kumi::index<I>, get<I>(KUMI_FWD(t)), get<I>(KUMI_FWD(u)), get<I>(KUMI_FWD(v)))...);
+      else
+        return kumi::_::make_as<T>{}(kumi::invoke(f, get<I>(KUMI_FWD(t)), get<I>(KUMI_FWD(u)), get<I>(KUMI_FWD(v)))...);
+    }
+
     template<kumi::_::case_ Case, typename F, std::size_t... I, typename T, typename... Ts>
     KUMI_HIDDEN_ABI constexpr decltype(auto) map_(F&& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
       if constexpr (sizeof...(I) == 0) return kumi::_::make_as<T>{}();
+      else if constexpr (sizeof...(Ts) < 3 && !kumi::concepts::record_type<T>)
+        return kumi::_::map_direct<Case>(f, std::index_sequence<I...>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
       else return kumi::_::make_as<T>{}(map_switch<Case>(kumi::index<I>, KUMI_FWD(f), KUMI_FWD(t), KUMI_FWD(ts)...)...);
     }
   }
@@ -96,6 +124,10 @@ namespace kumi
     @note Does not participate in overload resolution if product types' size are not equal or if
           `f` can't be called on each product type's elements. All product type must either be
           record types or product types, mixing is not supported.
+
+    @warning `f` is called through one instance for every element, in an unspecified order. The result of a callable
+             that keeps a state between its calls, such as a `mutable` lambda, is specific to the compiler.
+             [kumi::for_each](@ref kumi_for_each) calls `f` in the order of the elements.
 
     @qualifier nodiscard
     @qualifier inline
@@ -171,6 +203,10 @@ namespace kumi
     @note Does not participate in overload resolution if product types' size are not equal or if `f`
           can't be called on each product type's elements and their indexes.
 
+    @warning `f` is called through one instance for every element, in an unspecified order. The result of a callable
+             that keeps a state between its calls, such as a `mutable` lambda, is specific to the compiler.
+             [kumi::for_each](@ref kumi_for_each) calls `f` in the order of the elements.
+
     @qualifier nodiscard
     @qualifier inline
     @qualifier constexpr
@@ -242,6 +278,10 @@ namespace kumi
 
     @note Does not participate in overload resolution if records' size are not equal or if `f`
           can't be called on each record's fields and their names.
+
+    @warning `f` is called through one instance for every element, in an unspecified order. The result of a callable
+             that keeps a state between its calls, such as a `mutable` lambda, is specific to the compiler.
+             [kumi::for_each](@ref kumi_for_each) calls `f` in the order of the elements.
 
     @qualifier nodiscard
     @qualifier inline
