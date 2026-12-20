@@ -15,13 +15,14 @@ namespace kumi
   //====================================================================================================================
   /**
     @class tuple
+    @headerfile tuple.hpp <kumi/tuple.hpp>
     @ingroup kumi_tuple_related
-    @brief Fixed-size collection of heterogeneous values.
+    @brief Fixed-size collection of values of possibly different types.
 
     kumi::tuple provides an aggregate based implementation of a tuple. It provides algorithms and
     functions designed to facilitate tuple's handling and transformations.
 
-    kumi::tuple is also compatible with standard tuple operations and structured bindings.
+    kumi::tuple specializes `std::tuple_size` and `std::tuple_element`, and supports structured bindings.
 
     @tparam Ts Sequence of types stored inside kumi::tuple.
 
@@ -227,9 +228,7 @@ namespace kumi
             from the values of the source, if their size does not match or if they are the same type.
             The conversion is explicit if the conversion of some member to the target needs to be explicit.
 
-      @note EDG current implementation of explicit(bool) is broken so all conversions are implicit
-
-      @qualifier explicit
+      @note With the EDG front end, which nvc++ uses, every conversion is implicit.
 
       This permits the conversion from a tuple<T>& to a tuple<T&> which makes it suitable
             for some zip-like cases such as building a structure of arrays iterator.
@@ -301,7 +300,7 @@ namespace kumi
   //====================================================================================================================
   /**
     @related kumi::tuple
-    @brief Swaps the contents of two kumi::tuples.
+    @brief Swaps the elements of two kumi::tuple objects.
     @note Does not participate in overload resolution if an element is not swappable.
   **/
   //====================================================================================================================
@@ -322,6 +321,7 @@ namespace kumi
   //====================================================================================================================
 
   /// @brief Compares a tuple with another for equality
+  /// @return `(get<0>(self) == get<0>(other)) && ...`, a `bool` when each comparison gives a `bool`
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator==(tuple<Ts...> const& self, tuple<Us...> const& other) noexcept
   requires(sizeof...(Ts) > 0) && (kumi::is_comparable_v<Ts, Us> && ...)
@@ -338,7 +338,8 @@ namespace kumi
   }
 
   /// @brief Compares tuples for the lexicographical less-than relation
-  /// @note This function does not participate in overload resolution if the tuples are not lexicographically ordered
+  /// @note This function does not participate in overload resolution unless the tuples have the same non-zero size
+  ///       and `kumi::is_ordered_v` is true for each pair of elements.
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator<(tuple<Ts...> const& lhs, tuple<Us...> const& rhs) noexcept
   requires(sizeof...(Ts) > 0 && sizeof...(Ts) == sizeof...(Us)) && (kumi::is_ordered_v<Ts, Us> && ...)
@@ -380,6 +381,9 @@ namespace kumi
   /**
     @related kumi::tuple
     @brief Inserts a kumi::tuple in an output stream
+
+    The elements are written with `operator<<`, separated by commas and enclosed in parentheses:
+    `kumi::tuple{1, 2.5, 'x'}` prints `( 1, 2.5, x )`.
   **/
   //==================================================================================================================
   template<typename CharT, typename Traits, typename... Ts>
@@ -435,7 +439,7 @@ namespace kumi
   /**
     @related kumi::tuple
     @brief kumi::tuple deduction guide
-    @tparam Ts  Type lists to build the tuple with.
+    @tparam Ts  Argument types
   **/
   //====================================================================================================================
   template<typename... Ts> tuple(Ts&&...) -> tuple<std::unwrap_ref_decay_t<Ts>...>;
@@ -1021,8 +1025,7 @@ namespace kumi
     @related tuple
     @brief Extracts the field labeled L from a kumi::tuple if it exists
 
-    @note     Does not participate in overload resolution if the names are not unique, if no field is labeled L, or if
-              several fields are labeled L
+    @note     Does not participate in overload resolution if no field is labeled L or if the names are not unique
     @tparam   L Non type template parameter label of the element to access
     @param    t Tuple to index
     @return   A reference to the selected element of t.
@@ -1137,7 +1140,10 @@ namespace kumi
     @param    t Tuple to index
     @return   A reference to the selected element of t.
 
-    @qualifier nodiscard inline constexpr noexcept
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
+    @qualifier noexcept
 
     ## Example:
     @include doc/tuple/api/typed_get.cpp

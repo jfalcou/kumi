@@ -15,14 +15,18 @@ namespace kumi
   //====================================================================================================================
   /**
     @class record
+    @headerfile record.hpp <kumi/record.hpp>
     @ingroup kumi_record_related
-    @brief Fixed-size collection of heterogeneous fields with distinct labels.
+    @brief Fixed-size collection of fields with distinct labels and possibly different types.
 
     kumi::record provides an aggregate based implementation of a record. It provides algorithms and
     functions designed to facilitate record's handling and transformations.
 
-    kumi::record is also compatible with standard tuple operations and structured bindings to some
-    extent.
+    kumi::record specializes `std::tuple_size` and `std::tuple_element`, and supports structured bindings, which give
+    its fields. An access by label gives the value of a field, and an access by index gives the field itself, a
+    kumi::field whose member `value` is that value.
+
+    Unlike a kumi::tuple with fields, a kumi::record compares and assigns its fields by label, whatever their order.
 
     @tparam Ts Sequence of fields stored inside kumi::record.
 
@@ -239,8 +243,8 @@ namespace kumi
       @param other kumi::record to copy or move from
       @return `*this`
 
-      @note This function does not participate in overload resolution if the fields in each record
-            do not match or if the types between two matching fields do not match.
+      @note This function does not participate in overload resolution unless both records have the same labels and
+            each field of `other` is assignable to the field of `*this` with the same label.
     **/
     //==================================================================================================================
     template<typename... Us>
@@ -275,8 +279,8 @@ namespace kumi
   //====================================================================================================================
   /**
     @related kumi::record
-    @brief Swaps the contents of two kumi::records.
-    @note Does not participate in overload resolution if an element is not swappable.
+    @brief Swaps the fields of two kumi::record objects.
+    @note Does not participate in overload resolution if a field is not swappable.
   **/
   //====================================================================================================================
   template<typename... Ts>
@@ -297,6 +301,7 @@ namespace kumi
   //==================================================================================================================
 
   /// @brief Compares a record with another for equality
+  /// @return The conjunction of the field comparisons by label, a `bool` when each comparison gives a `bool`
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator==(record<Ts...> const& self, record<Us...> const& other) noexcept
   requires((kumi::is_comparable_v<std::remove_reference_t<kumi::field_of_t<Us, record<Ts...>>>, typename Us::type> &&
@@ -322,6 +327,9 @@ namespace kumi
   /**
     @related kumi::record
     @brief Inserts a kumi::record in an output stream
+
+    Each field is written as its label in single quotes, a colon, and its value. The fields are separated by commas
+    and enclosed in braces: `kumi::record{"a"_id = 1, "b"_id = 'x'}` prints `{ 'a' : 1, 'b' : x }`.
   **/
   //==================================================================================================================
   template<typename CharT, typename Traits, typename... Ts>
@@ -393,7 +401,7 @@ namespace kumi
   /**
     @related kumi::record
     @brief kumi::record deduction guide
-    @tparam Ts  Type lists to build the record with.
+    @tparam Ts  Argument types
   **/
   //====================================================================================================================
   template<typename... Ts> record(Ts&&...) -> record<std::unwrap_ref_decay_t<Ts>...>;

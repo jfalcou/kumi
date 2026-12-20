@@ -15,22 +15,23 @@ namespace kumi
   //====================================================================================================================
   /**
     @class array
+    @headerfile array.hpp <kumi/array.hpp>
     @ingroup kumi_array_related
-    @brief Fixed-size collection of homogeneous values.
+    @brief Fixed-size collection of values of one type.
 
-    kumi::array is different from std::array in several aspects. It can hold reference type and it's possible
-    to create an empty kumi::array<> that deduces to kumi::array<void,0>. This is the proper type representation
-    of the identity of power types.
+    kumi::array differs from std::array in these ways:
+    - its elements can be references.
+    - its elements are indexed at compile time only, and it has no iterators and no member such as `data()` or `at()`.
+    - `kumi::array{}` deduces to `kumi::array<>`, which is `kumi::array<void, 0>`. This empty power type, concatenated
+      with a power type, gives that power type.
 
-    When passed into algorithms, kumi::array can decay to it's more general case that is kumi::tuple if at any point the
-    algorithms would generate heterogeneous types.
+    An algorithm whose result has elements of different types returns a kumi::tuple, by the
+    [power type](@ref kumi_power_type) rule. No implicit conversion exists between kumi::array and kumi::tuple:
+    kumi::to_tuple and kumi::to_array convert them.
 
-    @note It is possible to defined a kumi::array<T> which deduces to an array of type T with arity 0.
+    @note `kumi::array<T, 0>` is an empty array of element type `T`, distinct from `kumi::array<>`.
 
-    kumi::array provides an aggregate based implementation of an array. It provides algorithms and
-    functions designed to facilitate array's handling and transformations.
-
-    kumi::array is also compatible with standard tuple operations and structured bindings.
+    kumi::array is an aggregate. It supports the tuple protocol and structured bindings.
 
     @tparam T Type stored inside kumi::array.
     @tparam N Size of the sequence
@@ -42,6 +43,8 @@ namespace kumi
   template<typename T, std::size_t N> struct array
   {
     using binder_t = kumi::_::make_binder_t<std::make_index_sequence<N>, T>;
+
+    /// Element type, without reference and cv-qualifiers
     using value_type = std::remove_cvref_t<T>;
 
     binder_t impl;
@@ -97,8 +100,10 @@ namespace kumi
     //==================================================================================================================
     static constexpr bool is_homogeneous = true;
 
+    /// Returns the number of elements, `N`
     static constexpr auto size() noexcept { return N; }
 
+    /// Returns `false`, since `N` is at least 1. It returns `true` on `kumi::array<T, 0>` and `kumi::array<>`.
     static constexpr auto empty() noexcept { return false; }
 
     //==================================================================================================================
@@ -114,18 +119,15 @@ namespace kumi
 
     //==================================================================================================================
     /**
-      @brief  Enables static casting a array<T,N> to an array<U,N>, the conversions is explicit
-              if the casting requires internal explicit conversions.
+      @brief  Converts a kumi::array<T, N> to a kumi::array<U, N>, explicitly when the conversion of `T` to `U` is
+              explicit.
       @tparam U Type of the elements of the destination array
 
-      @note This function does not participate in overload resolution if the target array cannot be constructed
-            from the values of the source, if their size does not match or if they are the same type.
-            The conversion is explicit if the conversion of some member to the target needs to be explicit.
+      @note This function does not participate in overload resolution unless `U` differs from `T` and can be
+            constructed from a `T const&`.
 
-      @qualifier explicit
-
-      This permits the conversion from an array<T>& to an array<T&> which makes it suitable
-            for some zip-like cases such as building a structure of arrays iterator.
+      Zip-like code, such as an iterator over a structure of arrays, uses the conversion from a `kumi::array<T, N>&` to
+      a `kumi::array<T&, N>`.
 
       ## Example :
       @include doc/array/api/cast.cpp
@@ -183,10 +185,11 @@ namespace kumi
   //====================================================================================================================
   /**
     @related kumi::array
-    @brief Swaps the contents of two kumi::arrays.
+    @brief Swaps the elements of two kumi::array objects.
 
-    @see Callable with the usual `using std::swap; swap(a, b)` idiom, exchanges every element through
-         ADL and does not participate in overload resolution if an element is not swappable.
+    The `using std::swap; swap(a, b)` idiom finds this function by argument-dependent lookup.
+
+    @note Does not participate in overload resolution if an element is not swappable.
   **/
   //====================================================================================================================
   template<typename T, std::size_t N>
@@ -206,6 +209,7 @@ namespace kumi
   //====================================================================================================================
 
   /// @brief Compares an array with another for equality
+  /// @return `(get<0>(self) == get<0>(other)) && ...`, a `bool` when each comparison gives a `bool`
   template<typename T, typename U, std::size_t N>
   KUMI_ABI constexpr auto operator==(array<T, N> const& self, array<U, N> const& other) noexcept
   requires(N == 0) || (kumi::is_comparable_v<T, U>)
@@ -223,7 +227,8 @@ namespace kumi
   }
 
   /// @brief Compares arrays for the lexicographical less-than relation
-  /// @note This function does not participate in overload resolution if the arrays are not lexicographically ordered
+  /// @note This function does not participate in overload resolution unless `N` is 0 or
+  /// `kumi::is_ordered_v<T, U>` is true.
   template<typename T, typename U, std::size_t N>
   KUMI_ABI constexpr auto operator<(array<T, N> const& lhs, array<U, N> const& rhs) noexcept
   requires(N == 0) || (kumi::is_ordered_v<T, U>)
@@ -264,6 +269,9 @@ namespace kumi
   /**
     @related kumi::array
     @brief Inserts a kumi::array in an output stream
+
+    The elements are written with `operator<<`, separated by commas and enclosed in brackets:
+    `kumi::array{1, 2, 3}` prints `[ 1, 2, 3 ]`.
   **/
   //====================================================================================================================
   template<typename CharT, typename Traits, typename T, std::size_t N>
@@ -321,7 +329,11 @@ namespace kumi
   /**
     @related kumi::array
     @brief kumi::array deduction guide
-    @tparam Ts  Type lists to build the array with.
+
+    `std::unwrap_ref_decay_t` gives the same type for every argument, and that type is the element type.
+
+    @tparam T   First argument type
+    @tparam Ts  Other argument types
   **/
   //====================================================================================================================
   template<typename T, typename... Ts>
@@ -646,7 +658,7 @@ namespace kumi
     @related array
     @brief Extracts the Ith element from a kumi::array
 
-    @note Does not participate in overload resolution if `I` is not in [0, sizeof...(Ts)).
+    @note Does not participate in overload resolution if `I` is not in [0, N).
     @tparam   I Compile-time index of the element to access
     @param    t array to index
     @return   A reference to the selected element of t.
