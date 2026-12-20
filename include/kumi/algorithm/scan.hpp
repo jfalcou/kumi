@@ -151,8 +151,7 @@ namespace kumi
 
     @var inclusive_scan_left
 
-    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
-    kumi::tuple.
+    For record types, this function uses the field values in place of the fields and returns a kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -194,8 +193,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp inclusive_scan_left_t
 
-    `kumi::result::inclusive_scan_left_t` and its trait `kumi::result::inclusive_scan_left` give the return type of
-    kumi::inclusive_scan_left.
+    The alias and its trait give the return type of kumi::inclusive_scan_left.
 
     @groupheader{Examples}
 
@@ -227,8 +225,7 @@ namespace kumi
 
     @var exclusive_scan_left
 
-    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
-    kumi::tuple.
+    For record types, this function uses the field values in place of the fields and returns a kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -271,8 +268,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp exclusive_scan_left_t
 
-    `kumi::result::exclusive_scan_left_t` and its trait `kumi::result::exclusive_scan_left` give the return type of
-    kumi::exclusive_scan_left.
+    The alias and its trait give the return type of kumi::exclusive_scan_left.
 
     @groupheader{Examples}
 
@@ -302,8 +298,7 @@ namespace kumi
 
     @var inclusive_scan_right
 
-    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
-    kumi::tuple.
+    For record types, this function uses the field values in place of the fields and returns a kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -345,8 +340,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp inclusive_scan_right_t
 
-    `kumi::result::inclusive_scan_right_t` and its trait `kumi::result::inclusive_scan_right` give the return type of
-    kumi::inclusive_scan_right.
+    The alias and its trait give the return type of kumi::inclusive_scan_right.
 
     @groupheader{Examples}
 
@@ -376,8 +370,7 @@ namespace kumi
 
     @var exclusive_scan_right
 
-    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
-    kumi::tuple.
+    For record types, this function uses the field values in place of the fields and returns a kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -420,8 +413,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp exclusive_scan_right_t
 
-    `kumi::result::exclusive_scan_right_t` and its trait `kumi::result::exclusive_scan_right` give the return type of
-    kumi::exclusive_scan_right.
+    The alias and its trait give the return type of kumi::exclusive_scan_right.
 
     @groupheader{Examples}
 
