@@ -129,17 +129,35 @@ TTS_CASE("Element-wise operators promote element types per field on records")
   TTS_EQUAL(get<"y">(s), 3.f);
 };
 
-TTS_CASE("Element-wise operators pair record elements by position, keeping the first record's field names")
+TTS_CASE("Element-wise operators pair record elements by label, keeping the first record's field order")
 {
   using namespace kumi::elementwise;
   auto a = kumi::record{"x"_id = 1, "y"_id = 2};
   auto b = kumi::record{"y"_id = 3, "x"_id = 4};
 
   auto s = a + b;
+  auto d = b - a;
 
   TTS_TYPE_IS(decltype(s), (kumi::record<kumi::field<kumi::name<"x">, int>, kumi::field<kumi::name<"y">, int>>));
-  TTS_EQUAL(get<"x">(s), 4);
-  TTS_EQUAL(get<"y">(s), 6);
+  TTS_EQUAL(get<"x">(s), 5);
+  TTS_EQUAL(get<"y">(s), 5);
+
+  TTS_TYPE_IS(decltype(d), (kumi::record<kumi::field<kumi::name<"y">, int>, kumi::field<kumi::name<"x">, int>>));
+  TTS_EQUAL(get<"y">(d), 1);
+  TTS_EQUAL(get<"x">(d), 3);
+
+  a += b;
+  TTS_EQUAL(get<"x">(a), 5);
+  TTS_EQUAL(get<"y">(a), 5);
+
+  auto n = kumi::record{"name"_id = std::string{"a"}, "count"_id = 1};
+  auto m = kumi::record{"count"_id = 2, "name"_id = std::string{"b"}};
+
+  TTS_EQUAL((n + m), (kumi::record{"name"_id = std::string{"ab"}, "count"_id = 3}));
+
+  n += m;
+  TTS_EQUAL(get<"name">(n), std::string{"ab"});
+  TTS_EQUAL(get<"count">(n), 3);
 };
 
 TTS_CASE("Element-wise operators accept const references and rvalues on records")

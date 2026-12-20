@@ -7,6 +7,7 @@
 //==================================================================================================
 #define TTS_MAIN
 #include <kumi/record.hpp>
+#include <string>
 #include <kumi/algorithm/map.hpp>
 #include <tts/tts.hpp>
 
@@ -118,4 +119,14 @@ TTS_CASE("Check map(f, record) constexpr behavior")
       TTS_CONSTEXPR_EQUAL(get<"d"_id>(s), 5 * sizeof(char));
     }
   }
+};
+
+TTS_CASE("Check kumi::map pairs the fields of records by label")
+{
+  using namespace kumi::literals;
+  auto n = kumi::record{"name"_id = std::string{"a"}, "count"_id = 1};
+  auto m = kumi::record{"count"_id = 2, "name"_id = std::string{"b"}};
+
+  TTS_EQUAL(kumi::map([](auto const& a, auto const& b) { return a + b; }, n, m),
+            (kumi::record{"name"_id = std::string{"ab"}, "count"_id = 3}));
 };

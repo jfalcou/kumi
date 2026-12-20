@@ -10,7 +10,8 @@
 namespace kumi::_
 {
 #define KUMI_OPERATOR_DETAIL_COMPOUND_EXPR_(op, T, U, I)                                                               \
-  (kumi::field_value_of(get<I>(kumi::declval<T>())) op kumi::field_value_of(get<I>(kumi::declval<U>())))
+  (kumi::field_value_of(get<I>(kumi::declval<T>()))                                                                    \
+     op kumi::field_value_of(kumi::declval<kumi::_::paired_member_t<I, T, U>>()))
 
 #define KUMI_OPERATOR_DETAIL_COMPOUND_(name, op)                                                                       \
   template<typename T, typename U, std::size_t... I>                                                                   \
@@ -18,7 +19,9 @@ namespace kumi::_
     noexcept((noexcept(KUMI_OPERATOR_DETAIL_COMPOUND_EXPR_(op, T&, U, I)) && ...))                                     \
     requires((requires { (KUMI_OPERATOR_DETAIL_COMPOUND_EXPR_(op, T&, U, I)); } && ...))                               \
   {                                                                                                                    \
-    ((kumi::field_value_of(get<I>(t)) op kumi::field_value_of(get<I>(KUMI_FWD(u)))), ...);                             \
+    if constexpr (kumi::concepts::record_type<T>)                                                                      \
+      ((kumi::field_value_of(get<I>(t)) op get<kumi::_::member_at<I, T>{}>(KUMI_FWD(u))), ...);                        \
+    else ((kumi::field_value_of(get<I>(t)) op kumi::field_value_of(get<I>(KUMI_FWD(u)))), ...);                        \
     return t;                                                                                                          \
   }
   KUMI_OPERATOR_DETAIL_COMPOUND_(plus_assign, +=)

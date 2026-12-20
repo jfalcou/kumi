@@ -10,7 +10,8 @@
 namespace kumi::_
 {
 #define KUMI_OPERATOR_DETAIL_BINOP_EXPR_(op, T, U, I)                                                                  \
-  (kumi::field_value_of(get<I>(kumi::declval<T>())) op kumi::field_value_of(get<I>(kumi::declval<U>())))
+  (kumi::field_value_of(get<I>(kumi::declval<T>()))                                                                    \
+     op kumi::field_value_of(kumi::declval<kumi::_::paired_member_t<I, T, U>>()))
 
 #define KUMI_OPERATOR_DETAIL_BINOP_(name, op)                                                                          \
   template<typename T, typename U, std::size_t... I>                                                                   \
@@ -23,7 +24,7 @@ namespace kumi::_
       return kumi::builder<T>::make(                                                                                   \
         kumi::capture_field<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(                                        \
           kumi::field_value_of(get<I>(KUMI_FWD(t)))                                                                    \
-            op kumi::field_value_of(get<I>(KUMI_FWD(u))))...);                                                         \
+            op get<kumi::_::member_at<I, T>{}>(KUMI_FWD(u)))...);                                                      \
     }                                                                                                                  \
     else                                                                                                               \
       return kumi::builder<T>::make((get<I>(KUMI_FWD(t)) op get<I>(KUMI_FWD(u)))...);                                  \

@@ -7,6 +7,7 @@
 //==================================================================================================
 #define TTS_MAIN
 #include <kumi/record.hpp>
+#include <string>
 #include <kumi/algorithm/for_each.hpp>
 #include <tts/tts.hpp>
 
@@ -149,4 +150,16 @@ TTS_CASE("Check for_each_field constexpr behavior")
   bool was_run = false;
   kumi::for_each_field([&]() { was_run = true; }, kumi::record{});
   TTS_EXPECT_NOT(was_run);
+};
+
+TTS_CASE("Check kumi::for_each pairs the fields of records by label")
+{
+  using namespace kumi::literals;
+  auto n = kumi::record{"name"_id = std::string{"a"}, "count"_id = 1};
+  auto m = kumi::record{"count"_id = 2, "name"_id = std::string{"b"}};
+
+  kumi::for_each([](auto& a, auto const& b) { a += b; }, n, m);
+
+  TTS_EQUAL(get<"name">(n), std::string{"ab"});
+  TTS_EQUAL(get<"count">(n), 3);
 };

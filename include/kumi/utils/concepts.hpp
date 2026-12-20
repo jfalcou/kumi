@@ -32,8 +32,9 @@ namespace kumi
     template<typename F, typename T>
     concept supports_nothrow_apply = can_nothrow_apply<F, T, std::make_index_sequence<kumi::size_v<T>>>;
 
-    template<std::size_t N, typename F, typename... Ts>
-    inline constexpr bool can_call_ = std::invocable<F, kumi::stored_member_t<N, Ts>...>;
+    template<std::size_t N, typename F, typename T, typename... Ts>
+    inline constexpr bool can_call_ =
+      std::invocable<F, kumi::stored_member_t<N, T>, kumi::_::paired_member_t<N, T, Ts>...>;
 
     template<typename F, typename Seq, typename... Ts> inline constexpr bool can_call = false;
 

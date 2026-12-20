@@ -528,6 +528,19 @@ namespace kumi
 
   namespace _
   {
+    // The member of U paired with the I-th element of T: of the same label on records, of the same index otherwise
+    template<std::size_t I, typename T, typename U>
+    extern kumi::stored_member_t<I, U> paired_member; // NOSONAR - S5421: Extern template variable is fine
+
+    template<std::size_t I, typename T, typename U>
+    requires(kumi::is_record_type_v<std::remove_cvref_t<T>>)
+    extern decltype(get<kumi::_::member_at<I, T>{}>(kumi::declval<U&&>())) paired_member<I, T, U>; // NOSONAR
+
+    template<std::size_t I, typename T, typename U> using paired_member_t = decltype(kumi::_::paired_member<I, T, U>);
+  }
+
+  namespace _
+  {
     template<std::size_t I, typename T>
     extern kumi::element_t<I, T> stored_element; // NOSONAR - S5421: Extern template variable is fine
 

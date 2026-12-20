@@ -7,6 +7,7 @@
 //==================================================================================================
 #define TTS_MAIN
 #include <kumi/record.hpp>
+#include <string>
 #include <kumi/algorithm/inner_product.hpp>
 #include <tts/tts.hpp>
 
@@ -57,4 +58,16 @@ TTS_CASE("Check tuple::inner_product constexpr behavior")
                         kumi::record{"a"_id = 2.5, "b"_id = 4.5, "c"_id = 7.5}, 1ULL,
                         [](auto a, auto b) { return a * b; }, [](auto a, auto b) { return a + b; }),
                       592.875);
+};
+
+TTS_CASE("Check kumi::inner_product pairs the fields of records by label")
+{
+  using namespace kumi::literals;
+  constexpr auto bits = kumi::record{"a"_id = 1, "b"_id = 0, "c"_id = 1, "d"_id = 0, "e"_id = 0, "f"_id = 1};
+  constexpr auto base = kumi::record{"f"_id = 32, "e"_id = 16, "d"_id = 8, "c"_id = 4, "b"_id = 2, "a"_id = 1};
+
+  TTS_CONSTEXPR_EQUAL(kumi::inner_product(bits, base, 0), 37);
+  TTS_CONSTEXPR_EQUAL(kumi::inner_product(base, bits, 0), 37);
+  TTS_CONSTEXPR_EQUAL(
+    kumi::inner_product(bits, base, 0, [](auto a, auto b) { return a + b; }, [](auto a, auto b) { return a * b; }), 37);
 };
