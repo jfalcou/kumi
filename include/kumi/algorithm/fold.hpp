@@ -69,7 +69,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_fold_left kumi::fold_left
   //! @ingroup kumi_reductions
-  //! @brief Callable object computing the generalized combination of all elements using a tail recursive call.
+  //! @brief Callable object combining all elements of a product type from left to right.
   //====================================================================================================================
   /**
     @ingroup kumi_fold_left
@@ -95,26 +95,26 @@ namespace kumi
         template<typename Function, concepts::product_type T, typename Value>
         constexpr auto fold_left(Function && f, T && t, Value init);
 
-        template<typename Function, concepts::product_type T>
+        template<typename Function, concepts::non_empty_product_type T>
         constexpr auto fold_left(Function && f, T && t);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `f`: Binary callable function to apply
+      - `f`: Binary callable to apply
       - `t`: Product type to operate on
-      - `init`: Optional initial value of the fold, first element is used otherwise
+      - `init`: Optional initial value of the fold. Without it, the first element of `t` is the initial value
 
     @subgroupheader{Return value}
 
-      - The resulting value of the application of the function `f( f( f(init, get<0>(t)), ...), get<N-1>(t))`
+      - `f(f(... f(init, get<0>(t)) ...), get<N-1>(t))`, `N` being the size of `t`
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/fold.hpp fold_left_t
 
-    Computes the return type of a call to kumi::fold_left
+    `kumi::result::fold_left_t` and its trait `kumi::result::fold_left` give the return type of kumi::fold_left.
 
     @groupheader{Examples}
 
@@ -139,7 +139,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_fold_right kumi::fold_right
   //! @ingroup kumi_reductions
-  //! @brief Callable object computing the generalized combination of all elements using a non-tail recursive call.
+  //! @brief Callable object combining all elements of a product type from right to left.
   //====================================================================================================================
   /**
     @ingroup kumi_fold_right
@@ -165,26 +165,26 @@ namespace kumi
         template<typename Function, concepts::product_type T, typename Value>
         constexpr auto fold_right(Function && f, T && t, Value init);
 
-        template<typename Function, concepts::product_type T>
+        template<typename Function, concepts::non_empty_product_type T>
         constexpr auto fold_right(Function && f, T && t);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `f`: Binary callable function to apply
+      - `f`: Binary callable to apply
       - `t`: Product type to operate on
-      - `init`: Optional initial value of the fold, last element is used otherwise
+      - `init`: Optional initial value of the fold. Without it, the last element of `t` is the initial value
 
     @subgroupheader{Return value}
 
-      - The resulting value of the application of the function `f(get<0>(t), f(... , f(get<N-1>(t), init))`
+      - `f(get<0>(t), f(... f(get<N-1>(t), init) ...))`, `N` being the size of `t`
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/fold.hpp fold_right_t
 
-    Computes the return type of a call to kumi::fold_right
+    `kumi::result::fold_right_t` and its trait `kumi::result::fold_right` give the return type of kumi::fold_right.
 
     @groupheader{Examples}
 

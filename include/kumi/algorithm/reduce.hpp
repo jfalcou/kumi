@@ -154,7 +154,9 @@ namespace kumi
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -176,32 +178,20 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `m`: Monoid callable function to apply
-      - `t`: Product Type to reduce
-      - `init`: Optional initial value of the reduction.
+      - `m`: Binary callable modeling kumi::concepts::monoid
+      - `t`: Product type to reduce
+      - `init`: Optional initial value of the reduction
 
     @subgroupheader{Return value}
 
-      * The result of reducing the elements of `t` by `m`, recursively combining elements in a tree structure.
+      - The combination `r` of the elements of `t` by `m` in a balanced tree, or `m(init, r)` when `init` is given.
+        On an empty `t`, the result is `m.identity`, or `init` when it is given.
 
     @groupheader{Helper type}
 
-    @code
-    namespace kumi::result
-    {
-      template<monoid M, product_type T> struct reduce;
+    @snippet include/kumi/algorithm/reduce.hpp reduce_t
 
-      template<monoid M, product_type T>
-      using reduce_t = typename reduce<M,T>::type;
-
-      template<monoid M, product_type T, typename Value> struct reduce;
-
-      template<monoid M, product_type T, typename Value>
-      using reduce_t = typename reduce<M,T,Value>::type;
-    }
-    @endcode
-
-    Computes the return type of a call to kumi::reduce
+    `kumi::result::reduce_t` and its trait `kumi::result::reduce` give the return type of kumi::reduce.
 
     @groupheader{Examples}
 
@@ -238,7 +228,9 @@ namespace kumi
     @note For associative operations, this produces the same result as a left or right fold preceded by map,
           but has a different intermediate evaluation order.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -261,33 +253,21 @@ namespace kumi
     @subgroupheader{Parameters}
 
       - `f`: Mapping function to apply
-      - `m`: Monoid callable function to apply
-      - `t`: Product Type to reduce
-      - `init`: Optional initial value of the reduction.
+      - `m`: Binary callable modeling kumi::concepts::monoid
+      - `t`: Product type to reduce
+      - `init`: Optional initial value of the reduction, passed to `f`
 
     @subgroupheader{Return value}
 
-      * The result of reducing the elements of `t` by `m` after being processed by `f`,
-        recursively combining elements in a tree structure.
+      - The results of `f` on the elements of `t`, combined by `m` in a balanced tree into `r`, or
+        `m(f(init), r)` when `init` is given. On an empty `t`, the result is `m.identity`, or `f(init)` when `init`
+        is given.
 
     @groupheader{Helper type}
 
-    @code
-    namespace kumi::result
-    {
-      template<monoid M, product_type T> struct map_reduce;
+    @snippet include/kumi/algorithm/reduce.hpp map_reduce_t
 
-      template<monoid M, product_type T>
-      using map_reduce_t = typename map_reduce<M,T>::type;
-
-      template<monoid M, product_type T, typename Value> struct map_reduce;
-
-      template<monoid M, product_type T, typename Value>
-      using map_reduce_t = typename map_reduce<M,T,Value>::type;
-    }
-    @endcode
-
-    Computes the return type of a call to kumi::map_reduce
+    `kumi::result::map_reduce_t` and its trait `kumi::result::map_reduce` give the return type of kumi::map_reduce.
 
     @groupheader{Examples}
 
@@ -322,7 +302,9 @@ namespace kumi
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -344,26 +326,20 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to operate on
-      - `init`: Optional initial value of the reduction.
+      - `t`: Product type to operate on
+      - `init`: Optional initial value of the reduction
 
     @subgroupheader{Return value}
 
-      * The result of the computation of `get<0>(t) + ... + get<N-1>(t) + init`
+      - `get<0>(t) + ... + get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init + (get<0>(t) + ... + get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+        [kumi::function::plus](@ref kumi_function_plus), or `init` when it is given.
 
     @groupheader{Helper type}
 
-    @code
-    namespace kumi::result
-    {
-      template<product_type T, typename Value> struct sum;
+    @snippet include/kumi/algorithm/reduce.hpp sum_t
 
-      template<product_type T, typename Value>
-      using sum_t = typename sum<T,Value>::type;
-    }
-    @endcode
-
-    Computes the return type of a call to kumi::sum
+    `kumi::result::sum_t` and its trait `kumi::result::sum` give the return type of kumi::sum.
 
     @groupheader{Examples}
 
@@ -400,7 +376,9 @@ namespace kumi
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -422,26 +400,20 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to operate on
-      - `init`: Optional initial value of the reduction.
+      - `t`: Product type to operate on
+      - `init`: Optional initial value of the reduction
 
     @subgroupheader{Return value}
 
-      * The result of the computation of `get<0>(t) * ... * get<N-1>(t) * init`
+      - `get<0>(t) * ... * get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init * (get<0>(t) * ... * get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+        [kumi::function::multiplies](@ref kumi_function_multiplies), or `init` when it is given.
 
     @groupheader{Helper type}
 
-    @code
-    namespace kumi::result
-    {
-      template<product_type T, typename Value> struct prod;
+    @snippet include/kumi/algorithm/reduce.hpp prod_t
 
-      template<product_type T, typename Value>
-      using prod_t = typename prod<T,Value>::type;
-    }
-    @endcode
-
-    Computes the return type of a call to kumi::prod
+    `kumi::result::prod_t` and its trait `kumi::result::prod` give the return type of kumi::prod.
 
     @groupheader{Examples}
 
@@ -476,7 +448,9 @@ namespace kumi
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -498,26 +472,20 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to operate on
-      - `init`: Optional initial value of the reduction.
+      - `t`: Product type to operate on
+      - `init`: Optional initial value of the reduction
 
     @subgroupheader{Return value}
 
-      * The result of the computation of `get<0>(t) & ... & get<N-1>(t) & init`
+      - `get<0>(t) & ... & get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init & (get<0>(t) & ... & get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+        [kumi::function::bit_and](@ref kumi_function_bit_and), or `init` when it is given.
 
     @groupheader{Helper type}
 
-    @code
-    namespace kumi::result
-    {
-      template<product_type T, typename Value> struct bit_and;
+    @snippet include/kumi/algorithm/reduce.hpp bit_and_t
 
-      template<product_type T, typename Value>
-      using bit_and_t = typename bit_and<T,Value>::type;
-    }
-    @endcode
-
-    Computes the return type of a call to kumi::bit_and
+    `kumi::result::bit_and_t` and its trait `kumi::result::bit_and` give the return type of kumi::bit_and.
 
     @groupheader{Examples}
 
@@ -552,7 +520,9 @@ namespace kumi
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -574,26 +544,20 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to operate on
-      - `init`: Optional initial value of the reduction.
+      - `t`: Product type to operate on
+      - `init`: Optional initial value of the reduction
 
     @subgroupheader{Return value}
 
-      * The result of the computation of `get<0>(t) | ... | get<N-1>(t) | init`
+      - `get<0>(t) | ... | get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init | (get<0>(t) | ... | get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+        [kumi::function::bit_or](@ref kumi_function_bit_or), or `init` when it is given.
 
     @groupheader{Helper type}
 
-    @code
-    namespace kumi::result
-    {
-      template<product_type T, typename Value> struct bit_or;
+    @snippet include/kumi/algorithm/reduce.hpp bit_or_t
 
-      template<product_type T, typename Value>
-      using bit_or_t = typename bit_or<T,Value>::type;
-    }
-    @endcode
-
-    Computes the return type of a call to kumi::bit_or
+    `kumi::result::bit_or_t` and its trait `kumi::result::bit_or` give the return type of kumi::bit_or.
 
     @groupheader{Examples}
 
@@ -628,7 +592,9 @@ namespace kumi
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -650,26 +616,20 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to operate on
-      - `init`: Optional initial value of the reduction.
+      - `t`: Product type to operate on
+      - `init`: Optional initial value of the reduction
 
     @subgroupheader{Return value}
 
-      * The result of the computation of `get<0>(t) ^ ... ^ get<N-1>(t) ^ init`
+      - `get<0>(t) ^ ... ^ get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init ^ (get<0>(t) ^ ... ^ get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+        [kumi::function::bit_xor](@ref kumi_function_bit_xor), or `init` when it is given.
 
     @groupheader{Helper type}
 
-    @code
-    namespace kumi::result
-    {
-      template<product_type T, typename Value> struct bit_xor;
+    @snippet include/kumi/algorithm/reduce.hpp bit_xor_t
 
-      template<product_type T, typename Value>
-      using bit_xor_t = typename bit_xor<T,Value>::type;
-    }
-    @endcode
-
-    Computes the return type of a call to kumi::bit_xor
+    `kumi::result::bit_xor_t` and its trait `kumi::result::bit_xor` give the return type of kumi::bit_xor.
 
     @groupheader{Examples}
 

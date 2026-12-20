@@ -191,7 +191,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp compress_t
 
-    Computes the return type of a call to kumi::compress
+    `kumi::result::compress_t` and its trait `kumi::result::compress` give the return type of kumi::compress.
 
     @groupheader{Examples}
 
@@ -256,7 +256,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp flatten_t
 
-    Computes the return type of a call to kumi::flatten
+    `kumi::result::flatten_t` and its trait `kumi::result::flatten` give the return type of kumi::flatten.
 
     @groupheader{Examples}
 
@@ -333,7 +333,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp flatten_all_t
 
-    Computes the return type of a call to kumi::flatten_all
+    `kumi::result::flatten_all_t` and its trait `kumi::result::flatten_all` give the return type of kumi::flatten_all.
 
     @groupheader{Examples}
 
@@ -368,7 +368,9 @@ namespace kumi
     such as "outer.inner". If the input is a product type containing record types or vice versa only the inner types
     matching the outer semantic will be flattened. Thus a record inside a tuple will not be flattened.
 
-    @qualifier nodiscard inline constexpr
+    @qualifier nodiscard
+    @qualifier inline
+    @qualifier constexpr
 
     @groupheader{Header file}
     @code
@@ -397,7 +399,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp as_flat_ptr_t
 
-    Computes the return type of a call to kumi::as_flat_ptr
+    `kumi::result::as_flat_ptr_t` and its trait `kumi::result::as_flat_ptr` give the return type of kumi::as_flat_ptr.
 
     @groupheader{Examples}
 
