@@ -116,3 +116,11 @@ TTS_CASE("Check array::fold_left constexpr behavior")
 
   TTS_CONSTEXPR_EQUAL(accumulated, (std::array<int, 4>{1, 2, 3, 4}));
 };
+
+TTS_CASE("Check array::fold_right without an initial value starts from the last element")
+{
+  constexpr auto minus = [](auto e, auto acc) { return e - acc; };
+
+  TTS_CONSTEXPR_EQUAL(kumi::fold_right(minus, kumi::array{1, 2, 3}), 1 - (2 - 3));
+  TTS_CONSTEXPR_EQUAL(kumi::fold_right(minus, kumi::array{10, 4, 3, 2}), 10 - (4 - (3 - 2)));
+};
