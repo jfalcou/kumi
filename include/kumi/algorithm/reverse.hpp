@@ -62,7 +62,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reverse.hpp reverse_t
 
-    `kumi::result::reverse_t` and its trait `kumi::result::reverse` give the return type of kumi::reverse.
+    The alias and its trait give the return type of kumi::reverse.
 
     @groupheader{Examples}
 

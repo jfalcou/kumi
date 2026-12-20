@@ -83,7 +83,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/union.hpp left_union_t
 
-    `kumi::result::left_union_t` and its trait `kumi::result::left_union` give the return type of kumi::left_union.
+    The alias and its trait give the return type of kumi::left_union.
 
     @groupheader{Examples}
 
@@ -152,7 +152,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/union.hpp right_union_t
 
-    `kumi::result::right_union_t` and its trait `kumi::result::right_union` give the return type of kumi::right_union.
+    The alias and its trait give the return type of kumi::right_union.
 
     @groupheader{Examples}
 

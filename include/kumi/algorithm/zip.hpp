@@ -96,8 +96,9 @@ namespace kumi
     @var zip
 
     On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration. On record inputs, each group is a record of the fields at one index, so record inputs with a common
-    label cannot be zipped.
+    of declaration.
+
+    On record inputs, each group is a record of the fields at one index, and the input labels must be distinct.
 
     @note This function does not take part in overload resolution if the product types do not follow the same
     semantic. @see kumi::concepts::follows_same_semantic
@@ -138,7 +139,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/zip.hpp zip_t
 
-    `kumi::result::zip_t` and its trait `kumi::result::zip` give the return type of kumi::zip.
+    The alias and its trait give the return type of kumi::zip.
 
     @groupheader{Examples}
 
@@ -215,7 +216,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/zip.hpp zip_min_t
 
-    `kumi::result::zip_min_t` and its trait `kumi::result::zip_min` give the return type of kumi::zip_min.
+    The alias and its trait give the return type of kumi::zip_min.
 
     @groupheader{Examples}
 
@@ -290,7 +291,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/zip.hpp zip_max_t
 
-    `kumi::result::zip_max_t` and its trait `kumi::result::zip_max` give the return type of kumi::zip_max.
+    The alias and its trait give the return type of kumi::zip_max.
 
     @groupheader{Examples}
 

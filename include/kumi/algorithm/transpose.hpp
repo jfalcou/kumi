@@ -84,7 +84,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/transpose.hpp transpose_t
 
-    `kumi::result::transpose_t` and its trait `kumi::result::transpose` give the return type of kumi::transpose.
+    The alias and its trait give the return type of kumi::transpose.
 
     @groupheader{Examples}
 

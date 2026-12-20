@@ -104,7 +104,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/push_pop.hpp push_front_t
 
-    `kumi::result::push_front_t` and its trait `kumi::result::push_front` give the return type of kumi::push_front.
+    The alias and its trait give the return type of kumi::push_front.
 
     @groupheader{Examples}
 
@@ -169,7 +169,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/push_pop.hpp pop_front_t
 
-    `kumi::result::pop_front_t` and its trait `kumi::result::pop_front` give the return type of kumi::pop_front.
+    The alias and its trait give the return type of kumi::pop_front.
 
     @groupheader{Examples}
 
@@ -233,7 +233,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/push_pop.hpp push_back_t
 
-    `kumi::result::push_back_t` and its trait `kumi::result::push_back` give the return type of kumi::push_back.
+    The alias and its trait give the return type of kumi::push_back.
 
     @groupheader{Examples}
 
@@ -296,7 +296,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/push_pop.hpp pop_back_t
 
-    `kumi::result::pop_back_t` and its trait `kumi::result::pop_back` give the return type of kumi::pop_back.
+    The alias and its trait give the return type of kumi::pop_back.
 
     @groupheader{Examples}
 

@@ -80,7 +80,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/cat.hpp cat_t
 
-    `kumi::result::cat_t` and its trait `kumi::result::cat` give the return type of kumi::cat.
+    The alias and its trait give the return type of kumi::cat.
 
     @groupheader{Examples}
 

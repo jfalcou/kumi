@@ -87,7 +87,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/tiler.hpp tiles_t
 
-    `kumi::result::tiles_t` and its trait `kumi::result::tiles` give the return type of kumi::tiles.
+    The alias and its trait give the return type of kumi::tiles.
 
     @groupheader{Examples}
 
@@ -161,7 +161,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/tiler.hpp windows_t
 
-    `kumi::result::windows_t` and its trait `kumi::result::windows` give the return type of kumi::windows.
+    The alias and its trait give the return type of kumi::windows.
 
     @groupheader{Examples}
 
@@ -234,7 +234,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/tiler.hpp chunks_t
 
-    `kumi::result::chunks_t` and its trait `kumi::result::chunks` give the return type of kumi::chunks.
+    The alias and its trait give the return type of kumi::chunks.
 
     @groupheader{Examples}
 

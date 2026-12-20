@@ -117,7 +117,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reorder.hpp reorder_t
 
-    `kumi::result::reorder_t` and its trait `kumi::result::reorder` give the return type of kumi::reorder.
+    The alias and its trait give the return type of kumi::reorder.
 
     @groupheader{Examples}
 
@@ -191,8 +191,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reorder.hpp reorder_fields_t
 
-    `kumi::result::reorder_fields_t` and its trait `kumi::result::reorder_fields` give the return type of
-    kumi::reorder_fields.
+    The alias and its trait give the return type of kumi::reorder_fields.
 
     @groupheader{Example}
 
@@ -257,7 +256,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reorder.hpp reindex_t
 
-    `kumi::result::reindex_t` and its trait `kumi::result::reindex` give the return type of kumi::reindex.
+    The alias and its trait give the return type of kumi::reindex.
 
     @groupheader{Examples}
 
