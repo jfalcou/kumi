@@ -75,3 +75,13 @@ TTS_CASE("Check kumi::windows of the full size builds its tile like the smaller 
   TTS_TYPE_IS((kumi::result::windows_t<2, t>), (kumi::tuple<kumi::tuple<int, double>>));
   TTS_TYPE_IS((kumi::result::chunks_t<2, t>), (kumi::tuple<kumi::tuple<int, double>>));
 };
+
+TTS_CASE("Check kumi::tiles with a step larger than the tile size on tuples")
+{
+  constexpr auto t = kumi::tuple{0, 1, 2, 3, 4};
+
+  TTS_CONSTEXPR_EQUAL((kumi::tiles<1, 3>(t)), (kumi::tuple{kumi::tuple{0}, kumi::tuple{3}}));
+  TTS_CONSTEXPR_EQUAL((kumi::tiles<2, 3>(t)), (kumi::tuple{kumi::tuple{0, 1}, kumi::tuple{3, 4}}));
+  TTS_CONSTEXPR_EQUAL((kumi::tiles<1, 4>(t)), (kumi::tuple{kumi::tuple{0}, kumi::tuple{4}}));
+  TTS_CONSTEXPR_EQUAL((kumi::tiles<2, 4>(t)), (kumi::tuple{kumi::tuple{0, 1}, kumi::tuple{4}}));
+};
