@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 #define TTS_MAIN
+#include <array>
 #include <kumi/array.hpp>
 #include <kumi/algorithm/tiler.hpp>
 #include <kumi/algorithm/for_each.hpp>
@@ -43,4 +44,13 @@ TTS_CASE("Check constexpr kumi::windows behavior")
                       (kumi::array{kumi::array{1}, kumi::array{3}, kumi::array{5}, kumi::array{7}, kumi::array{9}}));
   TTS_CONSTEXPR_EQUAL((kumi::windows<2>(t2)),
                       (kumi::array{kumi::array{112, 18}, kumi::array{18, 55}, kumi::array{55, 22}}));
+};
+
+TTS_CASE("Check kumi::windows of the full size builds its tile like the smaller ones")
+{
+  using t = std::array<int, 3>;
+
+  TTS_TYPE_IS((kumi::result::windows_t<2, t>), (kumi::array<kumi::array<int, 2>, 2>));
+  TTS_TYPE_IS((kumi::result::windows_t<3, t>), (kumi::array<kumi::array<int, 3>, 1>));
+  TTS_TYPE_IS((kumi::result::chunks_t<3, t>), (kumi::array<kumi::array<int, 3>, 1>));
 };

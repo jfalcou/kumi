@@ -25,12 +25,8 @@ namespace kumi
     {
       static_assert(N > 0 && N <= kumi::size_v<T>, "[KUMI] - Invalid tile size");
 
-      if constexpr (N == kumi::size_v<T>) return kumi::_::make_as<T>{}(t);
-      else
-      {
-        constexpr auto range = std::make_index_sequence<1 + (kumi::size_v<T> - N + O - 1) / O>{};
-        return kumi::_::tiles_<N, O, kumi::size_v<T>>(KUMI_FWD(t), range);
-      }
+      constexpr auto range = std::make_index_sequence<1 + (kumi::size_v<T> - N + O - 1) / O>{};
+      return kumi::_::tiles_<N, O, kumi::size_v<T>>(KUMI_FWD(t), range);
     }
   };
 
