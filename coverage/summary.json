@@ -152,12 +152,12 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/algorithm/generate.hpp",
-            "function_covered": 206,
+            "function_covered": 25,
             "function_percent": 100.0,
-            "function_total": 206,
-            "line_covered": 5,
+            "function_total": 25,
+            "line_covered": 9,
             "line_percent": 100.0,
-            "line_total": 5
+            "line_total": 9
         },
         {
             "branch_covered": 0,
@@ -664,12 +664,12 @@
             "line_total": 3
         }
     ],
-    "function_covered": 11403,
-    "function_percent": 96.1,
-    "function_total": 11869,
+    "function_covered": 11222,
+    "function_percent": 96.0,
+    "function_total": 11688,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 794,
-    "line_percent": 99.7,
-    "line_total": 796,
+    "line_covered": 798,
+    "line_percent": 99.8,
+    "line_total": 800,
     "root": "../../.."
 }
