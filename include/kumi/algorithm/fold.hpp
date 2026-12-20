@@ -76,7 +76,7 @@ namespace kumi
 
     @var fold_left
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @qualifier nodiscard
     @qualifier inline
@@ -114,7 +114,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/fold.hpp fold_left_t
 
-    `kumi::result::fold_left_t` and its trait `kumi::result::fold_left` give the return type of kumi::fold_left.
+    The alias and its trait give the return type of kumi::fold_left.
 
     @groupheader{Examples}
 
@@ -146,7 +146,7 @@ namespace kumi
 
     @var fold_right
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @qualifier nodiscard
     @qualifier inline
@@ -184,7 +184,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/fold.hpp fold_right_t
 
-    `kumi::result::fold_right_t` and its trait `kumi::result::fold_right` give the return type of kumi::fold_right.
+    The alias and its trait give the return type of kumi::fold_right.
 
     @groupheader{Examples}
 

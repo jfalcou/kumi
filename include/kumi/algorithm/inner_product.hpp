@@ -121,8 +121,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/inner_product.hpp  inner_product_t
 
-    `kumi::result::inner_product_t` and its trait `kumi::result::inner_product` give the return type of
-    kumi::inner_product.
+    The alias and its trait give the return type of kumi::inner_product.
 
     @groupheader{Examples}
 

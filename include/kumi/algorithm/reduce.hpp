@@ -149,7 +149,7 @@ namespace kumi
 
     @var reduce
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
@@ -191,7 +191,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp reduce_t
 
-    `kumi::result::reduce_t` and its trait `kumi::result::reduce` give the return type of kumi::reduce.
+    The alias and its trait give the return type of kumi::reduce.
 
     @groupheader{Examples}
 
@@ -223,7 +223,7 @@ namespace kumi
     @var map_reduce
 
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note For associative operations, this produces the same result as a left or right fold preceded by map,
           but has a different intermediate evaluation order.
@@ -267,7 +267,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp map_reduce_t
 
-    `kumi::result::map_reduce_t` and its trait `kumi::result::map_reduce` give the return type of kumi::map_reduce.
+    The alias and its trait give the return type of kumi::map_reduce.
 
     @groupheader{Examples}
 
@@ -297,7 +297,7 @@ namespace kumi
 
     @var sum
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
@@ -339,7 +339,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp sum_t
 
-    `kumi::result::sum_t` and its trait `kumi::result::sum` give the return type of kumi::sum.
+    The alias and its trait give the return type of kumi::sum.
 
     @groupheader{Examples}
 
@@ -371,7 +371,7 @@ namespace kumi
 
     @var prod
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
@@ -413,7 +413,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp prod_t
 
-    `kumi::result::prod_t` and its trait `kumi::result::prod` give the return type of kumi::prod.
+    The alias and its trait give the return type of kumi::prod.
 
     @groupheader{Examples}
 
@@ -443,7 +443,7 @@ namespace kumi
 
     @var bit_and
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
@@ -485,7 +485,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp bit_and_t
 
-    `kumi::result::bit_and_t` and its trait `kumi::result::bit_and` give the return type of kumi::bit_and.
+    The alias and its trait give the return type of kumi::bit_and.
 
     @groupheader{Examples}
 
@@ -515,7 +515,7 @@ namespace kumi
 
     @var bit_or
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
@@ -557,7 +557,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp bit_or_t
 
-    `kumi::result::bit_or_t` and its trait `kumi::result::bit_or` give the return type of kumi::bit_or.
+    The alias and its trait give the return type of kumi::bit_or.
 
     @groupheader{Examples}
 
@@ -587,7 +587,7 @@ namespace kumi
 
     @var bit_xor
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note For associative operations, this produces the same result as a left or right fold,
           but has a different intermediate evaluation order.
@@ -629,7 +629,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp bit_xor_t
 
-    `kumi::result::bit_xor_t` and its trait `kumi::result::bit_xor` give the return type of kumi::bit_xor.
+    The alias and its trait give the return type of kumi::bit_xor.
 
     @groupheader{Examples}
 

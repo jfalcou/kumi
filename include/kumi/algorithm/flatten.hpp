@@ -156,9 +156,9 @@ namespace kumi
     This construction naturally arises from the definition of product types, a product type of the form T(T(x...)) is
     strictly equivalent to T(x...) as long as the T is the same type.
 
-    On record types, the names of the outer record are concatenated to the inner ones ultimately constructing names
-    such as "outer.inner". If the input is a product type containing record types or vice versa only the inner types
-    matching the outer semantic will be compressed. Thus a record inside a tuple will not be compressed.
+    On record types, the outer and the inner field names are joined, giving names such as "outer.inner". In a
+    product type that mixes record types and other product types, only the inner types with the semantics of the
+    outer one are compressed. A record inside a tuple is not compressed.
 
     @qualifier nodiscard
     @qualifier inline
@@ -191,7 +191,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp compress_t
 
-    `kumi::result::compress_t` and its trait `kumi::result::compress` give the return type of kumi::compress.
+    The alias and its trait give the return type of kumi::compress.
 
     @groupheader{Examples}
 
@@ -221,9 +221,9 @@ namespace kumi
 
     @var flatten
 
-    On record types, the names of the outer record are concatenated to the inner ones ultimately constructing names
-    such as "outer.inner". If the input is a product type containing record types or vice versa only the inner types
-    matching the outer semantic will be flattened. Thus a record inside a tuple will not be flattened.
+    On record types, the outer and the inner field names are joined, giving names such as "outer.inner". In a
+    product type that mixes record types and other product types, only the inner types with the semantics of the
+    outer one are flattened. A record inside a tuple is not flattened.
 
     @qualifier nodiscard
     @qualifier inline
@@ -256,7 +256,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp flatten_t
 
-    `kumi::result::flatten_t` and its trait `kumi::result::flatten` give the return type of kumi::flatten.
+    The alias and its trait give the return type of kumi::flatten.
 
     @groupheader{Examples}
 
@@ -294,9 +294,9 @@ namespace kumi
     If the Callable object f is provided, non-product type elements are processed by `f` before
     being inserted.
 
-    On record types, the names of the outer record are concatenated to the inner ones ultimately constructing names
-    such as "outer.inner". If the input is a product type containing record types or vice versa only the inner types
-    matching the outer semantic will be flattened. Thus a record inside a tuple will not be flattened.
+    On record types, the outer and the inner field names are joined, giving names such as "outer.inner". In a
+    product type that mixes record types and other product types, only the inner types with the semantics of the
+    outer one are flattened. A record inside a tuple is not flattened.
 
     @qualifier nodiscard
     @qualifier inline
@@ -333,7 +333,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp flatten_all_t
 
-    `kumi::result::flatten_all_t` and its trait `kumi::result::flatten_all` give the return type of kumi::flatten_all.
+    The alias and its trait give the return type of kumi::flatten_all.
 
     @groupheader{Examples}
 
@@ -364,9 +364,9 @@ namespace kumi
 
     @var as_flat_ptr
 
-    On record types, the names of the outer record are concatenated to the inner ones ultimately constructing names
-    such as "outer.inner". If the input is a product type containing record types or vice versa only the inner types
-    matching the outer semantic will be flattened. Thus a record inside a tuple will not be flattened.
+    On record types, the outer and the inner field names are joined, giving names such as "outer.inner". In a
+    product type that mixes record types and other product types, only the inner types with the semantics of the
+    outer one are flattened. A record inside a tuple is not flattened.
 
     @qualifier nodiscard
     @qualifier inline
@@ -399,7 +399,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp as_flat_ptr_t
 
-    `kumi::result::as_flat_ptr_t` and its trait `kumi::result::as_flat_ptr` give the return type of kumi::as_flat_ptr.
+    The alias and its trait give the return type of kumi::as_flat_ptr.
 
     @groupheader{Examples}
 
