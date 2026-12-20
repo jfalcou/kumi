@@ -151,10 +151,8 @@ namespace kumi
 
     @var inclusive_scan_left
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
-
-    @note The first stored value is the result of the application of the function to the provided
-          initial value and the first element of the product_type.
+    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
+    kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -173,29 +171,31 @@ namespace kumi
         template<typename Function, concepts::product_type T, typename Value>
         constexpr auto inclusive_scan_left(Function f, T && t, Value init);
 
-        template<concepts::monoid M, typename Function, concepts::product_type T, typename Value>
+        template<concepts::monoid M, concepts::sized_product_type_or_more<1> T>
         constexpr auto inclusive_scan_left(M && m, T && t);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `m`: Monoid callable function to apply
-      - `f`: Binary callable function to apply
-      - `t`: Product Type to operate on
-      - `init`:   Optional initial value of the scan
+      - `m`: Binary callable modeling kumi::concepts::monoid, whose identity `m.identity` is the initial value
+      - `f`: Binary callable to apply, called with the accumulator and an element of `t`
+      - `t`: Product type to operate on
+      - `init`: Initial value of the scan
 
     @subgroupheader{Return value}
 
-      - A product type of prefix partial accumulations where each element 'I' equals
-                  `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`.
-        Its kind follows the [rule of the power types](@ref kumi_power_type).
+      - A product type with as many elements as `t`, whose element `I` is
+        `f(f(... f(init, get<0>(t)) ...), get<I>(t))`. Its kind follows the
+        [power type](@ref kumi_power_type) rule.
+        With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/scan.hpp inclusive_scan_left_t
 
-    Computes the return type of a call to kumi::inclusive_scan_left
+    `kumi::result::inclusive_scan_left_t` and its trait `kumi::result::inclusive_scan_left` give the return type of
+    kumi::inclusive_scan_left.
 
     @groupheader{Examples}
 
@@ -227,10 +227,8 @@ namespace kumi
 
     @var exclusive_scan_left
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
-
-    @note The first stored value is the result of the application of the function to the provided
-          initial value and the first element of the product_type.
+    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
+    kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -249,29 +247,32 @@ namespace kumi
         template<typename Function, concepts::product_type T, typename Value>
         constexpr auto exclusive_scan_left(Function f, T && t, Value init);
 
-        template<concepts::monoid M, typename Function, concepts::product_type T, typename Value>
+        template<concepts::monoid M, concepts::sized_product_type_or_more<1> T>
         constexpr auto exclusive_scan_left(M && m, T && t);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `m`: Monoid callable function to apply
-      - `f`: Binary callable function to apply
-      - `t`: Product Type to operate on
-      - `init`:   Optional initial value of the scan
+      - `m`: Binary callable modeling kumi::concepts::monoid, whose identity `m.identity` is the initial value
+      - `f`: Binary callable to apply, called with the accumulator and an element of `t`
+      - `t`: Product type to operate on
+      - `init`: Initial value of the scan
 
     @subgroupheader{Return value}
 
-      - A product type of prefix partial accumulations where each element 'I' equals
-                  `f( f( f(init, get<0>(t)), ...), get<I-1>(t))`.
-        Its kind follows the [rule of the power types](@ref kumi_power_type).
+      - A product type with as many elements as `t`, whose element `0` is `init` and whose element `I`, for `I > 0`,
+        is `f(f(... f(init, get<0>(t)) ...), get<I-1>(t))`. Its kind follows the
+        [power type](@ref kumi_power_type) rule.
+        With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
+        On an empty `t`, the result is empty and `f` is not called.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/scan.hpp exclusive_scan_left_t
 
-    Computes the return type of a call to kumi::exclusive_scan_left
+    `kumi::result::exclusive_scan_left_t` and its trait `kumi::result::exclusive_scan_left` give the return type of
+    kumi::exclusive_scan_left.
 
     @groupheader{Examples}
 
@@ -301,10 +302,8 @@ namespace kumi
 
     @var inclusive_scan_right
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
-
-    @note The first stored value is the result of the application of the function to the provided
-          initial value and the first element of the product_type.
+    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
+    kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -323,29 +322,31 @@ namespace kumi
         template<typename Function, concepts::product_type T, typename Value>
         constexpr auto inclusive_scan_right(Function f, T && t, Value init);
 
-        template<concepts::monoid M, typename Function, concepts::product_type T, typename Value>
+        template<concepts::monoid M, concepts::sized_product_type_or_more<1> T>
         constexpr auto inclusive_scan_right(M && m, T && t);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `m`: Monoid callable function to apply
-      - `f`: Binary callable function to apply
-      - `t`: Product Type to operate on
-      - `init`:   Optional initial value of the scan
+      - `m`: Binary callable modeling kumi::concepts::monoid, whose identity `m.identity` is the initial value
+      - `f`: Binary callable to apply, called with an element of `t` and the accumulator
+      - `t`: Product type to operate on
+      - `init`: Initial value of the scan
 
     @subgroupheader{Return value}
 
-      - A product type of suffix partial accumulations where each element 'I' equals
-                  `f(get<0>(t), f(... , f(get<N-1>(t), init))`.
-        Its kind follows the [rule of the power types](@ref kumi_power_type).
+      - A product type with as many elements as `t`, whose element `I` is
+        `f(get<I>(t), f(... f(get<N-1>(t), init) ...))`, `N` being the size of `t`. Its kind follows the
+        [power type](@ref kumi_power_type) rule.
+        With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/scan.hpp inclusive_scan_right_t
 
-    Computes the return type of a call to kumi::inclusive_scan_right
+    `kumi::result::inclusive_scan_right_t` and its trait `kumi::result::inclusive_scan_right` give the return type of
+    kumi::inclusive_scan_right.
 
     @groupheader{Examples}
 
@@ -375,10 +376,8 @@ namespace kumi
 
     @var exclusive_scan_right
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
-
-    @note The first stored value is the result of the application of the function to the provided
-          initial value and the first element of the product_type.
+    On record types, this function operates on the underlying values, not on the fields themselves, and returns a
+    kumi::tuple.
 
     @qualifier nodiscard
     @qualifier inline
@@ -397,29 +396,32 @@ namespace kumi
         template<typename Function, concepts::product_type T, typename Value>
         constexpr auto exclusive_scan_right(Function f, T && t, Value init);
 
-        template<concepts::monoid M, typename Function, concepts::product_type T, typename Value>
+        template<concepts::monoid M, concepts::sized_product_type_or_more<1> T>
         constexpr auto exclusive_scan_right(M && m, T && t);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `m`: Monoid callable function to apply
-      - `f`: Binary callable function to apply
-      - `t`: Product Type to operate on
-      - `init`:   Optional initial value of the scan
+      - `m`: Binary callable modeling kumi::concepts::monoid, whose identity `m.identity` is the initial value
+      - `f`: Binary callable to apply, called with an element of `t` and the accumulator
+      - `t`: Product type to operate on
+      - `init`: Initial value of the scan
 
     @subgroupheader{Return value}
 
-      - A product type of suffix partial accumulations where each element 'I' equals
-                  `f(get<0>(t), f(... , f(get<N-1>(t), init))`.
-        Its kind follows the [rule of the power types](@ref kumi_power_type).
+      - A product type with as many elements as `t`, whose element `N-1` is `init` and whose element `I`, for
+        `I < N-1`, is `f(get<I+1>(t), f(... f(get<N-1>(t), init) ...))`, `N` being the size of `t`. Its kind follows
+        the [power type](@ref kumi_power_type) rule.
+        With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
+        On an empty `t`, the result is empty and `f` is not called.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/scan.hpp exclusive_scan_right_t
 
-    Computes the return type of a call to kumi::exclusive_scan_right
+    `kumi::result::exclusive_scan_right_t` and its trait `kumi::result::exclusive_scan_right` give the return type of
+    kumi::exclusive_scan_right.
 
     @groupheader{Examples}
 
