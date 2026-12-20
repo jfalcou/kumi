@@ -116,7 +116,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/contains.hpp contains_t
 
-    `kumi::result::contains_t` and its trait `kumi::result::contains` give the return type of kumi::contains.
+    The alias and its trait give the return type of kumi::contains.
 
     @groupheader{Examples}
 
@@ -176,8 +176,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/contains.hpp contains_any_t
 
-    `kumi::result::contains_any_t` and its trait `kumi::result::contains_any` give the return type of
-    kumi::contains_any.
+    The alias and its trait give the return type of kumi::contains_any.
 
     @groupheader{Examples}
 
@@ -237,8 +236,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/contains.hpp contains_only_t
 
-    `kumi::result::contains_only_t` and its trait `kumi::result::contains_only` give the return type of
-    kumi::contains_only.
+    The alias and its trait give the return type of kumi::contains_only.
 
     @groupheader{Examples}
 
@@ -298,8 +296,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/contains.hpp contains_none_t
 
-    `kumi::result::contains_none_t` and its trait `kumi::result::contains_none` give the return type of
-    kumi::contains_none.
+    The alias and its trait give the return type of kumi::contains_none.
 
     @groupheader{Examples}
 

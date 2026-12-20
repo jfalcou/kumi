@@ -35,7 +35,7 @@ namespace kumi
 
     @var left_intersection
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note This function does not take part in overload resolution if the input product types do not follow the same
           semantic. @see concepts::follows_same_semantic
@@ -73,8 +73,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/intersection.hpp left_intersection_t
 
-    `kumi::result::left_intersection_t` and its trait `kumi::result::left_intersection` give the return type of
-    kumi::left_intersection.
+    The alias and its trait give the return type of kumi::left_intersection.
 
     @groupheader{Examples}
 
@@ -118,7 +117,7 @@ namespace kumi
 
     @var right_intersection
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note This function does not take part in overload resolution if the input product types do not follow the same
           semantic. @see concepts::follows_same_semantic
@@ -156,8 +155,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/intersection.hpp right_intersection_t
 
-    `kumi::result::right_intersection_t` and its trait `kumi::result::right_intersection` give the return type of
-    kumi::right_intersection.
+    The alias and its trait give the return type of kumi::right_intersection.
 
     @groupheader{Examples}
 

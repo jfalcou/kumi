@@ -42,7 +42,7 @@ namespace kumi
     the elements of the first not in the second, followed by the elements of the second not in the
     first.
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note This function does not take part in overload resolution if the input product types do not follow the same
           semantic. @see concepts::follows_same_semantic
@@ -78,8 +78,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/symmetric_difference.hpp left_symmetric_difference_t
 
-    `kumi::result::left_symmetric_difference_t` and its trait `kumi::result::left_symmetric_difference` give the
-    return type of kumi::left_symmetric_difference.
+    The alias and its trait give the return type of kumi::left_symmetric_difference.
 
     @groupheader{Examples}
 
@@ -130,7 +129,7 @@ namespace kumi
     arguments these are the elements of the second not in the first, followed by the elements of the
     first not in the second.
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @note This function does not take part in overload resolution if the input product types do not follow the same
           semantic. @see concepts::follows_same_semantic
@@ -167,8 +166,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/symmetric_difference.hpp right_symmetric_difference_t
 
-    `kumi::result::right_symmetric_difference_t` and its trait `kumi::result::right_symmetric_difference` give the
-    return type of kumi::right_symmetric_difference.
+    The alias and its trait give the return type of kumi::right_symmetric_difference.
 
     @groupheader{Examples}
 

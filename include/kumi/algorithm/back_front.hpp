@@ -72,7 +72,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/back_front.hpp front_t
 
-    `kumi::result::front_t` and its trait `kumi::result::front` give the return type of kumi::front.
+    The alias and its trait give the return type of kumi::front.
 
     @groupheader{Examples}
 
@@ -135,7 +135,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/back_front.hpp back_t
 
-    `kumi::result::back_t` and its trait `kumi::result::back` give the return type of kumi::back.
+    The alias and its trait give the return type of kumi::back.
 
     @groupheader{Examples}
 
