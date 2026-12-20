@@ -78,7 +78,8 @@ namespace kumi
 
     @snippet include/kumi/algorithm/symmetric_difference.hpp left_symmetric_difference_t
 
-    Computes the return type of a call to kumi::left_symmetric_difference
+    `kumi::result::left_symmetric_difference_t` and its trait `kumi::result::left_symmetric_difference` give the
+    return type of kumi::left_symmetric_difference.
 
     @groupheader{Examples}
 
@@ -166,7 +167,8 @@ namespace kumi
 
     @snippet include/kumi/algorithm/symmetric_difference.hpp right_symmetric_difference_t
 
-    Computes the return type of a call to kumi::right_symmetric_difference
+    `kumi::result::right_symmetric_difference_t` and its trait `kumi::result::right_symmetric_difference` give the
+    return type of kumi::right_symmetric_difference.
 
     @groupheader{Examples}
 

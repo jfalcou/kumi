@@ -43,10 +43,27 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_index kumi::index
   //! @ingroup kumi_utility
-  //! @brief Inline integral constant value for kumi::index_t
+  //! @brief Variable template of type kumi::index_t, the compile-time index of value `N`.
   //====================================================================================================================
   /**
     @ingroup kumi_index
+
+    `kumi::index<N>` is a constant of type `kumi::index_t<N>`, which converts to `std::size_t` and to
+    `std::integral_constant<std::size_t, N>`. Functions such as kumi::extract and kumi::split take their compile-time
+    indexes as such constants. The literal `N_c` of kumi::literals (see @ref kumi_literals_c) is the same
+    constant.
+
+    @code
+    namespace kumi
+    {
+      template<std::size_t N> inline constexpr kumi::index_t<N> index = {};
+    }
+    @endcode
+
+    @tparam N Value of the index
+
+    ## Example:
+    @include doc/infra/index.cpp
   **/
   //====================================================================================================================
   template<std::size_t N> inline constexpr kumi::index_t<N> index = {};

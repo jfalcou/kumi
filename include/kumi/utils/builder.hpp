@@ -20,18 +20,32 @@ namespace kumi
       otherwise.
     - The builder of any other product type outputs a kumi::tuple.
 
-    One can specialize the builder for a type of one's own that models kumi::concepts::product_type. An algorithm then
-    returns that type when the builder accepts its components.
+    One can specialize the builder for a user-defined type that models kumi::concepts::product_type, and partially
+    specialize it for a class template. An algorithm then returns the product type that the builder makes when the
+    builder accepts its components.
 
-    An algorithm instantiates the builder for the type of its input, or for the kumi::common_product_type of its
-    inputs, without reference or cv-qualifier. A specialization for a type thus applies to its lvalues, its rvalues,
-    and its `const` objects.
+    An algorithm instantiates the builder for its input type, without reference or cv-qualifier. A
+    specialization for a type thus applies to its lvalues, its rvalues, and its `const` objects. With several inputs,
+    kumi::map uses the builder of its first input, while kumi::cat and kumi::zip use the builder of their
+    kumi::common_product_type.
+
+    The algorithms use two members of a builder:
+    - `to<Us...>`, an alias template naming the product type built from components of types `Us...`.
+    - `make`, a static member function returning the product type built from its arguments.
+
+    When a specialization lacks the member an algorithm calls, the algorithm falls back on the **KUMI** builders, which
+    build a kumi::array or a kumi::tuple.
+
+    The **KUMI** builders also define a static member function `build` and an alias `type`. `kumi::builder_t<T>` is
+    the alias `type` of `kumi::builder<T>`. No algorithm uses either of them, and a specialization needs neither.
 
     An algorithm builds a product type in two ways:
     - from components taken from its input or cast, as in kumi::reverse or kumi::member_cast: it initializes
       `to<Us...>` with these components by braces, `Us...` being their types.
-    - from other components: it passes these components to the `make` function of the builder, which accepts a
-      component convertible to the type of its parameter.
+    - from other components: it passes these components to `make`, which can be called with a component
+      convertible to its parameter type.
+
+    On a record type, the components are kumi::field objects.
 
     The builder accepts the components when:
     - the constraints of `to` and the braces, or the parameters and the constraints of `make`, accept them.
@@ -45,7 +59,7 @@ namespace kumi
     ## Example
     @godbolt{doc/infra/builder.cpp}
 
-    @tparam T the template type to be built.
+    @tparam T Product type given to an algorithm
   **/
   //====================================================================================================================
   template<typename T> struct builder;

@@ -17,17 +17,17 @@ struct pixel
 template<std::size_t I>
 decltype(auto) get(pixel const& p) noexcept
 {
-  if constexpr(I==0) return p.r;
-  if constexpr(I==1) return p.g;
-  if constexpr(I==2) return p.b;
+  if constexpr(I==0) return (p.r);
+  if constexpr(I==1) return (p.g);
+  if constexpr(I==2) return (p.b);
 }
 
 template<std::size_t I>
 decltype(auto) get(pixel& p) noexcept
 {
-  if constexpr(I==0) return p.r;
-  if constexpr(I==1) return p.g;
-  if constexpr(I==2) return p.b;
+  if constexpr(I==0) return (p.r);
+  if constexpr(I==1) return (p.g);
+  if constexpr(I==2) return (p.b);
 }
 
 // Adapt as structured bindable type

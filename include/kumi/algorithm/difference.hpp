@@ -73,7 +73,8 @@ namespace kumi
 
     @snippet include/kumi/algorithm/difference.hpp left_difference_t
 
-    Computes the return type of a call to kumi::left_difference
+    `kumi::result::left_difference_t` and its trait `kumi::result::left_difference` give the return type of
+    kumi::left_difference.
 
     @groupheader{Examples}
 
@@ -155,7 +156,8 @@ namespace kumi
 
     @snippet include/kumi/algorithm/difference.hpp right_difference_t
 
-    Computes the return type of a call to kumi::right_difference
+    `kumi::result::right_difference_t` and its trait `kumi::result::right_difference` give the return type of
+    kumi::right_difference.
 
     @groupheader{Examples}
 

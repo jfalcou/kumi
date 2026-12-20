@@ -275,9 +275,8 @@ namespace kumi
     @tparam T Type to inspect
 
     To be treated like a container, a user defined type must expose general container utilities. Those being:
-      - .size();
-      - .begin();
-      - .end();
+      - the aliases `value_type` and `size_type`.
+      - the member functions `size()`, `begin()`, and `end()`.
 
     @note Standard C arrays are considered container types.
 
@@ -606,24 +605,28 @@ namespace kumi
   //====================================================================================================================
   /**
     @ingroup kumi_generic_traits
-    @brief    Extracts the common product_type of a parameter pack.
+    @brief    Computes the product type whose builder builds the result of an algorithm on several product types.
+
+    kumi::cat, kumi::zip, and the other algorithms that combine the elements of several product types build their
+    result with the kumi::builder of `kumi::common_product_type_t<Ts...>` and create no object of that type. kumi::map
+    uses the builder of its first input instead.
+
+    The trait compares the types as given, and these algorithms pass them without reference or cv-qualifiers. The type
+    depends on the types of the pack:
+
+    - When the types are all the same product type, or all instances of one template whose parameters are types (see
+      kumi::is_instance_of_v), the type is the first of them, without reference or cv-qualifiers.
+    - Otherwise, when they are all record types, it is `kumi::record<>`.
+    - Otherwise, when they are all power types with one element type for the whole pack, it is `kumi::array<>`.
+    - Otherwise, when they are all product types, it is `kumi::tuple<>`.
+
+    The trait can be specialized for other product types. A partial specialization for the instances of a class
+    template `V` spells out the first instance separately, as `common_product_type<V<T, N>, V<T, M>...>`, since the form
+    `common_product_type<V<T, N>...>` is ambiguous with the specializations of **KUMI**.
 
     @note If the pack is empty, there is no common product type to build and the type alias is not defined.
 
-    If all the types are record types then it returns an empty record type, otherwise returns an empty product type.
-    As we are unable to properly compute the Least Restrictive Subtype of a pack this trait is specialized
-    in the following way.
-
-    - If all input types are the same product_type, provide a type alias corresponding to it.
-    - If all input types are instances of the same template itself being a product_type, expose the template.
-    - If all types are kumi::concepts::power_type and their elements have the same type, an empty one matching any,
-      use kumi::array as the alias.
-    - If all types are kumi::concepts::product_type, use kumi::tuple as the alias.
-    - If all types are kumi::concepts::record_type, use kumi::record as the alias.
-
-    @note It is used in algorithm taking multiple product types as input in order to determine the correct output type.
-
-    @tparam Ts The product types to access
+    @tparam Ts The product types to inspect
 
     ## Helper type
     @code

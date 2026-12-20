@@ -17,17 +17,17 @@ struct vec3
 template<std::size_t I>
 decltype(auto) get(vec3 const& v) noexcept
 {
-  if constexpr(I==0) return v.x;
-  if constexpr(I==1) return v.y;
-  if constexpr(I==2) return v.z;
+  if constexpr(I==0) return (v.x);
+  if constexpr(I==1) return (v.y);
+  if constexpr(I==2) return (v.z);
 }
 
 template<std::size_t I>
 decltype(auto) get(vec3& v) noexcept
 {
-  if constexpr(I==0) return v.x;
-  if constexpr(I==1) return v.y;
-  if constexpr(I==2) return v.z;
+  if constexpr(I==0) return (v.x);
+  if constexpr(I==1) return (v.y);
+  if constexpr(I==2) return (v.z);
 }
 
 // Adapt as structured bindable type

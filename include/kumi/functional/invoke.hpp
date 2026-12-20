@@ -171,7 +171,7 @@ namespace kumi
 
     @snippet include/kumi/functional/invoke.hpp invoke_t
 
-    Computes the return type of a call to kumi::invoke
+    `kumi::result::invoke_t` and its trait `kumi::result::invoke` give the return type of kumi::invoke.
 
     @groupheader{Examples}
 
@@ -248,7 +248,7 @@ namespace kumi
 
     @snippet include/kumi/functional/invoke.hpp invoke_r_t
 
-    Computes the return type of a call to kumi::invoke_r
+    `kumi::result::invoke_r_t` and its trait `kumi::result::invoke_r` give the return type of kumi::invoke_r.
 
     @groupheader{Example}
 

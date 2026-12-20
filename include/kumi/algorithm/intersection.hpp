@@ -73,7 +73,8 @@ namespace kumi
 
     @snippet include/kumi/algorithm/intersection.hpp left_intersection_t
 
-    Computes the return type of a call to kumi::left_intersection
+    `kumi::result::left_intersection_t` and its trait `kumi::result::left_intersection` give the return type of
+    kumi::left_intersection.
 
     @groupheader{Examples}
 
@@ -155,7 +156,8 @@ namespace kumi
 
     @snippet include/kumi/algorithm/intersection.hpp right_intersection_t
 
-    Computes the return type of a call to kumi::right_intersection
+    `kumi::result::right_intersection_t` and its trait `kumi::result::right_intersection` give the return type of
+    kumi::right_intersection.
 
     @groupheader{Examples}
 

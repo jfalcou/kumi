@@ -167,7 +167,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp max_t
 
-    Computes the return type of a call to kumi::max
+    `kumi::result::max_t` and its trait `kumi::result::max` give the return type of kumi::max.
 
     @groupheader{Examples}
 
@@ -232,7 +232,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp max_flat_t
 
-    Computes the return type of a call to kumi::max_flat
+    `kumi::result::max_flat_t` and its trait `kumi::result::max_flat` give the return type of kumi::max_flat.
 
     @groupheader{Examples}
 
@@ -298,7 +298,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp min_t
 
-    Computes the return type of a call to kumi::min
+    `kumi::result::min_t` and its trait `kumi::result::min` give the return type of kumi::min.
 
     @groupheader{Examples}
 
@@ -363,7 +363,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp min_flat_t
 
-    Computes the return type of a call to kumi::min_flat
+    `kumi::result::min_flat_t` and its trait `kumi::result::min_flat` give the return type of kumi::min_flat.
 
     @groupheader{Examples}
 

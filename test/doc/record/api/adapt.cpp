@@ -20,15 +20,15 @@ namespace ns
   template<kumi::concepts::identifier auto ID>
   decltype(auto) get(people const& s) noexcept
   {
-    if constexpr(ID == "name"_id) return s.name;
-    if constexpr(ID == "age"_id) return s.age;
+    if constexpr(ID == "name"_id) return (s.name);
+    if constexpr(ID == "age"_id) return (s.age);
   }
 
   template<kumi::concepts::identifier auto ID>
   decltype(auto) get(people& s) noexcept
   {
-    if constexpr(ID == "name"_id) return s.name;
-    if constexpr(ID == "age"_id) return s.age;
+    if constexpr(ID == "name"_id) return (s.name);
+    if constexpr(ID == "age"_id) return (s.age);
   }
 }
 

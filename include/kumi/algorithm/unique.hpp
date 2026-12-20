@@ -98,7 +98,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/unique.hpp unique_t
 
-    Computes the return type of a call to kumi::unique
+    `kumi::result::unique_t` and its trait `kumi::result::unique` give the return type of kumi::unique.
 
     @groupheader{Examples}
 
@@ -158,7 +158,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/unique.hpp all_unique_t
 
-    Computes the return type of a call to kumi::all_unique
+    `kumi::result::all_unique_t` and its trait `kumi::result::all_unique` give the return type of kumi::all_unique.
 
     @groupheader{Examples}
 
