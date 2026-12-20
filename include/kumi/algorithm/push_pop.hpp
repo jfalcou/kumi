@@ -70,8 +70,7 @@ namespace kumi
 
     @var push_front
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order.
 
     @qualifier nodiscard
     @qualifier inline
@@ -105,7 +104,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/push_pop.hpp push_front_t
 
-    Computes the return type of a call to kumi::push_front
+    `kumi::result::push_front_t` and its trait `kumi::result::push_front` give the return type of kumi::push_front.
 
     @groupheader{Examples}
 
@@ -137,8 +136,7 @@ namespace kumi
 
     @var pop_front
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order.
 
     @qualifier nodiscard
     @qualifier inline
@@ -165,13 +163,13 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type composed of all elements of `t` except its first. Has no effect on empty product types.
+      - A product type composed of all elements of `t` except its first. An empty `t` gives an empty product type.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/push_pop.hpp pop_front_t
 
-    Computes the return type of a call to kumi::pop_front
+    `kumi::result::pop_front_t` and its trait `kumi::result::pop_front` give the return type of kumi::pop_front.
 
     @groupheader{Examples}
 
@@ -201,8 +199,7 @@ namespace kumi
 
     @var push_back
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order.
 
     @qualifier nodiscard
     @qualifier inline
@@ -236,7 +233,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/push_pop.hpp push_back_t
 
-    Computes the return type of a call to kumi::push_back
+    `kumi::result::push_back_t` and its trait `kumi::result::push_back` give the return type of kumi::push_back.
 
     @groupheader{Examples}
 
@@ -266,8 +263,7 @@ namespace kumi
 
     @var pop_back
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order.
 
     @qualifier nodiscard
     @qualifier inline
@@ -294,13 +290,13 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type composed of all elements of `t` except its last. Has no effect on empty product types.
+      - A product type composed of all elements of `t` except its last. An empty `t` gives an empty product type.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/push_pop.hpp pop_back_t
 
-    Computes the return type of a call to kumi::pop_back
+    `kumi::result::pop_back_t` and its trait `kumi::result::pop_back` give the return type of kumi::pop_back.
 
     @groupheader{Examples}
 

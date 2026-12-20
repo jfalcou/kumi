@@ -72,18 +72,19 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to transpose
+      - `t`: Product type to transpose
 
     @subgroupheader{Return value}
 
-      - A product type containing the transposed elements of `t`. Its kind follows the
-        [rule of the power types](@ref kumi_power_type).
+      - A product type of product types, whose kind follows the [power type](@ref kumi_power_type) rule.
+        With `C` the kumi::common_product_type of the elements of `t`, each inner product type is built by the
+        [builder](@ref kumi::builder) of `C`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/transpose.hpp transpose_t
 
-    Computes the return type of a call to kumi::transpose
+    `kumi::result::transpose_t` and its trait `kumi::result::transpose` give the return type of kumi::transpose.
 
     @groupheader{Examples}
 

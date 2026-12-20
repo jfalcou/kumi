@@ -8,7 +8,7 @@
 
 int main()
 {
-  auto t = kumi::tuple{1, 'y', 3.f, short{55}, -8, 66., "Pete"};
+  auto t = kumi::tuple{1, 'y', 3.f, short{55}, -8, 66., 7u};
 
   auto w = kumi::tiles<2,3>(t); 
   std::cout << "  Standard Tiles" << "\n";

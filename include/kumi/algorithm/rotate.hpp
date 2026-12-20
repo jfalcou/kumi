@@ -37,15 +37,14 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_rotate_left kumi::rotate_left
   //! @ingroup kumi_index_projections
-  //! @brief Callable object
+  //! @brief Callable object rotating the elements of a product type to the left.
   //====================================================================================================================
   /**
     @ingroup kumi_rotate_left
 
     @var rotate_left
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
     @qualifier nodiscard
     @qualifier inline
@@ -67,21 +66,22 @@ namespace kumi
     @endcode
 
     @subgroupheader{Template Parameters}
-      - `R`:  Rotation factor
+      - `R`: Number of positions to rotate by, taken modulo the size of `t`
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to rotate
+      - `t`: Product type to rotate
 
     @subgroupheader{Return value}
 
-      - A product type equivalent to `t` with elements rotated R positions to the left.
+      - A product type built by the [builder](@ref kumi::builder) of `t`, whose element `I` is the element
+        `(I + R) % N` of `t`, `N` being the size of `t`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/rotate.hpp rotate_left_t
 
-    Computes the return type of a call to kumi::rotate_left
+    `kumi::result::rotate_left_t` and its trait `kumi::result::rotate_left` give the return type of kumi::rotate_left.
 
     @groupheader{Examples}
 
@@ -104,15 +104,14 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_rotate_right kumi::rotate_right
   //! @ingroup kumi_index_projections
-  //! @brief Callable object
+  //! @brief Callable object rotating the elements of a product type to the right.
   //====================================================================================================================
   /**
     @ingroup kumi_rotate_right
 
     @var rotate_right
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
     @qualifier nodiscard
     @qualifier inline
@@ -134,21 +133,23 @@ namespace kumi
     @endcode
 
     @subgroupheader{Template Parameters}
-      - `R`:  Rotation factor
+      - `R`: Number of positions to rotate by, taken modulo the size of `t`
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to rotate
+      - `t`: Product type to rotate
 
     @subgroupheader{Return value}
 
-      - A product type equivalent to `t` with elements rotated R positions to the right.
+      - A product type built by the [builder](@ref kumi::builder) of `t`, whose element `I` is the element
+        `(I + N - R % N) % N` of `t`, `N` being the size of `t`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/rotate.hpp rotate_right_t
 
-    Computes the return type of a call to kumi::rotate_right
+    `kumi::result::rotate_right_t` and its trait `kumi::result::rotate_right` give the return type of
+    kumi::rotate_right.
 
     @groupheader{Examples}
 

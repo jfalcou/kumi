@@ -87,8 +87,7 @@ namespace kumi
 
     @var extract
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
     @note This function will issue a compile time error if `B` or `E` is greater than `kumi::size_v<T>`, or if `S` is 0.
           It returns an empty product type when `E` is not greater than `B`.
@@ -135,12 +134,13 @@ namespace kumi
         lower than `E`.
       - 2. A new product type containing the elements of `t` from the index `B` to the index `E`, `E` excluded.
       - 3. A new product type containing the elements of `t` from the index `B` to the last one.
+      - Each result is built by the [builder](@ref kumi::builder) of `t`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/extract.hpp extract_t
 
-    Computes the return type of a call to kumi::extract
+    `kumi::result::extract_t` and its trait `kumi::result::extract` give the return type of kumi::extract.
 
     @groupheader{Examples}
 
@@ -172,8 +172,7 @@ namespace kumi
 
     @var remove
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
     @note This function will issue a compile time error if `B` or `E` is greater than `kumi::size_v<T>`, or if `S` is 0.
           It returns every element of `t` when `E` is not greater than `B`.
@@ -226,7 +225,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/extract.hpp remove_t
 
-    Computes the return type of a call to kumi::remove
+    `kumi::result::remove_t` and its trait `kumi::result::remove` give the return type of kumi::remove.
 
     @groupheader{Examples}
 
@@ -256,11 +255,10 @@ namespace kumi
 
     @var split
 
-    Split a product type in two product_type containing all the elements before and after a given index.
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    Splits a product type into the elements before an index and the elements from that index on.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
-    @note This function will issue a compile time error if `I0` is not in `[0, size_v<T>[`.
+    @note Compilation fails when `I0` is greater than `kumi::size_v<T>`.
 
     @qualifier nodiscard
     @qualifier inline
@@ -282,21 +280,25 @@ namespace kumi
       }
     @endcode
 
+    @subgroupheader{Template Parameters}
+
+      - `I0`: Index at which the second part starts, from 0 to the size of `t`
+
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to extract elements from
-      - `i0`: Compile-time index of the split pivot
+      - `t`: Product type to split
 
     @subgroupheader{Return value}
 
-      - A product type of the two parts of `t` cut at `i0`. Its kind follows the
-        [rule of the power types](@ref kumi_power_type).
+      - A product type whose first element contains the elements of `t` with an index lower than `I0` and whose second
+        element contains the others, both built by the [builder](@ref kumi::builder) of `t`. Its kind follows the
+        [power type](@ref kumi_power_type) rule.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/extract.hpp split_t
 
-    Computes the return type of a call to kumi::split
+    `kumi::result::split_t` and its trait `kumi::result::split` give the return type of kumi::split.
 
     @groupheader{Examples}
 

@@ -82,7 +82,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_map kumi::map
   //! @ingroup kumi_generic_transforms
-  //! @brief Callable object applying the Callable object `f` on each product types' elements
+  //! @brief Callable object applying a function to the elements of product types.
   //====================================================================================================================
   /**
     @ingroup kumi_map
@@ -93,9 +93,8 @@ namespace kumi
     type, keeping the original elements order. On records, the order is determined via the order of definition of
     the fields.
 
-    @note Does not participate in overload resolution if product types' size are not equal or if
-          `f` can't be called on each product type's elements. All product type must either be
-          record types or product types, mixing is not supported.
+    @note Does not participate in overload resolution unless the product types have the same size and `f` can be
+          called on their elements. A record type combines only with record types with the same fields.
 
     @qualifier nodiscard
     @qualifier inline
@@ -124,13 +123,17 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The product type matching the common_product_type of the input containing `f` calls results.
+      - A product type built by the [builder](@ref kumi::builder) of `t`, whose element `I` is the result of `f` on
+        the elements `I` of `t` and `ts...`.
+      - Each result is stored by value: a function returning `int&` gives elements of type `int`.
+      - On record types, the fields of `ts...` are matched to those of `t` by label, and the result has the field
+        names of `t`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/map.hpp map_t
 
-    Computes the return type of a call to kumi::map
+    `kumi::result::map_t` and its trait `kumi::result::map` give the return type of kumi::map.
 
     @see kumi::map_index
     @see kumi::map_field
@@ -158,7 +161,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_map_index kumi::map_index
   //! @ingroup kumi_tuple_transforms
-  //! @brief Callable object applying the Callable object `f` on each product types elements and their indexes
+  //! @brief Callable object applying a function to the elements of product types and to their indexes.
   //====================================================================================================================
   /**
     @ingroup kumi_map_index
@@ -168,8 +171,8 @@ namespace kumi
     Applies the given function to all the product types passed as arguments along with their indexes and stores the
   result in another product type, keeping the original elements order.
 
-    @note Does not participate in overload resolution if product types' size are not equal or if `f`
-          can't be called on each product type's elements and their indexes.
+    @note Does not participate in overload resolution unless the product types have the same size and `f` can be
+          called on their elements and their indexes. No record type is accepted among the inputs.
 
     @qualifier nodiscard
     @qualifier inline
@@ -198,13 +201,15 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The product type matching the common_product_type of the input containing `f` calls results.
+      - A product type built by the [builder](@ref kumi::builder) of `t`, whose element `I` is the result of `f` on
+        `kumi::index<I>` and the elements `I` of `t` and `ts...`.
+      - Each result is stored by value: a function returning `int&` gives elements of type `int`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/map.hpp map_index_t
 
-    Computes the return type of a call to kumi::map_index
+    `kumi::result::map_index_t` and its trait `kumi::result::map_index` give the return type of kumi::map_index.
 
     @see kumi::map
     @see kumi::map_field
@@ -229,19 +234,18 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_map_field kumi::map_field
   //! @ingroup kumi_record_transforms
-  //! @brief Callable object applying the Callable object `f` on each product types elements and their associated
-  //!   labels.
+  //! @brief Callable object applying a function to record fields and to their labels.
   //====================================================================================================================
   /**
     @ingroup kumi_map_field
 
     @var map_field
 
-    Applies the given function to all the records passed as arguments along with their names and
-    stores the result in another records, keeping the original elements order.
+    Applies a function to each label of the first record and to the fields with that label in each record, and
+    stores the results in a new record, in the field order of the first record.
 
-    @note Does not participate in overload resolution if records' size are not equal or if `f`
-          can't be called on each record's fields and their names.
+    @note Does not participate in overload resolution unless the records have the same size and `f` can be called on
+          their fields and their labels.
 
     @qualifier nodiscard
     @qualifier inline
@@ -257,7 +261,7 @@ namespace kumi
     @code
       namespace kumi
       {
-        template<typename Function, concepts::product_type T, concepts::product_type... Ts>
+        template<typename Function, concepts::record_type T, concepts::sized_product_type<size_v<T>>... Ts>
         constexpr auto map_field(Function && f, T && t, Ts &&... ts);
       }
     @endcode
@@ -270,13 +274,16 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The product type matching the common_product_type of the input containing `f` calls results.
+      - A record built by the [builder](@ref kumi::builder) of `t`, with the field names of `t`.
+      - The field named `n` contains the result of `f` on `n` and on the fields named `n` of `t` and `ts...`, with `n`
+        passed as a kumi::str.
+      - Each result is stored by value: a function returning `int&` gives fields of type `int`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/map.hpp map_field_t
 
-    Computes the return type of a call to kumi::map_field
+    `kumi::result::map_field_t` and its trait `kumi::result::map_field` give the return type of kumi::map_field.
 
     @see kumi::map
     @see kumi::map_index

@@ -96,7 +96,8 @@ namespace kumi
     @var zip
 
     On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    of declaration. On record inputs, each group is a record of the fields at one index, so record inputs with a common
+    label cannot be zipped.
 
     @note This function does not take part in overload resolution if the product types do not follow the same
     semantic. @see kumi::concepts::follows_same_semantic
@@ -118,15 +119,15 @@ namespace kumi
     @code
       namespace kumi
       {
-        template<concepts::product_type T, concepts::product_type... Ts>
+        template<concepts::product_type T, concepts::sized_product_type<size_v<T>>... Ts>
         constexpr auto zip(T && t, Ts &&... ts);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `t`: Product type to convert
-      - `ts`: Product types to convert
+      - `t`: First product type to zip
+      - `ts`: Other product types to zip, with the same size as `t`
 
     @subgroupheader{Return value}
 
@@ -137,7 +138,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/zip.hpp zip_t
 
-    Computes the return type of a call to kumi::zip
+    `kumi::result::zip_t` and its trait `kumi::result::zip` give the return type of kumi::zip.
 
     @groupheader{Examples}
 
@@ -202,8 +203,8 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product type to convert
-      - `ts`: Product types to convert
+      - `t`: First product type to zip
+      - `ts`: Other product types to zip
 
     @subgroupheader{Return value}
 
@@ -214,7 +215,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/zip.hpp zip_min_t
 
-    Computes the return type of a call to kumi::zip_min
+    `kumi::result::zip_min_t` and its trait `kumi::result::zip_min` give the return type of kumi::zip_min.
 
     @groupheader{Examples}
 
@@ -277,8 +278,8 @@ namespace kumi
 
     @subgroupheader{Parameters}
 
-      - `t`: Product type to convert
-      - `ts`: Product types to convert
+      - `t`: First product type to zip
+      - `ts`: Other product types to zip
 
     @subgroupheader{Return value}
 
@@ -289,7 +290,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/zip.hpp zip_max_t
 
-    Computes the return type of a call to kumi::zip_max
+    `kumi::result::zip_max_t` and its trait `kumi::result::zip_max` give the return type of kumi::zip_max.
 
     @groupheader{Examples}
 
@@ -309,7 +310,6 @@ namespace kumi
   namespace result
   {
     //! [zip_t]
-    //
     template<kumi::concepts::product_type T0, kumi::concepts::product_type... Ts>
     using zip_t = decltype(kumi::zip(kumi::declval<T0>(), kumi::declval<Ts>()...));
 
@@ -321,7 +321,6 @@ namespace kumi
     //! [zip_t]
 
     //! [zip_min_t]
-    //
     template<kumi::concepts::product_type T0, kumi::concepts::product_type... Ts>
     using zip_min_t = decltype(kumi::zip_min(kumi::declval<T0>(), kumi::declval<Ts>()...));
 

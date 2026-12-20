@@ -46,7 +46,7 @@ namespace kumi
 
     @var left_union
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, the types compared are the field value types, whatever the field labels.
 
     @note This function does not take part in overload resolution if the input product types do not follow the same
           semantic. @see concepts::follows_same_semantic
@@ -83,7 +83,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/union.hpp left_union_t
 
-    Computes the return type of a call to kumi::left_union
+    `kumi::result::left_union_t` and its trait `kumi::result::left_union` give the return type of kumi::left_union.
 
     @groupheader{Examples}
 
@@ -116,7 +116,7 @@ namespace kumi
 
     @var right_union
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, the types compared are the field value types, whatever the field labels.
 
     @note This function does not take part in overload resolution if the input product types do not follow the same
           semantic. @see concepts::follows_same_semantic
@@ -146,14 +146,13 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - A product type containing the elements of each argument whose types do not appear in a
-        later argument.
+      - A product type containing, from each argument, the elements whose types are absent from the later arguments.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/union.hpp right_union_t
 
-    Computes the return type of a call to kumi::right_union
+    `kumi::result::right_union_t` and its trait `kumi::result::right_union` give the return type of kumi::right_union.
 
     @groupheader{Examples}
 

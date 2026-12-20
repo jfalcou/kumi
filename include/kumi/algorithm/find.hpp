@@ -35,7 +35,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_locate kumi::locate
   //! @ingroup kumi_queries
-  //! @brief Callable object returning the index of a value whose type satisfies a given predicate
+  //! @brief Callable object returning the first index at which a product type has an element satisfying a predicate.
   //====================================================================================================================
   /**
     @ingroup kumi_locate
@@ -61,18 +61,18 @@ namespace kumi
       namespace kumi
       {
         template<concepts::product_type T, typename Pred>
-        constexpr auto locate(T && t, Pred p) noexcept;
+        constexpr std::size_t locate(T && t, Pred p) noexcept;
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to process
-      - `p`: Unary predicate. p must return a value convertible to `bool` for every element of t.
+      - `t`: Product type to process
+      - `p`: Unary predicate, returning a value convertible to `bool` for every element of `t`
 
     @subgroupheader{Return value}
 
-      - The integral index of the element inside `t` that matches the predicate, size_v<T> otherwise.
+      - The index of the first element of `t` for which `p` returns `true`, or `kumi::size_v<T>` when no element does.
 
     @groupheader{Examples}
 

@@ -117,7 +117,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reorder.hpp reorder_t
 
-    Computes the return type of a call to kumi::reorder
+    `kumi::result::reorder_t` and its trait `kumi::result::reorder` give the return type of kumi::reorder.
 
     @groupheader{Examples}
 
@@ -191,7 +191,8 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reorder.hpp reorder_fields_t
 
-    Computes the return type of a call to kumi::reorder_fields
+    `kumi::result::reorder_fields_t` and its trait `kumi::result::reorder_fields` give the return type of
+    kumi::reorder_fields.
 
     @groupheader{Example}
 
@@ -250,13 +251,13 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A potentially nested product type corresponding to recursive applications of reorder. Its kind follows the
-        [rule of the power types](@ref kumi_power_type).
+        [power type](@ref kumi_power_type) rule.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/reorder.hpp reindex_t
 
-    Computes the return type of a call to kumi::reindex
+    `kumi::result::reindex_t` and its trait `kumi::result::reindex` give the return type of kumi::reindex.
 
     @groupheader{Examples}
 
