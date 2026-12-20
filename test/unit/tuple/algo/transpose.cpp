@@ -8,6 +8,7 @@
 #define TTS_MAIN
 #include <kumi/tuple.hpp>
 #include <kumi/algorithm/transpose.hpp>
+#include <kumi/algorithm/zip.hpp>
 #include <tts/tts.hpp>
 #include "test.hpp"
 
@@ -53,4 +54,16 @@ TTS_CASE("Check constexpr tuple::transpose behavior")
 
   TTS_CONSTEXPR_EQUAL((kumi::transpose(tuple{numbers, letters, ratio})),
                       (tuple{tuple{1, 'a', 1.f}, tuple{2, 'b', 0.1f}, tuple{3, 'c', 0.01f}, tuple{4, 'd', 0.001f}}));
+};
+
+TTS_CASE("Check tuple::transpose of a product type of non product types")
+{
+  using kumi::tuple;
+
+  constexpr auto row = tuple{1, 'a', 2.5};
+  constexpr auto column = tuple{tuple{1}, tuple{'a'}, tuple{2.5}};
+
+  TTS_TYPE_IS((kumi::result::transpose_t<tuple<int, char, double>>), (tuple<tuple<int>, tuple<char>, tuple<double>>));
+  TTS_CONSTEXPR_EQUAL(kumi::transpose(row), column);
+  TTS_CONSTEXPR_EQUAL(kumi::transpose(row), kumi::zip(row));
 };
