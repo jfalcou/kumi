@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 #define TTS_MAIN
+#include <array>
 #include <kumi/array.hpp>
 #include <kumi/algorithm/rotate.hpp>
 #include <tts/tts.hpp>
@@ -77,4 +78,14 @@ TTS_CASE("Check rotate_right<I...>(array) constexpr behavior")
     constexpr auto s = kumi::rotate_right<0>(t);
     TTS_CONSTEXPR_EQUAL(s, t);
   }
+};
+
+TTS_CASE("Check kumi::rotate_right by a multiple of the size uses the builder of its input")
+{
+  using t = std::array<int, 3>;
+
+  TTS_TYPE_IS((kumi::result::rotate_right_t<1, t>), (kumi::array<int, 3>));
+  TTS_TYPE_IS((kumi::result::rotate_right_t<3, t>), (kumi::array<int, 3>));
+  TTS_TYPE_IS((kumi::result::rotate_right_t<6, t>), (kumi::array<int, 3>));
+  TTS_EQUAL((kumi::rotate_right<3>(t{1, 2, 3})), (kumi::array{1, 2, 3}));
 };
