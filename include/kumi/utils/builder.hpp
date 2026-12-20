@@ -52,7 +52,8 @@ namespace kumi
     - the product type built has one element per component.
 
     When it does not, the algorithm uses `kumi::builder<kumi::array<>>` for a power type, and
-    `kumi::builder<kumi::tuple<>>` otherwise.
+    `kumi::builder<kumi::tuple<>>` otherwise. On a record type, this fallback builds a kumi::tuple of kumi::field
+    objects, which is not a record type.
 
     In the example, `cplx` is a power type whose builder takes two components.
 
