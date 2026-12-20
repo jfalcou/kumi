@@ -4337,6 +4337,16 @@ namespace kumi
     {
       return kumi::_::make_as<Out>{}(kumi::invoke(KUMI_FWD(f), kumi::index<I>)...);
     }
+    template<typename T, typename Out, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto fill_([[maybe_unused]] T const& v, kumi::as<Out>, std::index_sequence<I...>) noexcept
+    {
+      return kumi::_::make_as<Out>{}((static_cast<void>(I), static_cast<std::decay_t<T const&>>(v))...);
+    }
+    template<typename T, typename Out, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto iota_([[maybe_unused]] T v, kumi::as<Out>, std::index_sequence<I...>) noexcept
+    {
+      return kumi::_::make_as<Out>{}(static_cast<T>(v + kumi::index<I>)...);
+    }
   }
   template<std::size_t N> struct generate_t
   {
@@ -4351,7 +4361,7 @@ namespace kumi
     template<typename T, typename Out = kumi::array<>>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T const& v, kumi::as<Out> out = {}) const noexcept
     {
-      return kumi::_::generate_([&v](auto) { return v; }, out, std::make_index_sequence<N>{});
+      return kumi::_::fill_(v, out, std::make_index_sequence<N>{});
     }
   };
   template<std::size_t N> struct iota_t
@@ -4359,7 +4369,7 @@ namespace kumi
     template<typename T, typename Out = kumi::array<>>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T v, kumi::as<Out> out = {}) const noexcept
     {
-      return kumi::_::generate_([&v](auto I) { return static_cast<T>(v + I); }, out, std::make_index_sequence<N>{});
+      return kumi::_::iota_(v, out, std::make_index_sequence<N>{});
     }
   };
   template<std::size_t N> inline constexpr generate_t<N> generate{};
