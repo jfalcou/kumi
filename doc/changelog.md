@@ -66,6 +66,8 @@ Change Log {#kumi_changelog}
   over tuples and power types, and the compile time of records with tuples, measured on each push to `main`, in a
   [compile-time page](@ref kumi_compile_time) and in the reference entries of the algorithms
   ([#327](https://github.com/jfalcou/kumi/pull/327)).
+* Correct the algorithm, trait, and product type reference entries, and define an algorithm's result kind on the
+  [product types](@ref kumi_product) page ([#338](https://github.com/jfalcou/kumi/issues/338)).
 
 # Version 5.0 - Gorgeous Garnet
 
