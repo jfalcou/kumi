@@ -39,7 +39,8 @@ ALIASES               += "compile_time{1}=@groupheader{Compile time}^^@htmlinclu
 PREDEFINED            += "KUMI_ABI=inline" \
                          "KUMI_HIDDEN_ABI=/*implementation defined*/" \
                          "KUMI_VARIABLE_ABI=inline" \
-                         "KUMI_GPU="
+                         "KUMI_GPU=" \
+                         "explicit(...)="
 
 ## One page per callable member
 

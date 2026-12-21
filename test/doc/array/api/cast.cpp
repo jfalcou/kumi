@@ -8,7 +8,7 @@
 
 int main()
 {
-  kumi::array a = { 65, 2, 4 };
+  kumi::array a = { 65, 66, 67 };
   auto b = static_cast<kumi::array<char, 3>>(a);
 
   std::cout << a << "\n";
