@@ -107,7 +107,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/generate.hpp generate_t
 
-    Computes the return type of a call to kumi::generate
+    The alias and its trait give the return type of kumi::generate.
 
     @groupheader{Example}
 
@@ -166,7 +166,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/generate.hpp fill_t
 
-    Computes the return type of a call to kumi::fill
+    The alias and its trait give the return type of kumi::fill.
 
     @groupheader{Example}
 
@@ -225,7 +225,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/generate.hpp iota_t
 
-    Computes the return type of a call to kumi::iota
+    The alias and its trait give the return type of kumi::iota.
 
     @groupheader{Example}
 

@@ -65,7 +65,7 @@ namespace kumi
 
     @var unique
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @qualifier nodiscard
     @qualifier inline
@@ -98,7 +98,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/unique.hpp unique_t
 
-    Computes the return type of a call to kumi::unique
+    The alias and its trait give the return type of kumi::unique.
 
     @groupheader{Examples}
 
@@ -125,7 +125,7 @@ namespace kumi
 
     @var all_unique
 
-    On record types, this function operates on the underlying values, not on the fields themselves.
+    For record types, this function uses the field values in place of the fields.
 
     @qualifier nodiscard
     @qualifier inline
@@ -158,7 +158,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/unique.hpp all_unique_t
 
-    Computes the return type of a call to kumi::all_unique
+    The alias and its trait give the return type of kumi::all_unique.
 
     @groupheader{Examples}
 

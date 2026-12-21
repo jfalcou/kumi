@@ -14,6 +14,15 @@ namespace kumi
     @defgroup kumi_algorithm Algorithms
     @brief    Algorithms for manipulating Product types
 
+    Each algorithm is a callable object: an `inline constexpr` variable whose class type has a call operator performing
+    the algorithm, such as `kumi::reduce` of type `kumi::reduce_t`. Unlike a function template, a callable object can be
+    passed to another function as it is.
+
+    An algorithm builds its result with the [builder](@ref kumi::builder) of its input, so that the kind of the result
+    follows the [power type](@ref kumi_power_type) rule.
+
+    `kumi::result::reduce_t` gives the result type of kumi::reduce, and each algorithm has such an alias.
+
     @{
       @defgroup kumi_transforms Transformations
       @brief Algorithms applying transformation to product types

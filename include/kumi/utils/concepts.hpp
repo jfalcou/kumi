@@ -62,10 +62,13 @@ namespace kumi
       @brief Concept specifying a type follows the Product Type semantic
 
       A type `T` models `kumi::concepts::product_type` if it follows the standard tuple protocol and provides
-      support for structured bindings. std::tuple_element and std::tuple_size should be well formed.
+      support for structured bindings. std::tuple_element and std::tuple_size should be well formed. The algorithms
+      also call a function `get<I>` found by argument-dependent lookup. That function is
+      not part of the concept.
 
       ## Example types:
       + `kumi::tuple<...>;`
+      + `kumi::array<...>;`
       + `std::tuple<...>;`
       + `std::array<...>;`
       + `std::pair<...>;`
@@ -81,8 +84,8 @@ namespace kumi
       @ingroup kumi_concepts
       @brief Concept specifying a type follows the Record Type semantic
 
-      A type `T` models `kumi::concepts::record_type` if it models kumi::concepts::product_type and contains fields
-      that are named and unique.
+      A type `T` models `kumi::concepts::record_type` if it models kumi::concepts::product_type and if
+      kumi::is_record_type_v is true for it, as for a type that declares `using is_record_type = void;`.
 
       ## Example types:
       + kumi::record<...>;
@@ -106,6 +109,8 @@ namespace kumi
       + `kumi::array<int&, 3>`
       + `kumi::array<int const, 3>`
       + `std::array<int const, 3>`
+
+      @see @ref kumi_power_type, the power type `T^n` of the [Product Types](@ref kumi_product) page
     **/
     //==================================================================================================================
     template<typename T>
@@ -114,10 +119,10 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying a type follows the Container Type semantic
+      @brief Concept specifying a type that exposes the members of a container
 
-      A type `T` models `kumi::concepts::static_container` if it is an homogeneous container of fixed size exposing
-      size(), begin(), end() and data() member functions as well as value_type and size_type aliases.
+      A type `T` models `kumi::concepts::container` if it exposes the aliases `value_type` and `size_type` and the
+      member functions `size()`, `begin()`, and `end()`, or if it is a C array.
 
       ## Example types:
       + `std::span<T,N>/std::span<T>`
@@ -130,12 +135,15 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying a type follows the Container Type semantic
+      @brief Concept specifying a container whose size is known at compile time
 
-      A type `T` models `kumi::container` if it is a kumi::container of fixed size.
+      A type `T` models `kumi::concepts::static_container` if it models kumi::concepts::container and if
+      kumi::has_static_size_v is true for it.
 
       ## Example types:
-      + std::span<T,N>;
+      + `std::span<T,N>;`
+      + `std::array<T,N>;`
+      + `T[N];`
     **/
     //==================================================================================================================
     template<typename T>
@@ -281,11 +289,12 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying is Product Type which types are all the same
+      @brief Concept specifying a product type whose elements all have the same type
 
-      A type `T` models `kumi::concepts::homogeneous_product_type` if it models `kumi::concepts::product_type` and
-      contains member of a single, unique type. It differs from `kumi::concept::power_type` in that a power type must
-      expose a `value_type` alias so the trait is never computed.
+      A type `T` models `kumi::concepts::homogeneous_product_type` if it models `kumi::concepts::power_type`, or if it
+      models `kumi::concepts::product_type` and all its elements have the same type. A power type exposes a
+      `value_type` alias, while a homogeneous product type need not: `kumi::tuple<float, float, float>` is
+      homogeneous and is not a power type.
 
       ## Example types:
       + `kumi::tuple<float,float,float>;`
@@ -391,7 +400,7 @@ namespace kumi
 
       A type `T` models `kumi::concepts::equivalent<T,U>` if it is a kumi::concepts::product_type with the same number
       of fields as `U`, and each of them has a corresponding field in `U`. Corresponding field means that the labels
-      of the fields in T matches those of U.
+      of the fields in T matches those of U. For types without labels, only the sizes are compared.
     **/
     //==================================================================================================================
     template<typename T, typename U>
@@ -427,11 +436,11 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying if two product types are compatible.
+      @brief Concept specifying whether the product types of a pack are compatible.
 
-      A pack of types `Ts` models `kumi::concepts::compatible_product_types` if it models
-      `kumi::concepts::follows_same_semantic`. If the types model `kumi::concepts::record_type` then all types must
-      model `kumi::concepts::equivalent`. To be considered compatible, all product types must have the same size.
+      A pack of types `T, Us...` models `kumi::concepts::compatible_product_types` if it models
+      `kumi::concepts::follows_same_semantic` and if each type of `Us` models `kumi::concepts::equivalent` with `T`.
+      The product types then all have the same size, and record types have the same field labels.
     **/
     //==================================================================================================================
     template<typename T, typename... Us>
@@ -443,16 +452,27 @@ namespace kumi
       @ingroup kumi_concepts
       @brief Concept specifying a type is a Monoid
 
-      A type `T` models `kumi::concepts::monoid` if it's a binary associative callable equipped with an identity
-      element acting as the neutral element for that operation.
+      A type `M` models `kumi::concepts::monoid` if it has a static member `identity` and if a default-constructed `M`
+      can be called with `identity` as both arguments.
 
-      The identity is defined so that the following property holds for the operation.
-      @code
-        monoid(x, identity) = monoid(identity, x) = x
-      @endcode
+      A monoid's operation is associative, and `identity` is its neutral element, so that
+      `m(x, identity)` and `m(identity, x)` both equal `x`. Neither property is a requirement of the concept.
 
-      @note The operation is not required to be commutative; that is monoid(x,y) and monoid(y,x)
-            may yield different results. (i.e. the monoid is not necessarily abelian)
+      The function objects of kumi::function that model it are:
+
+      - [plus](@ref kumi_function_plus)
+      - [multiplies](@ref kumi_function_multiplies)
+      - [bit_and](@ref kumi_function_bit_and)
+      - [bit_or](@ref kumi_function_bit_or)
+      - [bit_xor](@ref kumi_function_bit_xor)
+      - [logical_and](@ref kumi_function_logical_and)
+      - [logical_or](@ref kumi_function_logical_or)
+
+      @note The operation is not required to be commutative: `m(x, y)` and `m(y, x)` may differ.
+
+      @groupheader{Example}
+
+      @include doc/functional/custom_monoid.cpp
     **/
     //==================================================================================================================
     template<typename M>
@@ -518,7 +538,7 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying that a pack is composed of kumi::concepts::power_types
+      @brief Concept specifying a non-empty pack of types that all model kumi::concepts::power_type
 
       @note It is used for proper subsumption in packs.
     **/
@@ -529,7 +549,7 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying that a pack is composed of kumi::concepts::record_types
+      @brief Concept specifying a non-empty pack of types that all model kumi::concepts::record_type
 
       @note It is used for proper subsumption in packs.
     **/

@@ -87,7 +87,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/apply.hpp apply_t
 
-    Computes the return type of a call to kumi::apply
+    The alias and its trait give the return type of kumi::apply.
 
     @groupheader{Examples}
 
@@ -156,7 +156,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/apply.hpp apply_field_t
 
-    Computes the return type of a call to kumi::apply_field
+    The alias and its trait give the return type of kumi::apply_field.
 
     @groupheader{Example}
 

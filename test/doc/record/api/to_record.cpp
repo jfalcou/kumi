@@ -18,17 +18,17 @@ struct pixel
 template<kumi::concepts::identifier auto ID>
 decltype(auto) get(pixel const& p) noexcept
 {
-  if constexpr(ID == "r"_id) return p.r;
-  if constexpr(ID == "g"_id) return p.g;
-  if constexpr(ID == "b"_id) return p.b;
+  if constexpr(ID == "r"_id) return (p.r);
+  if constexpr(ID == "g"_id) return (p.g);
+  if constexpr(ID == "b"_id) return (p.b);
 }
 
 template<kumi::concepts::identifier auto ID>
 decltype(auto) get(pixel& p) noexcept
 {
-  if constexpr(ID == "r"_id) return p.r;
-  if constexpr(ID == "g"_id) return p.g;
-  if constexpr(ID == "b"_id) return p.b;
+  if constexpr(ID == "r"_id) return (p.r);
+  if constexpr(ID == "g"_id) return (p.g);
+  if constexpr(ID == "b"_id) return (p.b);
 }
 
 // Opt-in for Record Type semantic

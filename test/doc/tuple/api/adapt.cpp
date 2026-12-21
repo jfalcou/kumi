@@ -18,15 +18,15 @@ namespace ns
   template<std::size_t I>
   decltype(auto) get(people const& s) noexcept
   {
-    if constexpr(I==0) return s.name;
-    if constexpr(I==1) return s.age;
+    if constexpr(I==0) return (s.name);
+    if constexpr(I==1) return (s.age);
   }
 
   template<std::size_t I>
   decltype(auto) get(people& s) noexcept
   {
-    if constexpr(I==0) return s.name;
-    if constexpr(I==1) return s.age;
+    if constexpr(I==0) return (s.name);
+    if constexpr(I==1) return (s.age);
   }
 }
 
