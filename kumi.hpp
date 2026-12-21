@@ -309,12 +309,6 @@ namespace kumi::_
 }
 namespace kumi::_
 {
-  enum class case_
-  {
-    normal,
-    indexed,
-    field
-  };
   template<typename...> struct undefined;
   template<std::size_t I, typename T> struct tuple_element;
 #if defined(KUMI_HAS_TYPE_PACK_ELEMENT)
@@ -3026,6 +3020,18 @@ namespace kumi
       using type = kumi::result::invoke_r_t<R, C, Ts...>;
     };
   }
+  namespace _
+  {
+    template<auto K, typename F, typename... Ts> KUMI_HIDDEN_ABI constexpr decltype(auto) call_at(F& f, Ts&&... ts)
+    {
+      return kumi::invoke(f, get<K>(KUMI_FWD(ts))...);
+    }
+    template<auto K, typename F, typename P, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr decltype(auto) call_with_at(F& f, P p, Ts&&... ts)
+    {
+      return kumi::invoke(f, p, get<K>(KUMI_FWD(ts))...);
+    }
+  }
 }
 namespace kumi
 {
@@ -4085,33 +4091,33 @@ namespace kumi
 {
   namespace _
   {
-    template<kumi::_::case_ Case, typename F, typename T, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr void for_each_switch(auto N, F f, T&& t, Ts&&... ts)
+    template<typename F, std::size_t... I, typename T, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr void for_each_(F& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
-      if constexpr (Case == kumi::_::case_::normal)
-      {
-        if constexpr (kumi::concepts::record_type<T>)
-        {
-          constexpr auto field = kumi::identifier_of<kumi::element_t<N, T>>();
-          kumi::invoke(f, get<field>(KUMI_FWD(t)), get<field>(KUMI_FWD(ts))...);
-        }
-        else kumi::invoke(f, get<N>(KUMI_FWD(t)), get<N>(KUMI_FWD(ts))...);
-      }
-      else if constexpr (Case == kumi::_::case_::indexed)
-      {
-        kumi::invoke(f, N, get<N>(KUMI_FWD(t)), get<N>(KUMI_FWD(ts))...);
-      }
-      else if constexpr (Case == kumi::_::case_::field)
-      {
-        constexpr auto field = kumi::identifier_of<kumi::element_t<N, T>>();
-        kumi::invoke(f, kumi::_::make_str(field), get<field>(KUMI_FWD(t)), get<field>(KUMI_FWD(ts))...);
-      }
+      if constexpr (kumi::concepts::record_type<T> && sizeof...(Ts) == 0)
+        (kumi::invoke(f, get<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(KUMI_FWD(t))), ...);
+      else if constexpr (kumi::concepts::record_type<T>)
+        (kumi::_::call_at<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(f, KUMI_FWD(t), KUMI_FWD(ts)...), ...);
+      else if constexpr (sizeof...(Ts) == 0) (kumi::invoke(f, get<I>(KUMI_FWD(t))), ...);
+      else (kumi::_::call_at<I>(f, KUMI_FWD(t), KUMI_FWD(ts)...), ...);
     }
-    template<kumi::_::case_ Case, typename F, std::size_t... I, typename T, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr void for_each_(F&& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
+    template<typename F, std::size_t... I, typename T, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr void for_each_index_(F& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
-      if constexpr (sizeof...(I) == 0) return;
-      else ((for_each_switch<Case>(kumi::index<I>, KUMI_FWD(f), KUMI_FWD(t), KUMI_FWD(ts)...)), ...);
+      if constexpr (sizeof...(Ts) == 0) (kumi::invoke(f, kumi::index<I>, get<I>(KUMI_FWD(t))), ...);
+      else (kumi::_::call_with_at<I>(f, kumi::index<I>, KUMI_FWD(t), KUMI_FWD(ts)...), ...);
+    }
+    template<typename F, std::size_t... I, typename R, typename... Rs>
+    KUMI_HIDDEN_ABI constexpr void for_each_field_(F& f, std::index_sequence<I...>, R&& r, Rs&&... rs)
+    {
+      if constexpr (sizeof...(Rs) == 0)
+        (kumi::invoke(f, kumi::_::make_str(kumi::_::identifier_of_t<kumi::element_t<I, R>>{}),
+                      get<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(KUMI_FWD(r))),
+         ...);
+      else
+        (kumi::_::call_with_at<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(
+           f, kumi::_::make_str(kumi::_::identifier_of_t<kumi::element_t<I, R>>{}), KUMI_FWD(r), KUMI_FWD(rs)...),
+         ...);
     }
   }
   struct for_each_t
@@ -4120,9 +4126,7 @@ namespace kumi
     KUMI_ABI constexpr void operator()(Function f, T&& t, Ts&&... ts) const
     requires(kumi::concepts::compatible_product_types<T, Ts...>) && (kumi::_::supports_call<Function&, T, Ts...>)
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return;
-      else
-        kumi::_::for_each_<kumi::_::case_::normal>(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
+      kumi::_::for_each_(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
     }
   };
   struct for_each_index_t
@@ -4131,9 +4135,7 @@ namespace kumi
     KUMI_ABI constexpr void operator()(Function f, T&& t, Ts&&... ts) const
     requires(!kumi::concepts::record_type<T> && (!kumi::concepts::record_type<Ts> && ...))
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return;
-      else
-        kumi::_::for_each_<kumi::_::case_::indexed>(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
+      kumi::_::for_each_index_(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
     }
   };
   struct for_each_field_t
@@ -4142,8 +4144,7 @@ namespace kumi
     KUMI_ABI constexpr void operator()(Function f, R&& r, Rs&&... rs) const
     requires(kumi::concepts::compatible_product_types<R, Rs...>)
     {
-      if constexpr (kumi::concepts::empty_product_type<R>) return;
-      else kumi::_::for_each_<kumi::_::case_::field>(f, kumi::function::indexes_for<R>{}, KUMI_FWD(r), KUMI_FWD(rs)...);
+      kumi::_::for_each_field_(f, kumi::function::indexes_for<R>{}, KUMI_FWD(r), KUMI_FWD(rs)...);
     }
   };
   KUMI_VARIABLE_ABI constexpr for_each_t for_each{};
@@ -4521,34 +4522,36 @@ namespace kumi
 {
   namespace _
   {
-    template<kumi::_::case_ Case, typename F, typename T, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr decltype(auto) map_switch(auto N, F f, T&& t, Ts&&... ts)
+    template<typename F, std::size_t... I, typename T, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr auto map_(F& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
-      if constexpr (Case == kumi::_::case_::normal)
-      {
-        if constexpr (kumi::concepts::record_type<T>)
-        {
-          constexpr auto field = kumi::identifier_of<kumi::element_t<N, T>>();
-          return kumi::capture_field<field>(kumi::invoke(f, get<field>(KUMI_FWD(t)), get<field>(KUMI_FWD(ts))...));
-        }
-        else return kumi::invoke(f, get<N>(KUMI_FWD(t)), get<N>(KUMI_FWD(ts))...);
-      }
-      else if constexpr (Case == kumi::_::case_::indexed)
-      {
-        return kumi::invoke(f, N, get<N>(KUMI_FWD(t)), get<N>(KUMI_FWD(ts))...);
-      }
-      else if constexpr (Case == kumi::_::case_::field)
-      {
-        constexpr auto field = kumi::identifier_of<kumi::element_t<N, T>>();
-        return kumi::capture_field<field>(
-          kumi::invoke(f, kumi::_::make_str(field), get<field>(KUMI_FWD(t)), get<field>(KUMI_FWD(ts))...));
-      }
+      if constexpr (kumi::concepts::record_type<T> && sizeof...(Ts) == 0)
+        return kumi::_::make_as<T>{}(kumi::capture_field<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(
+          kumi::invoke(f, get<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(KUMI_FWD(t))))...);
+      else if constexpr (kumi::concepts::record_type<T>)
+        return kumi::_::make_as<T>{}(kumi::capture_field<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(
+          kumi::_::call_at<kumi::_::identifier_of_t<kumi::element_t<I, T>>{}>(f, KUMI_FWD(t), KUMI_FWD(ts)...))...);
+      else if constexpr (sizeof...(Ts) == 0) return kumi::_::make_as<T>{}(kumi::invoke(f, get<I>(KUMI_FWD(t)))...);
+      else return kumi::_::make_as<T>{}(kumi::_::call_at<I>(f, KUMI_FWD(t), KUMI_FWD(ts)...)...);
     }
-    template<kumi::_::case_ Case, typename F, std::size_t... I, typename T, typename... Ts>
-    KUMI_HIDDEN_ABI constexpr decltype(auto) map_(F&& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
+    template<typename F, std::size_t... I, typename T, typename... Ts>
+    KUMI_HIDDEN_ABI constexpr auto map_index_(F& f, std::index_sequence<I...>, T&& t, Ts&&... ts)
     {
-      if constexpr (sizeof...(I) == 0) return kumi::_::make_as<T>{}();
-      else return kumi::_::make_as<T>{}(map_switch<Case>(kumi::index<I>, KUMI_FWD(f), KUMI_FWD(t), KUMI_FWD(ts)...)...);
+      if constexpr (sizeof...(Ts) == 0)
+        return kumi::_::make_as<T>{}(kumi::invoke(f, kumi::index<I>, get<I>(KUMI_FWD(t)))...);
+      else return kumi::_::make_as<T>{}(kumi::_::call_with_at<I>(f, kumi::index<I>, KUMI_FWD(t), KUMI_FWD(ts)...)...);
+    }
+    template<typename F, std::size_t... I, typename R, typename... Rs>
+    KUMI_HIDDEN_ABI constexpr auto map_field_(F& f, std::index_sequence<I...>, R&& r, Rs&&... rs)
+    {
+      if constexpr (sizeof...(Rs) == 0)
+        return kumi::_::make_as<R>{}(kumi::capture_field<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(
+          kumi::invoke(f, kumi::_::make_str(kumi::_::identifier_of_t<kumi::element_t<I, R>>{}),
+                       get<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(KUMI_FWD(r))))...);
+      else
+        return kumi::_::make_as<R>{}(kumi::capture_field<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(
+          kumi::_::call_with_at<kumi::_::identifier_of_t<kumi::element_t<I, R>>{}>(
+            f, kumi::_::make_str(kumi::_::identifier_of_t<kumi::element_t<I, R>>{}), KUMI_FWD(r), KUMI_FWD(rs)...))...);
     }
   }
   struct map_t
@@ -4559,7 +4562,7 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, T&& t, Ts&&... ts) const
     requires(kumi::concepts::compatible_product_types<T, Ts...>) && (kumi::_::supports_call<Function, T&&, Ts&&...>)
     {
-      return kumi::_::map_<kumi::_::case_::normal>(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
+      return kumi::_::map_(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
     }
   };
   struct map_index_t
@@ -4570,7 +4573,7 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, T&& t, Ts&&... ts) const
     requires(!kumi::concepts::record_type<T> && (!kumi::concepts::record_type<Ts> && ...))
     {
-      return kumi::_::map_<kumi::_::case_::indexed>(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
+      return kumi::_::map_index_(f, kumi::function::indexes_for<T>{}, KUMI_FWD(t), KUMI_FWD(ts)...);
     }
   };
   struct map_field_t
@@ -4581,7 +4584,7 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(Function f, R&& r, Rs&&... rs) const
     requires(kumi::concepts::compatible_product_types<R, Rs...>)
     {
-      return kumi::_::map_<kumi::_::case_::field>(f, kumi::function::indexes_for<R>{}, KUMI_FWD(r), KUMI_FWD(rs)...);
+      return kumi::_::map_field_(f, kumi::function::indexes_for<R>{}, KUMI_FWD(r), KUMI_FWD(rs)...);
     }
   };
   KUMI_VARIABLE_ABI constexpr map_t map{};
