@@ -5988,13 +5988,13 @@ namespace kumi::_
   {                                                                                                                    \
     if constexpr (kumi::concepts::record_type<T>)                                                                      \
     {                                                                                                                  \
-      return kumi::builder<T>::make(                                                                                   \
+      return kumi::builder<std::remove_cvref_t<T>>::make(                                                              \
         kumi::capture_field<kumi::identifier_of<kumi::element_t<I, T>>()>(                                             \
           kumi::field_value_of(get<I>(KUMI_FWD(t)))                                                                    \
             op kumi::field_value_of(get<I>(KUMI_FWD(u))))...);                                                         \
     }                                                                                                                  \
     else                                                                                                               \
-      return kumi::builder<T>::make((get<I>(KUMI_FWD(t)) op get<I>(KUMI_FWD(u)))...);                                  \
+      return kumi::builder<std::remove_cvref_t<T>>::make((get<I>(KUMI_FWD(t)) op get<I>(KUMI_FWD(u)))...);             \
   }
   KUMI_OPERATOR_DETAIL_BINOP_(plus, +)
   KUMI_OPERATOR_DETAIL_BINOP_(minus, -)
@@ -6048,12 +6048,12 @@ namespace kumi::_
   {                                                                                                                    \
     if constexpr (kumi::concepts::record_type<T>)                                                                      \
     {                                                                                                                  \
-      return kumi::builder<T>::make(                                                                                   \
+      return kumi::builder<std::remove_cvref_t<T>>::make(                                                              \
         kumi::capture_field<kumi::identifier_of<kumi::element_t<I, T>>()>(                                             \
           op get<kumi::identifier_of<kumi::element_t<I, T>>()>(KUMI_FWD(t)))...);                                      \
     }                                                                                                                  \
     else                                                                                                               \
-      return kumi::builder<T>::make((op get<I>(KUMI_FWD(t)))...);                                                      \
+      return kumi::builder<std::remove_cvref_t<T>>::make((op get<I>(KUMI_FWD(t)))...);                                 \
   }
   KUMI_OPERATOR_DETAIL_UNOP_(unary_plus, +)
   KUMI_OPERATOR_DETAIL_UNOP_(negate, -)
