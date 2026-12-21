@@ -170,7 +170,7 @@ template&lt;typename T, typename U&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>The parameters of the template are either all types or all values. The result is false for a template that mixes them, such as <span class="tt">std::array</span>, and for a type <span class="tt">T</span> or <span class="tt">U</span> with a reference or a cv-qualifier.</p>
+<p>The parameters of the template are either all types, all values, or a type followed by a value, as in <span class="tt">std::array</span> or <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>. The result is false for a type <span class="tt">T</span> or <span class="tt">U</span> with a reference or a cv-qualifier.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">T</td><td>The type to inspect </td></tr>
