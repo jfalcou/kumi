@@ -61,8 +61,8 @@ namespace kumi
       if constexpr (kumi::concepts::record_type<T>) return (*this)(f, kumi::values_of(KUMI_FWD(t)));
       else if constexpr (kumi::concepts::sized_product_type<T, 1>) return get<0>(KUMI_FWD(t));
       else
-        return kumi::_::fold_right_(f, KUMI_FWD(t), get<0>(KUMI_FWD(t)),
-                                    kumi::function::shift_index_sequence<1, kumi::size_v<T> - 1>{});
+        return kumi::_::fold_right_(f, KUMI_FWD(t), get<kumi::size_v<T> - 1>(KUMI_FWD(t)),
+                                    std::make_index_sequence<kumi::size_v<T> - 1>{});
     }
   };
 

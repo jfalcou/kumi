@@ -130,3 +130,11 @@ TTS_CASE("Check tuple::fold_left constexpr behavior")
 
   TTS_CONSTEXPR_EQUAL(accumulated, (std::array<int, 4>{8, 4, 2, 1}));
 };
+
+TTS_CASE("Check record::fold_right without an initial value starts from the last element")
+{
+  using namespace kumi::literals;
+  constexpr auto minus = [](auto e, auto acc) { return e - acc; };
+
+  TTS_CONSTEXPR_EQUAL(kumi::fold_right(minus, kumi::record{"a"_id = 1, "b"_id = 2, "c"_id = 3}), 1 - (2 - 3));
+};

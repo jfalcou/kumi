@@ -151,3 +151,12 @@ TTS_CASE("Check folds of elements with their own shift operators")
   TTS_EQUAL(kumi::fold_left([](int acc, shifter const& s) { return 10 * acc + s.value; }, t, 0), 123);
   TTS_EQUAL(kumi::fold_right([](shifter const& s, int acc) { return 10 * acc + s.value; }, t, 0), 321);
 };
+
+TTS_CASE("Check tuple::fold_right without an initial value starts from the last element")
+{
+  constexpr auto minus = [](auto e, auto acc) { return e - acc; };
+
+  TTS_CONSTEXPR_EQUAL(kumi::fold_right(minus, kumi::tuple{1, 2, 3}), 1 - (2 - 3));
+  TTS_CONSTEXPR_EQUAL(kumi::fold_right(minus, kumi::tuple{10, 4, 3, 2}), 10 - (4 - (3 - 2)));
+  TTS_CONSTEXPR_EQUAL(kumi::fold_right(minus, kumi::tuple{1, 2}, 3), kumi::fold_right(minus, kumi::tuple{1, 2, 3}));
+};
