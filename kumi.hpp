@@ -701,6 +701,8 @@ namespace kumi
   inline constexpr bool is_instance_of_v<T<Args1...>, T<Args2...>> = true;
   template<template<auto...> class T, auto... Args1, auto... Args2>
   inline constexpr bool is_instance_of_v<T<Args1...>, T<Args2...>> = true;
+  template<template<typename, auto> class T, typename A1, auto N1, typename A2, auto N2>
+  inline constexpr bool is_instance_of_v<T<A1, N1>, T<A2, N2>> = true;
   template<typename T, typename U> struct is_instance_of
   {
     static constexpr bool value = kumi::is_instance_of_v<T, U>;
