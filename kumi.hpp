@@ -5696,12 +5696,15 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       static_assert(N > 0 && N <= kumi::size_v<T>, "[KUMI] - Invalid tile size");
-      if constexpr (N == kumi::size_v<T>) return kumi::_::make_as<T>{}(t);
-      else
+      static_assert(O > 0, "[KUMI] - Invalid tile step");
+      if constexpr (O > 0)
       {
-        constexpr auto range = std::make_index_sequence<1 + (kumi::size_v<T> - N + O - 1) / O>{};
+        constexpr auto tiled = 1 + (kumi::size_v<T> - N + O - 1) / O;
+        constexpr auto started = 1 + (kumi::size_v<T> - 1) / O;
+        constexpr auto range = std::make_index_sequence<(tiled < started) ? tiled : started>{};
         return kumi::_::tiles_<N, O, kumi::size_v<T>>(KUMI_FWD(t), range);
       }
+      else KUMI_UNREACHABLE();
     }
   };
   template<std::size_t N, std::size_t O> inline constexpr tiles_t<N, O> tiles{};
