@@ -476,9 +476,9 @@
             "branch_percent": 53.6,
             "branch_total": 28,
             "filename": "include/kumi/operator/binop.hpp",
-            "function_covered": 55,
+            "function_covered": 56,
             "function_percent": 100.0,
-            "function_total": 55,
+            "function_total": 56,
             "line_covered": 24,
             "line_percent": 100.0,
             "line_total": 24
@@ -500,9 +500,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/operator/unop.hpp",
-            "function_covered": 22,
+            "function_covered": 23,
             "function_percent": 100.0,
-            "function_total": 22,
+            "function_total": 23,
             "line_covered": 8,
             "line_percent": 100.0,
             "line_total": 8
@@ -664,9 +664,9 @@
             "line_total": 3
         }
     ],
-    "function_covered": 11076,
+    "function_covered": 11078,
     "function_percent": 95.8,
-    "function_total": 11560,
+    "function_total": 11562,
     "gcovr/summary_format_version": "0.6",
     "line_covered": 816,
     "line_percent": 99.8,
