@@ -92,7 +92,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/cartesian_product.hpp cartesian_product_t
 
-    The alias and its trait give the return type of kumi::cartesian_product.
+    The alias and the trait of `kumi::result` give the return type of kumi::cartesian_product.
 
     @groupheader{Examples}
 

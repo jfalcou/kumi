@@ -171,7 +171,7 @@ namespace kumi
 
     @snippet include/kumi/functional/invoke.hpp invoke_t
 
-    The alias and its trait give the return type of kumi::invoke.
+    The alias and the trait of `kumi::result` give the return type of kumi::invoke.
 
     @groupheader{Examples}
 
@@ -248,7 +248,7 @@ namespace kumi
 
     @snippet include/kumi/functional/invoke.hpp invoke_r_t
 
-    The alias and its trait give the return type of kumi::invoke_r.
+    The alias and the trait of `kumi::result` give the return type of kumi::invoke_r.
 
     @groupheader{Example}
 

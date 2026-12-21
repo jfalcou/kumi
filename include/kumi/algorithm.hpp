@@ -21,7 +21,9 @@ namespace kumi
     An algorithm builds its result with the [builder](@ref kumi::builder) of its input, so that the kind of the result
     follows the [power type](@ref kumi_power_type) rule.
 
-    `kumi::result::reduce_t` gives the result type of kumi::reduce, and each algorithm has such an alias.
+    `kumi::result::reduce_t` gives the result type of kumi::reduce, and each algorithm has such an alias. The two names
+    differ only in their namespace: `kumi::reduce_t` is the type of the callable object, and `kumi::result::reduce_t`
+    its result type.
 
     @{
       @defgroup kumi_transforms Transformations

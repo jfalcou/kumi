@@ -190,13 +190,13 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_bit_and kumi::function::bit_and
   //! @ingroup kumi_functional
-  //! @brief Callable object of the kumi::function::boolean_and monoid.
+  //! @brief Callable object of the bitwise AND monoid kumi::function::boolean_and.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_bit_and
 
-    `kumi::function::bit_and` applies `&` to its two arguments, and its identity is `true`.
+    `kumi::function::bit_and` applies `&` to its two arguments, and has the identity of kumi::function::boolean_and.
     It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
 
     @groupheader{Example}
@@ -208,7 +208,7 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_bit_or kumi::function::bit_or
   //! @ingroup kumi_functional
-  //! @brief Callable object of the kumi::function::boolean_or monoid.
+  //! @brief Callable object of the bitwise OR monoid kumi::function::boolean_or.
   //====================================================================================================================
   //==================================================================================================================//
   /**
@@ -226,7 +226,7 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_bit_xor kumi::function::bit_xor
   //! @ingroup kumi_functional
-  //! @brief Callable object of the kumi::function::boolean_xor monoid.
+  //! @brief Callable object of the bitwise XOR monoid kumi::function::boolean_xor.
   //====================================================================================================================
   //==================================================================================================================//
   /**

@@ -28,7 +28,7 @@ int main()
   show("kumi::tuple<int, int, int> is homogeneous",
        kumi::concepts::homogeneous_product_type<t_t>);
 
-  // the empty array, the identity of the power types
+  // the empty array, the identity of kumi::cat on the power types
   show("kumi::array{} is kumi::array<void, 0>",
        is_same_v<decltype(kumi::array{}), kumi::array<void, 0>>);
 

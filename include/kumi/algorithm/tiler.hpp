@@ -82,8 +82,8 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A product type of tiles, whose kind follows the [power type](@ref kumi_power_type) rule. With `n` the
-        size of `t`, the tile `k` contains the elements of `t` from index `k * O` to `min(k * O + N, n) - 1`. With `O`
-        at most `N`, there are `1 + ceil((n - N) / O)` tiles.
+        size of `t`, the tile `k` contains the elements of `t` from index `k * O` to `%min(k * O + N, n) - 1`. There
+        are `1 + ceil((n - N) / O)` tiles when `O` is at most `N`, and `ceil(n / O)` tiles otherwise.
       - Each tile is built by the [builder](@ref kumi::builder) of `t`, and an element of `t` of reference type stays
         a reference in it.
 
@@ -91,7 +91,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/tiler.hpp tiles_t
 
-    The alias and its trait give the return type of kumi::tiles.
+    The alias and the trait of `kumi::result` give the return type of kumi::tiles.
 
     @groupheader{Examples}
 
@@ -165,7 +165,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/tiler.hpp windows_t
 
-    The alias and its trait give the return type of kumi::windows.
+    The alias and the trait of `kumi::result` give the return type of kumi::windows.
 
     @groupheader{Examples}
 
@@ -230,7 +230,7 @@ namespace kumi
 
       - A product type of chunks, whose kind follows the [power type](@ref kumi_power_type) rule. With `n` the
         size of `t`, there are `ceil(n / N)` chunks, and the chunk `k` contains the elements of `t` from index `k * N`
-        to `min((k + 1) * N, n) - 1`. The last chunk is shorter when `N` does not divide `n`.
+        to `%min((k + 1) * N, n) - 1`. The last chunk is shorter when `N` does not divide `n`.
       - Each chunk is built by the [builder](@ref kumi::builder) of `t`, and an element of `t` of reference type stays
         a reference in it.
 
@@ -238,7 +238,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/tiler.hpp chunks_t
 
-    The alias and its trait give the return type of kumi::chunks.
+    The alias and the trait of `kumi::result` give the return type of kumi::chunks.
 
     @groupheader{Examples}
 

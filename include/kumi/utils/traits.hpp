@@ -617,8 +617,8 @@ namespace kumi
     The trait compares the types as given, and these algorithms pass them without reference or cv-qualifiers. The type
     depends on the types of the pack:
 
-    - When the types are all the same product type, or all instances of one template whose parameters are types (see
-      kumi::is_instance_of_v), the type is the first of them, without reference or cv-qualifiers.
+    - When the types are all the same product type, or all instances of one template (see kumi::is_instance_of_v),
+      the type is the first of them, without reference or cv-qualifiers.
     - Otherwise, when they are all record types, it is `kumi::record<>`.
     - Otherwise, when they are all power types with one element type for the whole pack, it is `kumi::array<>`.
     - Otherwise, when they are all product types, it is `kumi::tuple<>`.

@@ -73,7 +73,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/intersection.hpp left_intersection_t
 
-    The alias and its trait give the return type of kumi::left_intersection.
+    The alias and the trait of `kumi::result` give the return type of kumi::left_intersection.
 
     @groupheader{Examples}
 
@@ -155,7 +155,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/intersection.hpp right_intersection_t
 
-    The alias and its trait give the return type of kumi::right_intersection.
+    The alias and the trait of `kumi::result` give the return type of kumi::right_intersection.
 
     @groupheader{Examples}
 

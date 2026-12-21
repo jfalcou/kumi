@@ -81,7 +81,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/rotate.hpp rotate_left_t
 
-    The alias and its trait give the return type of kumi::rotate_left.
+    The alias and the trait of `kumi::result` give the return type of kumi::rotate_left.
 
     @groupheader{Examples}
 
@@ -148,7 +148,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/rotate.hpp rotate_right_t
 
-    The alias and its trait give the return type of kumi::rotate_right.
+    The alias and the trait of `kumi::result` give the return type of kumi::rotate_right.
 
     @groupheader{Examples}
 

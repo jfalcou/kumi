@@ -73,7 +73,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/difference.hpp left_difference_t
 
-    The alias and its trait give the return type of kumi::left_difference.
+    The alias and the trait of `kumi::result` give the return type of kumi::left_difference.
 
     @groupheader{Examples}
 
@@ -155,7 +155,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/difference.hpp right_difference_t
 
-    The alias and its trait give the return type of kumi::right_difference.
+    The alias and the trait of `kumi::result` give the return type of kumi::right_difference.
 
     @groupheader{Examples}
 

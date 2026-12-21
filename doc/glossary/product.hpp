@@ -195,7 +195,7 @@
 //! Two properties distinguish the record from the tuple:
 //!
 //! - **Labels**: a component is designated by its label, unique within the record, rather than by its position, so that
-//!   a projection names the field that it reads, as `get<"x">(r)` does.
+//!   a projection names the field that it reads, as `%get<"x">(r)` does.
 //! - **Permutation**: the record calculi differ on the order of the fields. Standard ML identifies the record types
 //!   that differ by the order of their fields, whereas the basic calculus of Pierce keeps the order in the type and
 //!   relates the permuted types by the subtyping rule S-RcdPerm, section 15.2.
@@ -206,7 +206,7 @@
 //! the fields by identifier, whatever their order.
 //!
 //! The projection by name takes the identifier of the field, `"x"_id`, in the subscript or in `get`, or the label
-//! alone, a kumi::str, in `get<"x">`:
+//! alone, a kumi::str, in `%get<"x">`:
 //!
 //! @godbolt{doc/glossary/product_record.cpp}
 //!

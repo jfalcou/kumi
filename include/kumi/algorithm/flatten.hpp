@@ -191,7 +191,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp compress_t
 
-    The alias and its trait give the return type of kumi::compress.
+    The alias and the trait of `kumi::result` give the return type of kumi::compress.
 
     @groupheader{Examples}
 
@@ -256,7 +256,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp flatten_t
 
-    The alias and its trait give the return type of kumi::flatten.
+    The alias and the trait of `kumi::result` give the return type of kumi::flatten.
 
     @groupheader{Examples}
 
@@ -333,7 +333,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp flatten_all_t
 
-    The alias and its trait give the return type of kumi::flatten_all.
+    The alias and the trait of `kumi::result` give the return type of kumi::flatten_all.
 
     @groupheader{Examples}
 
@@ -399,7 +399,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/flatten.hpp as_flat_ptr_t
 
-    The alias and its trait give the return type of kumi::as_flat_ptr.
+    The alias and the trait of `kumi::result` give the return type of kumi::as_flat_ptr.
 
     @groupheader{Examples}
 

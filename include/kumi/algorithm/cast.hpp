@@ -73,7 +73,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/cast.hpp member_cast_t
 
-    The alias and its trait give the return type of kumi::member_cast.
+    The alias and the trait of `kumi::result` give the return type of kumi::member_cast.
 
     @groupheader{Examples}
 
