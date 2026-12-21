@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1075,
+    "branch_covered": 1078,
     "branch_percent": 79.4,
-    "branch_total": 1354,
+    "branch_total": 1357,
     "files": [
         {
             "branch_covered": 5,
@@ -316,16 +316,16 @@
             "line_total": 4
         },
         {
-            "branch_covered": 10,
+            "branch_covered": 13,
             "branch_percent": 100.0,
-            "branch_total": 10,
+            "branch_total": 13,
             "filename": "include/kumi/algorithm/tiler.hpp",
-            "function_covered": 44,
+            "function_covered": 51,
             "function_percent": 100.0,
-            "function_total": 44,
-            "line_covered": 4,
+            "function_total": 51,
+            "line_covered": 6,
             "line_percent": 100.0,
-            "line_total": 4
+            "line_total": 6
         },
         {
             "branch_covered": 0,
@@ -405,8 +405,8 @@
             "branch_total": 0,
             "filename": "include/kumi/detail/optimized.hpp",
             "function_covered": 2544,
-            "function_percent": 98.9,
-            "function_total": 2571,
+            "function_percent": 98.6,
+            "function_total": 2581,
             "line_covered": 9,
             "line_percent": 100.0,
             "line_total": 9
@@ -428,9 +428,9 @@
             "branch_percent": 70.0,
             "branch_total": 40,
             "filename": "include/kumi/functional/functors.hpp",
-            "function_covered": 719,
+            "function_covered": 728,
             "function_percent": 100.0,
-            "function_total": 719,
+            "function_total": 728,
             "line_covered": 19,
             "line_percent": 100.0,
             "line_total": 19
@@ -513,8 +513,8 @@
             "branch_total": 0,
             "filename": "include/kumi/product_types/array.hpp",
             "function_covered": 48,
-            "function_percent": 85.7,
-            "function_total": 56,
+            "function_percent": 84.2,
+            "function_total": 57,
             "line_covered": 40,
             "line_percent": 100.0,
             "line_total": 40
@@ -537,8 +537,8 @@
             "branch_total": 375,
             "filename": "include/kumi/product_types/shared.hpp",
             "function_covered": 497,
-            "function_percent": 75.3,
-            "function_total": 660,
+            "function_percent": 74.7,
+            "function_total": 665,
             "line_covered": 20,
             "line_percent": 100.0,
             "line_total": 20
@@ -549,8 +549,8 @@
             "branch_total": 2,
             "filename": "include/kumi/product_types/tuple.hpp",
             "function_covered": 231,
-            "function_percent": 67.7,
-            "function_total": 341,
+            "function_percent": 67.0,
+            "function_total": 345,
             "line_covered": 63,
             "line_percent": 100.0,
             "line_total": 63
@@ -572,9 +572,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/utils/builder.hpp",
-            "function_covered": 931,
+            "function_covered": 942,
             "function_percent": 100.0,
-            "function_total": 931,
+            "function_total": 942,
             "line_covered": 7,
             "line_percent": 100.0,
             "line_total": 7
@@ -645,8 +645,8 @@
             "branch_total": 0,
             "filename": "include/kumi/utils/streamable.hpp",
             "function_covered": 240,
-            "function_percent": 76.9,
-            "function_total": 312,
+            "function_percent": 76.7,
+            "function_total": 313,
             "line_covered": 4,
             "line_percent": 100.0,
             "line_total": 4
@@ -664,12 +664,12 @@
             "line_total": 3
         }
     ],
-    "function_covered": 11049,
-    "function_percent": 96.0,
-    "function_total": 11512,
+    "function_covered": 11076,
+    "function_percent": 95.8,
+    "function_total": 11560,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 814,
+    "line_covered": 816,
     "line_percent": 99.8,
-    "line_total": 816,
+    "line_total": 818,
     "root": "../../.."
 }
