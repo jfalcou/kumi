@@ -2259,15 +2259,21 @@ namespace kumi
     static constexpr auto size() noexcept { return N; }
     static constexpr auto empty() noexcept { return false; }
     template<typename U>
-    KUMI_ABI explicit(!std::convertible_to<T const&, U>) constexpr operator array<U, N>() const
-      noexcept(std::is_nothrow_constructible_v<U, T const&>)
+    KUMI_ABI
+#if !defined(KUMI_FRONTEND_EDG)
+      explicit(!std::convertible_to<T const&, U>)
+#endif
+        constexpr operator array<U, N>() const noexcept(std::is_nothrow_constructible_v<U, T const&>)
     requires(!std::same_as<T, U>) && (std::is_constructible_v<U, T const&>)
     {
       return kumi::_::static_cast_<array<U, N>>(*this, std::make_index_sequence<N>{});
     }
     template<typename U>
-    KUMI_ABI explicit(!std::convertible_to<T&, U>) constexpr operator array<U, N>()
-      noexcept(std::is_nothrow_constructible_v<U, T&>)
+    KUMI_ABI
+#if !defined(KUMI_FRONTEND_EDG)
+      explicit(!std::convertible_to<T&, U>)
+#endif
+        constexpr operator array<U, N>() noexcept(std::is_nothrow_constructible_v<U, T&>)
     requires(!std::same_as<T, U>) && (std::is_constructible_v<U, T&>)
     {
       return kumi::_::static_cast_<array<U, N>>(*this, std::make_index_sequence<N>{});
