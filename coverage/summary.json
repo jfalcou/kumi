@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1078,
+    "branch_covered": 1075,
     "branch_percent": 79.4,
-    "branch_total": 1357,
+    "branch_total": 1354,
     "files": [
         {
             "branch_covered": 5,
@@ -124,13 +124,13 @@
             "line_total": 33
         },
         {
-            "branch_covered": 32,
+            "branch_covered": 34,
             "branch_percent": 100.0,
-            "branch_total": 32,
+            "branch_total": 34,
             "filename": "include/kumi/algorithm/fold.hpp",
-            "function_covered": 22,
+            "function_covered": 28,
             "function_percent": 100.0,
-            "function_total": 22,
+            "function_total": 28,
             "line_covered": 16,
             "line_percent": 100.0,
             "line_total": 16
@@ -392,9 +392,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/detail/binder.hpp",
-            "function_covered": 1221,
+            "function_covered": 1224,
             "function_percent": 99.7,
-            "function_total": 1225,
+            "function_total": 1228,
             "line_covered": 20,
             "line_percent": 100.0,
             "line_total": 20
@@ -436,9 +436,9 @@
             "line_total": 19
         },
         {
-            "branch_covered": 56,
-            "branch_percent": 94.9,
-            "branch_total": 59,
+            "branch_covered": 51,
+            "branch_percent": 94.4,
+            "branch_total": 54,
             "filename": "include/kumi/functional/invoke.hpp",
             "function_covered": 102,
             "function_percent": 100.0,
@@ -452,9 +452,9 @@
             "branch_percent": 100.0,
             "branch_total": 2,
             "filename": "include/kumi/functional/monadic.hpp",
-            "function_covered": 63,
+            "function_covered": 65,
             "function_percent": 100.0,
-            "function_total": 63,
+            "function_total": 65,
             "line_covered": 8,
             "line_percent": 100.0,
             "line_total": 8
@@ -548,9 +548,9 @@
             "branch_percent": 100.0,
             "branch_total": 2,
             "filename": "include/kumi/product_types/tuple.hpp",
-            "function_covered": 231,
-            "function_percent": 67.0,
-            "function_total": 345,
+            "function_covered": 232,
+            "function_percent": 67.1,
+            "function_total": 346,
             "line_covered": 63,
             "line_percent": 100.0,
             "line_total": 63
@@ -664,9 +664,9 @@
             "line_total": 3
         }
     ],
-    "function_covered": 11078,
+    "function_covered": 11090,
     "function_percent": 95.8,
-    "function_total": 11562,
+    "function_total": 11574,
     "gcovr/summary_format_version": "0.6",
     "line_covered": 816,
     "line_percent": 99.8,
