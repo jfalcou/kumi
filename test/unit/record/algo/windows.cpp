@@ -86,3 +86,11 @@ TTS_CASE("Check constexpr kumi::chunks behavior on records")
     (make_tuple(record{"a"_id = 112, "b"_id = -18.f},
                 record{"b"_id = -18.f, "c"_id = record{"d"_id = '1', "e"_id = long{22}, "f"_id = str{"Yes"}}})));
 };
+
+TTS_CASE("Check kumi::tiles with a step larger than the tile size on records")
+{
+  using namespace kumi::literals;
+  constexpr auto r = kumi::record{"a"_id = 0, "b"_id = 1, "c"_id = 2, "d"_id = 3, "e"_id = 4};
+
+  TTS_CONSTEXPR_EQUAL((kumi::tiles<1, 3>(r)), (kumi::tuple{kumi::record{"a"_id = 0}, kumi::record{"d"_id = 3}}));
+};

@@ -54,3 +54,11 @@ TTS_CASE("Check kumi::windows of the full size builds its tile like the smaller 
   TTS_TYPE_IS((kumi::result::windows_t<3, t>), (kumi::array<kumi::array<int, 3>, 1>));
   TTS_TYPE_IS((kumi::result::chunks_t<3, t>), (kumi::array<kumi::array<int, 3>, 1>));
 };
+
+TTS_CASE("Check kumi::tiles with a step larger than the tile size on arrays")
+{
+  constexpr auto t = kumi::array{0, 1, 2, 3, 4};
+
+  TTS_CONSTEXPR_EQUAL((kumi::tiles<1, 3>(t)), (kumi::array{kumi::array{0}, kumi::array{3}}));
+  TTS_CONSTEXPR_EQUAL((kumi::tiles<2, 3>(t)), (kumi::array{kumi::array{0, 1}, kumi::array{3, 4}}));
+};
