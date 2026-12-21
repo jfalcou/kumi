@@ -3119,5 +3119,48 @@
   "peak_kib": 225888,
   "sha": "df3acebaccaff3ef78233485d7707a9a5be998ee",
   "units": 191
+ },
+ {
+  "branch": "main",
+  "cpu_us": 169891142,
+  "date": "2026-12-21T03:22:38Z",
+  "link_cpu_us": 6907616,
+  "link_peak_kib": 77736,
+  "links": 191,
+  "modules": {
+   "unit/array": {
+    "cpu_us": 44541229,
+    "peak_kib": 191292,
+    "units": 53
+   },
+   "unit/functional": {
+    "cpu_us": 3582237,
+    "peak_kib": 174120,
+    "units": 4
+   },
+   "unit/infra": {
+    "cpu_us": 7087442,
+    "peak_kib": 165804,
+    "units": 10
+   },
+   "unit/record": {
+    "cpu_us": 54047800,
+    "peak_kib": 225584,
+    "units": 57
+   },
+   "unit/std": {
+    "cpu_us": 899777,
+    "peak_kib": 155464,
+    "units": 1
+   },
+   "unit/tuple": {
+    "cpu_us": 59732657,
+    "peak_kib": 203204,
+    "units": 66
+   }
+  },
+  "peak_kib": 225584,
+  "sha": "1418c8f598944fd1c0a689a8848a08d44e221411",
+  "units": 191
  }
 ]
