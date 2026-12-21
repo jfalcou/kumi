@@ -187,8 +187,7 @@ Variables</h2></td></tr>
 <li>The minimum value of <span class="tt">f</span> over all elements of a flattened version of <span class="tt">t</span></li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
-<div class="fragment"><div class="line">    <span class="comment">//</span></div>
-<div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> F&gt;</div>
+<div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> F&gt;</div>
 <div class="line">    <span class="keyword">using </span>max_flat_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#ga718f20d4004a2d3a409bfcfda289ba34">kumi::max_flat</a>(<a class="code hl_variable" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;T&gt;</a>(), <a class="code hl_variable" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;F&gt;</a>()));</div>
 <div class="line"> </div>
 <div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> F&gt; <span class="keyword">struct </span>max_flat</div>
@@ -196,7 +195,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::max_flat_t&lt;T, F&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga718f20d4004a2d3a409bfcfda289ba34">kumi::max_flat</a>.</p>
+</div><!-- fragment --><p>The alias and the trait of <span class="tt">kumi::result</span> give the return type of <a class="el" href="#ga718f20d4004a2d3a409bfcfda289ba34">kumi::max_flat</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>

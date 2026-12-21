@@ -192,7 +192,7 @@ template&lt;std::size_t N, std::size_t O&gt; </div>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A product type of tiles, whose kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule. With <span class="tt">n</span> the size of <span class="tt">t</span>, the tile <span class="tt">k</span> contains the elements of <span class="tt">t</span> from index <span class="tt">k * O</span> to <span class="tt"><a class="el" href="group__kumi__min.html#gaafd0c178628f6f756bf0d73a34e75b2f">min</a>(k * O + N, n) - 1</span>. With <span class="tt">O</span> at most <span class="tt">N</span>, there are <span class="tt">1 + ceil((n - N) / O)</span> tiles.</li>
+<li>A product type of tiles, whose kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule. With <span class="tt">n</span> the size of <span class="tt">t</span>, the tile <span class="tt">k</span> contains the elements of <span class="tt">t</span> from index <span class="tt">k * O</span> to <span class="tt">min(k * O + N, n) - 1</span>. There are <span class="tt">1 + ceil((n - N) / O)</span> tiles when <span class="tt">O</span> is at most <span class="tt">N</span>, and <span class="tt">ceil(n / O)</span> tiles otherwise.</li>
 <li>Each tile is built by the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder">builder</a> of <span class="tt">t</span>, and an element of <span class="tt">t</span> of reference type stays a reference in it.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
@@ -204,7 +204,7 @@ template&lt;std::size_t N, std::size_t O&gt; </div>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::tiles_t&lt;N, O, T&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga3d1b4a8309328d854d7b6234fde3aeb0">kumi::tiles</a>.</p>
+</div><!-- fragment --><p>The alias and the trait of <span class="tt">kumi::result</span> give the return type of <a class="el" href="#ga3d1b4a8309328d854d7b6234fde3aeb0">kumi::tiles</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>

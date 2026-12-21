@@ -141,7 +141,7 @@ $(function(){initNavTree('group__kumi__function__bit__and.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object of the <a class="el" href="structkumi_1_1function_1_1boolean__and.html" title="Bitwise AND monoid whose identity element is true.">kumi::function::boolean_and</a> monoid. </p>
+<div class="textblock"><p>Callable object of the bitwise AND monoid <a class="el" href="structkumi_1_1function_1_1boolean__and.html" title="Bitwise AND monoid whose identity element is true.">kumi::function::boolean_and</a>. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -167,7 +167,7 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><span class="tt"><a class="el" href="#ga1fe39b055acf816f388cbee8074e4f2c">kumi::function::bit_and</a></span> applies <span class="tt">&amp;</span> to its two arguments, and its identity is <span class="tt">true</span>. It models <a class="el" href="conceptkumi_1_1concepts_1_1monoid.html" title="Concept specifying a type is a Monoid.">kumi::concepts::monoid</a>, the kind of callable the reductions and the scans take.</p>
+<p><span class="tt"><a class="el" href="#ga1fe39b055acf816f388cbee8074e4f2c">kumi::function::bit_and</a></span> applies <span class="tt">&amp;</span> to its two arguments, and has the identity of <a class="el" href="structkumi_1_1function_1_1boolean__and.html" title="Bitwise AND monoid whose identity element is true.">kumi::function::boolean_and</a>. It models <a class="el" href="conceptkumi_1_1concepts_1_1monoid.html" title="Concept specifying a type is a Monoid.">kumi::concepts::monoid</a>, the kind of callable the reductions and the scans take.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line">std::cout &lt;&lt; <a class="code hl_variable" href="#ga1fe39b055acf816f388cbee8074e4f2c">kumi::function::bit_and</a>(6, 3) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__kumi__reduce.html#gaf7efbfa530d2396e2ed230cc03e4046e">kumi::reduce</a>(<a class="code hl_variable" href="#ga1fe39b055acf816f388cbee8074e4f2c">kumi::function::bit_and</a>, <a class="code hl_class" href="structkumi_1_1tuple.html">kumi::tuple</a>{7, 6, 3})</div>
 <div class="line">          &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>

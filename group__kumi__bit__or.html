@@ -189,7 +189,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li><span class="tt"><a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t) | ... | <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;N-1&gt;(t)</span>, its operations grouped in a balanced tree, or <span class="tt">init | (<a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t) | ... | <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;N-1&gt;(t))</span> when <span class="tt">init</span> is given. On an empty <span class="tt">t</span>, the result is the identity of <a class="el" href="group__kumi__function__bit__or.html" title="kumi::function::bit_or">kumi::function::bit_or</a>, or <span class="tt">init</span> when it is given.</li>
+<li><span class="tt">get&lt;0&gt;(t) | ... | get&lt;N-1&gt;(t)</span>, its operations grouped in a balanced tree, or <span class="tt">init | (get&lt;0&gt;(t) | ... | get&lt;N-1&gt;(t))</span> when <span class="tt">init</span> is given. On an empty <span class="tt">t</span>, the result is the identity of <a class="el" href="group__kumi__function__bit__or.html" title="kumi::function::bit_or">kumi::function::bit_or</a>, or <span class="tt">init</span> when it is given.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type T, <span class="keyword">typename</span>... Value&gt;</div>
@@ -203,7 +203,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::bit_or_t&lt;T, Value...&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga74fa99e87e80d8bb15ea6694e381bd49">kumi::bit_or</a>.</p>
+</div><!-- fragment --><p>The alias and the trait of <span class="tt">kumi::result</span> give the return type of <a class="el" href="#ga74fa99e87e80d8bb15ea6694e381bd49">kumi::bit_or</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>

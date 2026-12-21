@@ -144,7 +144,7 @@ $(function(){initNavTree('group__kumi__algorithm.html','',''); });
 <div class="textblock"><p>Algorithms for manipulating Product types. </p>
 <p>Each algorithm is a callable object: an <span class="tt">inline constexpr</span> variable whose class type has a call operator performing the algorithm, such as <span class="tt"><a class="el" href="group__kumi__reduce.html#gaf7efbfa530d2396e2ed230cc03e4046e">kumi::reduce</a></span> of type <span class="tt">kumi::reduce_t</span>. Unlike a function template, a callable object can be passed to another function as it is.</p>
 <p>An algorithm builds its result with the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder">builder</a> of its input, so that the kind of the result follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule.</p>
-<p><span class="tt">kumi::result::reduce_t</span> gives the result type of <a class="el" href="group__kumi__reduce.html#gaf7efbfa530d2396e2ed230cc03e4046e">kumi::reduce</a>, and each algorithm has such an alias. </p>
+<p><span class="tt">kumi::result::reduce_t</span> gives the result type of <a class="el" href="group__kumi__reduce.html#gaf7efbfa530d2396e2ed230cc03e4046e">kumi::reduce</a>, and each algorithm has such an alias. The two names differ only in their namespace: <span class="tt">kumi::reduce_t</span> is the type of the callable object, and <span class="tt">kumi::result::reduce_t</span> its result type. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
 Topics</h2></td></tr>

@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-21 19:32:57</td>
+      <td>2026-12-21 22:13:39</td>
     </tr>
   </table>
 </div>
@@ -754,14 +754,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">        size of `t`, the tile `k` contains the elements of `t` from index `k * O` to `min(k * O + N, n) - 1`. With `O`</span></td>
+      <td class="src "><span class="cm">        size of `t`, the tile `k` contains the elements of `t` from index `k * O` to `%min(k * O + N, n) - 1`. There</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l86" href="#l86">86</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">        at most `N`, there are `1 + ceil((n - N) / O)` tiles.</span></td>
+      <td class="src "><span class="cm">        are `1 + ceil((n - N) / O)` tiles when `O` is at most `N`, and `ceil(n / O)` tiles otherwise.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l87" href="#l87">87</a></td>
@@ -817,7 +817,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    The alias and its trait give the return type of kumi::tiles.</span></td>
+      <td class="src "><span class="cm">    The alias and the trait of `kumi::result` give the return type of kumi::tiles.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l95" href="#l95">95</a></td>
@@ -1335,7 +1335,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    The alias and its trait give the return type of kumi::windows.</span></td>
+      <td class="src "><span class="cm">    The alias and the trait of `kumi::result` give the return type of kumi::windows.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l169" href="#l169">169</a></td>
@@ -1790,7 +1790,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">        to `min((k + 1) * N, n) - 1`. The last chunk is shorter when `N` does not divide `n`.</span></td>
+      <td class="src "><span class="cm">        to `%min((k + 1) * N, n) - 1`. The last chunk is shorter when `N` does not divide `n`.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l234" href="#l234">234</a></td>
@@ -1846,7 +1846,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    The alias and its trait give the return type of kumi::chunks.</span></td>
+      <td class="src "><span class="cm">    The alias and the trait of `kumi::result` give the return type of kumi::chunks.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l242" href="#l242">242</a></td>

@@ -190,7 +190,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A product type with as many elements as <span class="tt">t</span>, whose element <span class="tt">I</span> is <span class="tt">f(f(... f(init, <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t)) ...), <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;I&gt;(t))</span>. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule. With a monoid, <span class="tt">m</span> takes the place of <span class="tt">f</span> and <span class="tt">m.identity</span> the place of <span class="tt">init</span>.</li>
+<li>A product type with as many elements as <span class="tt">t</span>, whose element <span class="tt">I</span> is <span class="tt">f(f(... f(init, get&lt;0&gt;(t)) ...), get&lt;I&gt;(t))</span>. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule. With a monoid, <span class="tt">m</span> takes the place of <span class="tt">f</span> and <span class="tt">m.identity</span> the place of <span class="tt">init</span>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Function, kumi::concepts::product_type T, <span class="keyword">typename</span>... Value&gt;</div>
@@ -205,7 +205,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::inclusive_scan_left_t&lt;Function, T, Value...&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga1389eee6fb884b34ed4957884ecd39a1">kumi::inclusive_scan_left</a>.</p>
+</div><!-- fragment --><p>The alias and the trait of <span class="tt">kumi::result</span> give the return type of <a class="el" href="#ga1389eee6fb884b34ed4957884ecd39a1">kumi::inclusive_scan_left</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>

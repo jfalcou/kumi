@@ -189,7 +189,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li><span class="tt">f(<a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t), f(... f(<a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;N-1&gt;(t), init) ...))</span>, <span class="tt">N</span> being the size of <span class="tt">t</span></li>
+<li><span class="tt">f(get&lt;0&gt;(t), f(... f(get&lt;N-1&gt;(t), init) ...))</span>, <span class="tt">N</span> being the size of <span class="tt">t</span></li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Function, kumi::concepts::product_type T, <span class="keyword">typename</span>... Value&gt;</div>
@@ -204,7 +204,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::fold_right_t&lt;Function, T, Value...&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#gaee418c18e09e3b1789c23ec00681db42">kumi::fold_right</a>.</p>
+</div><!-- fragment --><p>The alias and the trait of <span class="tt">kumi::result</span> give the return type of <a class="el" href="#gaee418c18e09e3b1789c23ec00681db42">kumi::fold_right</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>

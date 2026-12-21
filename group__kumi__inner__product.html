@@ -196,7 +196,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li><span class="tt"><a class="el" href="group__kumi__sum.html#ga3e8b585399de360c3ab55efc2fa0ed8c">sum</a>(... <a class="el" href="group__kumi__sum.html#ga3e8b585399de360c3ab55efc2fa0ed8c">sum</a>(init, <a class="el" href="group__kumi__prod.html#ga6c139ebafaebc0f7dbca2fd57aee943c">prod</a>(<a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(s1), <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(s2))) ..., <a class="el" href="group__kumi__prod.html#ga6c139ebafaebc0f7dbca2fd57aee943c">prod</a>(<a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;N-1&gt;(s1), <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;N-1&gt;(s2)))</span>, <span class="tt">N</span> being the size of <span class="tt">s1</span> and <span class="tt">s2</span>. On empty product types, the result is <span class="tt">init</span>.</li>
+<li><span class="tt">sum(... sum(init, prod(get&lt;0&gt;(s1), get&lt;0&gt;(s2))) ..., prod(get&lt;N-1&gt;(s1), get&lt;N-1&gt;(s2)))</span>, <span class="tt">N</span> being the size of <span class="tt">s1</span> and <span class="tt">s2</span>. On empty product types, the result is <span class="tt">init</span>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type S1,</div>
@@ -217,7 +217,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::inner_product_t&lt;S1, S2, T, Operators...&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga712c681a51bdbc86d41b160deddd2e1d">kumi::inner_product</a>.</p>
+</div><!-- fragment --><p>The alias and the trait of <span class="tt">kumi::result</span> give the return type of <a class="el" href="#ga712c681a51bdbc86d41b160deddd2e1d">kumi::inner_product</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
