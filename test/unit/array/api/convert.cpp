@@ -86,8 +86,13 @@ TTS_CASE("Check array to array conversion")
   TTS_EQUAL((static_cast<kumi::array<int, 2>>(in)), (kumi::array{49, 62}));
 
   TTS_EXPECT_COMPILES(in, { takes_array_int(in); });
+  TTS_EXPECT_COMPILES(in, { requires_cast(static_cast<kumi::array<ExpInt, 2>>(in)); });
+  TTS_EXPECT_COMPILES(in, { requires_cast(static_cast<kumi::array<ExpInt, 2>>(std::as_const(in))); });
 
+  // EDG has a broken explicit(bool), so the conversions are implicit there
+#if !defined(KUMI_FRONTEND_EDG)
   TTS_EXPECT_NOT_COMPILES(in, { requires_cast(in); });
+#endif
 };
 
 TTS_CASE("Check array to array constexpr conversion")

@@ -126,6 +126,8 @@ namespace kumi
       @note This function does not participate in overload resolution unless `U` differs from `T` and can be
             constructed from a `T const&`.
 
+      @note EDG current implementation of explicit(bool) is broken so all conversions are implicit
+
       Zip-like code, such as an iterator over a structure of arrays, uses the conversion from a `kumi::array<T, N>&` to
       a `kumi::array<T&, N>`.
 
@@ -134,8 +136,11 @@ namespace kumi
     **/
     //==================================================================================================================
     template<typename U>
-    KUMI_ABI explicit(!std::convertible_to<T const&, U>) constexpr operator array<U, N>() const
-      noexcept(std::is_nothrow_constructible_v<U, T const&>)
+    KUMI_ABI
+#if !defined(KUMI_FRONTEND_EDG)
+      explicit(!std::convertible_to<T const&, U>)
+#endif
+        constexpr operator array<U, N>() const noexcept(std::is_nothrow_constructible_v<U, T const&>)
     requires(!std::same_as<T, U>) && (std::is_constructible_v<U, T const&>)
     {
       return kumi::_::static_cast_<array<U, N>>(*this, std::make_index_sequence<N>{});
@@ -143,8 +148,11 @@ namespace kumi
 
     /// @overload
     template<typename U>
-    KUMI_ABI explicit(!std::convertible_to<T&, U>) constexpr operator array<U, N>()
-      noexcept(std::is_nothrow_constructible_v<U, T&>)
+    KUMI_ABI
+#if !defined(KUMI_FRONTEND_EDG)
+      explicit(!std::convertible_to<T&, U>)
+#endif
+        constexpr operator array<U, N>() noexcept(std::is_nothrow_constructible_v<U, T&>)
     requires(!std::same_as<T, U>) && (std::is_constructible_v<U, T&>)
     {
       return kumi::_::static_cast_<array<U, N>>(*this, std::make_index_sequence<N>{});
