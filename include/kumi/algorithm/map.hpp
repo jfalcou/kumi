@@ -136,7 +136,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/map.hpp map_t
 
-    The alias and its trait give the return type of kumi::map.
+    The alias and the trait of `kumi::result` give the return type of kumi::map.
 
     @see kumi::map_index
     @see kumi::map_field
@@ -212,7 +212,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/map.hpp map_index_t
 
-    The alias and its trait give the return type of kumi::map_index.
+    The alias and the trait of `kumi::result` give the return type of kumi::map_index.
 
     @see kumi::map
     @see kumi::map_field
@@ -286,7 +286,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/map.hpp map_field_t
 
-    The alias and its trait give the return type of kumi::map_field.
+    The alias and the trait of `kumi::result` give the return type of kumi::map_field.
 
     @see kumi::map
     @see kumi::map_index

@@ -114,7 +114,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/partition.hpp partition_t
 
-    The alias and its trait give the return type of kumi::partition.
+    The alias and the trait of `kumi::result` give the return type of kumi::partition.
 
     @groupheader{Examples}
 
@@ -179,7 +179,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/partition.hpp filter_t
 
-    The alias and its trait give the return type of kumi::filter.
+    The alias and the trait of `kumi::result` give the return type of kumi::filter.
 
     @groupheader{Examples}
 
@@ -244,7 +244,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/partition.hpp filter_not_t
 
-    The alias and its trait give the return type of kumi::filter_not.
+    The alias and the trait of `kumi::result` give the return type of kumi::filter_not.
 
     @groupheader{Examples}
 

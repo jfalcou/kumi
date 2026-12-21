@@ -167,7 +167,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp max_t
 
-    The alias and its trait give the return type of kumi::max.
+    The alias and the trait of `kumi::result` give the return type of kumi::max.
 
     @groupheader{Examples}
 
@@ -232,7 +232,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp max_flat_t
 
-    The alias and its trait give the return type of kumi::max_flat.
+    The alias and the trait of `kumi::result` give the return type of kumi::max_flat.
 
     @groupheader{Examples}
 
@@ -298,7 +298,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp min_t
 
-    The alias and its trait give the return type of kumi::min.
+    The alias and the trait of `kumi::result` give the return type of kumi::min.
 
     @groupheader{Examples}
 
@@ -363,7 +363,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/minmax.hpp min_flat_t
 
-    The alias and its trait give the return type of kumi::min_flat.
+    The alias and the trait of `kumi::result` give the return type of kumi::min_flat.
 
     @groupheader{Examples}
 
@@ -400,7 +400,6 @@ namespace kumi
     //! [max_t]
 
     //! [max_flat_t]
-    //
     template<typename T, typename F>
     using max_flat_t = decltype(kumi::max_flat(kumi::declval<T>(), kumi::declval<F>()));
 

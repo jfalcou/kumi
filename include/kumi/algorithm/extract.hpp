@@ -140,7 +140,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/extract.hpp extract_t
 
-    The alias and its trait give the return type of kumi::extract.
+    The alias and the trait of `kumi::result` give the return type of kumi::extract.
 
     @groupheader{Examples}
 
@@ -225,7 +225,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/extract.hpp remove_t
 
-    The alias and its trait give the return type of kumi::remove.
+    The alias and the trait of `kumi::result` give the return type of kumi::remove.
 
     @groupheader{Examples}
 
@@ -298,7 +298,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/extract.hpp split_t
 
-    The alias and its trait give the return type of kumi::split.
+    The alias and the trait of `kumi::result` give the return type of kumi::split.
 
     @groupheader{Examples}
 

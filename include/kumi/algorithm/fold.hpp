@@ -108,13 +108,13 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `f(f(... f(init, get<0>(t)) ...), get<N-1>(t))`, `N` being the size of `t`
+      - `f(f(... f(init, %get<0>(t)) ...), %get<N-1>(t))`, `N` being the size of `t`
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/fold.hpp fold_left_t
 
-    The alias and its trait give the return type of kumi::fold_left.
+    The alias and the trait of `kumi::result` give the return type of kumi::fold_left.
 
     @groupheader{Examples}
 
@@ -178,13 +178,13 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `f(get<0>(t), f(... f(get<N-1>(t), init) ...))`, `N` being the size of `t`
+      - `f(%get<0>(t), f(... f(%get<N-1>(t), init) ...))`, `N` being the size of `t`
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/fold.hpp fold_right_t
 
-    The alias and its trait give the return type of kumi::fold_right.
+    The alias and the trait of `kumi::result` give the return type of kumi::fold_right.
 
     @groupheader{Examples}
 

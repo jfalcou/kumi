@@ -34,12 +34,12 @@
 //!
 //! @section kumi_nomenclature_member Member
 //!
-//! A **member** is the type of the result of a projection, the type of `get<I>(t)`, which the trait kumi::member_t
-//! gives as `decltype(get<I>(std::declval<T&&>()))`.
+//! A **member** is the result type of the projection `%get<I>(t)`. The trait kumi::member_t gives it as
+//! `decltype(%get<I>(std::declval<T&&>()))`.
 //!
 //! On kumi::tuple, it is the element with the value category and the `const` of the product type applied by reference
-//! collapsing: given `kumi::tuple<int> t`, `get<0>(t)` has the type `int&`, `get<0>(std::move(t))` the type `int&&`,
-//! and `get<0>` of a `kumi::tuple<int> const` the type `int const&`, whereas on a `kumi::tuple<int&>` the first two
+//! collapsing: given `kumi::tuple<int> t`, `%get<0>(t)` has the type `int&`, `%get<0>(std::move(t))` the type `int&&`,
+//! and `%get<0>` of a `kumi::tuple<int> const` the type `int const&`, whereas on a `kumi::tuple<int&>` the first two
 //! have the type `int&`.
 //!
 //! On an adapted type whose `get` returns by value, the member is that value type. On a record, the member at an index
@@ -77,7 +77,7 @@
 //! @section kumi_nomenclature_label Label
 //!
 //! A **label** is the name of an identifier as a string known at compile time, of type kumi::str, which the function
-//! `label()` of a field returns. The library uses a label as a key, in the projection `get<"x">` of a record or a
+//! `label()` of a field returns. The library uses a label as a key, in the projection `%get<"x">` of a record or a
 //! tuple, and in its diagnostics.
 //!
 //! A `const char*` cannot point to a string literal as a template argument, and `std::string_view` is not a structural

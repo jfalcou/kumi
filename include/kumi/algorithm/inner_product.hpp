@@ -114,14 +114,14 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `sum(... sum(init, prod(get<0>(s1), get<0>(s2))) ..., prod(get<N-1>(s1), get<N-1>(s2)))`, `N` being the size of
-        `s1` and `s2`. On empty product types, the result is `init`.
+      - `%sum(... %sum(init, %prod(%get<0>(s1), %get<0>(s2))) ..., %prod(%get<N-1>(s1), %get<N-1>(s2)))`, `N` being the
+        size of `s1` and `s2`. On empty product types, the result is `init`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/inner_product.hpp  inner_product_t
 
-    The alias and its trait give the return type of kumi::inner_product.
+    The alias and the trait of `kumi::result` give the return type of kumi::inner_product.
 
     @groupheader{Examples}
 

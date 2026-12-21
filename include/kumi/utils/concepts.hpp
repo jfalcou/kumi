@@ -63,7 +63,7 @@ namespace kumi
 
       A type `T` models `kumi::concepts::product_type` if it follows the standard tuple protocol and provides
       support for structured bindings. std::tuple_element and std::tuple_size should be well formed. The algorithms
-      also call a function `get<I>` found by argument-dependent lookup. That function is
+      also call a function `%get<I>` found by argument-dependent lookup. That function is
       not part of the concept.
 
       ## Example types:
@@ -484,7 +484,7 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying if a product type can be queried via a `get<type>`
+      @brief Concept specifying if a product type can be queried via a `%get<type>`
 
       A type `T` models `kumi::concepts::queryable_by_type` if its fields are uniquely typed.
       For a `record_type` it inspects the underlying type of the fields.
@@ -498,7 +498,7 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying if a product type can be queried via a `get<identifier>`
+      @brief Concept specifying if a product type can be queried via a `%get<identifier>`
 
       A type `T` models `queryable_by_identifier` if it's a kumi::concepts::product_type with its elements modeling
       kumi::concepts::uniquely_named and a field with the same identifier as the template parameter `Id` can be found
@@ -513,7 +513,7 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying if a product type can be queried via a `get<label>`
+      @brief Concept specifying if a product type can be queried via a `%get<label>`
 
       A type `T` models `queryable_by_label` if it's a kumi::concepts::product_type and a unique field displaying
       the template parameter `L` can be found inside.

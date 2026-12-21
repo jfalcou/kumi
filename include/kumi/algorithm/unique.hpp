@@ -98,7 +98,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/unique.hpp unique_t
 
-    The alias and its trait give the return type of kumi::unique.
+    The alias and the trait of `kumi::result` give the return type of kumi::unique.
 
     @groupheader{Examples}
 
@@ -158,7 +158,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/unique.hpp all_unique_t
 
-    The alias and its trait give the return type of kumi::all_unique.
+    The alias and the trait of `kumi::result` give the return type of kumi::all_unique.
 
     @groupheader{Examples}
 

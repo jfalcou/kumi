@@ -155,7 +155,7 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The evaluation of `p(get<0>(t)) && ... && p(get<N-1>(t))` where `N` is the size of `t`.
+      - The evaluation of `p(%get<0>(t)) && ... && p(%get<N-1>(t))` where `N` is the size of `t`.
 
     @groupheader{Examples}
 
@@ -216,7 +216,7 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - The evaluation of `p(get<0>(t)) || ... || p(get<N-1>(t))` where `N` is the size of `t`.
+      - The evaluation of `p(%get<0>(t)) || ... || p(%get<N-1>(t))` where `N` is the size of `t`.
 
     @groupheader{Examples}
 

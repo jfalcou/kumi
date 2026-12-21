@@ -78,7 +78,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/symmetric_difference.hpp left_symmetric_difference_t
 
-    The alias and its trait give the return type of kumi::left_symmetric_difference.
+    The alias and the trait of `kumi::result` give the return type of kumi::left_symmetric_difference.
 
     @groupheader{Examples}
 
@@ -166,7 +166,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/symmetric_difference.hpp right_symmetric_difference_t
 
-    The alias and its trait give the return type of kumi::right_symmetric_difference.
+    The alias and the trait of `kumi::result` give the return type of kumi::right_symmetric_difference.
 
     @groupheader{Examples}
 

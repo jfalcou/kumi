@@ -191,7 +191,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp reduce_t
 
-    The alias and its trait give the return type of kumi::reduce.
+    The alias and the trait of `kumi::result` give the return type of kumi::reduce.
 
     @groupheader{Examples}
 
@@ -267,7 +267,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/reduce.hpp map_reduce_t
 
-    The alias and its trait give the return type of kumi::map_reduce.
+    The alias and the trait of `kumi::result` give the return type of kumi::map_reduce.
 
     @groupheader{Examples}
 
@@ -331,15 +331,15 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `get<0>(t) + ... + get<N-1>(t)`, its operations grouped in a balanced tree, or
-        `init + (get<0>(t) + ... + get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+      - `%get<0>(t) + ... + %get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init + (%get<0>(t) + ... + %get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
         [kumi::function::plus](@ref kumi_function_plus), or `init` when it is given.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/reduce.hpp sum_t
 
-    The alias and its trait give the return type of kumi::sum.
+    The alias and the trait of `kumi::result` give the return type of kumi::sum.
 
     @groupheader{Examples}
 
@@ -405,15 +405,15 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `get<0>(t) * ... * get<N-1>(t)`, its operations grouped in a balanced tree, or
-        `init * (get<0>(t) * ... * get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+      - `%get<0>(t) * ... * %get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init * (%get<0>(t) * ... * %get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
         [kumi::function::multiplies](@ref kumi_function_multiplies), or `init` when it is given.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/reduce.hpp prod_t
 
-    The alias and its trait give the return type of kumi::prod.
+    The alias and the trait of `kumi::result` give the return type of kumi::prod.
 
     @groupheader{Examples}
 
@@ -477,15 +477,15 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `get<0>(t) & ... & get<N-1>(t)`, its operations grouped in a balanced tree, or
-        `init & (get<0>(t) & ... & get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+      - `%get<0>(t) & ... & %get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init & (%get<0>(t) & ... & %get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
         [kumi::function::bit_and](@ref kumi_function_bit_and), or `init` when it is given.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/reduce.hpp bit_and_t
 
-    The alias and its trait give the return type of kumi::bit_and.
+    The alias and the trait of `kumi::result` give the return type of kumi::bit_and.
 
     @groupheader{Examples}
 
@@ -549,15 +549,15 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `get<0>(t) | ... | get<N-1>(t)`, its operations grouped in a balanced tree, or
-        `init | (get<0>(t) | ... | get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+      - `%get<0>(t) | ... | %get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init | (%get<0>(t) | ... | %get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
         [kumi::function::bit_or](@ref kumi_function_bit_or), or `init` when it is given.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/reduce.hpp bit_or_t
 
-    The alias and its trait give the return type of kumi::bit_or.
+    The alias and the trait of `kumi::result` give the return type of kumi::bit_or.
 
     @groupheader{Examples}
 
@@ -621,15 +621,15 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `get<0>(t) ^ ... ^ get<N-1>(t)`, its operations grouped in a balanced tree, or
-        `init ^ (get<0>(t) ^ ... ^ get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
+      - `%get<0>(t) ^ ... ^ %get<N-1>(t)`, its operations grouped in a balanced tree, or
+        `init ^ (%get<0>(t) ^ ... ^ %get<N-1>(t))` when `init` is given. On an empty `t`, the result is the identity of
         [kumi::function::bit_xor](@ref kumi_function_bit_xor), or `init` when it is given.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/reduce.hpp bit_xor_t
 
-    The alias and its trait give the return type of kumi::bit_xor.
+    The alias and the trait of `kumi::result` give the return type of kumi::bit_xor.
 
     @groupheader{Examples}
 

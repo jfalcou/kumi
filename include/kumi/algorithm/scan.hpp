@@ -185,7 +185,7 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A product type with as many elements as `t`, whose element `I` is
-        `f(f(... f(init, get<0>(t)) ...), get<I>(t))`. Its kind follows the
+        `f(f(... f(init, %get<0>(t)) ...), %get<I>(t))`. Its kind follows the
         [power type](@ref kumi_power_type) rule.
         With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
 
@@ -193,7 +193,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp inclusive_scan_left_t
 
-    The alias and its trait give the return type of kumi::inclusive_scan_left.
+    The alias and the trait of `kumi::result` give the return type of kumi::inclusive_scan_left.
 
     @groupheader{Examples}
 
@@ -259,7 +259,7 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A product type with as many elements as `t`, whose element `0` is `init` and whose element `I`, for `I > 0`,
-        is `f(f(... f(init, get<0>(t)) ...), get<I-1>(t))`. Its kind follows the
+        is `f(f(... f(init, %get<0>(t)) ...), %get<I-1>(t))`. Its kind follows the
         [power type](@ref kumi_power_type) rule.
         With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
         On an empty `t`, the result is empty and `f` is not called.
@@ -268,7 +268,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp exclusive_scan_left_t
 
-    The alias and its trait give the return type of kumi::exclusive_scan_left.
+    The alias and the trait of `kumi::result` give the return type of kumi::exclusive_scan_left.
 
     @groupheader{Examples}
 
@@ -332,7 +332,7 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A product type with as many elements as `t`, whose element `I` is
-        `f(get<I>(t), f(... f(get<N-1>(t), init) ...))`, `N` being the size of `t`. Its kind follows the
+        `f(%get<I>(t), f(... f(%get<N-1>(t), init) ...))`, `N` being the size of `t`. Its kind follows the
         [power type](@ref kumi_power_type) rule.
         With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
 
@@ -340,7 +340,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp inclusive_scan_right_t
 
-    The alias and its trait give the return type of kumi::inclusive_scan_right.
+    The alias and the trait of `kumi::result` give the return type of kumi::inclusive_scan_right.
 
     @groupheader{Examples}
 
@@ -404,7 +404,7 @@ namespace kumi
     @subgroupheader{Return value}
 
       - A product type with as many elements as `t`, whose element `N-1` is `init` and whose element `I`, for
-        `I < N-1`, is `f(get<I+1>(t), f(... f(get<N-1>(t), init) ...))`, `N` being the size of `t`. Its kind follows
+        `I < N-1`, is `f(%get<I+1>(t), f(... f(%get<N-1>(t), init) ...))`, `N` being the size of `t`. Its kind follows
         the [power type](@ref kumi_power_type) rule.
         With a monoid, `m` takes the place of `f` and `m.identity` the place of `init`.
         On an empty `t`, the result is empty and `f` is not called.
@@ -413,7 +413,7 @@ namespace kumi
 
     @snippet include/kumi/algorithm/scan.hpp exclusive_scan_right_t
 
-    The alias and its trait give the return type of kumi::exclusive_scan_right.
+    The alias and the trait of `kumi::result` give the return type of kumi::exclusive_scan_right.
 
     @groupheader{Examples}
 
