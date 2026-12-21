@@ -179,7 +179,7 @@ template&lt;template&lt; typename &gt; typename Pred&gt; </div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">template</span>&lt;<span class="keyword">typename</span>&gt; <span class="keyword">typename</span> Pred, <a class="code hl_concept" href="conceptkumi_1_1concepts_1_1product__type.html">concepts::product_type</a> T&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">filter</a>(T &amp;&amp; t) <span class="keyword">noexcept</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:77</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:80</div></div>
 <div class="ttc" id="agroup__kumi__filter_html_ga2c9b5ff6b698c7dcb0feb2da1679fa9b"><div class="ttname"><a href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">kumi::filter</a></div><div class="ttdeci">constexpr filter_t&lt; Pred &gt; filter</div><div class="ttdef"><b>Definition</b> partition.hpp:197</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
@@ -203,7 +203,7 @@ template&lt;template&lt; typename &gt; typename Pred&gt; </div>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::filter_t&lt;Pred, T&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">kumi::filter</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">kumi::filter</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -224,7 +224,7 @@ template&lt;template&lt; typename &gt; typename Pred&gt; </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Real     : &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">kumi::filter&lt;std::is_floating_point&gt;</a>(original) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;nullptr  : &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">kumi::filter&lt;std::is_null_pointer&gt;</a>(original) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -246,7 +246,7 @@ template&lt;template&lt; typename &gt; typename Pred&gt; </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;Real     : &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">kumi::filter&lt;std::is_floating_point&gt;</a>(original) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;nullptr  : &quot;</span> &lt;&lt; <a class="code hl_variable" href="#ga2c9b5ff6b698c7dcb0feb2da1679fa9b">kumi::filter&lt;std::is_null_pointer&gt;</a>(original) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

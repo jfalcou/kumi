@@ -184,16 +184,16 @@ template&lt;std::size_t N&gt; </div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
 <ul>
 <li><span class="tt">N</span>: Number of values</li>
-<li><span class="tt">Out</span>: Kind of product type to build, <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>&lt;&gt;</span> by default. Its template arguments are ignored.</li>
+<li><span class="tt">Out</span>: Kind of product type to build, <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;&gt;</span> by default. Its template arguments are ignored.</li>
 </ul>
 <h3 class="groupheader">Parameters </h3>
 <ul>
-<li><span class="tt">f</span>: Callable object, called with the <a class="el" href="structkumi_1_1index__t.html" title="Integral constant type.">kumi::index_t</a> value <span class="tt">kumi::index&lt;k&gt;</span> for each <span class="tt">k</span> from 0 to <span class="tt">N - 1</span></li>
+<li><span class="tt">f</span>: Callable object, called with the <a class="el" href="structkumi_1_1index__t.html" title="Integral constant type.">kumi::index_t</a> value <span class="tt"><a class="el" href="group__kumi__index.html#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index</a>&lt;k&gt;</span> for each <span class="tt">k</span> from 0 to <span class="tt">N - 1</span></li>
 <li><span class="tt">out</span>: <a class="el" href="structkumi_1_1as.html" title="Lightweight type-wrapper.">kumi::as</a> wrapper of <span class="tt">Out</span></li>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A product type containing <span class="tt">f(kumi::index&lt;0&gt;)</span>, ..., <span class="tt">f(kumi::index&lt;N - 1&gt;)</span>. The <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of <span class="tt">Out</span> makes it. Results of type <span class="tt">std::reference_wrapper&lt;T&gt;</span> give elements of type <span class="tt">T&amp;</span>.</li>
+<li>A product type containing <span class="tt">f(<a class="el" href="group__kumi__index.html#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index</a>&lt;0&gt;)</span>, ..., <span class="tt">f(<a class="el" href="group__kumi__index.html#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index</a>&lt;N - 1&gt;)</span>. The <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of <span class="tt">Out</span> makes it. Results of type <span class="tt">std::reference_wrapper&lt;T&gt;</span> give elements of type <span class="tt">T&amp;</span>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> Function, <span class="keyword">typename</span> Out = kumi::array&lt;&gt;&gt;</div>
@@ -204,7 +204,7 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::generate_t&lt;N, Function, Out&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#gaba2efbda8df6baaccd4e35343d70163f">kumi::generate</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#gaba2efbda8df6baaccd4e35343d70163f">kumi::generate</a>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>

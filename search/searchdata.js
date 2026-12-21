@@ -5,7 +5,7 @@ var indexSectionsWithContent =
   2: "kl",
   3: "abcefgilmoprstv",
   4: "abcdefghilmnoprstuvwz",
-  5: "acefimrstu",
+  5: "acefimrstuv",
   6: "got",
   7: "_acefghikopqrtuw",
   8: "012345:abcdefghiklmnoprstuvw",

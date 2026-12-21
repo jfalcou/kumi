@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['what_20s_20changed_0',['What s Changed',['../kumi_changelog.html#autotoc_md103',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md108',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md114',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md118',1,'What&apos;s Changed']]],
+  ['what_20s_20changed_0',['What s Changed',['../kumi_changelog.html#autotoc_md104',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md109',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md115',1,'What&apos;s Changed'],['../kumi_changelog.html#autotoc_md119',1,'What&apos;s Changed']]],
   ['windows_1',['windows',['../group__kumi__windows.html#gade96292292ae11da69415a778ef45ad0',1,'kumi']]],
   ['wise_20operators_2',['Element-wise operators',['../group__kumi__elementwise.html',1,'']]],
   ['wise_20projections_3',['wise Projections',['../group__kumi__index__projections.html',1,'Index-wise Projections'],['../group__kumi__type__projections.html',1,'Type-wise Projections']]],

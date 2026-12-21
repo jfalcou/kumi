@@ -167,7 +167,7 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>On record types, this function operates on elements as if they were ordered. The considered order is the order of declaration.</p>
+<p>The fields of a record type are taken in their declaration order, and each field keeps its name.</p>
 <dl class="section note"><dt>Note</dt><dd>This function will issue a compile time error if <span class="tt">B</span> or <span class="tt">E</span> is greater than <span class="tt"><a class="el" href="group__kumi__size__v.html#ga4dd894f30adf7e5f7ae95124f66d8adb">kumi::size_v</a>&lt;T&gt;</span>, or if <span class="tt">S</span> is 0. It returns an empty product type when <span class="tt">E</span> is not greater than <span class="tt">B</span>.</dd></dl>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -201,6 +201,7 @@ Variables</h2></td></tr>
 <li>1. A new product type containing the elements of <span class="tt">t</span> at the indexes <span class="tt">B</span>, <span class="tt">B + S</span>, <span class="tt">B + 2 * S</span>, and so on, lower than <span class="tt">E</span>.</li>
 <li>2. A new product type containing the elements of <span class="tt">t</span> from the index <span class="tt">B</span> to the index <span class="tt">E</span>, <span class="tt">E</span> excluded.</li>
 <li>3. A new product type containing the elements of <span class="tt">t</span> from the index <span class="tt">B</span> to the last one.</li>
+<li>Each result is built by the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder">builder</a> of <span class="tt">t</span>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type T, std::size_t... I&gt;</div>
@@ -214,7 +215,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::extract_t&lt;T, I...&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -229,11 +230,12 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> head = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,0_c,1_c);</div>
 <div class="line">  <span class="keyword">auto</span> mid  = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,1_c,3_c);</div>
-<div class="line">  <span class="keyword">auto</span> last = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,kumi::index&lt;3&gt;);</div>
+<div class="line">  <span class="keyword">auto</span> last = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,<a class="code hl_variable" href="group__kumi__index.html#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index&lt;3&gt;</a>);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot; =&gt; &quot;</span> &lt;&lt; head &lt;&lt; <span class="charliteral">&#39; &#39;</span>  &lt;&lt; mid &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; last &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="agroup__kumi__index_html_gafa1ac4e53441436fe2c0a1aca7a91e5f"><div class="ttname"><a href="group__kumi__index.html#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index</a></div><div class="ttdeci">constexpr kumi::index_t&lt; N &gt; index</div><div class="ttdef"><b>Definition</b> ct_helpers.hpp:69</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -248,11 +250,11 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> head = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,0_c,1_c);</div>
 <div class="line">  <span class="keyword">auto</span> mid  = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,1_c,3_c);</div>
-<div class="line">  <span class="keyword">auto</span> last = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,kumi::index&lt;3&gt;);</div>
+<div class="line">  <span class="keyword">auto</span> last = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a,<a class="code hl_variable" href="group__kumi__index.html#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index&lt;3&gt;</a>);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot; =&gt; &quot;</span> &lt;&lt; head &lt;&lt; <span class="charliteral">&#39; &#39;</span>  &lt;&lt; mid &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; last &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -266,11 +268,11 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  <span class="keyword">auto</span> head = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a, 0_c, 1_c);</div>
 <div class="line">  <span class="keyword">auto</span> mid  = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a, 1_c, 3_c);</div>
-<div class="line">  <span class="keyword">auto</span> last = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a, kumi::index&lt;3&gt;);</div>
+<div class="line">  <span class="keyword">auto</span> last = <a class="code hl_variable" href="#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a>(a, <a class="code hl_variable" href="group__kumi__index.html#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index&lt;3&gt;</a>);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot; =&gt; &quot;</span> &lt;&lt; head &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; mid &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; last &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div><h2 class="groupheader">Compile time </h2>

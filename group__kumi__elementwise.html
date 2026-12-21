@@ -143,7 +143,7 @@ $(function(){initNavTree('group__kumi__elementwise.html','',''); });
 <p>Operators are only visible after <span class="tt">using namespace kumi::elementwise;</span> and do not pollute <span class="tt">namespace <a class="el" href="namespacekumi.html" title="Main KUMI namespace.">kumi</a></span>.</p>
 <p>An operator does not participate in overload resolution if:</p><ul>
 <li>the operands are not product types of the same size and semantic (records must carry the same field names);</li>
-<li>an element does not support the underlying operation, as in <span class="tt"><a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">tuple</a>&lt;double&gt; % <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">tuple</a>&lt;double&gt;</span>.</li>
+<li>an element does not support the underlying operation, as in <span class="tt"><a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">tuple</a>&lt;double&gt; % <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">tuple</a>&lt;double&gt;</span>.</li>
 </ul>
 <p>The result element type follows the usual arithmetic conversions of the underlying operation, and the resulting product type is the one <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> produces for the first operand, exactly as <a class="el" href="group__kumi__map.html#gaeaba737291ba1085d77272eae38a016e">kumi::map</a> would.</p>
 <h2 class="groupheader">Header file </h2>
@@ -171,7 +171,7 @@ $(function(){initNavTree('group__kumi__elementwise.html','',''); });
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;lhs += rhs = &quot;</span> &lt;&lt; lhs &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

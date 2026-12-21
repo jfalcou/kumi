@@ -136,6 +136,7 @@ $(function(){initNavTree('structkumi_1_1array.html','','structkumi_1_1array-memb
 
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#related">Related Symbols</a> &#124;
 <a href="structkumi_1_1array-members.html">List of all members</a>  </div>
@@ -143,18 +144,21 @@ $(function(){initNavTree('structkumi_1_1array.html','','structkumi_1_1array-memb
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;kumi/product_types/array.hpp&gt;</code></p>
+<p><code>#include &lt;kumi/array.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, std::size_t N&gt;<br />
-class kumi::array&lt; T, N &gt;</div><p>Fixed-size collection of homogeneous values. </p>
-<p><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> is different from std::array in several aspects. It can hold reference type and it's possible to create an empty <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array&lt;&gt;</a> that deduces to <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array&lt;void,0&gt;</a>. This is the proper type representation of the identity of power types.</p>
-<p>When passed into algorithms, <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> can decay to it's more general case that is <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> if at any point the algorithms would generate heterogeneous types.</p>
-<dl class="section note"><dt>Note</dt><dd>It is possible to defined a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array&lt;T&gt;</a> which deduces to an array of type T with arity 0.</dd></dl>
-<p><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> provides an aggregate based implementation of an array. It provides algorithms and functions designed to facilitate array's handling and transformations.</p>
-<p><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> is also compatible with standard tuple operations and structured bindings.</p>
+class kumi::array&lt; T, N &gt;</div><p>Fixed-size collection of values of one type. </p>
+<p><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> differs from std::array in these ways:</p><ul>
+<li>its elements can be references.</li>
+<li>its elements are indexed at compile time only, and it has no iterators and no member such as <span class="tt">data()</span> or <span class="tt">at()</span>.</li>
+<li><span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>{}</span> deduces to <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;&gt;</span>, which is <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;void, 0&gt;</span>. This empty power type, concatenated with a power type, gives that power type.</li>
+</ul>
+<p>An algorithm whose result has elements of different types returns a <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">kumi::tuple</a>, by the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule. No implicit conversion exists between <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> and <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">kumi::tuple</a>: <a class="el" href="group__kumi__to__tuple.html#ga2642659e4d1dfee5339563fe65927385">kumi::to_tuple</a> and <a class="el" href="group__kumi__to__array.html#ga915a6c331bad66be764b814af9f2260f">kumi::to_array</a> convert them.</p>
+<dl class="section note"><dt>Note</dt><dd><span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;T, 0&gt;</span> is an empty array of element type <span class="tt">T</span>, distinct from <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;&gt;</span>.</dd></dl>
+<p><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> is an aggregate. It supports the tuple protocol and structured bindings.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>Type stored inside <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>. </td></tr>
+    <tr><td class="paramname">T</td><td>Type stored inside <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>. </td></tr>
     <tr><td class="paramname">N</td><td>Size of the sequence</td></tr>
   </table>
   </dd>
@@ -162,58 +166,36 @@ class kumi::array&lt; T, N &gt;</div><p>Fixed-size collection of homogeneous val
 <h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Example:</h2>
 <div class="fragment"><div class="line"></div>
-<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;string&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><a class="code hl_class" href="structkumi_1_1tuple.html">kumi::tuple&lt;double, char, std::string&gt;</a> get_student(<span class="keywordtype">int</span> <span class="keywordtype">id</span>)</div>
-<div class="line">{</div>
-<div class="line">    <span class="keywordflow">switch</span> (<span class="keywordtype">id</span>)</div>
-<div class="line">    {</div>
-<div class="line">        <span class="keywordflow">case</span> 0: <span class="keywordflow">return</span> {3.8, <span class="charliteral">&#39;A&#39;</span>, <span class="stringliteral">&quot;Lisa Simpson&quot;</span>};</div>
-<div class="line">        <span class="keywordflow">case</span> 1: <span class="keywordflow">return</span> {2.9, <span class="charliteral">&#39;C&#39;</span>, <span class="stringliteral">&quot;Milhouse Van Houten&quot;</span>};</div>
-<div class="line">        <span class="keywordflow">case</span> 2: <span class="keywordflow">return</span> {1.7, <span class="charliteral">&#39;D&#39;</span>, <span class="stringliteral">&quot;Ralph Wiggum&quot;</span>};</div>
-<div class="line">        <span class="keywordflow">case</span> 3: <span class="keywordflow">return</span> {0.6, <span class="charliteral">&#39;F&#39;</span>, <span class="stringliteral">&quot;Bart Simpson&quot;</span>};</div>
-<div class="line">    }</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;id&quot;</span>);</div>
-<div class="line">}</div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> student0 = get_student(0);</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;ID: 0, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;GPA: &quot;</span>    &lt;&lt; <a class="code hl_function" href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get&lt;0&gt;</a>(student0) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;grade: &quot;</span>  &lt;&lt; <a class="code hl_function" href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get&lt;1&gt;</a>(student0) &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;name: &quot;</span>   &lt;&lt; <a class="code hl_function" href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get&lt;2&gt;</a>(student0) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  <a class="code hl_class" href="structkumi_1_1array.html">kumi::array&lt;int, 3&gt;</a> a{1, 2, 3};</div>
+<div class="line">  <span class="keyword">auto</span> [x, y, z] = a;</div>
+<div class="line">  std::cout &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; x + y + z &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> student1 = get_student(1);</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;ID: 1, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;GPA: &quot;</span>    &lt;&lt; <a class="code hl_function" href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get&lt;double&gt;</a>(student1)      &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;grade: &quot;</span>  &lt;&lt; <a class="code hl_function" href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get&lt;char&gt;</a>(student1)        &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;name: &quot;</span>   &lt;&lt; <a class="code hl_function" href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get&lt;std::string&gt;</a>(student1) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  <span class="keywordtype">int</span> i = 4, j = 5;</div>
+<div class="line">  <a class="code hl_class" href="structkumi_1_1array.html">kumi::array&lt;int&amp;, 2&gt;</a> refs{i, j};</div>
+<div class="line">  <a class="code hl_function" href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::get&lt;0&gt;</a>(refs) = 40;</div>
+<div class="line">  std::cout &lt;&lt; i &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; j &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
-<div class="line">    <span class="keywordtype">double</span> gpa2;</div>
-<div class="line">    <span class="keywordtype">char</span> grade2;</div>
-<div class="line">    std::string name2;</div>
-<div class="line">    <a class="code hl_variable" href="group__kumi__tie.html#ga79c564af50f6eb1c4aa6dac7f08337cf">kumi::tie</a>(gpa2, grade2, name2) = get_student(2);</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;ID: 2, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;GPA: &quot;</span>    &lt;&lt; gpa2   &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;grade: &quot;</span>  &lt;&lt; grade2 &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;name: &quot;</span>   &lt;&lt; name2  &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">// C++17 structured binding:</span></div>
-<div class="line">    <span class="keyword">const</span> <span class="keyword">auto</span> [gpa3, grade3, name3] = get_student(3);</div>
-<div class="line">    std::cout &lt;&lt; <span class="stringliteral">&quot;ID: 3, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;GPA: &quot;</span>    &lt;&lt; gpa3   &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;grade: &quot;</span>  &lt;&lt; grade3 &lt;&lt; <span class="stringliteral">&quot;, &quot;</span></div>
-<div class="line">              &lt;&lt; <span class="stringliteral">&quot;name: &quot;</span>   &lt;&lt; name3  &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="group__kumi__map.html#gaeaba737291ba1085d77272eae38a016e">kumi::map</a>([](<span class="keywordtype">int</span> v) { <span class="keywordflow">return</span> v * 0.5; }, a) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="group__kumi__push__back.html#ga2d60bb8eaba1c8c697b0d4f1e9bf7ce6">kumi::push_back</a>(a, <span class="charliteral">&#39;c&#39;</span>) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="group__kumi__cat.html#ga4550222df58187f71b1b1347500e324a">kumi::cat</a>(a, <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a>{}) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__tie_html_ga79c564af50f6eb1c4aa6dac7f08337cf"><div class="ttname"><a href="group__kumi__tie.html#ga79c564af50f6eb1c4aa6dac7f08337cf">kumi::tie</a></div><div class="ttdeci">constexpr tie_t tie</div><div class="ttdef"><b>Definition</b> tuple.hpp:498</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:664</div></div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="agroup__kumi__cat_html_ga4550222df58187f71b1b1347500e324a"><div class="ttname"><a href="group__kumi__cat.html#ga4550222df58187f71b1b1347500e324a">kumi::cat</a></div><div class="ttdeci">constexpr cat_t cat</div><div class="ttdef"><b>Definition</b> cat.hpp:103</div></div>
+<div class="ttc" id="agroup__kumi__map_html_gaeaba737291ba1085d77272eae38a016e"><div class="ttname"><a href="group__kumi__map.html#gaeaba737291ba1085d77272eae38a016e">kumi::map</a></div><div class="ttdeci">constexpr map_t map</div><div class="ttdef"><b>Definition</b> map.hpp:162</div></div>
+<div class="ttc" id="agroup__kumi__push__back_html_ga2d60bb8eaba1c8c697b0d4f1e9bf7ce6"><div class="ttname"><a href="group__kumi__push__back.html#ga2d60bb8eaba1c8c697b0d4f1e9bf7ce6">kumi::push_back</a></div><div class="ttdeci">constexpr push_back_t push_back</div><div class="ttdef"><b>Definition</b> push_pop.hpp:254</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:676</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:aac8211123642828dee5a3ccaccca032c" id="r_aac8211123642828dee5a3ccaccca032c"><td class="memItemLeft"><a id="aac8211123642828dee5a3ccaccca032c" name="aac8211123642828dee5a3ccaccca032c"></a>
+using&#160;</td><td class="memItemRight"><b>value_type</b> = std::remove_cvref_t&lt;T&gt;</td></tr>
+<tr class="memdesc:aac8211123642828dee5a3ccaccca032c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element type, without reference and cv-qualifiers. <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa6879ff5721afd317e81b8235c221feb" id="r_aa6879ff5721afd317e81b8235c221feb"><td class="memTemplParams" colspan="2"><a id="aa6879ff5721afd317e81b8235c221feb" name="aa6879ff5721afd317e81b8235c221feb"></a>
@@ -228,7 +210,7 @@ requires (std::is_assignable_v&lt;T&amp;, U const&amp;&gt;)</td></tr>
 <tr class="memitem:a9dc623cf8ee077203f491d210e8d0205" id="r_a9dc623cf8ee077203f491d210e8d0205"><td class="memTemplParams" colspan="2">template&lt;std::size_t I&gt; <br />
 requires (I &lt; N)</td></tr>
 <tr class="memitem:a9dc623cf8ee077203f491d210e8d0205 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><a class="el" href="#a9dc623cf8ee077203f491d210e8d0205">operator[]</a> (<a class="el" href="structkumi_1_1index__t.html">kumi::index_t</a>&lt; I &gt; i) &amp;noexcept</td></tr>
-<tr class="memdesc:a9dc623cf8ee077203f491d210e8d0205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>.  <br /></td></tr>
+<tr class="memdesc:a9dc623cf8ee077203f491d210e8d0205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>.  <br /></td></tr>
 <tr class="memitem:a07ccbb74576a7a13ae44148f096d1f06" id="r_a07ccbb74576a7a13ae44148f096d1f06"><td class="memTemplParams" colspan="2"><a id="a07ccbb74576a7a13ae44148f096d1f06" name="a07ccbb74576a7a13ae44148f096d1f06"></a>
 template&lt;std::size_t I&gt; <br />
 requires (I &lt; N)</td></tr>
@@ -245,30 +227,30 @@ requires (I &lt; N)</td></tr>
 <tr class="memitem:a7ba892cc39c773ecdae9d0d01d6d8768 template"><td class="memItemLeft">constexpr decltype(auto)&#160;</td><td class="memItemRight"><b>operator[]</b> (<a class="el" href="structkumi_1_1index__t.html">kumi::index_t</a>&lt; I &gt;) const &amp;noexcept</td></tr>
 <tr class="memdesc:a7ba892cc39c773ecdae9d0d01d6d8768"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Conversions</div></td></tr>
-<tr class="memitem:a10bef61fd0a02e497478798c7333237b" id="r_a10bef61fd0a02e497478798c7333237b"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; </td></tr>
-<tr class="memitem:a10bef61fd0a02e497478798c7333237b template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a10bef61fd0a02e497478798c7333237b">explicit</a> (!std::convertible_to&lt; T const &amp;, U &gt;) const expr operator <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U</td></tr>
-<tr class="memdesc:a10bef61fd0a02e497478798c7333237b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables static casting a array&lt;T,N&gt; to an array&lt;U,N&gt;, the conversions is explicit if the casting requires internal explicit conversions.  <br /></td></tr>
-<tr class="memitem:ad5ba7415a64f543253b7b09e85797a92" id="r_ad5ba7415a64f543253b7b09e85797a92"><td class="memTemplParams" colspan="2"><a id="ad5ba7415a64f543253b7b09e85797a92" name="ad5ba7415a64f543253b7b09e85797a92"></a>
-template&lt;typename U&gt; </td></tr>
-<tr class="memitem:ad5ba7415a64f543253b7b09e85797a92 template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><b>explicit</b> (!std::convertible_to&lt; T &amp;, U &gt;) const expr operator <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U</td></tr>
-<tr class="memdesc:ad5ba7415a64f543253b7b09e85797a92"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
+<tr class="memitem:ae67d4d90707f169fc4621060ae3e42ed" id="r_ae67d4d90707f169fc4621060ae3e42ed"><td class="memTemplParams" colspan="2">template&lt;typename U&gt; <br />
+requires (!std::same_as&lt;T, U&gt;) &amp;&amp; (std::is_constructible_v&lt;U, T const&amp;&gt;)</td></tr>
+<tr class="memitem:ae67d4d90707f169fc4621060ae3e42ed template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><a class="el" href="#ae67d4d90707f169fc4621060ae3e42ed">operator array&lt; U, N &gt;</a> () const noexcept(std::is_nothrow_constructible_v&lt; U, T const &amp; &gt;)</td></tr>
+<tr class="memdesc:ae67d4d90707f169fc4621060ae3e42ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array&lt;T, N&gt;</a> to a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array&lt;U, N&gt;</a>, explicitly when the conversion of <span class="tt">T</span> to <span class="tt">U</span> is explicit.  <br /></td></tr>
+<tr class="memitem:ae3d834428b53fbf0c107fed52f6b9d41" id="r_ae3d834428b53fbf0c107fed52f6b9d41"><td class="memTemplParams" colspan="2"><a id="ae3d834428b53fbf0c107fed52f6b9d41" name="ae3d834428b53fbf0c107fed52f6b9d41"></a>
+template&lt;typename U&gt; <br />
+requires (!std::same_as&lt;T, U&gt;) &amp;&amp; (std::is_constructible_v&lt;U, T&amp;&gt;)</td></tr>
+<tr class="memitem:ae3d834428b53fbf0c107fed52f6b9d41 template"><td class="memItemLeft">constexpr&#160;</td><td class="memItemRight"><b>operator array&lt; U, N &gt;</b> () noexcept(std::is_nothrow_constructible_v&lt; U, T &amp; &gt;)</td></tr>
+<tr class="memdesc:ae3d834428b53fbf0c107fed52f6b9d41"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-related" class="groupheader"><a id="related" name="related"></a>
 Related Symbols</h2></td></tr>
 <tr><td class="ititle" colspan="2"><p>(Note that these are not member symbols.) </p>
 </td></tr>
-<tr class="memitem:a4d3790f976390b9c704529e436eb90dd" id="r_a4d3790f976390b9c704529e436eb90dd"><td class="memTemplParams" colspan="2"><a id="a4d3790f976390b9c704529e436eb90dd" name="a4d3790f976390b9c704529e436eb90dd"></a>
-template&lt;typename CharT, typename Traits, typename T, std::size_t N&gt; </td></tr>
-<tr class="memitem:a4d3790f976390b9c704529e436eb90dd template"><td class="memItemLeft">std::basic_ostream&lt; CharT, Traits &gt; &amp;&#160;</td><td class="memItemRight"><b>operator&lt;&lt;</b> (std::basic_ostream&lt; CharT, Traits &gt; &amp;os, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;a) noexcept</td></tr>
-<tr class="memdesc:a4d3790f976390b9c704529e436eb90dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> in an output stream. <br /></td></tr>
+<tr class="memitem:a4d3790f976390b9c704529e436eb90dd" id="r_a4d3790f976390b9c704529e436eb90dd"><td class="memTemplParams" colspan="2">template&lt;typename CharT, typename Traits, typename T, std::size_t N&gt; </td></tr>
+<tr class="memitem:a4d3790f976390b9c704529e436eb90dd template"><td class="memItemLeft">std::basic_ostream&lt; CharT, Traits &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4d3790f976390b9c704529e436eb90dd">operator&lt;&lt;</a> (std::basic_ostream&lt; CharT, Traits &gt; &amp;os, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;a) noexcept</td></tr>
+<tr class="memdesc:a4d3790f976390b9c704529e436eb90dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> in an output stream.  <br /></td></tr>
 <tr class="memitem:af18e88005086dc285df0f65686a338c7" id="r_af18e88005086dc285df0f65686a338c7"><td class="memTemplParams" colspan="2">template&lt;typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:af18e88005086dc285df0f65686a338c7 template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#af18e88005086dc285df0f65686a338c7">swap</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; &amp;a, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; &amp;b) noexcept(std::is_nothrow_swappable_v&lt; T &gt;)</td></tr>
-<tr class="memdesc:af18e88005086dc285df0f65686a338c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the contents of two kumi::arrays.  <br /></td></tr>
+<tr class="memdesc:af18e88005086dc285df0f65686a338c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swaps the elements of two <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> objects.  <br /></td></tr>
 <tr id="related-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Comparison operators</div></td></tr>
-<tr class="memitem:adcc8d526e4d5674f453716af6cc1e5f3" id="r_adcc8d526e4d5674f453716af6cc1e5f3"><td class="memTemplParams" colspan="2"><a id="adcc8d526e4d5674f453716af6cc1e5f3" name="adcc8d526e4d5674f453716af6cc1e5f3"></a>
-template&lt;typename T, typename U, std::size_t N&gt; </td></tr>
-<tr class="memitem:adcc8d526e4d5674f453716af6cc1e5f3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><b>operator==</b> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;self, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U, N &gt; const &amp;other) noexcept</td></tr>
-<tr class="memdesc:adcc8d526e4d5674f453716af6cc1e5f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares an array with another for equality. <br /></td></tr>
+<tr class="memitem:adcc8d526e4d5674f453716af6cc1e5f3" id="r_adcc8d526e4d5674f453716af6cc1e5f3"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U, std::size_t N&gt; </td></tr>
+<tr class="memitem:adcc8d526e4d5674f453716af6cc1e5f3 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#adcc8d526e4d5674f453716af6cc1e5f3">operator==</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;self, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U, N &gt; const &amp;other) noexcept</td></tr>
+<tr class="memdesc:adcc8d526e4d5674f453716af6cc1e5f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares an array with another for equality.  <br /></td></tr>
 <tr class="memitem:ae8cab8261c603e758154a0239ec2613c" id="r_ae8cab8261c603e758154a0239ec2613c"><td class="memTemplParams" colspan="2"><a id="ae8cab8261c603e758154a0239ec2613c" name="ae8cab8261c603e758154a0239ec2613c"></a>
 template&lt;typename T, typename U, std::size_t N&gt; </td></tr>
 <tr class="memitem:ae8cab8261c603e758154a0239ec2613c template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><b>operator!=</b> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;self, <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U, N &gt; const &amp;other) noexcept</td></tr>
@@ -291,55 +273,65 @@ template&lt;typename T, typename U, std::size_t N&gt; </td></tr>
 <tr id="related-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Array deduction guides</div></td></tr>
 <tr class="memitem:aa65f3e4fcab288503da561d757da142c" id="r_aa65f3e4fcab288503da561d757da142c"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... Ts&gt; </td></tr>
 <tr class="memitem:aa65f3e4fcab288503da561d757da142c template"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a> (T &amp;&amp;, Ts &amp;&amp;...) -&gt; array&lt; std::unwrap_ref_decay_t&lt; T &gt;, sizeof...(Ts)+1 &gt;</td></tr>
-<tr class="memdesc:aa65f3e4fcab288503da561d757da142c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> deduction guide  <br /></td></tr>
+<tr class="memdesc:aa65f3e4fcab288503da561d757da142c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> deduction guide  <br /></td></tr>
 <tr id="related-2" class="groupHeader"><td colspan="2"><div class="groupHeader">array Accessors</div></td></tr>
 <tr class="memitem:a2a236814b119c1e3e0b1cc5ce062c282" id="r_a2a236814b119c1e3e0b1cc5ce062c282"><td class="memTemplParams" colspan="2">template&lt;std::size_t I, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:a2a236814b119c1e3e0b1cc5ce062c282 template"><td class="memItemLeft">decltype(auto) constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a2a236814b119c1e3e0b1cc5ce062c282">get</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; &amp;t) noexcept</td></tr>
-<tr class="memdesc:a2a236814b119c1e3e0b1cc5ce062c282"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>.  <br /></td></tr>
+<tr class="memdesc:a2a236814b119c1e3e0b1cc5ce062c282"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>.  <br /></td></tr>
 <tr class="memitem:abba9991ab8e8494fb1d1a5f045d26e4c" id="r_abba9991ab8e8494fb1d1a5f045d26e4c"><td class="memTemplParams" colspan="2">template&lt;std::size_t I, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:abba9991ab8e8494fb1d1a5f045d26e4c template"><td class="memItemLeft">decltype(auto) constexpr&#160;</td><td class="memItemRight"><a class="el" href="#abba9991ab8e8494fb1d1a5f045d26e4c">get</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; &amp;&amp;arg) noexcept</td></tr>
 <tr class="memitem:aff4433e919e93f04a68b424a83f8bffd" id="r_aff4433e919e93f04a68b424a83f8bffd"><td class="memTemplParams" colspan="2">template&lt;std::size_t I, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:aff4433e919e93f04a68b424a83f8bffd template"><td class="memItemLeft">decltype(auto) constexpr&#160;</td><td class="memItemRight"><a class="el" href="#aff4433e919e93f04a68b424a83f8bffd">get</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;arg) noexcept</td></tr>
 <tr class="memitem:a6252775167e7b3740075a16689c7e278" id="r_a6252775167e7b3740075a16689c7e278"><td class="memTemplParams" colspan="2">template&lt;std::size_t I, typename T, std::size_t N&gt; </td></tr>
 <tr class="memitem:a6252775167e7b3740075a16689c7e278 template"><td class="memItemLeft">decltype(auto) constexpr&#160;</td><td class="memItemRight"><a class="el" href="#a6252775167e7b3740075a16689c7e278">get</a> (<a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;&amp;arg) noexcept</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Properties</h2></td></tr>
+<tr class="memitem:a410f80f507045428a44524217c1b76c8" id="r_a410f80f507045428a44524217c1b76c8"><td class="memItemLeft"><a id="a410f80f507045428a44524217c1b76c8" name="a410f80f507045428a44524217c1b76c8"></a>
+static constexpr auto&#160;</td><td class="memItemRight"><b>size</b> () noexcept</td></tr>
+<tr class="memdesc:a410f80f507045428a44524217c1b76c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of elements, <span class="tt">N</span>. <br /></td></tr>
+<tr class="memitem:a201918df6d56577d020ce6a0dc949027" id="r_a201918df6d56577d020ce6a0dc949027"><td class="memItemLeft"><a id="a201918df6d56577d020ce6a0dc949027" name="a201918df6d56577d020ce6a0dc949027"></a>
+static constexpr auto&#160;</td><td class="memItemRight"><b>empty</b> () noexcept</td></tr>
+<tr class="memdesc:a201918df6d56577d020ce6a0dc949027"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">false</span>, since <span class="tt">N</span> is at least 1. It returns <span class="tt">true</span> on <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;T, 0&gt;</span> and <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;&gt;</span>. <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a10bef61fd0a02e497478798c7333237b" name="a10bef61fd0a02e497478798c7333237b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a10bef61fd0a02e497478798c7333237b">&#9670;&#160;</a></span>explicit()</h2>
+<a id="ae67d4d90707f169fc4621060ae3e42ed" name="ae67d4d90707f169fc4621060ae3e42ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae67d4d90707f169fc4621060ae3e42ed">&#9670;&#160;</a></span>operator array&lt; U, N &gt;()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
 template&lt;typename T, std::size_t N&gt; </div>
 <div class="memtemplate">
-template&lt;typename U&gt; </div>
+template&lt;typename U&gt; <br />
+requires (!std::same_as&lt;T, U&gt;) &amp;&amp; (std::is_constructible_v&lt;U, T const&amp;&gt;)</div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structkumi_1_1array.html">kumi::array</a>&lt; T, N &gt;::explicit </td>
+          <td class="memname"><a class="el" href="structkumi_1_1array.html">kumi::array</a>&lt; T, N &gt;::operator <a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U, N &gt; </td>
           <td>(</td>
-          <td class="paramtype">!std::convertible_to&lt; T const &amp;, U &gt;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Enables static casting a array&lt;T,N&gt; to an array&lt;U,N&gt;, the conversions is explicit if the casting requires internal explicit conversions. </p>
+<p>Converts a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array&lt;T, N&gt;</a> to a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array&lt;U, N&gt;</a>, explicitly when the conversion of <span class="tt">T</span> to <span class="tt">U</span> is explicit. </p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">U</td><td>Type of the elements of the destination array</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution if the target array cannot be constructed from the values of the source, if their size does not match or if they are the same type. The conversion is explicit if the conversion of some member to the target needs to be explicit.</dd></dl>
-<p>This permits the conversion from an array&lt;T&gt;&amp; to an array&lt;T&amp;&gt; which makes it suitable for some zip-like cases such as building a structure of arrays iterator.</p>
+<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution unless <span class="tt">U</span> differs from <span class="tt">T</span> and can be constructed from a <span class="tt">T const&amp;</span>.</dd></dl>
+<p>Zip-like code, such as an iterator over a structure of arrays, uses the conversion from a <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;T, N&gt;&amp;</span> to a <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;T&amp;, N&gt;</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Example :</h2>
 <div class="fragment"><div class="line"></div>
@@ -348,13 +340,12 @@ Example :</h2>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">int</span> main()</div>
 <div class="line">{</div>
-<div class="line">  <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a> a = { 65, 2, 4 };</div>
+<div class="line">  <a class="code hl_class" href="structkumi_1_1array.html">kumi::array</a> a = { 65, 66, 67 };</div>
 <div class="line">  <span class="keyword">auto</span> b = <span class="keyword">static_cast&lt;</span><a class="code hl_class" href="structkumi_1_1array.html">kumi::array&lt;char, 3&gt;</a><span class="keyword">&gt;</span>(a);</div>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; a &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -389,7 +380,7 @@ requires (std::is_assignable_v&lt;T&amp;, U const&amp;&gt;)</div>
 <p>Replaces the contents of the array with the contents of another array. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">other</td><td><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> to copy or move from </td></tr>
+    <tr><td class="paramname">other</td><td><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> to copy or move from </td></tr>
   </table>
   </dd>
 </dl>
@@ -426,7 +417,7 @@ requires (I &lt; N)</div>
 </table>
 </div><div class="memdoc">
 
-<p>Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>. </p>
+<p>Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>. </p>
 <dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if <span class="tt">I</span> is not in [0, N). </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -488,10 +479,12 @@ template&lt;typename T, typename... Ts&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> deduction guide </p>
+<p><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> deduction guide </p>
+<p><span class="tt">std::unwrap_ref_decay_t</span> gives the same type for every argument, and that type is the element type.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Ts</td><td>Type lists to build the array with. </td></tr>
+    <tr><td class="paramname">T</td><td>First argument type </td></tr>
+    <tr><td class="paramname">Ts</td><td>Other argument types </td></tr>
   </table>
   </dd>
 </dl>
@@ -551,8 +544,8 @@ template&lt;std::size_t I, typename T, std::size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>. </p>
-<dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if <span class="tt">I</span> is not in [0, sizeof...(Ts)). </dd></dl>
+<p>Extracts the Ith element from a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>. </p>
+<dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if <span class="tt">I</span> is not in [0, N). </dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">I</td><td>Compile-time index of the element to access </td></tr>
@@ -673,7 +666,75 @@ template&lt;typename T, typename U, std::size_t N&gt; </div>
 </div><div class="memdoc">
 
 <p>Compares arrays for the lexicographical less-than relation. </p>
-<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution if the arrays are not lexicographically ordered </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution unless <span class="tt">N</span> is 0 or <span class="tt"><a class="el" href="group__kumi__is__ordered__v.html#ga88b0cafd09ba2a1bbc6e301f70d9ba17">kumi::is_ordered_v</a>&lt;T, U&gt;</span> is true. </dd></dl>
+
+</div>
+</div>
+<a id="a4d3790f976390b9c704529e436eb90dd" name="a4d3790f976390b9c704529e436eb90dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d3790f976390b9c704529e436eb90dd">&#9670;&#160;</a></span>operator&lt;&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename CharT, typename Traits, typename T, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::basic_ostream&lt; CharT, Traits &gt; &amp; operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::basic_ostream&lt; CharT, Traits &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel related">related</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inserts a <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> in an output stream. </p>
+<p>The elements are written with <span class="tt">operator&lt;&lt;</span>, separated by commas and enclosed in brackets: <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>{1, 2, 3}</span> prints <span class="tt">[ 1, 2, 3 ]</span>. </p>
+
+</div>
+</div>
+<a id="adcc8d526e4d5674f453716af6cc1e5f3" name="adcc8d526e4d5674f453716af6cc1e5f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcc8d526e4d5674f453716af6cc1e5f3">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename U, std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; T, N &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#aa65f3e4fcab288503da561d757da142c">array</a>&lt; U, N &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel related">related</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compares an array with another for equality. </p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">(<a class="el" href="#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(self) == <a class="el" href="#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(other)) &amp;&amp; ...</span>, a <span class="tt">bool</span> when each comparison gives a <span class="tt">bool</span> </dd></dl>
 
 </div>
 </div>
@@ -706,8 +767,9 @@ template&lt;typename T, std::size_t N&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Swaps the contents of two kumi::arrays. </p>
-<dl class="section see"><dt>See also</dt><dd>Callable with the usual <span class="tt">using std::swap; swap(a, b)</span> idiom, exchanges every element through ADL and does not participate in overload resolution if an element is not swappable. </dd></dl>
+<p>Swaps the elements of two <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a> objects. </p>
+<p>The <span class="tt">using std::swap; swap(a, b)</span> idiom finds this function by argument-dependent lookup.</p>
+<dl class="section note"><dt>Note</dt><dd>Does not participate in overload resolution if an element is not swappable. </dd></dl>
 
 </div>
 </div>

@@ -194,7 +194,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::front_t&lt;T&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#gaa1618c96c4c7003afeccfb19e25b35bb">kumi::front</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#gaa1618c96c4c7003afeccfb19e25b35bb">kumi::front</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -214,7 +214,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__back_html_gae635e0c094282372ff5393840b6f52c2"><div class="ttname"><a href="group__kumi__back.html#gae635e0c094282372ff5393840b6f52c2">kumi::back</a></div><div class="ttdeci">constexpr back_t back</div><div class="ttdef"><b>Definition</b> back_front.hpp:156</div></div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -234,7 +234,7 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -252,7 +252,7 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; x &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

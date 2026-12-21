@@ -140,31 +140,31 @@ $(function(){initNavTree('structkumi_1_1common__product__type.html','',''); });
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename... Ts&gt;<br />
-struct kumi::common_product_type&lt; Ts &gt;</div><p>Extracts the common product_type of a parameter pack. </p>
-<dl class="section note"><dt>Note</dt><dd>If the pack is empty, there is no common product type to build and the type alias is not defined.</dd></dl>
-<p>If all the types are record types then it returns an empty record type, otherwise returns an empty product type. As we are unable to properly compute the Least Restrictive Subtype of a pack this trait is specialized in the following way.</p>
+struct kumi::common_product_type&lt; Ts &gt;</div><p>Computes the product type whose builder builds the result of an algorithm on several product types. </p>
+<p><a class="el" href="group__kumi__cat.html#ga4550222df58187f71b1b1347500e324a">kumi::cat</a>, <a class="el" href="group__kumi__zip.html#ga71c21174289ba175a8d3d4b170cec05f">kumi::zip</a>, and the other algorithms that combine the elements of several product types build their result with the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of <span class="tt">kumi::common_product_type_t&lt;Ts...&gt;</span> and create no object of that type. <a class="el" href="group__kumi__map.html#gaeaba737291ba1085d77272eae38a016e">kumi::map</a> uses the builder of its first input instead.</p>
+<p>The trait compares the types as given, and these algorithms pass them without reference or cv-qualifiers. The type depends on the types of the pack:</p>
 <ul>
-<li>If all input types are the same product_type, provide a type alias corresponding to it.</li>
-<li>If all input types are instances of the same template itself being a product_type, expose the template.</li>
-<li>If all types are <a class="el" href="conceptkumi_1_1concepts_1_1power__type.html" title="Concept specifying a type follows the Power Type semantic.">kumi::concepts::power_type</a> and their elements have the same type, an empty one matching any, use <a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a> as the alias.</li>
-<li>If all types are <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html" title="Concept specifying a type follows the Product Type semantic.">kumi::concepts::product_type</a>, use <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> as the alias.</li>
-<li>If all types are <a class="el" href="conceptkumi_1_1concepts_1_1record__type.html" title="Concept specifying a type follows the Record Type semantic.">kumi::concepts::record_type</a>, use <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> as the alias.</li>
+<li>When the types are all the same product type, or all instances of one template whose parameters are types (see <a class="el" href="group__kumi__is__instance__of__v.html#gaf70c64a5b0d21e1bcc3e51077c06d18d">kumi::is_instance_of_v</a>), the type is the first of them, without reference or cv-qualifiers.</li>
+<li>Otherwise, when they are all record types, it is <span class="tt"><a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of fields with distinct labels and possibly different types.">kumi::record</a>&lt;&gt;</span>.</li>
+<li>Otherwise, when they are all power types with one element type for the whole pack, it is <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;&gt;</span>.</li>
+<li>Otherwise, when they are all product types, it is <span class="tt"><a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">kumi::tuple</a>&lt;&gt;</span>.</li>
 </ul>
-<dl class="section note"><dt>Note</dt><dd>It is used in algorithm taking multiple product types as input in order to determine the correct output type.</dd></dl>
+<p>The trait can be specialized for other product types. A partial specialization for the instances of a class template <span class="tt">V</span> spells out the first instance separately, as <span class="tt"><a class="el" href="structkumi_1_1common__product__type.html" title="Computes the product type whose builder builds the result of an algorithm on several product types.">common_product_type</a>&lt;V&lt;T, N&gt;, V&lt;T, M&gt;...&gt;</span>, since the form <span class="tt"><a class="el" href="structkumi_1_1common__product__type.html" title="Computes the product type whose builder builds the result of an algorithm on several product types.">common_product_type</a>&lt;V&lt;T, N&gt;...&gt;</span> is ambiguous with the specializations of <b>KUMI</b>.</p>
+<dl class="section note"><dt>Note</dt><dd>If the pack is empty, there is no common product type to build and the type alias is not defined.</dd></dl>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">Ts</td><td>The product types to access</td></tr>
+    <tr><td class="paramname">Ts</td><td>The product types to inspect</td></tr>
   </table>
   </dd>
 </dl>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
 Helper type</h2>
 <div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacekumi.html">kumi</a></div>
 <div class="line">{</div>
 <div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Ts&gt; <span class="keyword">using </span>common_product_type_t = <span class="keyword">typename</span> <a class="code hl_struct" href="structkumi_1_1common__product__type.html">common_product_type</a>&lt;Ts...&gt;::type;</div>
 <div class="line">}</div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
-<div class="ttc" id="astructkumi_1_1common__product__type_html"><div class="ttname"><a href="structkumi_1_1common__product__type.html">kumi::common_product_type</a></div><div class="ttdoc">Extracts the common product_type of a parameter pack.</div><div class="ttdef"><b>Definition</b> traits.hpp:637</div></div>
+<div class="ttc" id="astructkumi_1_1common__product__type_html"><div class="ttname"><a href="structkumi_1_1common__product__type.html">kumi::common_product_type</a></div><div class="ttdoc">Computes the product type whose builder builds the result of an algorithm on several product types.</div><div class="ttdef"><b>Definition</b> traits.hpp:640</div></div>
 </div><!-- fragment --> </div></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

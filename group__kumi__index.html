@@ -135,12 +135,75 @@ $(function(){initNavTree('group__kumi__index.html','',''); });
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">kumi::index <div class="ingroups"><a class="el" href="group__kumi__utility.html">Utility Types and Functions</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Inline integral constant value for <a class="el" href="structkumi_1_1index__t.html" title="Integral constant type.">kumi::index_t</a>. </p>
-</div></div><!-- contents -->
+<div class="textblock"><p>Variable template of type <a class="el" href="structkumi_1_1index__t.html" title="Integral constant type.">kumi::index_t</a>, the compile-time index of value <span class="tt">N</span>. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:gafa1ac4e53441436fe2c0a1aca7a91e5f" id="r_gafa1ac4e53441436fe2c0a1aca7a91e5f"><td class="memTemplParams" colspan="2">template&lt;std::size_t N&gt; </td></tr>
+<tr class="memitem:gafa1ac4e53441436fe2c0a1aca7a91e5f template"><td class="memItemLeft">constexpr <a class="el" href="structkumi_1_1index__t.html">kumi::index_t</a>&lt; N &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index</a> = {}</td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="gafa1ac4e53441436fe2c0a1aca7a91e5f" name="gafa1ac4e53441436fe2c0a1aca7a91e5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafa1ac4e53441436fe2c0a1aca7a91e5f">&#9670;&#160;</a></span>index</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structkumi_1_1index__t.html">kumi::index_t</a>&lt;N&gt; kumi::index = {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt"><a class="el" href="#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index</a>&lt;N&gt;</span> is a constant of type <span class="tt"><a class="el" href="structkumi_1_1index__t.html" title="Integral constant type.">kumi::index_t</a>&lt;N&gt;</span>, which converts to <span class="tt">std::size_t</span> and to <span class="tt">std::integral_constant&lt;std::size_t, N&gt;</span>. Functions such as <a class="el" href="group__kumi__extract.html#ga1a7617bafd6f8598cca8e7e6a5c6f383">kumi::extract</a> and <a class="el" href="group__kumi__split.html#gadb81f4533e81830674c3fc9577d3de93">kumi::split</a> take their compile-time indexes as such constants. The literal <span class="tt">N_c</span> of <a class="el" href="namespaceliterals.html" title="KUMI literals namespace">kumi::literals</a> (see <a class="el" href="group__kumi__literals__c.html" title="kumi::literals::operator&quot;&quot;_c">kumi::literals::operator""_c</a>) is the same constant.</p>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacekumi.html">kumi</a></div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N&gt; <span class="keyword">inline</span> <span class="keyword">constexpr</span> <a class="code hl_class" href="structkumi_1_1index__t.html">kumi::index_t&lt;N&gt;</a> <a class="code hl_variable" href="#gafa1ac4e53441436fe2c0a1aca7a91e5f">index</a> = {};</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__kumi__index_html_gafa1ac4e53441436fe2c0a1aca7a91e5f"><div class="ttname"><a href="#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index</a></div><div class="ttdeci">constexpr kumi::index_t&lt; N &gt; index</div><div class="ttdef"><b>Definition</b> ct_helpers.hpp:69</div></div>
+<div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
+<div class="ttc" id="astructkumi_1_1index__t_html"><div class="ttname"><a href="structkumi_1_1index__t.html">kumi::index_t</a></div><div class="ttdoc">Integral constant type.</div><div class="ttdef"><b>Definition</b> ct_helpers.hpp:32</div></div>
+</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">N</td><td>Value of the index</td></tr>
+  </table>
+  </dd>
+</dl>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
+Example:</h2>
+<div class="fragment"><div class="line"></div>
+<div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">  <span class="keyword">using namespace </span>kumi::literals;</div>
+<div class="line"> </div>
+<div class="line">  <span class="keyword">auto</span> v = 42_c;</div>
+<div class="line">  <span class="keyword">auto</span> w = <a class="code hl_variable" href="#gafa1ac4e53441436fe2c0a1aca7a91e5f">kumi::index&lt;63&gt;</a>;</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; v &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">  std::cout &lt;&lt; w &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

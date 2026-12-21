@@ -167,9 +167,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>On record types, this function operates on the underlying values, not on the fields themselves.</p>
+<p>For record types, this function uses the field values in place of the fields.</p>
 <dl class="section note"><dt>Note</dt><dd>For associative operations, this produces the same result as a left or right fold, but has a different intermediate evaluation order.</dd></dl>
-<p>inline constexpr</p>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
@@ -181,24 +180,30 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T, <span class="keyword">typename</span> V&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">bit_xor</a>(T &amp;&amp; t, V init);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__bit__xor_html_ga2797c81f32afec2f2ce4856a5155807c"><div class="ttname"><a href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a></div><div class="ttdeci">constexpr bit_xor_t bit_xor</div><div class="ttdef"><b>Definition</b> reduce.hpp:690</div></div>
+<div class="ttc" id="agroup__kumi__bit__xor_html_ga2797c81f32afec2f2ce4856a5155807c"><div class="ttname"><a href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a></div><div class="ttdeci">constexpr bit_xor_t bit_xor</div><div class="ttdef"><b>Definition</b> reduce.hpp:650</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
-<li><span class="tt">t</span>: Product Type to operate on</li>
-<li><span class="tt">init</span>: Optional initial value of the reduction.</li>
+<li><span class="tt">t</span>: Product type to operate on</li>
+<li><span class="tt">init</span>: Optional initial value of the reduction</li>
 </ul>
 <h3 class="groupheader">Return value </h3>
-<pre class="fragment">The result of the computation of `get&lt;0&gt;(t) ^ ... ^ get&lt;N-1&gt;(t) ^ init`
-</pre><h2 class="groupheader">Helper type </h2>
-<div class="fragment"><div class="line"><span class="keyword">namespace </span>kumi::result</div>
-<div class="line">{</div>
-<div class="line">  <span class="keyword">template</span>&lt;product_type T, <span class="keyword">typename</span> Value&gt; <span class="keyword">struct </span><a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">bit_xor</a>;</div>
+<ul>
+<li><span class="tt"><a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t) ^ ... ^ <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;N-1&gt;(t)</span>, its operations grouped in a balanced tree, or <span class="tt">init ^ (<a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;0&gt;(t) ^ ... ^ <a class="el" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282" title="Extracts the Ith element from a kumi::array.">get</a>&lt;N-1&gt;(t))</span> when <span class="tt">init</span> is given. On an empty <span class="tt">t</span>, the result is the identity of <a class="el" href="group__kumi__function__bit__xor.html" title="kumi::function::bit_xor">kumi::function::bit_xor</a>, or <span class="tt">init</span> when it is given.</li>
+</ul>
+<h2 class="groupheader">Helper type </h2>
+<div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type T, <span class="keyword">typename</span>... Value&gt;</div>
+<div class="line">    <span class="keyword">requires</span>((<span class="keyword">sizeof</span>...(Value) == 0) || (<span class="keyword">sizeof</span>...(Value) == 1))</div>
+<div class="line">    <span class="keyword">using</span> bit_xor_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>(<a class="code hl_variable" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;T&gt;</a>(), <a class="code hl_variable" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;Value&gt;</a>()...));</div>
 <div class="line"> </div>
-<div class="line">  <span class="keyword">template</span>&lt;product_type T, <span class="keyword">typename</span> Value&gt;</div>
-<div class="line">  <span class="keyword">using </span>bit_xor_t = <span class="keyword">typename</span> <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">bit_xor&lt;T,Value&gt;::type</a>;</div>
-<div class="line">}</div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a></p>
+<div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type T, <span class="keyword">typename</span>... Value&gt;</div>
+<div class="line">    <span class="keyword">requires</span>((<span class="keyword">sizeof</span>...(Value) == 0) || (<span class="keyword">sizeof</span>...(Value) == 1))</div>
+<div class="line">    <span class="keyword">struct</span> bit_xor</div>
+<div class="line">    {</div>
+<div class="line">      <span class="keyword">using </span>type = kumi::result::bit_xor_t&lt;T, Value...&gt;;</div>
+<div class="line">    };</div>
+<div class="line"> </div>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -212,7 +217,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>(t, 0) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>(t) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -226,7 +231,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>(t, 0) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>(t) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -239,7 +244,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>(t, 0) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#ga2797c81f32afec2f2ce4856a5155807c">kumi::bit_xor</a>(t) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

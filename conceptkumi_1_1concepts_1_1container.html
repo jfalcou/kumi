@@ -141,8 +141,8 @@ $(function(){initNavTree('conceptkumi_1_1concepts_1_1container.html','',''); });
 
 <p><code>#include &lt;kumi/utils/concepts.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Concept specifying a type follows the Container Type semantic. </p>
-<p>A type <span class="tt">T</span> models <span class="tt"><a class="el" href="conceptkumi_1_1concepts_1_1static__container.html" title="Concept specifying a type follows the Container Type semantic.">kumi::concepts::static_container</a></span> if it is an homogeneous container of fixed size exposing size(), begin(), end() and data() member functions as well as value_type and size_type aliases.</p>
+<div class="textblock"><p>Concept specifying a type that exposes the members of a container. </p>
+<p>A type <span class="tt">T</span> models <span class="tt"><a class="el" href="conceptkumi_1_1concepts_1_1container.html" title="Concept specifying a type that exposes the members of a container.">kumi::concepts::container</a></span> if it exposes the aliases <span class="tt">value_type</span> and <span class="tt">size_type</span> and the member functions <span class="tt">size()</span>, <span class="tt">begin()</span>, and <span class="tt">end()</span>, or if it is a C array.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Example types:</h2>
 <ul>
@@ -152,8 +152,8 @@ Example types:</h2>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line">    <span class="keyword">concept </span><a class="code hl_concept" href="conceptkumi_1_1concepts_1_1container.html">container</a> = <a class="code hl_variable" href="group__kumi__is__container__v.html#ga02b588394b12893e71b1d6162db0b4b4">kumi::is_container_v&lt;std::remove_cvref_t&lt;T&gt;</a>&gt;</div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1container_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1container.html">kumi::concepts::container</a></div><div class="ttdoc">Concept specifying a type follows the Container Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:128</div></div>
-<div class="ttc" id="agroup__kumi__is__container__v_html_ga02b588394b12893e71b1d6162db0b4b4"><div class="ttname"><a href="group__kumi__is__container__v.html#ga02b588394b12893e71b1d6162db0b4b4">kumi::is_container_v</a></div><div class="ttdeci">constexpr bool is_container_v</div><div class="ttdef"><b>Definition</b> traits.hpp:296</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1container_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1container.html">kumi::concepts::container</a></div><div class="ttdoc">Concept specifying a type that exposes the members of a container.</div><div class="ttdef"><b>Definition</b> concepts.hpp:133</div></div>
+<div class="ttc" id="agroup__kumi__is__container__v_html_ga02b588394b12893e71b1d6162db0b4b4"><div class="ttname"><a href="group__kumi__is__container__v.html#ga02b588394b12893e71b1d6162db0b4b4">kumi::is_container_v</a></div><div class="ttdeci">constexpr bool is_container_v</div><div class="ttdef"><b>Definition</b> traits.hpp:295</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

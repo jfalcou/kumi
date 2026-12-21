@@ -168,7 +168,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>This construction naturally arises from the definition of product types, a product type of the form T(T(x...)) is strictly equivalent to T(x...) as long as the T is the same type.</p>
-<p>On record types, the names of the outer record are concatenated to the inner ones ultimately constructing names such as "outer.inner". If the input is a product type containing record types or vice versa only the inner types matching the outer semantic will be compressed. Thus a record inside a tuple will not be compressed.</p>
+<p>On record types, the outer and the inner field names are joined, giving names such as "outer.inner". In a product type that mixes record types and other product types, only the inner types with the semantics of the outer one are compressed. A record inside a tuple is not compressed.</p>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
@@ -195,7 +195,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::compress_t&lt;T&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -213,8 +213,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a>( nest_2 ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a>( t2 ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__make__tuple_html_ga2a3a7b464afb602d8a722178ac517da8"><div class="ttname"><a href="group__kumi__make__tuple.html#ga2a3a7b464afb602d8a722178ac517da8">kumi::make_tuple</a></div><div class="ttdeci">constexpr make_tuple_t make_tuple</div><div class="ttdef"><b>Definition</b> tuple.hpp:613</div></div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="agroup__kumi__make__tuple_html_ga2a3a7b464afb602d8a722178ac517da8"><div class="ttname"><a href="group__kumi__make__tuple.html#ga2a3a7b464afb602d8a722178ac517da8">kumi::make_tuple</a></div><div class="ttdeci">constexpr make_tuple_t make_tuple</div><div class="ttdef"><b>Definition</b> tuple.hpp:617</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -233,7 +233,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a>( nest_2 ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a>( r2 ) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -249,8 +249,8 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a>(nest_2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; <a class="code hl_variable" href="#gaa9d6196838118af0a837160d8bbf532c">kumi::compress</a>(t2) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__make__array_html_ga1f35cbd4396ea2b88d6c34f63c02c8c6"><div class="ttname"><a href="group__kumi__make__array.html#ga1f35cbd4396ea2b88d6c34f63c02c8c6">kumi::make_array</a></div><div class="ttdeci">constexpr make_array_t make_array</div><div class="ttdef"><b>Definition</b> array.hpp:457</div></div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="agroup__kumi__make__array_html_ga1f35cbd4396ea2b88d6c34f63c02c8c6"><div class="ttname"><a href="group__kumi__make__array.html#ga1f35cbd4396ea2b88d6c34f63c02c8c6">kumi::make_array</a></div><div class="ttdeci">constexpr make_array_t make_array</div><div class="ttdef"><b>Definition</b> array.hpp:469</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

@@ -176,15 +176,15 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gaef527bdd76c70e7fded23a9759428f5c">transpose</a>(T &amp;&amp; t);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__transpose_html_gaef527bdd76c70e7fded23a9759428f5c"><div class="ttname"><a href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a></div><div class="ttdeci">constexpr transpose_t transpose</div><div class="ttdef"><b>Definition</b> transpose.hpp:106</div></div>
+<div class="ttc" id="agroup__kumi__transpose_html_gaef527bdd76c70e7fded23a9759428f5c"><div class="ttname"><a href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a></div><div class="ttdeci">constexpr transpose_t transpose</div><div class="ttdef"><b>Definition</b> transpose.hpp:107</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
-<li><span class="tt">t</span>: Product Type to transpose</li>
+<li><span class="tt">t</span>: Product type to transpose</li>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A product type containing the transposed elements of <span class="tt">t</span>. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">rule of the power types</a>.</li>
+<li>A product type of product types, whose kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule. With <span class="tt">C</span> the <a class="el" href="structkumi_1_1common__product__type.html" title="Computes the product type whose builder builds the result of an algorithm on several product types.">kumi::common_product_type</a> of the elements of <span class="tt">t</span>, each inner product type is built by the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder">builder</a> of <span class="tt">C</span>.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type T&gt; <span class="keyword">using </span>transpose_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a>(<a class="code hl_variable" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;T&gt;</a>()));</div>
@@ -194,7 +194,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::transpose_t&lt;T&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -210,7 +210,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">auto</span> r = <a class="code hl_variable" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a>( values );</div>
 <div class="line">  std::cout &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -227,7 +227,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">auto</span> r = <a class="code hl_variable" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a>( values );</div>
 <div class="line">  std::cout &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -242,7 +242,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">auto</span> r = <a class="code hl_variable" href="#gaef527bdd76c70e7fded23a9759428f5c">kumi::transpose</a>(values);</div>
 <div class="line">  std::cout &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div><h2 class="groupheader">Compile time </h2>

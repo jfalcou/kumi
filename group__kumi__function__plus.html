@@ -135,12 +135,46 @@ $(function(){initNavTree('group__kumi__function__plus.html','',''); });
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">kumi::function::plus <div class="ingroups"><a class="el" href="group__kumi__functional.html">Functional Helpers</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object matching the <span class="tt">kumi::numeric_add</span> monoid, usable with kumi::algorithm. </p>
-</div></div><!-- contents -->
+<div class="textblock"><p>Callable object of the <a class="el" href="structkumi_1_1function_1_1numeric__add.html" title="Addition monoid whose identity element is 0.">kumi::function::numeric_add</a> monoid. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:gab83f5dbd77ab8618b7925c9de6adb54d" id="r_gab83f5dbd77ab8618b7925c9de6adb54d"><td class="memItemLeft">constexpr <a class="el" href="structkumi_1_1function_1_1numeric__add.html">kumi::function::numeric_add</a>&#160;</td><td class="memItemRight"><a class="el" href="#gab83f5dbd77ab8618b7925c9de6adb54d">kumi::function::plus</a> {}</td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="gab83f5dbd77ab8618b7925c9de6adb54d" name="gab83f5dbd77ab8618b7925c9de6adb54d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab83f5dbd77ab8618b7925c9de6adb54d">&#9670;&#160;</a></span>plus</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structkumi_1_1function_1_1numeric__add.html">kumi::function::numeric_add</a> kumi::function::plus {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt"><a class="el" href="#gab83f5dbd77ab8618b7925c9de6adb54d">kumi::function::plus</a></span> adds its two arguments with <span class="tt">+</span>, and its identity is <span class="tt">0</span>. It models <a class="el" href="conceptkumi_1_1concepts_1_1monoid.html" title="Concept specifying a type is a Monoid.">kumi::concepts::monoid</a>, the kind of callable the reductions and the scans take.</p>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line">std::cout &lt;&lt; <a class="code hl_variable" href="#gab83f5dbd77ab8618b7925c9de6adb54d">kumi::function::plus</a>(2, 3) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__kumi__reduce.html#gaf7efbfa530d2396e2ed230cc03e4046e">kumi::reduce</a>(<a class="code hl_variable" href="#gab83f5dbd77ab8618b7925c9de6adb54d">kumi::function::plus</a>, <a class="code hl_class" href="structkumi_1_1tuple.html">kumi::tuple</a>{1, 2, 3}) &lt;&lt; <span class="stringliteral">&quot; &quot;</span></div>
+<div class="line">          &lt;&lt; <a class="code hl_variable" href="group__kumi__reduce.html#gaf7efbfa530d2396e2ed230cc03e4046e">kumi::reduce</a>(<a class="code hl_variable" href="#gab83f5dbd77ab8618b7925c9de6adb54d">kumi::function::plus</a>, <a class="code hl_class" href="structkumi_1_1tuple.html">kumi::tuple</a>{}) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

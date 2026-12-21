@@ -141,7 +141,7 @@ $(function(){initNavTree('group__kumi__to__tuple.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Converts a <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html" title="Concept specifying a type follows the Product Type semantic.">kumi::concepts::product_type</a> to an instance of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a>. </p>
+<div class="textblock"><p>Converts a <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html" title="Concept specifying a type follows the Product Type semantic.">kumi::concepts::product_type</a> to an instance of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">kumi::tuple</a>. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -167,8 +167,8 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Constructs an instance of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> from the elements of the <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html" title="Concept specifying a type follows the Product Type semantic.">kumi::concepts::product_type</a> parameters</p>
-<dl class="section note"><dt>Note</dt><dd>An overload is provided for <a class="el" href="conceptkumi_1_1concepts_1_1static__container.html" title="Concept specifying a type follows the Container Type semantic.">kumi::concepts::static_container</a>.</dd></dl>
+<p>Constructs an instance of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">kumi::tuple</a> from the elements of the <a class="el" href="conceptkumi_1_1concepts_1_1product__type.html" title="Concept specifying a type follows the Product Type semantic.">kumi::concepts::product_type</a> parameters</p>
+<dl class="section note"><dt>Note</dt><dd>An overload is provided for <a class="el" href="conceptkumi_1_1concepts_1_1static__container.html" title="Concept specifying a container whose size is known at compile time.">kumi::concepts::static_container</a>.</dd></dl>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
@@ -177,7 +177,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::product_type T&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga2642659e4d1dfee5339563fe65927385">to_tuple</a>(T&amp;&amp; t);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__to__tuple_html_ga2642659e4d1dfee5339563fe65927385"><div class="ttname"><a href="#ga2642659e4d1dfee5339563fe65927385">kumi::to_tuple</a></div><div class="ttdeci">constexpr to_tuple_t to_tuple</div><div class="ttdef"><b>Definition</b> tuple.hpp:752</div></div>
+<div class="ttc" id="agroup__kumi__to__tuple_html_ga2642659e4d1dfee5339563fe65927385"><div class="ttname"><a href="#ga2642659e4d1dfee5339563fe65927385">kumi::to_tuple</a></div><div class="ttdeci">constexpr to_tuple_t to_tuple</div><div class="ttdef"><b>Definition</b> tuple.hpp:756</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -185,7 +185,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>An instance of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> constructed from each element of <span class="tt">t</span> in order.</li>
+<li>An instance of <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">kumi::tuple</a> constructed from each element of <span class="tt">t</span> in order.</li>
 </ul>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"></div>
@@ -203,17 +203,17 @@ Variables</h2></td></tr>
 <div class="line"><span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> I&gt;</div>
 <div class="line"><span class="keyword">decltype</span>(<span class="keyword">auto</span>) get(pixel <span class="keyword">const</span>&amp; p) <span class="keyword">noexcept</span></div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==0) <span class="keywordflow">return</span> p.r;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==1) <span class="keywordflow">return</span> p.g;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==2) <span class="keywordflow">return</span> p.b;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==0) <span class="keywordflow">return</span> (p.r);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==1) <span class="keywordflow">return</span> (p.g);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==2) <span class="keywordflow">return</span> (p.b);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> I&gt;</div>
 <div class="line"><span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">get</a>(pixel&amp; p) <span class="keyword">noexcept</span></div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==0) <span class="keywordflow">return</span> p.r;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==1) <span class="keywordflow">return</span> p.g;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==2) <span class="keywordflow">return</span> p.b;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==0) <span class="keywordflow">return</span> (p.r);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==1) <span class="keywordflow">return</span> (p.g);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(I==2) <span class="keywordflow">return</span> (p.b);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Adapt as structured bindable type</span></div>
@@ -230,7 +230,7 @@ Variables</h2></td></tr>
 <div class="line"> </div>
 <div class="line">  std::cout &lt;&lt; b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:664</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:676</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

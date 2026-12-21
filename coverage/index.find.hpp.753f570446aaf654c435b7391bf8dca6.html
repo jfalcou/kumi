@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-21 06:06:49</td>
+      <td>2026-12-21 14:01:33</td>
     </tr>
   </table>
 </div>
@@ -393,7 +393,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief Callable object returning the index of a value whose type satisfies a given predicate</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief Callable object returning the first index at which a product type has an element satisfying a predicate.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l39" href="#l39">39</a></td>
@@ -575,7 +575,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">        constexpr auto locate(T &amp;&amp; t, Pred p) noexcept;</span></td>
+      <td class="src "><span class="cm">        constexpr std::size_t locate(T &amp;&amp; t, Pred p) noexcept;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l65" href="#l65">65</a></td>
@@ -617,14 +617,14 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - `t`: Product Type to process</span></td>
+      <td class="src "><span class="cm">      - `t`: Product type to process</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l71" href="#l71">71</a></td>
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - `p`: Unary predicate. p must return a value convertible to `bool` for every element of t.</span></td>
+      <td class="src "><span class="cm">      - `p`: Unary predicate, returning a value convertible to `bool` for every element of `t`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l72" href="#l72">72</a></td>
@@ -652,7 +652,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - The integral index of the element inside `t` that matches the predicate, size_v&lt;T&gt; otherwise.</span></td>
+      <td class="src "><span class="cm">      - The index of the first element of `t` for which `p` returns `true`, or `kumi::size_v&lt;T&gt;` when no element does.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l76" href="#l76">76</a></td>

@@ -135,12 +135,46 @@ $(function(){initNavTree('group__kumi__function__bit__xor.html','',''); });
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">kumi::function::bit_xor <div class="ingroups"><a class="el" href="group__kumi__functional.html">Functional Helpers</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object matching the <span class="tt">kumi::boolean_xor</span> monoid, usable with kumi::algorithm. </p>
-</div></div><!-- contents -->
+<div class="textblock"><p>Callable object of the <a class="el" href="structkumi_1_1function_1_1boolean__xor.html" title="Bitwise XOR monoid whose identity element is false.">kumi::function::boolean_xor</a> monoid. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:gaf681e250bfdc1c005c864767d0c1639d" id="r_gaf681e250bfdc1c005c864767d0c1639d"><td class="memItemLeft">constexpr <a class="el" href="structkumi_1_1function_1_1boolean__xor.html">kumi::function::boolean_xor</a>&#160;</td><td class="memItemRight"><a class="el" href="#gaf681e250bfdc1c005c864767d0c1639d">kumi::function::bit_xor</a> {}</td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="gaf681e250bfdc1c005c864767d0c1639d" name="gaf681e250bfdc1c005c864767d0c1639d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf681e250bfdc1c005c864767d0c1639d">&#9670;&#160;</a></span>bit_xor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structkumi_1_1function_1_1boolean__xor.html">kumi::function::boolean_xor</a> kumi::function::bit_xor {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt"><a class="el" href="#gaf681e250bfdc1c005c864767d0c1639d">kumi::function::bit_xor</a></span> applies <span class="tt">^</span> to its two arguments, and its identity is <span class="tt">false</span>. It models <a class="el" href="conceptkumi_1_1concepts_1_1monoid.html" title="Concept specifying a type is a Monoid.">kumi::concepts::monoid</a>, the kind of callable the reductions and the scans take.</p>
+<h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line">std::cout &lt;&lt; <a class="code hl_variable" href="#gaf681e250bfdc1c005c864767d0c1639d">kumi::function::bit_xor</a>(6, 3) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__kumi__reduce.html#gaf7efbfa530d2396e2ed230cc03e4046e">kumi::reduce</a>(<a class="code hl_variable" href="#gaf681e250bfdc1c005c864767d0c1639d">kumi::function::bit_xor</a>, <a class="code hl_class" href="structkumi_1_1tuple.html">kumi::tuple</a>{1, 3, 7})</div>
+<div class="line">          &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

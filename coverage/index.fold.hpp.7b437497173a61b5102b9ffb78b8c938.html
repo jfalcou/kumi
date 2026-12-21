@@ -27,7 +27,7 @@
     </tr>
     <tr>
       <th scope="row">Date:</th>
-      <td>2026-12-21 06:06:49</td>
+      <td>2026-12-21 14:01:33</td>
     </tr>
   </table>
 </div>
@@ -683,7 +683,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief Callable object computing the generalized combination of all elements using a tail recursive call.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief Callable object combining all elements of a product type from left to right.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l73" href="#l73">73</a></td>
@@ -732,7 +732,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    On record types, this function operates on the underlying values, not on the fields themselves.</span></td>
+      <td class="src "><span class="cm">    For record types, this function uses the field values in place of the fields.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l80" href="#l80">80</a></td>
@@ -865,7 +865,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">        template&lt;typename Function, concepts::product_type T&gt;</span></td>
+      <td class="src "><span class="cm">        template&lt;typename Function, concepts::non_empty_product_type T&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l99" href="#l99">99</a></td>
@@ -914,7 +914,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - `f`: Binary callable function to apply</span></td>
+      <td class="src "><span class="cm">      - `f`: Binary callable to apply</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l106" href="#l106">106</a></td>
@@ -928,7 +928,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - `init`: Optional initial value of the fold, first element is used otherwise</span></td>
+      <td class="src "><span class="cm">      - `init`: Optional initial value of the fold. Without it, the first element of `t` is the initial value</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l108" href="#l108">108</a></td>
@@ -956,7 +956,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - The resulting value of the application of the function `f( f( f(init, get&lt;0&gt;(t)), ...), get&lt;N-1&gt;(t))`</span></td>
+      <td class="src "><span class="cm">      - `f(f(... f(init, get&lt;0&gt;(t)) ...), get&lt;N-1&gt;(t))`, `N` being the size of `t`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l112" href="#l112">112</a></td>
@@ -998,7 +998,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    Computes the return type of a call to kumi::fold_left</span></td>
+      <td class="src "><span class="cm">    The alias and its trait give the return type of kumi::fold_left.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l118" href="#l118">118</a></td>
@@ -1173,7 +1173,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="w">  </span><span class="c1">//! @brief Callable object computing the generalized combination of all elements using a non-tail recursive call.</span></td>
+      <td class="src "><span class="w">  </span><span class="c1">//! @brief Callable object combining all elements of a product type from right to left.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l143" href="#l143">143</a></td>
@@ -1222,7 +1222,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    On record types, this function operates on the underlying values, not on the fields themselves.</span></td>
+      <td class="src "><span class="cm">    For record types, this function uses the field values in place of the fields.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l150" href="#l150">150</a></td>
@@ -1355,7 +1355,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">        template&lt;typename Function, concepts::product_type T&gt;</span></td>
+      <td class="src "><span class="cm">        template&lt;typename Function, concepts::non_empty_product_type T&gt;</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l169" href="#l169">169</a></td>
@@ -1404,7 +1404,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - `f`: Binary callable function to apply</span></td>
+      <td class="src "><span class="cm">      - `f`: Binary callable to apply</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l176" href="#l176">176</a></td>
@@ -1418,7 +1418,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - `init`: Optional initial value of the fold, last element is used otherwise</span></td>
+      <td class="src "><span class="cm">      - `init`: Optional initial value of the fold. Without it, the last element of `t` is the initial value</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l178" href="#l178">178</a></td>
@@ -1446,7 +1446,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">      - The resulting value of the application of the function `f(get&lt;0&gt;(t), f(... , f(get&lt;N-1&gt;(t), init))`</span></td>
+      <td class="src "><span class="cm">      - `f(get&lt;0&gt;(t), f(... f(get&lt;N-1&gt;(t), init) ...))`, `N` being the size of `t`</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l182" href="#l182">182</a></td>
@@ -1488,7 +1488,7 @@
       <td class="linebranch">
       </td>
       <td class="linecount "></td>
-      <td class="src "><span class="cm">    Computes the return type of a call to kumi::fold_right</span></td>
+      <td class="src "><span class="cm">    The alias and its trait give the return type of kumi::fold_right.</span></td>
     </tr>
     <tr class="source-line">
       <td class="lineno"><a id="l188" href="#l188">188</a></td>

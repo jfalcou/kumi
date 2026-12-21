@@ -141,7 +141,7 @@ $(function(){initNavTree('group__kumi__to__record.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Converts a <a class="el" href="conceptkumi_1_1concepts_1_1record__type.html" title="Concept specifying a type follows the Record Type semantic.">kumi::concepts::record_type</a> to an instance of <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a>. </p>
+<div class="textblock"><p>Converts a <a class="el" href="conceptkumi_1_1concepts_1_1record__type.html" title="Concept specifying a type follows the Record Type semantic.">kumi::concepts::record_type</a> to an instance of <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of fields with distinct labels and possibly different types.">kumi::record</a>. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -167,7 +167,7 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Constructs an instance of <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> from the elements of the <a class="el" href="conceptkumi_1_1concepts_1_1record__type.html" title="Concept specifying a type follows the Record Type semantic.">kumi::concepts::record_type</a> parameters</p>
+<p>Constructs an instance of <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of fields with distinct labels and possibly different types.">kumi::record</a> from the elements of the <a class="el" href="conceptkumi_1_1concepts_1_1record__type.html" title="Concept specifying a type follows the Record Type semantic.">kumi::concepts::record_type</a> parameters</p>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
@@ -176,7 +176,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;concepts::record_type R&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga163224b58e43457f4cbc65f6817d738f">to_record</a>(R&amp;&amp; r);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__to__record_html_ga163224b58e43457f4cbc65f6817d738f"><div class="ttname"><a href="#ga163224b58e43457f4cbc65f6817d738f">kumi::to_record</a></div><div class="ttdeci">constexpr to_record_t to_record</div><div class="ttdef"><b>Definition</b> record.hpp:711</div></div>
+<div class="ttc" id="agroup__kumi__to__record_html_ga163224b58e43457f4cbc65f6817d738f"><div class="ttname"><a href="#ga163224b58e43457f4cbc65f6817d738f">kumi::to_record</a></div><div class="ttdeci">constexpr to_record_t to_record</div><div class="ttdef"><b>Definition</b> record.hpp:719</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
 <ul>
@@ -184,7 +184,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>An instance of <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of heterogeneous fields with distinct labels.">kumi::record</a> constructed from each element of <span class="tt">r</span> in order.</li>
+<li>An instance of <a class="el" href="structkumi_1_1record.html" title="Fixed-size collection of fields with distinct labels and possibly different types.">kumi::record</a> constructed from each element of <span class="tt">r</span> in order.</li>
 </ul>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"></div>
@@ -203,17 +203,17 @@ Variables</h2></td></tr>
 <div class="line"><span class="keyword">template</span>&lt;kumi::concepts::<span class="keywordtype">id</span>entifier auto ID&gt;</div>
 <div class="line"><span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">get</a>(pixel <span class="keyword">const</span>&amp; p) <span class="keyword">noexcept</span></div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;r&quot;</span>_id) <span class="keywordflow">return</span> p.r;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;g&quot;</span>_id) <span class="keywordflow">return</span> p.g;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;b&quot;</span>_id) <span class="keywordflow">return</span> p.b;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;r&quot;</span>_id) <span class="keywordflow">return</span> (p.r);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;g&quot;</span>_id) <span class="keywordflow">return</span> (p.g);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;b&quot;</span>_id) <span class="keywordflow">return</span> (p.b);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">template</span>&lt;kumi::concepts::<span class="keywordtype">id</span>entifier auto ID&gt;</div>
 <div class="line"><span class="keyword">decltype</span>(<span class="keyword">auto</span>) <a class="code hl_function" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">get</a>(pixel&amp; p) <span class="keyword">noexcept</span></div>
 <div class="line">{</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;r&quot;</span>_id) <span class="keywordflow">return</span> p.r;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;g&quot;</span>_id) <span class="keywordflow">return</span> p.g;</div>
-<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;b&quot;</span>_id) <span class="keywordflow">return</span> p.b;</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;r&quot;</span>_id) <span class="keywordflow">return</span> (p.r);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;g&quot;</span>_id) <span class="keywordflow">return</span> (p.g);</div>
+<div class="line">  <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(ID == <span class="stringliteral">&quot;b&quot;</span>_id) <span class="keywordflow">return</span> (p.b);</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// Opt-in for Record Type semantic</span></div>
@@ -237,7 +237,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; b &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__is__record__type__v_html_ga75612200d87c3aa30f068205aa882e2a"><div class="ttname"><a href="group__kumi__is__record__type__v.html#ga75612200d87c3aa30f068205aa882e2a">kumi::is_record_type_v</a></div><div class="ttdeci">constexpr bool is_record_type_v</div><div class="ttdef"><b>Definition</b> traits.hpp:72</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:664</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:676</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

@@ -177,7 +177,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptkumi_1_1concepts_1_1product__type.html">concepts::product_type</a>... Ts&gt;</div>
 <div class="line">  [[nodiscard]] <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga39128fad2c11b9fea55558222a87721c">cartesian_product</a>(Ts &amp;&amp;... ts);</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:77</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:80</div></div>
 <div class="ttc" id="agroup__kumi__cartesian__product_html_ga39128fad2c11b9fea55558222a87721c"><div class="ttname"><a href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a></div><div class="ttdeci">constexpr cartesian_product_t cartesian_product</div><div class="ttdef"><b>Definition</b> cartesian_product.hpp:115</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
@@ -186,7 +186,7 @@ Variables</h2></td></tr>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of heterogeneous values.">kumi::tuple</a> containing the product types built from every combination of the elements of <span class="tt">ts</span>..., as many as the product of their sizes, the elements of the first product type varying fastest. Each product type is built by the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of the <a class="el" href="structkumi_1_1common__product__type.html" title="Extracts the common product_type of a parameter pack.">kumi::common_product_type</a> of <span class="tt">ts</span>...</li>
+<li>A <a class="el" href="structkumi_1_1tuple.html" title="Fixed-size collection of values of possibly different types.">kumi::tuple</a> containing the product types built from every combination of the elements of <span class="tt">ts</span>..., as many as the product of their sizes, the elements of the first product type varying fastest. Each product type is built by the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of the <a class="el" href="structkumi_1_1common__product__type.html" title="Computes the product type whose builder builds the result of an algorithm on several product types.">kumi::common_product_type</a> of <span class="tt">ts</span>...</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span>... Ts&gt; <span class="keyword">using </span>cartesian_product_t = <span class="keyword">decltype</span>(<a class="code hl_variable" href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a>(<a class="code hl_variable" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval&lt;Ts&gt;</a>()...));</div>
@@ -196,7 +196,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::cartesian_product_t&lt;Ts...&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -221,7 +221,7 @@ Variables</h2></td></tr>
 <div class="line">                      );</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__for__each__index_html_ga34623706699cbbd62d626e3cc49aa8dc"><div class="ttname"><a href="group__kumi__for__each__index.html#ga34623706699cbbd62d626e3cc49aa8dc">kumi::for_each_index</a></div><div class="ttdeci">constexpr for_each_index_t for_each_index</div><div class="ttdef"><b>Definition</b> for_each.hpp:194</div></div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -246,7 +246,7 @@ Variables</h2></td></tr>
 <div class="line">                      , r</div>
 <div class="line">                      );</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -260,7 +260,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">auto</span> r = <a class="code hl_variable" href="#ga39128fad2c11b9fea55558222a87721c">kumi::cartesian_product</a>(rows, cols);</div>
 <div class="line">  std::cout &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div><h2 class="groupheader">Compile time </h2>

@@ -8,11 +8,13 @@ var searchData=
   ['left_5fintersection_5',['left_intersection',['../group__kumi__left__intersection.html#gab3982a5e1a9f61c44606a48ced5682bd',1,'kumi']]],
   ['left_5fsymmetric_5fdifference_6',['left_symmetric_difference',['../group__kumi__left__symmetric__difference.html#ga56ae7d4f509448d561722b4165cf9b15',1,'kumi']]],
   ['left_5funion_7',['left_union',['../group__kumi__left__union.html#ga71aa0e7e230a545c2512dc7fcb24399e',1,'kumi']]],
-  ['licence_8',['Licence',['../kumi_licence.html',1,'Licence'],['../index.html#autotoc_md152',1,'Licence']]],
+  ['licence_8',['Licence',['../kumi_licence.html',1,'Licence'],['../index.html#autotoc_md153',1,'Licence']]],
   ['literals_9',['literals',['../namespaceliterals.html',1,'']]],
   ['locate_10',['locate',['../group__kumi__locate.html#ga39f807d6c2b8909a712d431acde4153e',1,'kumi']]],
   ['log_11',['Change Log',['../kumi_changelog.html',1,'']]],
-  ['logical_5fand_5ft_12',['logical_and_t',['../structkumi_1_1function_1_1logical__and__t.html',1,'kumi::function']]],
-  ['logical_5fnot_5ft_13',['logical_not_t',['../structkumi_1_1function_1_1logical__not__t.html',1,'kumi::function']]],
-  ['logical_5for_5ft_14',['logical_or_t',['../structkumi_1_1function_1_1logical__or__t.html',1,'kumi::function']]]
+  ['logical_5fand_12',['logical_and',['../group__kumi__function__logical__and.html#ga86dcf3df7faafa4f80e5363f56485d99',1,'kumi::function']]],
+  ['logical_5fand_5ft_13',['logical_and_t',['../structkumi_1_1function_1_1logical__and__t.html',1,'kumi::function']]],
+  ['logical_5fnot_5ft_14',['logical_not_t',['../structkumi_1_1function_1_1logical__not__t.html',1,'kumi::function']]],
+  ['logical_5for_15',['logical_or',['../group__kumi__function__logical__or.html#ga8094682001a2f392aca0ca074d93b22a',1,'kumi::function']]],
+  ['logical_5for_5ft_16',['logical_or_t',['../structkumi_1_1function_1_1logical__or__t.html',1,'kumi::function']]]
 ];

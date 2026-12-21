@@ -16,6 +16,13 @@
     <filename>structkumi_1_1array.html</filename>
     <templarg>typename T</templarg>
     <templarg>std::size_t N</templarg>
+    <member kind="typedef">
+      <type>std::remove_cvref_t&lt; T &gt;</type>
+      <name>value_type</name>
+      <anchorfile>structkumi_1_1array.html</anchorfile>
+      <anchor>aac8211123642828dee5a3ccaccca032c</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="function">
       <type>constexpr array &amp;</type>
       <name>operator=</name>
@@ -59,18 +66,18 @@
       <arglist>(kumi::index_t&lt; I &gt;) const &amp;noexcept</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>explicit</name>
+      <type>constexpr</type>
+      <name>operator array&lt; U, N &gt;</name>
       <anchorfile>structkumi_1_1array.html</anchorfile>
-      <anchor>a10bef61fd0a02e497478798c7333237b</anchor>
-      <arglist>(!std::convertible_to&lt; T const &amp;, U &gt;) const expr operator array&lt; U</arglist>
+      <anchor>ae67d4d90707f169fc4621060ae3e42ed</anchor>
+      <arglist>() const noexcept(std::is_nothrow_constructible_v&lt; U, T const &amp; &gt;)</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>explicit</name>
+      <type>constexpr</type>
+      <name>operator array&lt; U, N &gt;</name>
       <anchorfile>structkumi_1_1array.html</anchorfile>
-      <anchor>ad5ba7415a64f543253b7b09e85797a92</anchor>
-      <arglist>(!std::convertible_to&lt; T &amp;, U &gt;) const expr operator array&lt; U</arglist>
+      <anchor>ae3d834428b53fbf0c107fed52f6b9d41</anchor>
+      <arglist>() noexcept(std::is_nothrow_constructible_v&lt; U, T &amp; &gt;)</arglist>
     </member>
     <member kind="function">
       <type>std::basic_ostream&lt; CharT, Traits &gt; &amp;</type>
@@ -163,19 +170,33 @@
       <anchor>a6252775167e7b3740075a16689c7e278</anchor>
       <arglist>(array&lt; T, N &gt; const &amp;&amp;arg) noexcept</arglist>
     </member>
-    <member kind="function">
-      <type></type>
-      <name>explicit</name>
+    <member kind="function" static="yes">
+      <type>static constexpr auto</type>
+      <name>size</name>
       <anchorfile>structkumi_1_1array.html</anchorfile>
-      <anchor>a10bef61fd0a02e497478798c7333237b</anchor>
-      <arglist>(!std::convertible_to&lt; T const &amp;, U &gt;) const expr operator array&lt; U</arglist>
+      <anchor>a410f80f507045428a44524217c1b76c8</anchor>
+      <arglist>() noexcept</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static constexpr auto</type>
+      <name>empty</name>
+      <anchorfile>structkumi_1_1array.html</anchorfile>
+      <anchor>a201918df6d56577d020ce6a0dc949027</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>explicit</name>
+      <type>constexpr</type>
+      <name>operator array&lt; U, N &gt;</name>
       <anchorfile>structkumi_1_1array.html</anchorfile>
-      <anchor>ad5ba7415a64f543253b7b09e85797a92</anchor>
-      <arglist>(!std::convertible_to&lt; T &amp;, U &gt;) const expr operator array&lt; U</arglist>
+      <anchor>ae67d4d90707f169fc4621060ae3e42ed</anchor>
+      <arglist>() const noexcept(std::is_nothrow_constructible_v&lt; U, T const &amp; &gt;)</arglist>
+    </member>
+    <member kind="function">
+      <type>constexpr</type>
+      <name>operator array&lt; U, N &gt;</name>
+      <anchorfile>structkumi_1_1array.html</anchorfile>
+      <anchor>ae3d834428b53fbf0c107fed52f6b9d41</anchor>
+      <arglist>() noexcept(std::is_nothrow_constructible_v&lt; U, T &amp; &gt;)</arglist>
     </member>
     <member kind="function">
       <type>constexpr auto</type>
@@ -1316,18 +1337,18 @@
       <arglist>(Id const &amp;) const &amp;noexcept</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>explicit</name>
+      <type>constexpr</type>
+      <name>operator tuple&lt; Us... &gt;</name>
       <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>ab932ad9cad261df1f0d2edfe464c23fe</anchor>
-      <arglist>(!(std::is_convertible_v&lt; Ts const &amp;, Us &gt; &amp;&amp;...)) const expr operator tuple&lt; Us... &gt;() const noexcept((std::is_nothrow_constructible_v&lt; Us, Ts const &amp; &gt; &amp;&amp;...))</arglist>
+      <anchor>a12c275e834c2ddc21c4529d4585b6686</anchor>
+      <arglist>() const noexcept((std::is_nothrow_constructible_v&lt; Us, Ts const &amp; &gt; &amp;&amp;...))</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>explicit</name>
+      <type>constexpr</type>
+      <name>operator tuple&lt; Us... &gt;</name>
       <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>a9aeeec894f606cd3efb3c66f8414c931</anchor>
-      <arglist>(!(std::is_convertible_v&lt; Ts &amp;, Us &gt; &amp;&amp;...)) const expr operator tuple&lt; Us... &gt;() noexcept((std::is_nothrow_constructible_v&lt; Us, Ts &amp; &gt; &amp;&amp;...))</arglist>
+      <anchor>a0fa4e7c9cde66844acd0a7f129b6249c</anchor>
+      <arglist>() noexcept((std::is_nothrow_constructible_v&lt; Us, Ts &amp; &gt; &amp;&amp;...))</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static constexpr auto</type>
@@ -1617,18 +1638,18 @@
       <arglist>(Id const &amp;) const &amp;noexcept</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>explicit</name>
+      <type>constexpr</type>
+      <name>operator tuple&lt; Us... &gt;</name>
       <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>ab932ad9cad261df1f0d2edfe464c23fe</anchor>
-      <arglist>(!(std::is_convertible_v&lt; Ts const &amp;, Us &gt; &amp;&amp;...)) const expr operator tuple&lt; Us... &gt;() const noexcept((std::is_nothrow_constructible_v&lt; Us, Ts const &amp; &gt; &amp;&amp;...))</arglist>
+      <anchor>a12c275e834c2ddc21c4529d4585b6686</anchor>
+      <arglist>() const noexcept((std::is_nothrow_constructible_v&lt; Us, Ts const &amp; &gt; &amp;&amp;...))</arglist>
     </member>
     <member kind="function">
-      <type></type>
-      <name>explicit</name>
+      <type>constexpr</type>
+      <name>operator tuple&lt; Us... &gt;</name>
       <anchorfile>structkumi_1_1tuple.html</anchorfile>
-      <anchor>a9aeeec894f606cd3efb3c66f8414c931</anchor>
-      <arglist>(!(std::is_convertible_v&lt; Ts &amp;, Us &gt; &amp;&amp;...)) const expr operator tuple&lt; Us... &gt;() noexcept((std::is_nothrow_constructible_v&lt; Us, Ts &amp; &gt; &amp;&amp;...))</arglist>
+      <anchor>a0fa4e7c9cde66844acd0a7f129b6249c</anchor>
+      <arglist>() noexcept((std::is_nothrow_constructible_v&lt; Us, Ts &amp; &gt; &amp;&amp;...))</arglist>
     </member>
     <member kind="function" static="yes">
       <type>static constexpr auto</type>
@@ -2505,6 +2526,13 @@
       <name>inclusive_scan_right</name>
       <anchorfile>group__kumi__inclusive__scan__right.html</anchorfile>
       <anchor>gab55848ee4bd1b0cc0f22015a2bac5047</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr kumi::index_t&lt; N &gt;</type>
+      <name>index</name>
+      <anchorfile>group__kumi__index.html</anchorfile>
+      <anchor>gafa1ac4e53441436fe2c0a1aca7a91e5f</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -4445,6 +4473,13 @@
     <name>kumi_function_bit_and</name>
     <title>kumi::function::bit_and</title>
     <filename>group__kumi__function__bit__and.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::function::boolean_and</type>
+      <name>kumi::function::bit_and</name>
+      <anchorfile>group__kumi__function__bit__and.html</anchorfile>
+      <anchor>ga1fe39b055acf816f388cbee8074e4f2c</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_bit_not</name>
@@ -4455,11 +4490,25 @@
     <name>kumi_function_bit_or</name>
     <title>kumi::function::bit_or</title>
     <filename>group__kumi__function__bit__or.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::function::boolean_or</type>
+      <name>kumi::function::bit_or</name>
+      <anchorfile>group__kumi__function__bit__or.html</anchorfile>
+      <anchor>gaa1b1067fcaada1da848ffdd80df9eb8c</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_bit_xor</name>
     <title>kumi::function::bit_xor</title>
     <filename>group__kumi__function__bit__xor.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::function::boolean_xor</type>
+      <name>kumi::function::bit_xor</name>
+      <anchorfile>group__kumi__function__bit__xor.html</anchorfile>
+      <anchor>gaf681e250bfdc1c005c864767d0c1639d</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_cartesian_strides</name>
@@ -4542,6 +4591,13 @@
     <name>kumi_function_logical_and</name>
     <title>kumi::function::logical_and</title>
     <filename>group__kumi__function__logical__and.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::function::logical_and_t</type>
+      <name>kumi::function::logical_and</name>
+      <anchorfile>group__kumi__function__logical__and.html</anchorfile>
+      <anchor>ga86dcf3df7faafa4f80e5363f56485d99</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_logical_not</name>
@@ -4552,6 +4608,13 @@
     <name>kumi_function_logical_or</name>
     <title>kumi::function::logical_or</title>
     <filename>group__kumi__function__logical__or.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::function::logical_or_t</type>
+      <name>kumi::function::logical_or</name>
+      <anchorfile>group__kumi__function__logical__or.html</anchorfile>
+      <anchor>ga8094682001a2f392aca0ca074d93b22a</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_minus</name>
@@ -4567,6 +4630,13 @@
     <name>kumi_function_multiplies</name>
     <title>kumi::function::multiplies</title>
     <filename>group__kumi__function__multiplies.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::function::numeric_prod</type>
+      <name>kumi::function::multiplies</name>
+      <anchorfile>group__kumi__function__multiplies.html</anchorfile>
+      <anchor>gadcb7f72c2a20d42543aa3b38a867e6f6</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_negate</name>
@@ -4577,6 +4647,13 @@
     <name>kumi_function_plus</name>
     <title>kumi::function::plus</title>
     <filename>group__kumi__function__plus.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::function::numeric_add</type>
+      <name>kumi::function::plus</name>
+      <anchorfile>group__kumi__function__plus.html</anchorfile>
+      <anchor>gab83f5dbd77ab8618b7925c9de6adb54d</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_remove_index_sequence</name>
@@ -4813,6 +4890,13 @@
     <name>kumi_index</name>
     <title>kumi::index</title>
     <filename>group__kumi__index.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::index_t&lt; N &gt;</type>
+      <name>kumi::index</name>
+      <anchorfile>group__kumi__index.html</anchorfile>
+      <anchor>gafa1ac4e53441436fe2c0a1aca7a91e5f</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_indexes</name>

@@ -184,7 +184,7 @@ template&lt;std::size_t N&gt; </div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
 <ul>
 <li><span class="tt">N</span>: Number of values</li>
-<li><span class="tt">Out</span>: Kind of product type to build, <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>&lt;&gt;</span> by default. Its template arguments are ignored.</li>
+<li><span class="tt">Out</span>: Kind of product type to build, <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;&gt;</span> by default. Its template arguments are ignored.</li>
 </ul>
 <h3 class="groupheader">Parameters </h3>
 <ul>
@@ -193,7 +193,7 @@ template&lt;std::size_t N&gt; </div>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A product type containing <span class="tt">v + k</span> converted to the type of <span class="tt">v</span>, for each <span class="tt">k</span> from 0 to <span class="tt">N - 1</span>. The <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of <span class="tt">Out</span> makes it, a <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of homogeneous values.">kumi::array</a>&lt;V, N&gt;</span> when <span class="tt">Out</span> is the default.</li>
+<li>A product type containing <span class="tt">v + k</span> converted to the type of <span class="tt">v</span>, for each <span class="tt">k</span> from 0 to <span class="tt">N - 1</span>. The <a class="el" href="structkumi_1_1builder.html" title="kumi::builder provides a generic way of defining a product type.">kumi::builder</a> of <span class="tt">Out</span> makes it, a <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;V, N&gt;</span> when <span class="tt">Out</span> is the default.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, <span class="keyword">typename</span> T, <span class="keyword">typename</span> Out = kumi::array&lt;&gt;&gt;</div>
@@ -204,7 +204,7 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::iota_t&lt;N, T, Out&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#gace6e022bb94a706731299b9d395ac10d">kumi::iota</a>.</p>
 <h2 class="groupheader">Example </h2>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>

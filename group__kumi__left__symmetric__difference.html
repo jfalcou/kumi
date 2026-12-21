@@ -168,7 +168,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>For variadic calls, the result is the symmetric difference of all arguments: the elements whose types appear in an odd number of the input sets, in argument order. For two arguments these are the elements of the first not in the second, followed by the elements of the second not in the first.</p>
-<p>On record types, this function operates on the underlying values, not on the fields themselves.</p>
+<p>For record types, this function uses the field values in place of the fields.</p>
 <dl class="section note"><dt>Note</dt><dd>This function does not take part in overload resolution if the input product types do not follow the same semantic. </dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="conceptkumi_1_1concepts_1_1follows__same__semantic.html" title="Concept specifying if a pack of types follows the same semantic.">concepts::follows_same_semantic</a></dd></dl>
 <h2 class="groupheader">Header file </h2>
@@ -179,7 +179,7 @@ Variables</h2></td></tr>
 <div class="line">  <span class="keyword">template</span>&lt;<a class="code hl_concept" href="conceptkumi_1_1concepts_1_1product__type.html">concepts::product_type</a>... Ts&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#ga56ae7d4f509448d561722b4165cf9b15">left_symmetric_difference</a>(Ts &amp;&amp;... ts);</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:77</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:80</div></div>
 <div class="ttc" id="agroup__kumi__left__symmetric__difference_html_ga56ae7d4f509448d561722b4165cf9b15"><div class="ttname"><a href="#ga56ae7d4f509448d561722b4165cf9b15">kumi::left_symmetric_difference</a></div><div class="ttdeci">constexpr left_symmetric_difference_t left_symmetric_difference</div><div class="ttdef"><b>Definition</b> symmetric_difference.hpp:96</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Parameters </h3>
@@ -199,7 +199,7 @@ Variables</h2></td></tr>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::left_symmetric_difference_t&lt;Ts...&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#ga56ae7d4f509448d561722b4165cf9b15">kumi::left_symmetric_difference</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga56ae7d4f509448d561722b4165cf9b15">kumi::left_symmetric_difference</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -217,7 +217,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; right &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__right__symmetric__difference_html_ga610ea1e244084b6cc61dde6aab0deb11"><div class="ttname"><a href="group__kumi__right__symmetric__difference.html#ga610ea1e244084b6cc61dde6aab0deb11">kumi::right_symmetric_difference</a></div><div class="ttdeci">constexpr right_symmetric_difference_t right_symmetric_difference</div><div class="ttdef"><b>Definition</b> symmetric_difference.hpp:184</div></div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -235,7 +235,7 @@ Variables</h2></td></tr>
 <div class="line">  std::cout &lt;&lt; result &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; right &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

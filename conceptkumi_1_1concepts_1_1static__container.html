@@ -141,19 +141,21 @@ $(function(){initNavTree('conceptkumi_1_1concepts_1_1static__container.html','',
 
 <p><code>#include &lt;kumi/utils/concepts.hpp&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Concept specifying a type follows the Container Type semantic. </p>
-<p>A type <span class="tt">T</span> models <span class="tt">kumi::container</span> if it is a kumi::container of fixed size.</p>
+<div class="textblock"><p>Concept specifying a container whose size is known at compile time. </p>
+<p>A type <span class="tt">T</span> models <span class="tt"><a class="el" href="conceptkumi_1_1concepts_1_1static__container.html" title="Concept specifying a container whose size is known at compile time.">kumi::concepts::static_container</a></span> if it models <a class="el" href="conceptkumi_1_1concepts_1_1container.html" title="Concept specifying a type that exposes the members of a container.">kumi::concepts::container</a> and if <a class="el" href="group__kumi__has__static__size__v.html#gaaaac9da4c0098fbf974cd6917827dae4">kumi::has_static_size_v</a> is true for it.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Example types:</h2>
 <ul>
-<li>std::span&lt;T,N&gt;; </li>
+<li><span class="tt">std::span&lt;T,N&gt;;</span></li>
+<li><span class="tt">std::array&lt;T,N&gt;;</span></li>
+<li><span class="tt">T[N];</span> </li>
 </ul>
 </div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line">    <span class="keyword">concept </span><a class="code hl_concept" href="conceptkumi_1_1concepts_1_1static__container.html">static_container</a> = <a class="code hl_concept" href="conceptkumi_1_1concepts_1_1container.html">kumi::concepts::container&lt;T&gt;</a> &amp;&amp; <a class="code hl_variable" href="group__kumi__has__static__size__v.html#gaaaac9da4c0098fbf974cd6917827dae4">kumi::has_static_size_v&lt;std::remove_cvref_t&lt;T&gt;</a>&gt;</div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1container_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1container.html">kumi::concepts::container</a></div><div class="ttdoc">Concept specifying a type follows the Container Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:128</div></div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1static__container_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1static__container.html">kumi::concepts::static_container</a></div><div class="ttdoc">Concept specifying a type follows the Container Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:142</div></div>
-<div class="ttc" id="agroup__kumi__has__static__size__v_html_gaaaac9da4c0098fbf974cd6917827dae4"><div class="ttname"><a href="group__kumi__has__static__size__v.html#gaaaac9da4c0098fbf974cd6917827dae4">kumi::has_static_size_v</a></div><div class="ttdeci">constexpr bool has_static_size_v</div><div class="ttdef"><b>Definition</b> traits.hpp:404</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1container_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1container.html">kumi::concepts::container</a></div><div class="ttdoc">Concept specifying a type that exposes the members of a container.</div><div class="ttdef"><b>Definition</b> concepts.hpp:133</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1static__container_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1static__container.html">kumi::concepts::static_container</a></div><div class="ttdoc">Concept specifying a container whose size is known at compile time.</div><div class="ttdef"><b>Definition</b> concepts.hpp:150</div></div>
+<div class="ttc" id="agroup__kumi__has__static__size__v_html_gaaaac9da4c0098fbf974cd6917827dae4"><div class="ttname"><a href="group__kumi__has__static__size__v.html#gaaaac9da4c0098fbf974cd6917827dae4">kumi::has_static_size_v</a></div><div class="ttdeci">constexpr bool has_static_size_v</div><div class="ttdef"><b>Definition</b> traits.hpp:403</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

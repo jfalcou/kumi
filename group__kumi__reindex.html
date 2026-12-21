@@ -193,7 +193,7 @@ template&lt;<a class="el" href="conceptkumi_1_1concepts_1_1projection__map.html"
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A potentially nested product type corresponding to recursive applications of reorder. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">rule of the power types</a>.</li>
+<li>A potentially nested product type corresponding to recursive applications of reorder. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;kumi::concepts::product_type T, kumi::concepts::projection_map auto Indexes&gt;</div>
@@ -204,7 +204,7 @@ template&lt;<a class="el" href="conceptkumi_1_1concepts_1_1projection__map.html"
 <div class="line">      <span class="keyword">using </span>type = kumi::result::reindex_t&lt;T, Indexes&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#ga3594f15dbfba2f6fda0afc8d1542c449">kumi::reindex</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#ga3594f15dbfba2f6fda0afc8d1542c449">kumi::reindex</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -227,7 +227,7 @@ template&lt;<a class="el" href="conceptkumi_1_1concepts_1_1projection__map.html"
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__indexes_html_ga6882a4ada4935fa0fd4ef32ce3716ffb"><div class="ttname"><a href="group__kumi__indexes.html#ga6882a4ada4935fa0fd4ef32ce3716ffb">kumi::indexes</a></div><div class="ttdeci">consteval auto indexes(Ts...) noexcept</div><div class="ttdef"><b>Definition</b> projections.hpp:149</div></div>
 <div class="ttc" id="agroup__kumi__projection__map_html_ga0ac9f243b64bbbabc2bad542ca03c035"><div class="ttname"><a href="group__kumi__projection__map.html#ga0ac9f243b64bbbabc2bad542ca03c035">kumi::projection_map</a></div><div class="ttdeci">projection_map(Ts...) -&gt; projection_map&lt; Ts</div><div class="ttdef"><b>Definition</b> projections.hpp:130</div></div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -243,7 +243,7 @@ template&lt;<a class="el" href="conceptkumi_1_1concepts_1_1projection__map.html"
 <div class="line">  std::cout &lt;&lt; values &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; kumi::reindex&lt;basic&gt;(values) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -264,7 +264,7 @@ template&lt;<a class="el" href="conceptkumi_1_1concepts_1_1projection__map.html"
 <div class="line">  std::cout &lt;&lt; kumi::reindex&lt;stack&gt;(values) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">  std::cout &lt;&lt; kumi::reindex&lt;pairs&gt;(values) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 

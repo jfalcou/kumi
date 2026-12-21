@@ -141,7 +141,7 @@ $(function(){initNavTree('group__kumi__windows.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object creating a product type of product types, each containing <span class="tt">N</span> consecutive elements from <span class="tt">t</span>. Windows starts at 0 and advance by <span class="tt">1</span> element each time. </p>
+<div class="textblock"><p>Callable object cutting a product type into windows of <span class="tt">N</span> consecutive elements, one starting at each index. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -170,8 +170,8 @@ template&lt;std::size_t N&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>On record types, this function operates on elements as if they were ordered. The considered order is the order of declaration.</p>
-<dl class="section note"><dt>Note</dt><dd>Windows behaves like overlapping tiles: each inner product_type is a tile over <span class="tt">t</span> starting at index <span class="tt">tile_number</span>. All the windows are of the same size.</dd></dl>
+<p>The fields of a record type are taken in their declaration order, and each field keeps its name.</p>
+<p><span class="tt"><a class="el" href="#gade96292292ae11da69415a778ef45ad0">kumi::windows</a>&lt;N&gt;</span> is <a class="el" href="group__kumi__tiles.html" title="kumi::tiles">kumi::tiles</a> with <span class="tt">O</span> equal to 1.</p>
 <h2 class="groupheader">Header file </h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
 </div><!-- fragment --><h2 class="groupheader">Call Signature </h2>
@@ -180,19 +180,20 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">  <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, concepts::product_type T&gt;</div>
 <div class="line">  <span class="keyword">constexpr</span> <span class="keyword">auto</span> <a class="code hl_variable" href="#gade96292292ae11da69415a778ef45ad0">windows</a>(T &amp;&amp; t);</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__windows_html_gade96292292ae11da69415a778ef45ad0"><div class="ttname"><a href="#gade96292292ae11da69415a778ef45ad0">kumi::windows</a></div><div class="ttdeci">constexpr tiles_t&lt; N, 1 &gt; windows</div><div class="ttdef"><b>Definition</b> tiler.hpp:183</div></div>
+<div class="ttc" id="agroup__kumi__windows_html_gade96292292ae11da69415a778ef45ad0"><div class="ttname"><a href="#gade96292292ae11da69415a778ef45ad0">kumi::windows</a></div><div class="ttdeci">constexpr tiles_t&lt; N, 1 &gt; windows</div><div class="ttdef"><b>Definition</b> tiler.hpp:182</div></div>
 <div class="ttc" id="anamespacekumi_html"><div class="ttname"><a href="namespacekumi.html">kumi</a></div><div class="ttdoc">Main KUMI namespace.</div><div class="ttdef"><b>Definition</b> algorithm.hpp:11</div></div>
 </div><!-- fragment --><h3 class="groupheader">Template Parameters </h3>
 <ul>
-<li><span class="tt">N</span>: Size of the window to generate</li>
+<li><span class="tt">N</span>: Window size, from 1 to the size of <span class="tt">t</span></li>
 </ul>
 <h3 class="groupheader">Parameters </h3>
 <ul>
-<li><span class="tt">t</span>: Product Type from which to extract the windows</li>
+<li><span class="tt">t</span>: Product type to cut into windows</li>
 </ul>
 <h3 class="groupheader">Return value </h3>
 <ul>
-<li>A product type of product types, each containing <span class="tt">N</span> consecutive elements of <span class="tt">t</span>. Its kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">rule of the power types</a>.</li>
+<li>A product type of windows, whose kind follows the <a class="el" href="kumi_product.html#kumi_power_type" title="Power Type">power type</a> rule. With <span class="tt">n</span> the size of <span class="tt">t</span>, there are <span class="tt">n - N + 1</span> windows, and the window <span class="tt">k</span> contains the elements of <span class="tt">t</span> from index <span class="tt">k</span> to <span class="tt">k + N - 1</span>.</li>
+<li>Each window is built by the <a class="el" href="structkumi_1_1builder.html" title="kumi::builder">builder</a> of <span class="tt">t</span>, and an element of <span class="tt">t</span> of reference type stays a reference in it.</li>
 </ul>
 <h2 class="groupheader">Helper type </h2>
 <div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;std::<span class="keywordtype">size_t</span> N, kumi::concepts::product_type T&gt;</div>
@@ -203,7 +204,7 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">      <span class="keyword">using </span>type = kumi::result::windows_t&lt;N, T&gt;;</div>
 <div class="line">    };</div>
 <div class="line"> </div>
-</div><!-- fragment --><p>Computes the return type of a call to <a class="el" href="#gade96292292ae11da69415a778ef45ad0">kumi::windows</a></p>
+</div><!-- fragment --><p>The alias and its trait give the return type of <a class="el" href="#gade96292292ae11da69415a778ef45ad0">kumi::windows</a>.</p>
 <h2 class="groupheader">Examples </h2>
 <div class="tabbed"></div><div class="tabbed"><ul>
 <li><b class="tab-title">Tuple</b> <div class="fragment"><div class="line"></div>
@@ -236,7 +237,7 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">}</div>
 <div class="ttc" id="agroup__kumi__for__each_html_ga58c4bb5e62083b4b37396d39c6446164"><div class="ttname"><a href="group__kumi__for__each.html#ga58c4bb5e62083b4b37396d39c6446164">kumi::for_each</a></div><div class="ttdeci">constexpr for_each_t for_each</div><div class="ttdef"><b>Definition</b> for_each.hpp:138</div></div>
 <div class="ttc" id="agroup__kumi__to__ref_html_ga271223ada5937ca2e7ea77825b89b144"><div class="ttname"><a href="group__kumi__to__ref.html#ga271223ada5937ca2e7ea77825b89b144">kumi::to_ref</a></div><div class="ttdeci">constexpr to_ref_t to_ref</div><div class="ttdef"><b>Definition</b> to_ref.hpp:85</div></div>
-<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of heterogeneous values.</div><div class="ttdef"><b>Definition</b> tuple.hpp:35</div></div>
+<div class="ttc" id="astructkumi_1_1tuple_html"><div class="ttname"><a href="structkumi_1_1tuple.html">kumi::tuple</a></div><div class="ttdoc">Fixed-size collection of values of possibly different types.</div><div class="ttdef"><b>Definition</b> tuple.hpp:36</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Record</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -269,9 +270,9 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">  },w2);</div>
 <div class="line">  std::cout &lt;&lt; r &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;   </div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__kumi__values__of_html_gaa217e07b135cc3295e25689ac4ac2933"><div class="ttname"><a href="group__kumi__values__of.html#gaa217e07b135cc3295e25689ac4ac2933">kumi::values_of</a></div><div class="ttdeci">constexpr values_of_t values_of</div><div class="ttdef"><b>Definition</b> tuple.hpp:940</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:664</div></div>
-<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of heterogeneous fields with distinct labels.</div><div class="ttdef"><b>Definition</b> record.hpp:36</div></div>
+<div class="ttc" id="agroup__kumi__values__of_html_gaa217e07b135cc3295e25689ac4ac2933"><div class="ttname"><a href="group__kumi__values__of.html#gaa217e07b135cc3295e25689ac4ac2933">kumi::values_of</a></div><div class="ttdeci">constexpr values_of_t values_of</div><div class="ttdef"><b>Definition</b> tuple.hpp:944</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:676</div></div>
+<div class="ttc" id="astructkumi_1_1record_html"><div class="ttname"><a href="structkumi_1_1record.html">kumi::record</a></div><div class="ttdoc">Fixed-size collection of fields with distinct labels and possibly different types.</div><div class="ttdef"><b>Definition</b> record.hpp:40</div></div>
 </div><!-- fragment --></li>
 <li><b class="tab-title">Array</b> <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -293,7 +294,7 @@ template&lt;std::size_t N&gt; </div>
 <div class="line">  <a class="code hl_variable" href="group__kumi__for__each.html#ga58c4bb5e62083b4b37396d39c6446164">kumi::for_each</a>([](<span class="keyword">auto</span> tile) { <a class="code hl_function" href="structkumi_1_1array.html#a2a236814b119c1e3e0b1cc5ce062c282">get&lt;0&gt;</a>(tile)++; }, w2);</div>
 <div class="line">  std::cout &lt;&lt; t &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of homogeneous values.</div><div class="ttdef"><b>Definition</b> array.hpp:43</div></div>
+<div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
 </div><!-- fragment --></li>
 </ul>
 </div><div class="tabbed"></div> 
