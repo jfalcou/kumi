@@ -44,10 +44,10 @@
 //! The [projection](https://en.wikipedia.org/wiki/Projection_(relational_algebra)) of relational algebra is the image
 //! of a relation under this map: it applies the map to every tuple of the relation and returns the set of the results,
 //! in which two tuples equal at the chosen indices become one. In the unnamed perspective of
-//! [Abiteboul, Hull, and Vianu](@ref references_texts), section 4.4, whose tuples take their components in a single
-//! domain of values, its indices form any sequence, repetitions included. In their named perspective, where a tuple
-//! maps attributes to values (section 3.2), the projection of section 4.4 takes a set of attributes, without repetition
-//! and without order.
+//! [Abiteboul, Hull, and Vianu](@ref references_texts), section 4.4, a tuple of arity \f$ n \f$ is an element of
+//! \f$ \mathrm{dom}^n \f$, and the indices of a projection can form any sequence, repetitions included. In their named
+//! perspective, where a tuple maps attributes to values (section 3.2), the projection of section 4.4 takes a set of
+//! attributes, without repetition and without order.
 //!
 //! The product has two further properties:
 //!
@@ -75,12 +75,11 @@
 //!   component of a non-empty kumi::tuple, \f$ \pi_1 \f$ and \f$ \pi_n \f$. On a kumi::record, they return the value of
 //!   the first and the last field, where `get` by index returns the field.
 //! - **Projection onto several indices**:
-//!   - kumi::reorder computes \f$ \pi_{i_1, \dots, i_k} \f$ for any sequence of indices,
-//!     `reorder<i - 1>` returning a product of one component. On a kumi::tuple, it stores copies of the components,
-//!     without their reference or `const` qualifier.
-//!   - kumi::extract takes the indices in increasing order, from `B` to `E` by steps of `S`, and kumi::filter the
-//!     indices of the components whose stored type, a reference included, satisfies a predicate. Both keep the
-//!     element types of their argument, references and `const` included.
+//!   - kumi::reorder computes \f$ \pi_{i_1, \dots, i_k} \f$ for any sequence of indices, a single index giving a
+//!     product of one component.
+//!   - kumi::extract keeps the components whose indices go from `B` inclusive to `E` exclusive in steps of `S`.
+//!   - kumi::filter keeps the components whose stored type satisfies a predicate, reference qualifiers included.
+//!   - These three algorithms keep the element types of their argument, references and `const` included.
 //!   - kumi::pop_front, kumi::pop_back, kumi::remove, kumi::reverse, kumi::rotate_left, kumi::rotate_right,
 //!     kumi::filter_not, kumi::unique, and kumi::all_unique compute such projections as well.
 //! - **Pair of projections**: kumi::split and kumi::partition return the pair \f$ (f(x), g(x)) \f$ of two
@@ -95,45 +94,67 @@
 //!
 //! @section kumi_power_type Power Type
 //!
-//! A **power type** \f$ T^n \f$ is the product of \f$ n \f$ copies of one type \f$ T \f$, isomorphic to the homogeneous
-//! product \f$ T \times \dots \times T \f$ and to the function type \f$ \{0, \dots, n - 1\} \to T \f$ from the indices
-//! to the components, the array of \f$ n \f$ values of type \f$ T \f$.
+//! A **power type** \f$ T^n \f$ is the product \f$ T \times \dots \times T \f$ of \f$ n \f$ copies of one type
+//! \f$ T \f$. It is isomorphic to the function type \f$ \{1, \dots, n\} \to T \f$ from the indices to the
+//! components. A value of \f$ T^n \f$ is an array of \f$ n \f$ values of type \f$ T \f$.
 //!
-//! Its cardinality is \f$ \mathrm{Card}(T)^n \f$, and \f$ T^0 \f$, the array without components, is isomorphic to the
-//! unit type 1, the identity element of the product.
+//! Its cardinality is \f$ \mathrm{Card}(T)^n \f$. The type \f$ T^0 \f$ has no component and is isomorphic to the unit
+//! type 1, which is the identity element of the product up to isomorphism.
 //!
-//! Since every component of a power type has the type \f$ T \f$, an index known only at run time selects a value of
+//! Since every component of a power type has the type \f$ T \f$, an index known only at run time can select a value of
 //! type \f$ T \f$. In a type system without dependent types, the same index into a heterogeneous product yields at most
-//! a value of the sum of the component types, a `std::variant` in C++, and only a compile-time index yields the
+//! a value of the sum of the component types, which is `std::variant` in C++. Only a compile-time index yields the
 //! component at its own type.
 //!
-//! The library keeps the two notions apart:
+//! **KUMI** indexes every product type at compile time only, and the single element type of a power type determines the
+//! kind of an algorithm's result.
 //!
-//! - kumi::array models kumi::concepts::power_type for any element type, references and `const` types included.
+//! kumi::array and a kumi::tuple of equal element types both represent \f$ T^n \f$. **KUMI** treats as power types the
+//! types that declare their element type as `value_type`:
+//!
+//! - kumi::array and std::array model kumi::concepts::power_type for any element type, references and `const` types
+//!   included.
 //! - kumi::tuple of equal element types has no `value_type`, and models kumi::concepts::homogeneous_product_type but
 //!   not kumi::concepts::power_type.
 //!
 //! kumi::array (see @ref kumi_array_related) is indexed at compile time only, through `operator[]` with a
-//! kumi::index_t, as `a[1_c]`. The empty `kumi::array{}` deduces to `kumi::array<void, 0>`, the identity of the power
-//! types.
+//! kumi::index_t, as `a[1_c]`.
 //!
-//! An algorithm on a power type returns a kumi::array when the components of its result share one type, as kumi::map
-//! does with a function that returns one type, and a kumi::tuple once they differ, as kumi::push_back of a `double`
-//! onto an array of `int` does. kumi::builder gives the result on another product type, and on a power type with a
-//! builder of its own.
+//! The empty `kumi::array{}` deduces to `kumi::array<void, 0>`, and kumi::cat of a non-empty kumi::array and
+//! `kumi::array{}`, in either order, gives that array.
+//!
+//! The **kind** of a product type is kumi::array, kumi::tuple, or kumi::record for an instance of these templates, and
+//! the type itself for a user-defined product type. An algorithm gives its result the kind that the kumi::builder of
+//! its input makes. With several inputs, kumi::map uses the builder of its first input, while kumi::cat and kumi::zip
+//! use the builder of their kumi::common_product_type.
+//!
+//! - On a power type, the result is a kumi::array when the components of the result have one type, and a kumi::tuple
+//!   when they differ. kumi::map with a function returning one type gives a kumi::array, and kumi::push_back of a
+//!   `double` onto an array of `int` gives a kumi::tuple. kumi::tiles of a kumi::array thus gives a kumi::array when
+//!   its tiles have one size, and a kumi::tuple when the last one is shorter.
+//! - On a record type, the result is a kumi::record when its components are fields, and a kumi::tuple otherwise.
+//!   kumi::map gives a kumi::record, and kumi::tiles gives a kumi::tuple of records.
+//! - On any other product type, kumi::tuple, std::pair, and std::tuple included, the result is a kumi::tuple.
+//! - On a type whose kumi::builder is specialized, the result is the product type that the builder makes when the
+//!   components are valid arguments of the builder, and a kumi::array or a kumi::tuple made by the builders of
+//!   **KUMI** otherwise.
+//!
+//! An empty result is `kumi::array<>` on a power type, `kumi::record<>` on a record type, and `kumi::tuple<>`
+//! otherwise.
 //!
 //! kumi::zip, kumi::zip_min, kumi::zip_max, and kumi::cartesian_product return a kumi::tuple whatever their inputs.
 //! Their result is a sequence of groups, each made of one element of each input, so kumi::zip of two
 //! `kumi::array<int, 3>` returns a kumi::tuple of three `kumi::array<int, 2>`.
 //!
-//! The groups can differ in type, and the elements of a kumi::array all have one type.
+//! The groups differ in type when an input has components of different types. A kumi::array cannot contain such groups,
+//! since its elements all have one type.
 //!
-//! kumi::zip_max completes the shorter inputs with kumi::none, so its groups differ in type as soon as the sizes of the
-//! inputs differ. With a kumi::array for equal sizes and a kumi::tuple otherwise, the kind of the result would change
-//! with the sizes of the inputs.
+//! kumi::zip_max pads the shorter inputs with the kumi::unit value kumi::none, so its groups differ in type whenever
+//! the input sizes differ. With a kumi::array for equal sizes and a kumi::tuple otherwise, the kind of the result
+//! would change with the input sizes.
 //!
 //! kumi::tuple stores the elements of a homogeneous tuple of size greater than 1 as an array, when they are neither
-//! references nor empty types.
+//! references nor empty types. This storage leaves the interface of kumi::tuple unchanged.
 //!
 //! The tuple types of the C++ standard library model kumi::concepts::product_type as they are, which lets every
 //! algorithm of **KUMI** accept them without conversion, and each of them has a counterpart in the library:
@@ -156,9 +177,9 @@
 //!
 //! @section kumi_record_type Record Type
 //!
-//! A **record type** \f$ \{l_1 : T_1, \dots, l_n : T_n\} \f$ designates its components by labels, distinct from each
-//! other, instead of positions, and it is the product \f$ \prod_{l \in L} T_l \f$ indexed by a finite set \f$ L \f$ of
-//! labels. Its values are the [records](https://en.wikipedia.org/wiki/Record_(computer_science))
+//! A **record type** \f$ \{l_1 : T_1, \dots, l_n : T_n\} \f$ designates its components by distinct labels instead of
+//! positions, and it is isomorphic to the product \f$ \prod_{l \in L} T_l \f$ indexed by a finite set
+//! \f$ L \f$ of labels. Its values are the [records](https://en.wikipedia.org/wiki/Record_(computer_science))
 //! \f$ \{l_1 = x_1, \dots, l_n = x_n\} \f$, in the notation of [Pierce](@ref references_texts), section 11.8:
 //!
 //! \f[ \{l_1 = x_1, \dots, l_n = x_n\} : \{l_1 : T_1, \dots, l_n : T_n\} \f]
@@ -191,8 +212,8 @@
 //!
 //! A record also has an index order, the order in which its fields are declared, which `std::tuple_size`,
 //! `std::tuple_element`, and the `get` overloads that take an index expose. The positional algorithms that keep the
-//! fields of a record return a record, kumi::rotate_left and kumi::reverse among them, while an algorithm that adds a
-//! component without a label, such as kumi::push_back, does not accept a record.
+//! fields of a record, such as kumi::rotate_left and kumi::reverse, return a record, while an algorithm that adds a
+//! component without a label, such as kumi::push_back, returns a kumi::tuple of the fields and of that component.
 //!
 //! An access by index returns the field, whose type \f$ \{l : T\} \f$ combines the label and the type of the value,
 //! while an access by label returns the value, of type \f$ T \f$.

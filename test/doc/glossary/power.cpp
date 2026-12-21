@@ -32,7 +32,7 @@ int main()
   show("kumi::array{} is kumi::array<void, 0>",
        is_same_v<decltype(kumi::array{}), kumi::array<void, 0>>);
 
-  // an algorithm that mixes types returns a kumi::tuple
+  // kumi::map keeps one element type, and kumi::push_back of a double mixes two
   auto m = kumi::map([](int x) { return x * 2; }, a);
   auto p = kumi::push_back(a, 4.5);
   std::cout << m << " and " << p << '\n';
