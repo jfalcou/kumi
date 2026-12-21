@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 #define TTS_MAIN
+#include <tuple>
 #include <kumi/tuple.hpp>
 #include <kumi/algorithm/tiler.hpp>
 #include <kumi/algorithm/for_each.hpp>
@@ -64,4 +65,13 @@ TTS_CASE("Check constexpr kumi::windows behavior")
   TTS_CONSTEXPR_EQUAL(
     (kumi::windows<2>(t2)),
     (kumi::tuple{kumi::tuple{112, -18.f}, kumi::tuple{-18.f, kumi::tuple{'1', long{22}, kumi::str{"Yes"}}}}));
+};
+
+TTS_CASE("Check kumi::windows of the full size builds its tile like the smaller ones")
+{
+  using t = std::tuple<int, double>;
+
+  TTS_TYPE_IS((kumi::result::windows_t<1, t>), (kumi::tuple<kumi::tuple<int>, kumi::tuple<double>>));
+  TTS_TYPE_IS((kumi::result::windows_t<2, t>), (kumi::tuple<kumi::tuple<int, double>>));
+  TTS_TYPE_IS((kumi::result::chunks_t<2, t>), (kumi::tuple<kumi::tuple<int, double>>));
 };
