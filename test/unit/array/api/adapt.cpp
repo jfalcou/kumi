@@ -8,6 +8,7 @@
 #define TTS_MAIN
 #include <kumi/array.hpp>
 #include <kumi/algorithm.hpp>
+#include <kumi/operator.hpp>
 #include <tts/tts.hpp>
 #include <array>
 #include <concepts>
@@ -173,4 +174,19 @@ TTS_CASE("Check algorithms on a power type whose builder takes any components")
   TTS_TYPE_IS(decltype(reversed), (std::array<float, 2>));
   TTS_EQUAL(popped, (kumi::array{2.f}));
   TTS_EQUAL(reversed, (std::array{2.f, 1.f}));
+};
+
+TTS_CASE("Check element-wise operators on lvalues of a power type with its own builder")
+{
+  using namespace kumi::elementwise;
+  point p{1, 2};
+  point const q{3, 4};
+
+  TTS_TYPE_IS(decltype(-point{1, 2}), point);
+  TTS_TYPE_IS(decltype(-p), point);
+  TTS_TYPE_IS(decltype(-q), point);
+  TTS_TYPE_IS(decltype(p + q), point);
+  TTS_TYPE_IS(decltype(q - p), point);
+  TTS_EQUAL((p + q).x, 4.f);
+  TTS_EQUAL((-q).y, -4.f);
 };
