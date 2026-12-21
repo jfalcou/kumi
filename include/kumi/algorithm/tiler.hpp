@@ -37,20 +37,15 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_tiles kumi::tiles
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
-  //!   `t`. Tiles starts at 0 and advance by `O` element each time.
+  //! @brief Callable object cutting a product type into tiles of `N` consecutive elements, one starting every `O`
+  //!   elements.
   //====================================================================================================================
   /**
     @ingroup kumi_tiles
 
     @var tiles
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
-
-    @note Tiles is the most general form of tiling each inner product_type is a tile over `t`
-          starting at index `O * tile_number`. The last tile is smaller when `O` does not divide
-          the size of `t` minus `N`.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
     @qualifier nodiscard
     @qualifier inline
@@ -73,23 +68,26 @@ namespace kumi
 
     @subgroupheader{Template Parameters}
 
-      - `N`: Size of the tile to generate
-      - `O`: Offset from the beginning of the previous tile
+      - `N`: Tile size, from 1 to the size of `t`
+      - `O`: Distance between the first elements of two consecutive tiles, at least 1
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type from which to extract the tiles
+      - `t`: Product type to cut into tiles
 
     @subgroupheader{Return value}
 
-      - A product type of product types, each containing at most `N` consecutive elements of `t` offset by O. Its kind
-        follows the [rule of the power types](@ref kumi_power_type).
+      - A product type of tiles, whose kind follows the [power type](@ref kumi_power_type) rule. With `n` the
+        size of `t`, the tile `k` contains the elements of `t` from index `k * O` to `min(k * O + N, n) - 1`. With `O`
+        at most `N`, there are `1 + ceil((n - N) / O)` tiles.
+      - Each tile is built by the [builder](@ref kumi::builder) of `t`, and an element of `t` of reference type stays
+        a reference in it.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/tiler.hpp tiles_t
 
-    Computes the return type of a call to kumi::tiles
+    The alias and its trait give the return type of kumi::tiles.
 
     @groupheader{Examples}
 
@@ -112,19 +110,17 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_windows kumi::windows
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
-  //!   `t`. Windows starts at 0 and advance by `1` element each time.
+  //! @brief Callable object cutting a product type into windows of `N` consecutive elements, one starting at each
+  //!   index.
   //====================================================================================================================
   /**
     @ingroup kumi_windows
 
     @var windows
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
-    @note Windows behaves like overlapping tiles: each inner product_type is a tile over `t`
-          starting at index `tile_number`. All the windows are of the same size.
+    `kumi::windows<N>` is [kumi::tiles](@ref kumi_tiles) with `O` equal to 1.
 
     @qualifier nodiscard
     @qualifier inline
@@ -147,22 +143,25 @@ namespace kumi
 
     @subgroupheader{Template Parameters}
 
-      - `N`: Size of the window to generate
+      - `N`: Window size, from 1 to the size of `t`
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type from which to extract the windows
+      - `t`: Product type to cut into windows
 
     @subgroupheader{Return value}
 
-      - A product type of product types, each containing `N` consecutive elements of `t`. Its kind follows the
-        [rule of the power types](@ref kumi_power_type).
+      - A product type of windows, whose kind follows the [power type](@ref kumi_power_type) rule. With `n`
+        the size of `t`, there are `n - N + 1` windows, and the window `k` contains the elements of `t` from index `k`
+        to `k + N - 1`.
+      - Each window is built by the [builder](@ref kumi::builder) of `t`, and an element of `t` of reference type
+        stays a reference in it.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/tiler.hpp windows_t
 
-    Computes the return type of a call to kumi::windows
+    The alias and its trait give the return type of kumi::windows.
 
     @groupheader{Examples}
 
@@ -185,20 +184,16 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_chunks kumi::chunks
   //! @ingroup kumi_restructurings
-  //! @brief Callable object creating a product type of product types, each containing `N` consecutive elements from
-  //!   `t`. Chunks starts at 0 and advance by `N` element each time.
+  //! @brief Callable object cutting a product type into non-overlapping chunks of `N` consecutive elements.
   //====================================================================================================================
   /**
     @ingroup kumi_chunks
 
     @var chunks
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
-    @note Chunks behaves like paving tiles: each inner product_type is a tile over `t`
-          starting at index `chunk_size * chunk_number`. The last chunk is smaller when the
-          size of the product_type is not a multiple of the chunk size.
+    `kumi::chunks<N>` is [kumi::tiles](@ref kumi_tiles) with `O` equal to `N`.
 
     @qualifier nodiscard
     @qualifier inline
@@ -221,22 +216,25 @@ namespace kumi
 
     @subgroupheader{Template Parameters}
 
-      - `N`: Size of the chunks to generate
+      - `N`: Chunk size, from 1 to the size of `t`
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type from which to extract the chunks
+      - `t`: Product type to cut into chunks
 
     @subgroupheader{Return value}
 
-      - A product type of product types, each containing at most `N` consecutive elements of `t`. Its kind follows
-        the [rule of the power types](@ref kumi_power_type).
+      - A product type of chunks, whose kind follows the [power type](@ref kumi_power_type) rule. With `n` the
+        size of `t`, there are `ceil(n / N)` chunks, and the chunk `k` contains the elements of `t` from index `k * N`
+        to `min((k + 1) * N, n) - 1`. The last chunk is shorter when `N` does not divide `n`.
+      - Each chunk is built by the [builder](@ref kumi::builder) of `t`, and an element of `t` of reference type stays
+        a reference in it.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/tiler.hpp chunks_t
 
-    Computes the return type of a call to kumi::chunks
+    The alias and its trait give the return type of kumi::chunks.
 
     @groupheader{Examples}
 

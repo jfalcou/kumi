@@ -11,7 +11,7 @@ int main()
   using namespace kumi::literals;
 
   auto r = kumi::record{"a"_id = 1, "b"_id = 'y', "c"_id = 3.f, "d"_id = short{55}
-                       ,"e"_id = -8, "f"_id = 66., "g"_id = "Pete"};
+                       ,"e"_id = -8, "f"_id = 66., "g"_id = 7u};
 
   auto w = kumi::tiles<2,3>(r); 
   std::cout << "  Standard Tiles" << "\n";

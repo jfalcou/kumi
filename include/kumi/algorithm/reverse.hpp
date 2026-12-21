@@ -21,15 +21,14 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_reverse kumi::reverse
   //! @ingroup kumi_index_projections
-  //! @brief Callable object reversing elements of a product type
+  //! @brief Callable object reversing the element order of a product type.
   //====================================================================================================================
   /**
     @ingroup kumi_reverse
 
     @var reverse
 
-    On record types, this function operates on elements as if they were ordered. The considered order is the order
-    of declaration.
+    The fields of a record type are taken in their declaration order, and each field keeps its name.
 
     @qualifier nodiscard
     @qualifier inline
@@ -46,23 +45,24 @@ namespace kumi
       namespace kumi
       {
         template<concepts::product_type T>
-        constexpr auto reverse(T && t) noexcept;
+        constexpr auto reverse(T && t);
       }
     @endcode
 
     @subgroupheader{Parameters}
 
-      - `t`: Product Type to reverse
+      - `t`: Product type to reverse
 
     @subgroupheader{Return value}
 
-      - A product type with the type of `t` and elements equal to (get<index<size_v<T> - 1 - Idx>>(t)...);
+      - A product type built by the [builder](@ref kumi::builder) of `t`, whose element `I` is the element `N - 1 - I`
+        of `t`, `N` being the size of `t`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/reverse.hpp reverse_t
 
-    Computes the return type of a call to kumi::reverse
+    The alias and its trait give the return type of kumi::reverse.
 
     @groupheader{Examples}
 

@@ -72,13 +72,15 @@ namespace kumi
       - `ts`: Product types to concatenate
 
     @subgroupheader{Return value}
-      - A product type made of all element of all input product types in order.
+      - A product type made of the elements of all inputs, in order, built by the
+        [builder](@ref kumi::builder) of their kumi::common_product_type.
+      - Record types with a common label cannot be concatenated, since a record has each label once.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/cat.hpp cat_t
 
-    Computes the return type of a call to kumi::cat
+    The alias and its trait give the return type of kumi::cat.
 
     @groupheader{Examples}
 
