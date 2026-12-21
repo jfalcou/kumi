@@ -574,8 +574,8 @@ namespace kumi
   /**
     @ingroup kumi_is_instance_of_v
 
-    The parameters of the template are either all types or all values. The result is false for a template that mixes
-    them, such as `std::array`, and for a type `T` or `U` with a reference or a cv-qualifier.
+    The parameters of the template are either all types, all values, or a type followed by a value, as in `std::array`
+    or kumi::array. The result is false for a type `T` or `U` with a reference or a cv-qualifier.
 
     @tparam T The type to inspect
     @tparam U An instance of the target template
@@ -596,6 +596,9 @@ namespace kumi
 
   template<template<auto...> class T, auto... Args1, auto... Args2>
   inline constexpr bool is_instance_of_v<T<Args1...>, T<Args2...>> = true;
+
+  template<template<typename, auto> class T, typename A1, auto N1, typename A2, auto N2>
+  inline constexpr bool is_instance_of_v<T<A1, N1>, T<A2, N2>> = true;
 
   template<typename T, typename U> struct is_instance_of
   {
