@@ -188,7 +188,7 @@ Example:</h2>
 <div class="ttc" id="agroup__kumi__map_html_gaeaba737291ba1085d77272eae38a016e"><div class="ttname"><a href="group__kumi__map.html#gaeaba737291ba1085d77272eae38a016e">kumi::map</a></div><div class="ttdeci">constexpr map_t map</div><div class="ttdef"><b>Definition</b> map.hpp:162</div></div>
 <div class="ttc" id="agroup__kumi__push__back_html_ga2d60bb8eaba1c8c697b0d4f1e9bf7ce6"><div class="ttname"><a href="group__kumi__push__back.html#ga2d60bb8eaba1c8c697b0d4f1e9bf7ce6">kumi::push_back</a></div><div class="ttdeci">constexpr push_back_t push_back</div><div class="ttdef"><b>Definition</b> push_pop.hpp:254</div></div>
 <div class="ttc" id="astructkumi_1_1array_html"><div class="ttname"><a href="structkumi_1_1array.html">kumi::array</a></div><div class="ttdoc">Fixed-size collection of values of one type.</div><div class="ttdef"><b>Definition</b> array.hpp:44</div></div>
-<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:676</div></div>
+<div class="ttc" id="astructkumi_1_1array_html_a2a236814b119c1e3e0b1cc5ce062c282"><div class="ttname"><a href="#a2a236814b119c1e3e0b1cc5ce062c282">kumi::array::get</a></div><div class="ttdeci">decltype(auto) constexpr get(array&lt; T, N &gt; &amp;t) noexcept</div><div class="ttdoc">Extracts the Ith element from a kumi::array.</div><div class="ttdef"><b>Definition</b> array.hpp:684</div></div>
 </div><!-- fragment --> </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
@@ -330,7 +330,9 @@ requires (!std::same_as&lt;T, U&gt;) &amp;&amp; (std::is_constructible_v&lt;U, T
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution unless <span class="tt">U</span> differs from <span class="tt">T</span> and can be constructed from a <span class="tt">T const&amp;</span>.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function does not participate in overload resolution unless <span class="tt">U</span> differs from <span class="tt">T</span> and can be constructed from a <span class="tt">T const&amp;</span>.</dd>
+<dd>
+EDG current implementation of explicit(bool) is broken so all conversions are implicit</dd></dl>
 <p>Zip-like code, such as an iterator over a structure of arrays, uses the conversion from a <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;T, N&gt;&amp;</span> to a <span class="tt"><a class="el" href="structkumi_1_1array.html" title="Fixed-size collection of values of one type.">kumi::array</a>&lt;T&amp;, N&gt;</span>.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Example :</h2>
