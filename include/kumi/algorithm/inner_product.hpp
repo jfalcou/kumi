@@ -107,20 +107,21 @@ namespace kumi
     @subgroupheader{Parameters}
 
       - `s1`: First product type to operate on
-      - `s2`:         Second product type to operate on
-      - `init`:       Initial value
-      - `sum`:        Binary callable function to use as the sum operations
-      - `prod`:       Binary callable function to use as the product operations
+      - `s2`: Second product type to operate on
+      - `init`: Initial value
+      - <tt>%sum</tt>: Binary callable to use as the sum operation
+      - <tt>%prod</tt>: Binary callable to use as the product operation
 
     @subgroupheader{Return value}
 
-      - The inner product of `s1` and `s2` using the provided binary operations.
+      - `sum(... sum(init, prod(get<0>(s1), get<0>(s2))) ..., prod(get<N-1>(s1), get<N-1>(s2)))`, `N` being the size of
+        `s1` and `s2`. On empty product types, the result is `init`.
 
     @groupheader{Helper type}
 
     @snippet include/kumi/algorithm/inner_product.hpp  inner_product_t
 
-    Computes the return type of a call to kumi::inner_product
+    The alias and its trait give the return type of kumi::inner_product.
 
     @groupheader{Examples}
 

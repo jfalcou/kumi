@@ -53,7 +53,7 @@ namespace kumi::function
   /**
     @ingroup kumi_functional
     @class boolean_and
-    @brief `logical and` monoid whose identity element is `true`.
+    @brief Bitwise AND monoid whose identity element is `true`.
   **/
   //====================================================================================================================
   struct boolean_and
@@ -73,7 +73,7 @@ namespace kumi::function
   /**
     @ingroup kumi_functional
     @class boolean_or
-    @brief `logical or` monoid whose identity element is `false`.
+    @brief Bitwise OR monoid whose identity element is `false`.
   **/
   //====================================================================================================================
   struct boolean_or
@@ -93,7 +93,7 @@ namespace kumi::function
   /**
     @ingroup kumi_functional
     @class boolean_xor
-    @brief `logical xor` monoid whose identity element is `false`.
+    @brief Bitwise XOR monoid whose identity element is `false`.
   **/
   //====================================================================================================================
   struct boolean_xor
@@ -154,11 +154,17 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_plus kumi::function::plus
   //! @ingroup kumi_functional
-  //! @brief Callable object matching the `kumi::numeric_add` monoid, usable with kumi::algorithm.
+  //! @brief Callable object of the kumi::function::numeric_add monoid.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_plus
+
+    `kumi::function::plus` adds its two arguments with `+`, and its identity is `0`.
+    It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/functional/monoid.cpp plus
   **/
   //==================================================================================================================//
   inline constexpr kumi::function::numeric_add plus{};
@@ -166,11 +172,17 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_multiplies kumi::function::multiplies
   //! @ingroup kumi_functional
-  //! @brief Callable object matching the `kumi::numeric_prod` monoid, usable with kumi::algorithm.
+  //! @brief Callable object of the kumi::function::numeric_prod monoid.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_multiplies
+
+    `kumi::function::multiplies` multiplies its two arguments with `*`, and its identity is `1`.
+    It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/functional/monoid.cpp multiplies
   **/
   //==================================================================================================================//
   inline constexpr kumi::function::numeric_prod multiplies{};
@@ -178,11 +190,17 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_bit_and kumi::function::bit_and
   //! @ingroup kumi_functional
-  //! @brief Callable object matching the `kumi::boolean_and` monoid, usable with kumi::algorithm.
+  //! @brief Callable object of the kumi::function::boolean_and monoid.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_bit_and
+
+    `kumi::function::bit_and` applies `&` to its two arguments, and its identity is `true`.
+    It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/functional/monoid.cpp bit_and
   **/
   //==================================================================================================================//
   inline constexpr kumi::function::boolean_and bit_and{};
@@ -190,11 +208,17 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_bit_or kumi::function::bit_or
   //! @ingroup kumi_functional
-  //! @brief Callable object matching the `kumi::boolean_or` monoid, usable with kumi::algorithm.
+  //! @brief Callable object of the kumi::function::boolean_or monoid.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_bit_or
+
+    `kumi::function::bit_or` applies `|` to its two arguments, and its identity is `false`.
+    It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/functional/monoid.cpp bit_or
   **/
   //==================================================================================================================//
   inline constexpr kumi::function::boolean_or bit_or{};
@@ -202,11 +226,17 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_bit_xor kumi::function::bit_xor
   //! @ingroup kumi_functional
-  //! @brief Callable object matching the `kumi::boolean_xor` monoid, usable with kumi::algorithm.
+  //! @brief Callable object of the kumi::function::boolean_xor monoid.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_bit_xor
+
+    `kumi::function::bit_xor` applies `^` to its two arguments, and its identity is `false`.
+    It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/functional/monoid.cpp bit_xor
   **/
   //==================================================================================================================//
   inline constexpr kumi::function::boolean_xor bit_xor{};
@@ -214,11 +244,17 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_logical_and kumi::function::logical_and
   //! @ingroup kumi_functional
-  //! @brief Callable object matching the `kumi::logical_and_t` monoid, usable with kumi::algorithm.
+  //! @brief Callable object of the kumi::function::logical_and_t monoid.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_logical_and
+
+    `kumi::function::logical_and` applies `&&` to its two arguments, and its identity is `true`.
+    It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/functional/monoid.cpp logical_and
   **/
   //==================================================================================================================//
   inline constexpr kumi::function::logical_and_t logical_and{};
@@ -226,11 +262,17 @@ namespace kumi::function
   //====================================================================================================================
   //! @defgroup kumi_function_logical_or kumi::function::logical_or
   //! @ingroup kumi_functional
-  //! @brief Callable object matching the `kumi::logical_or_t` monoid, usable with kumi::algorithm.
+  //! @brief Callable object of the kumi::function::logical_or_t monoid.
   //====================================================================================================================
   //==================================================================================================================//
   /**
     @ingroup kumi_function_logical_or
+
+    `kumi::function::logical_or` applies `||` to its two arguments, and its identity is `false`.
+    It models kumi::concepts::monoid, the kind of callable the reductions and the scans take.
+
+    @groupheader{Example}
+    @snippet{trimleft} doc/functional/monoid.cpp logical_or
   **/
   //==================================================================================================================//
   inline constexpr kumi::function::logical_or_t logical_or{};
