@@ -110,3 +110,12 @@ TTS_CASE("Check scans of 128 elements")
   TTS_EQUAL(kumi::inclusive_scan_right(add, ones, 0), kumi::reverse(kumi::iota<128>(1)));
   TTS_EQUAL(kumi::exclusive_scan_right(add, ones, 0), kumi::reverse(kumi::iota<128>(0)));
 };
+
+TTS_CASE("Check scans with kumi::function::bit_and on integers")
+{
+  constexpr auto t = kumi::array{6, 3, 7};
+
+  TTS_CONSTEXPR_EQUAL(kumi::inclusive_scan_left(kumi::function::bit_and, t), (kumi::array{6, 2, 2}));
+  TTS_CONSTEXPR_EQUAL(kumi::inclusive_scan_right(kumi::function::bit_and, t), (kumi::array{2, 3, 7}));
+  TTS_CONSTEXPR_EQUAL(kumi::inclusive_scan_left(kumi::function::bit_and, kumi::array{6U, 3U}), (kumi::array{6U, 2U}));
+};

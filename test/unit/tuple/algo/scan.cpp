@@ -269,3 +269,11 @@ TTS_CASE("Check scans of elements without a copy constructor")
   TTS_EQUAL(kumi::inclusive_scan_right(right, t, 0), (kumi::tuple{6, 5, 3}));
   TTS_EQUAL(kumi::exclusive_scan_right(right, t, 0), (kumi::tuple{5, 3, 0}));
 };
+
+TTS_CASE("Check scans with kumi::function::bit_and on integers")
+{
+  constexpr auto t = kumi::tuple{6, 3UL, short{7}};
+
+  TTS_CONSTEXPR_EQUAL(kumi::inclusive_scan_left(kumi::function::bit_and, t), (kumi::tuple{6, 2UL, 2UL}));
+  TTS_CONSTEXPR_EQUAL(kumi::inclusive_scan_right(kumi::function::bit_and, t), (kumi::tuple{2UL, 3UL, 7}));
+};

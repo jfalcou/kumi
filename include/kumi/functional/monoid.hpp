@@ -53,13 +53,13 @@ namespace kumi::function
   /**
     @ingroup kumi_functional
     @class boolean_and
-    @brief Bitwise AND monoid whose identity element is `true`.
+    @brief Bitwise AND monoid whose identity element is a value with all bits set.
   **/
   //====================================================================================================================
   struct boolean_and
   {
     /// Identity/neutral element of the monoid
-    static constexpr bool identity{true};
+    static constexpr auto identity{~0};
 
     template<typename T1, typename T2>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T1&& a, T2&& b) const noexcept(noexcept(KUMI_FWD(a) & KUMI_FWD(b)))
