@@ -61,3 +61,10 @@ TTS_CASE("Check record::transpose behavior")
                                    kumi::record{"c"_id = 3, "g"_id = 'c', "k"_id = 0.01f},
                                    kumi::record{"d"_id = 4, "h"_id = 'd', "l"_id = 0.001f}}));
 };
+
+TTS_CASE("Check record::transpose of a product type of non product types")
+{
+  constexpr auto row = kumi::record{"a"_id = 1, "b"_id = 2.5};
+
+  TTS_CONSTEXPR_EQUAL(kumi::transpose(row), (kumi::tuple{kumi::tuple{1}, kumi::tuple{2.5}}));
+};

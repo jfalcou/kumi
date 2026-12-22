@@ -14,4 +14,8 @@ int main()
 
   auto r = kumi::transpose( values );
   std::cout << r << "\n";
+
+  // Each element which is not a product type becomes a product type of its own
+  auto row = kumi::tuple{ 1, 'a', 0.1 };
+  std::cout << kumi::transpose( row ) << "\n";
 }

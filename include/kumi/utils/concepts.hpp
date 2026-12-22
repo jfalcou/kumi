@@ -47,11 +47,12 @@ namespace kumi
 
     template<typename T, std::size_t... N>
     inline constexpr bool can_transpose<T, std::index_sequence<N...>> =
-      ((kumi::size_v<kumi::stored_member_t<0, T>> == kumi::size_v<kumi::stored_member_t<N + 1, T>>) && ...);
+      (!kumi::is_product_type_v<std::remove_cvref_t<kumi::stored_member_t<N, T>>> && ...);
 
-    template<typename T>
-    concept supports_transpose =
-      (kumi::size_v<T> <= 1) || can_transpose<T, std::make_index_sequence<kumi::size_v<T> - 1>>;
+    template<typename T, std::size_t... N>
+    requires(kumi::is_product_type_v<std::remove_cvref_t<kumi::stored_member_t<N, T>>> && ...)
+    inline constexpr bool can_transpose<T, std::index_sequence<N...>> =
+      ((kumi::size_v<kumi::stored_member_t<0, T>> == kumi::size_v<kumi::stored_member_t<N, T>>) && ...);
   }
 
   namespace concepts
