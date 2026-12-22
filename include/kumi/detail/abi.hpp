@@ -81,12 +81,14 @@
   frontend  always_inline              flatten             artificial
   --------  -------------------------  ------------------  ----------------
    EDG       __forceinline__            (not available)     (not available)
-   clang     [[clang::always_inline]]   (too aggressive)    [[gnu::artificial]]
-   gcc       [[gnu::always_inline]]     [[gnu::flatten]]    [[gnu::artificial]]
+   clang     [[clang::always_inline]]   (not used)          [[gnu::artificial]]
+   gcc       [[gnu::always_inline]]     (not used)          [[gnu::artificial]]
    msvc      [[msvc::forceinline]]      [[msvc::flatten]]   (not available)
 
   The device backend does not change the spelling: it is the frontend that parses it.
-  Flatten has been removed from clang as it already inlines too much
+
+  Flatten is left out under clang and gcc: it inlines the whole call tree of a public function, including the
+  callables a user passes.
 **/
 //======================================================================================================================
 #if defined(KUMI_DEBUG)
@@ -98,7 +100,7 @@
 #elif defined(KUMI_FRONTEND_CLANG)
 #define KUMI_ABI [[clang::always_inline, gnu::artificial]] KUMI_GPU inline
 #elif defined(KUMI_FRONTEND_GCC)
-#define KUMI_ABI [[using gnu: always_inline, flatten, artificial]] KUMI_GPU inline
+#define KUMI_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
 #elif defined(KUMI_FRONTEND_MSVC)
 #define KUMI_ABI [[msvc::forceinline, msvc::flatten]] KUMI_GPU inline
 #else
