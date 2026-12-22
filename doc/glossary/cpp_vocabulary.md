@@ -103,10 +103,12 @@ library provides sequence containers, such as `std::vector` and `std::array`, as
 `std::stack`. A sequence container of fixed size and contiguous storage resembles a homogeneous product type, and
 `std::array` models kumi::concepts::product_type.
 
-**KUMI** describes containers by two concepts of its own: kumi::concepts::container accepts the built-in arrays and the
-classes with the member types `value_type` and `size_type` and the functions `size`, `begin`, and `end`, and
-kumi::concepts::static_container adds a size known at compile time, read from a built-in array or from a class template
-of the form `Container<T, N>`:
+**KUMI** describes containers by two concepts of its own:
+
+- kumi::concepts::container accepts built-in arrays and classes that have the member types `value_type` and
+  `size_type` and the functions `size`, `begin`, and `end`.
+- kumi::concepts::static_container adds a size known at compile time, read from a built-in array, from a
+  `std::tuple_size` specialization, or from a class template of the form `Container<T, N>`.
 
 @godbolt{doc/glossary/vocabulary_containers.cpp}
 

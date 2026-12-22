@@ -25,6 +25,8 @@ Change Log {#kumi_changelog}
       `+ - * / % << >> & | ^`. Each operator applies the underlying C++ operation element-wise: the binary forms on
       every pair of elements of two product types, the unary ones to every element of a single one, and the compound
       assignment forms in place, returning a reference to the first operand.
+* Extend [`kumi::has_static_size_v`](@ref kumi_has_static_size_v) and
+  [`kumi::container_size_v`](@ref kumi_container_size_v) to the containers with a `std::tuple_size` specialization.
 
 ### Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
