@@ -5407,8 +5407,9 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const noexcept
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return KUMI_FWD(t);
-      else if constexpr ((R % kumi::size_v<T>) == 0) return KUMI_FWD(t);
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
+      else if constexpr ((R % kumi::size_v<T>) == 0)
+        return kumi::_::builder(KUMI_FWD(t), kumi::function::indexes_for<T>{});
       else
         return kumi::_::builder(KUMI_FWD(t),
                                 kumi::function::rotate_index_sequence<R % kumi::size_v<T>, kumi::size_v<T>>{});
@@ -5418,8 +5419,9 @@ namespace kumi
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return KUMI_FWD(t);
-      else if constexpr ((R % kumi::size_v<T>) == 0) return KUMI_FWD(t);
+      if constexpr (kumi::concepts::empty_product_type<T>) return kumi::_::make_as<T>{}();
+      else if constexpr ((R % kumi::size_v<T>) == 0)
+        return kumi::_::builder(KUMI_FWD(t), kumi::function::indexes_for<T>{});
       else
         return kumi::_::builder(
           KUMI_FWD(t),
