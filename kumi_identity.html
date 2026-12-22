@@ -200,7 +200,7 @@ Unit Type</h1>
 <div class="line">       <a class="code hl_concept" href="conceptkumi_1_1concepts_1_1unit__type.html">kumi::concepts::unit_type&lt;std::nullptr_t&gt;</a>);</div>
 <div class="line">  std::cout &lt;&lt; <span class="stringliteral">&quot;kumi::none prints as &quot;</span> &lt;&lt; kumi::none &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1unit__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1unit__type.html">kumi::concepts::unit_type</a></div><div class="ttdoc">Concept specifying a type represents a Unit Type.</div><div class="ttdef"><b>Definition</b> concepts.hpp:164</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1unit__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1unit__type.html">kumi::concepts::unit_type</a></div><div class="ttdoc">Concept specifying a type represents a Unit Type.</div><div class="ttdef"><b>Definition</b> concepts.hpp:165</div></div>
 </div><!-- fragment --><p>An empty class such as <span class="tt">struct unit {};</span> has a single value as well, yet it models no product-type concept of the library, since neither <span class="tt">std::tuple_size</span> nor <span class="tt">std::tuple_element</span> is specialized for it:</p>
 <div class="fragment"><div class="line"></div>
 <div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
@@ -219,7 +219,7 @@ Unit Type</h1>
 <div class="line">  show(<span class="stringliteral">&quot;struct unit is a unit type&quot;</span>, <a class="code hl_concept" href="conceptkumi_1_1concepts_1_1unit__type.html">kumi::concepts::unit_type&lt;unit&gt;</a>);</div>
 <div class="line">  show(<span class="stringliteral">&quot;struct unit is a product type&quot;</span>, <a class="code hl_concept" href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type&lt;unit&gt;</a>);</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:80</div></div>
+<div class="ttc" id="aconceptkumi_1_1concepts_1_1product__type_html"><div class="ttname"><a href="conceptkumi_1_1concepts_1_1product__type.html">kumi::concepts::product_type</a></div><div class="ttdoc">Concept specifying a type follows the Product Type semantic.</div><div class="ttdef"><b>Definition</b> concepts.hpp:81</div></div>
 </div><!-- fragment --><div class="section_buttons"></div><div class="section_buttons"><table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadLeft">Previous  </th><th class="markdownTableHeadRight">Next  </th></tr>

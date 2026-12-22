@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1075,
+    "branch_covered": 1077,
     "branch_percent": 79.4,
-    "branch_total": 1354,
+    "branch_total": 1356,
     "files": [
         {
             "branch_covered": 5,
@@ -340,16 +340,16 @@
             "line_total": 4
         },
         {
-            "branch_covered": 7,
+            "branch_covered": 9,
             "branch_percent": 100.0,
-            "branch_total": 7,
+            "branch_total": 9,
             "filename": "include/kumi/algorithm/transpose.hpp",
-            "function_covered": 7,
+            "function_covered": 11,
             "function_percent": 100.0,
-            "function_total": 7,
-            "line_covered": 7,
+            "function_total": 11,
+            "line_covered": 9,
             "line_percent": 100.0,
-            "line_total": 7
+            "line_total": 9
         },
         {
             "branch_covered": 0,
@@ -380,9 +380,9 @@
             "branch_percent": 100.0,
             "branch_total": 17,
             "filename": "include/kumi/algorithm/zip.hpp",
-            "function_covered": 57,
+            "function_covered": 58,
             "function_percent": 100.0,
-            "function_total": 57,
+            "function_total": 58,
             "line_covered": 15,
             "line_percent": 100.0,
             "line_total": 15
@@ -392,9 +392,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/detail/binder.hpp",
-            "function_covered": 1224,
+            "function_covered": 1233,
             "function_percent": 99.7,
-            "function_total": 1228,
+            "function_total": 1237,
             "line_covered": 20,
             "line_percent": 100.0,
             "line_total": 20
@@ -404,9 +404,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/detail/optimized.hpp",
-            "function_covered": 2544,
-            "function_percent": 98.6,
-            "function_total": 2581,
+            "function_covered": 2547,
+            "function_percent": 98.5,
+            "function_total": 2587,
             "line_covered": 9,
             "line_percent": 100.0,
             "line_total": 9
@@ -428,9 +428,9 @@
             "branch_percent": 70.0,
             "branch_total": 40,
             "filename": "include/kumi/functional/functors.hpp",
-            "function_covered": 728,
+            "function_covered": 739,
             "function_percent": 100.0,
-            "function_total": 728,
+            "function_total": 739,
             "line_covered": 19,
             "line_percent": 100.0,
             "line_total": 19
@@ -536,9 +536,9 @@
             "branch_percent": 64.0,
             "branch_total": 375,
             "filename": "include/kumi/product_types/shared.hpp",
-            "function_covered": 497,
+            "function_covered": 498,
             "function_percent": 74.7,
-            "function_total": 665,
+            "function_total": 667,
             "line_covered": 20,
             "line_percent": 100.0,
             "line_total": 20
@@ -548,9 +548,9 @@
             "branch_percent": 100.0,
             "branch_total": 2,
             "filename": "include/kumi/product_types/tuple.hpp",
-            "function_covered": 232,
-            "function_percent": 67.1,
-            "function_total": 346,
+            "function_covered": 234,
+            "function_percent": 67.0,
+            "function_total": 349,
             "line_covered": 63,
             "line_percent": 100.0,
             "line_total": 63
@@ -572,9 +572,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/utils/builder.hpp",
-            "function_covered": 942,
+            "function_covered": 955,
             "function_percent": 100.0,
-            "function_total": 942,
+            "function_total": 955,
             "line_covered": 7,
             "line_percent": 100.0,
             "line_total": 7
@@ -644,8 +644,8 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/utils/streamable.hpp",
-            "function_covered": 240,
-            "function_percent": 76.7,
+            "function_covered": 243,
+            "function_percent": 77.6,
             "function_total": 313,
             "line_covered": 4,
             "line_percent": 100.0,
@@ -664,12 +664,12 @@
             "line_total": 3
         }
     ],
-    "function_covered": 11090,
+    "function_covered": 11137,
     "function_percent": 95.8,
-    "function_total": 11574,
+    "function_total": 11623,
     "gcovr/summary_format_version": "0.6",
-    "line_covered": 816,
+    "line_covered": 818,
     "line_percent": 99.8,
-    "line_total": 818,
+    "line_total": 820,
     "root": "../../.."
 }
