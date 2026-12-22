@@ -172,9 +172,14 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">{</div>
 <div class="line">    (!std::same_as&lt;std::integral_constant&lt;std::size_t, kumi::container_size_v&lt;T&gt;&gt;, kumi_implementation_defined&gt;)}</div>
-</div><!-- fragment --><dl class="tparams"><dt>Template Parameters</dt><dd>
+</div><!-- fragment --><p>The trait is true for:</p><ul>
+<li>a C array.</li>
+<li>a <a class="el" href="conceptkumi_1_1concepts_1_1container.html" title="Concept specifying a type that exposes the members of a container.">kumi::concepts::container</a> with a <span class="tt">std::tuple_size</span> specialization, which gives its size, such as <span class="tt">std::array&lt;T, N&gt;</span>.</li>
+<li>any other <a class="el" href="conceptkumi_1_1concepts_1_1container.html" title="Concept specifying a type that exposes the members of a container.">kumi::concepts::container</a> of the form <span class="tt">Container&lt;T, N&gt;</span> with <span class="tt">N</span> other than <span class="tt">std::dynamic_extent</span>, such as <span class="tt">std::span&lt;T, N&gt;</span>.</li>
+</ul>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
-    <tr><td class="paramname">T</td><td>kumi::container to inspect</td></tr>
+    <tr><td class="paramname">T</td><td><a class="el" href="conceptkumi_1_1concepts_1_1container.html" title="Concept specifying a type that exposes the members of a container.">kumi::concepts::container</a> to inspect</td></tr>
   </table>
   </dd>
 </dl>

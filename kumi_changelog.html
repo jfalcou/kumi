@@ -158,6 +158,7 @@ New Features</h3>
 <li>Introducing the opt-in <span class="tt">kumi::elementwise</span> namespace providing <span class="tt">+</span>, <span class="tt">-</span>, <span class="tt">*</span>, <span class="tt">/</span>, <span class="tt">%</span>, <span class="tt">&lt;&lt;</span>, <span class="tt">&gt;&gt;</span>, <span class="tt">&amp;</span>, <span class="tt">|</span>, <span class="tt">^</span>, <span class="tt">&amp;&amp;</span> and <span class="tt">||</span> binary operators, the <span class="tt">+</span>, <span class="tt">-</span>, <span class="tt">~</span> and <span class="tt">!</span> unary ones, and the compound assignment forms of <span class="tt">+ - * / % &lt;&lt; &gt;&gt; &amp; | ^</span>. Each operator applies the underlying C++ operation element-wise: the binary forms on every pair of elements of two product types, the unary ones to every element of a single one, and the compound assignment forms in place, returning a reference to the first operand.</li>
 </ul>
 </li>
+<li>Extend <a class="el" href="group__kumi__has__static__size__v.html" title="kumi::has_static_size_v"><span class="tt">kumi::has_static_size_v</span></a> and <a class="el" href="group__kumi__container__size__v.html" title="kumi::container_size_v"><span class="tt">kumi::container_size_v</span></a> to the containers with a <span class="tt">std::tuple_size</span> specialization (<a href="https://github.com/jfalcou/kumi/pull/409">#409</a>).</li>
 </ul>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 Fixes</h3>
