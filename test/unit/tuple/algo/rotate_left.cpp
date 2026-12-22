@@ -6,6 +6,7 @@
 */
 //==================================================================================================
 #define TTS_MAIN
+#include <tuple>
 #include <kumi/tuple.hpp>
 #include <kumi/algorithm/rotate.hpp>
 #include <tts/tts.hpp>
@@ -80,4 +81,14 @@ TTS_CASE("Check rotate_left<I...>(tuple) constexpr behavior")
     constexpr auto s = kumi::rotate_left<4>(t);
     TTS_CONSTEXPR_EQUAL(s, t);
   }
+};
+
+TTS_CASE("Check kumi::rotate_left by a multiple of the size uses the builder of its input")
+{
+  using t = std::tuple<int, double>;
+
+  TTS_TYPE_IS((kumi::result::rotate_left_t<1, t>), (kumi::tuple<double, int>));
+  TTS_TYPE_IS((kumi::result::rotate_left_t<2, t>), (kumi::tuple<int, double>));
+  TTS_TYPE_IS((kumi::result::rotate_left_t<0, std::tuple<>>), kumi::tuple<>);
+  TTS_EQUAL((kumi::rotate_left<2>(t{1, 2.})), (kumi::tuple{1, 2.}));
 };
