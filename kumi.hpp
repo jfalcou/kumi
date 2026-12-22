@@ -612,8 +612,12 @@ namespace kumi
   {
     template<typename T> inline constexpr std::size_t container_size_ = kumi::_::invalid{};
     template<template<class, std::size_t> typename Container, typename T, std::size_t N>
-    requires kumi::_::container_like<Container<T, N>> && (N != static_cast<std::size_t>(-1))
+    requires kumi::_::container_like<Container<T, N>> && (N != static_cast<std::size_t>(-1)) &&
+               (!kumi::_::has_tuple_size<Container<T, N>>)
     inline constexpr std::size_t container_size_<Container<T, N>> = N;
+    template<typename T>
+    requires kumi::_::container_like<T> && kumi::_::has_tuple_size<T>
+    inline constexpr std::size_t container_size_<T> = std::tuple_size<T>::value;
     template<typename T, std::size_t N> inline constexpr std::size_t container_size_<T[N]> = N;
   }
   template<typename T> inline constexpr std::size_t container_size_v = kumi::_::container_size_<std::remove_cvref_t<T>>;
