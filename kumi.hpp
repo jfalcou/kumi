@@ -3528,7 +3528,7 @@ namespace kumi::function
   };
   struct boolean_and
   {
-    static constexpr bool identity{true};
+    static constexpr auto identity{~0};
     template<typename T1, typename T2>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T1&& a, T2&& b) const noexcept(noexcept(KUMI_FWD(a) & KUMI_FWD(b)))
     requires requires { KUMI_FWD(a) & KUMI_FWD(b); }
