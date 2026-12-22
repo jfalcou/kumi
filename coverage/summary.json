@@ -428,9 +428,9 @@
             "branch_percent": 70.0,
             "branch_total": 40,
             "filename": "include/kumi/functional/functors.hpp",
-            "function_covered": 739,
+            "function_covered": 741,
             "function_percent": 100.0,
-            "function_total": 739,
+            "function_total": 741,
             "line_covered": 19,
             "line_percent": 100.0,
             "line_total": 19
@@ -572,9 +572,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/utils/builder.hpp",
-            "function_covered": 955,
+            "function_covered": 957,
             "function_percent": 100.0,
-            "function_total": 955,
+            "function_total": 957,
             "line_covered": 7,
             "line_percent": 100.0,
             "line_total": 7
@@ -664,9 +664,9 @@
             "line_total": 3
         }
     ],
-    "function_covered": 11137,
+    "function_covered": 11141,
     "function_percent": 95.8,
-    "function_total": 11623,
+    "function_total": 11627,
     "gcovr/summary_format_version": "0.6",
     "line_covered": 818,
     "line_percent": 99.8,
