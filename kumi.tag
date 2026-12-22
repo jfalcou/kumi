@@ -308,10 +308,10 @@
     <name>kumi::function::boolean_and</name>
     <filename>structkumi_1_1function_1_1boolean__and.html</filename>
     <member kind="variable" static="yes">
-      <type>static constexpr bool</type>
+      <type>static constexpr auto</type>
       <name>identity</name>
       <anchorfile>structkumi_1_1function_1_1boolean__and.html</anchorfile>
-      <anchor>ab76cd8c8f2059169433f16b45d02eecd</anchor>
+      <anchor>aa3bdf6b8d2f9d01ef9facf990306f689</anchor>
       <arglist></arglist>
     </member>
   </compound>

@@ -1,7 +1,7 @@
 {
-    "branch_covered": 1077,
-    "branch_percent": 79.4,
-    "branch_total": 1356,
+    "branch_covered": 1079,
+    "branch_percent": 79.5,
+    "branch_total": 1358,
     "files": [
         {
             "branch_covered": 5,
@@ -292,13 +292,13 @@
             "line_total": 6
         },
         {
-            "branch_covered": 20,
+            "branch_covered": 22,
             "branch_percent": 100.0,
-            "branch_total": 20,
+            "branch_total": 22,
             "filename": "include/kumi/algorithm/scan.hpp",
-            "function_covered": 842,
+            "function_covered": 866,
             "function_percent": 100.0,
-            "function_total": 842,
+            "function_total": 866,
             "line_covered": 29,
             "line_percent": 100.0,
             "line_total": 29
@@ -404,9 +404,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/detail/optimized.hpp",
-            "function_covered": 2547,
+            "function_covered": 2552,
             "function_percent": 98.5,
-            "function_total": 2587,
+            "function_total": 2592,
             "line_covered": 9,
             "line_percent": 100.0,
             "line_total": 9
@@ -572,9 +572,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/utils/builder.hpp",
-            "function_covered": 957,
+            "function_covered": 961,
             "function_percent": 100.0,
-            "function_total": 957,
+            "function_total": 961,
             "line_covered": 7,
             "line_percent": 100.0,
             "line_total": 7
@@ -664,9 +664,9 @@
             "line_total": 3
         }
     ],
-    "function_covered": 11144,
+    "function_covered": 11177,
     "function_percent": 95.8,
-    "function_total": 11630,
+    "function_total": 11663,
     "gcovr/summary_format_version": "0.6",
     "line_covered": 818,
     "line_percent": 99.8,
