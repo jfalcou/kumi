@@ -108,9 +108,17 @@
 #endif
 
 //======================================================================================================================
-// KUMI_HIDDEN_ABI : functions in namespace detail. Not force-inlined, so they keep a distinct ABI.
+/**
+  KUMI_HIDDEN_ABI : functions in namespace detail, force-inlined under GCC alone. GCC splits a product type into
+  registers by the scalar replacement of aggregates, which runs once, before the inlining of a plain inline function.
+  A product type of SIMD registers passed to such a function is not split after that inlining, and stays on the stack.
+**/
 //======================================================================================================================
+#if defined(KUMI_FRONTEND_GCC) && !defined(KUMI_DEBUG)
+#define KUMI_HIDDEN_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
+#else
 #define KUMI_HIDDEN_ABI KUMI_GPU inline
+#endif
 
 //======================================================================================================================
 /**
