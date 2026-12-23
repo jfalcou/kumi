@@ -12,7 +12,7 @@ namespace kumi
   namespace _
   {
     template<typename T, typename Seq, std::size_t... I>
-    constexpr auto cat_(T&& t, Seq inner, std::index_sequence<I...>)
+    KUMI_HIDDEN_ABI constexpr auto cat_(T&& t, Seq inner, std::index_sequence<I...>)
     {
       using outer = kumi::function::cat_index_sequence<
         kumi::function::fill_index_sequence<I, kumi::size_v<kumi::element_t<I, T>>>...>;
