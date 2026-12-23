@@ -81,7 +81,7 @@ namespace kumi
     };
 
     template<typename T, typename... Us>
-    concept has_to = requires { typename kumi::builder<T>::template to<Us...>; };
+    concept has_to = requires { typename kumi::builder_make_t<T, Us...>; };
 
     template<typename T, typename... Vs>
     concept accepts = requires(Vs&&... vs) {
