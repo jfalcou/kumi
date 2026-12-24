@@ -28,6 +28,9 @@ Change Log {#kumi_changelog}
 * Extend [`kumi::has_static_size_v`](@ref kumi_has_static_size_v) and
   [`kumi::container_size_v`](@ref kumi_container_size_v) to the containers with a `std::tuple_size` specialization
   ([#409](https://github.com/jfalcou/kumi/pull/409)).
+* Add the CMake option `KUMI_EXTERNAL_DEPENDENCIES` to take copacabana from `COPACABANA_SOURCE_DIR`, and TTS from
+  `find_package` when the tests are built, instead of downloading them through CPM
+  ([#283](https://github.com/jfalcou/kumi/pull/283)).
 
 ### Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
