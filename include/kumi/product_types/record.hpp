@@ -384,9 +384,9 @@ namespace kumi
            !kumi::concepts::uniquely_labeled<Ts...>)
   struct record<Ts...>
   {
+    static_assert(kumi::concepts::fully_named<Ts...>, "Element that is not a field in record definition");
     static_assert(kumi::concepts::uniquely_named<Ts...>, "Duplicate identifier in record definition");
     static_assert(kumi::concepts::uniquely_labeled<Ts...>, "Duplicate label in record definition");
-    static_assert(kumi::concepts::fully_named<Ts...>, "Element that is not a field in record definition");
     record(Ts&&...) = delete;
   };
 
