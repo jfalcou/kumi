@@ -47,10 +47,22 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_none kumi::none
   //! @ingroup kumi_utility
-  //! @brief Inline constant representing a kumi::unit.
+  //! @brief Constant of type kumi::unit.
   //====================================================================================================================
   /**
     @ingroup kumi_none
+
+    `kumi::none` is the single value of kumi::unit, the @ref kumi_unit "unit type" of **KUMI**. It prints as
+    ``'none'``, and kumi::zip_max puts it in the place of each element that a shorter input lacks.
+
+    @groupheader{Header file}
+    @code
+    #include <kumi/kumi.hpp>
+    @endcode
+
+    @groupheader{Example}
+
+    @godbolt{doc/infra/none.cpp}
   **/
   //====================================================================================================================
   inline constexpr kumi::unit none{};

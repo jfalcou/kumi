@@ -105,11 +105,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_minus kumi::function::minus
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the `-` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the `-` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_minus
+
+      `kumi::function::minus(t, u)` returns the value of `t - u`.
+      The call is valid only when the expression `t - u` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp minus
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr minus_t minus;
@@ -134,11 +145,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_divides kumi::function::divides
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the `/` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the `/` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_divides
+
+      `kumi::function::divides(t, u)` returns the value of `t / u`.
+      The call is valid only when the expression `t / u` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp divides
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr divides_t divides;
@@ -163,11 +185,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_modulus kumi::function::modulus
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the `%` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the `%` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_modulus
+
+      `kumi::function::modulus(t, u)` returns the value of `t % u`.
+      The call is valid only when the expression `t % u` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp modulus
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr modulus_t modulus;
@@ -192,11 +225,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_shift_left kumi::function::shift_left
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the `<<` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the `<<` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_shift_left
+
+      `kumi::function::shift_left(t, u)` returns the value of `t << u`.
+      The call is valid only when the expression `t << u` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp shift_left
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr shift_left_t shift_left;
@@ -221,11 +265,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_shift_right kumi::function::shift_right
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the `>>` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the `>>` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_shift_right
+
+      `kumi::function::shift_right(t, u)` returns the value of `t >> u`.
+      The call is valid only when the expression `t >> u` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp shift_right
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr shift_right_t shift_right;
@@ -250,11 +305,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_negate kumi::function::negate
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the unary `-` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the unary `-` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_negate
+
+      `kumi::function::negate(t)` returns the value of `-t`.
+      The call is valid only when the expression `-t` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp negate
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr negate_t negate;
@@ -279,11 +345,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_unary_plus kumi::function::unary_plus
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the unary `+` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the unary `+` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_unary_plus
+
+      `kumi::function::unary_plus(t)` returns the value of `+t`.
+      The call is valid only when the expression `+t` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp unary_plus
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr unary_plus_t unary_plus;
@@ -308,11 +385,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_logical_not kumi::function::logical_not
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the `!` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the `!` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_logical_not
+
+      `kumi::function::logical_not(t)` returns the value of `!t`.
+      The call is valid only when the expression `!t` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp logical_not
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr logical_not_t logical_not;
@@ -337,11 +425,22 @@ namespace kumi
     //====================================================================================================================
     //! @defgroup kumi_function_bit_not kumi::function::bit_not
     //! @ingroup kumi_functional
-    //! @brief Callable object matching the `~` operator, usable with kumi::algorithm.
+    //! @brief Callable object matching the `~` operator.
     //====================================================================================================================
     //==================================================================================================================//
     /**
       @ingroup kumi_function_bit_not
+
+      `kumi::function::bit_not(t)` returns the value of `~t`.
+      The call is valid only when the expression `~t` is valid, and is `noexcept` when that expression is.
+
+      @groupheader{Header file}
+      @code
+      #include <kumi/kumi.hpp>
+      @endcode
+
+      @groupheader{Example}
+      @snippet{trimleft} doc/functional/functors.cpp bit_not
     **/
     //==================================================================================================================//
     KUMI_VARIABLE_ABI constexpr bit_not_t bit_not;

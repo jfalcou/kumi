@@ -91,7 +91,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_callable kumi::callable
   //! @ingroup kumi_functional
-  //! @brief Concepts checking that an object can be called directly with a pack of arguments.
+  //! @brief Concepts and result type of a direct call to an object with an argument pack.
   //====================================================================================================================
   /**
     @ingroup kumi_callable
@@ -114,12 +114,16 @@ namespace kumi
   concept callable = requires(F&& f, Args&&... args) { KUMI_FWD(f)(KUMI_FWD(args)...); };
 
   /// @ingroup kumi_callable
+  /// @brief Concept satisfied when a direct call to an object with an argument pack is `noexcept`.
+  /// @see kumi::callable
   template<typename F, typename... Args>
   concept nothrow_callable = requires(F&& f, Args&&... args) {
     { KUMI_FWD(f)(KUMI_FWD(args)...) } noexcept;
   };
 
   /// @ingroup kumi_callable
+  /// @brief Type returned by a direct call to an object with an argument pack.
+  /// @see kumi::callable
   template<typename F, typename... Args>
   using callable_result_t = decltype(kumi::declval<F>()(kumi::declval<Args>()...));
 
