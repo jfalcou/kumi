@@ -71,9 +71,13 @@ namespace kumi
     {
       static_assert(I <= kumi::size_v<T>, "[KUMI] - Invalid index");
 
-      using first = std::make_index_sequence<I>;
-      using last = kumi::function::shift_index_sequence<I, kumi::size_v<T> - I>;
-      return kumi::_::make_as<T>{}(kumi::_::builder(KUMI_FWD(t), first{}), kumi::_::builder(KUMI_FWD(t), last{}));
+      if constexpr (I <= kumi::size_v<T>)
+      {
+        using first = std::make_index_sequence<I>;
+        using last = kumi::function::shift_index_sequence<I, kumi::size_v<T> - I>;
+        return kumi::_::make_as<T>{}(kumi::_::builder(KUMI_FWD(t), first{}), kumi::_::builder(KUMI_FWD(t), last{}));
+      }
+      else KUMI_UNREACHABLE();
     }
   };
 

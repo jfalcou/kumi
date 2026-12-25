@@ -55,6 +55,9 @@ Change Log {#kumi_changelog}
   ([#352](https://github.com/jfalcou/kumi/pull/352)).
 * Disable the unit tests by default when **KUMI** is built from another project
   ([#365](https://github.com/jfalcou/kumi/pull/365)).
+* Fail the compilation of [`kumi::split`](@ref kumi::split) at an index greater than the size of the product type,
+  and of a [`kumi::record`](@ref kumi::record) with an element that is not a field, with the static assertion that
+  names the error under clang ([#407](https://github.com/jfalcou/kumi/issues/407)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
