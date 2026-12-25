@@ -30,10 +30,6 @@ namespace kumi
     @ingroup  kumi_traits
     @brief    Traits and extension points for any product type
 
-    @defgroup kumi_tuple_traits  Tuple Related Traits
-    @ingroup  kumi_traits
-    @brief    Traits and extension points for kumi::tuple
-
     @defgroup kumi_record_traits Record Related Traits
     @ingroup  kumi_traits
     @brief    Traits and extension points for kumi::record
