@@ -68,13 +68,19 @@ namespace kumi
 #elif defined(KUMI_FRONTEND_CLANG)
 #define KUMI_ABI [[clang::always_inline, gnu::artificial]] KUMI_GPU inline
 #elif defined(KUMI_FRONTEND_GCC)
-#define KUMI_ABI [[using gnu: always_inline, flatten, artificial]] KUMI_GPU inline
+#define KUMI_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
 #elif defined(KUMI_FRONTEND_MSVC)
-#define KUMI_ABI [[msvc::forceinline, msvc::flatten]] KUMI_GPU inline
+#define KUMI_ABI [[msvc::forceinline]] KUMI_GPU inline
 #else
 #define KUMI_ABI KUMI_GPU inline
 #endif
+#if defined(KUMI_FRONTEND_GCC) && !defined(KUMI_DEBUG)
+#define KUMI_HIDDEN_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
+#elif defined(KUMI_FRONTEND_MSVC) && !defined(KUMI_DEBUG)
+#define KUMI_HIDDEN_ABI [[msvc::forceinline]] KUMI_GPU inline
+#else
 #define KUMI_HIDDEN_ABI KUMI_GPU inline
+#endif
 #if defined(KUMI_DEVICE_PASS)
 #define KUMI_VARIABLE_ABI __device__
 #else
@@ -1727,26 +1733,28 @@ namespace kumi
 {
   namespace _
   {
-    template<typename T, typename U, std::size_t... I> constexpr T static_cast_(U&& u, std::index_sequence<I...>)
+    template<typename T, typename U, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr T static_cast_(U&& u, std::index_sequence<I...>)
     {
       return {static_cast<kumi::element_t<I, T>>(get<I>(KUMI_FWD(u)))...};
     }
-    template<typename T, typename U, std::size_t... I> constexpr void assign(T&& t, U&& u, std::index_sequence<I...>)
+    template<typename T, typename U, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr void assign(T&& t, U&& u, std::index_sequence<I...>)
     {
       ((get<I>(KUMI_FWD(t)) = get<I>(KUMI_FWD(u))), ...);
     }
-    template<typename T, std::size_t... I> constexpr void swap(T& a, T& b, std::index_sequence<I...>)
+    template<typename T, std::size_t... I> KUMI_HIDDEN_ABI constexpr void swap(T& a, T& b, std::index_sequence<I...>)
     {
       using std::swap;
       ((swap(get<I>(a), get<I>(b))), ...);
     }
     template<typename T, typename U, std::size_t... I>
-    constexpr auto compare(T&& t, U&& u, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI constexpr auto compare(T&& t, U&& u, std::index_sequence<I...>) noexcept
     {
       return ((get<I>(KUMI_FWD(t)) == get<I>(KUMI_FWD(u))) && ...);
     }
     template<typename T, typename U, std::size_t... I>
-    constexpr auto lexicographic_compare(T const& t, U const& u, std::index_sequence<I...>) noexcept
+    KUMI_HIDDEN_ABI constexpr auto lexicographic_compare(T const& t, U const& u, std::index_sequence<I...>) noexcept
     {
       using result_t = decltype((... || (get<I>(t) < get<I>(u))));
       result_t less{false};
@@ -2008,15 +2016,24 @@ namespace kumi
     }
   };
   template<typename Type> KUMI_VARIABLE_ABI constexpr from_tuple_t<Type> from_tuple{};
+  namespace _
+  {
+    template<typename T, std::size_t... I> KUMI_HIDDEN_ABI constexpr auto to_tuple_(T&& t, std::index_sequence<I...>)
+    {
+      return kumi::tuple{get<I>(KUMI_FWD(t))...};
+    }
+    template<typename S, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto container_to_tuple_(S&& s, std::index_sequence<I...>)
+    {
+      return kumi::tuple{KUMI_FWD(s)[I]...};
+    }
+  }
   struct to_tuple_t
   {
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return kumi::tuple{};
-      else
-        return [&]<std::size_t... I>(std::index_sequence<I...>) {
-          return kumi::tuple{get<I>(KUMI_FWD(t))...};
-        }(std::make_index_sequence<kumi::size_v<T>>{});
+      else return kumi::_::to_tuple_(KUMI_FWD(t), std::make_index_sequence<kumi::size_v<T>>{});
     }
     template<kumi::concepts::static_container S>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(S&& s) const
@@ -2024,10 +2041,7 @@ namespace kumi
     {
       constexpr std::size_t N = kumi::container_size_v<S>;
       if constexpr (N == 0) return kumi::tuple{};
-      else
-        return [&]<std::size_t... I>(std::index_sequence<I...>) {
-          return kumi::tuple{KUMI_FWD(s)[I]...};
-        }(std::make_index_sequence<N>{});
+      else return kumi::_::container_to_tuple_(KUMI_FWD(s), std::make_index_sequence<N>{});
     }
   };
   KUMI_VARIABLE_ABI constexpr to_tuple_t to_tuple{};
@@ -2403,14 +2417,30 @@ namespace kumi
     }
   };
   KUMI_VARIABLE_ABI constexpr make_array_t make_array{};
+  namespace _
+  {
+    template<typename Type, typename T, std::size_t N, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto from_array_(kumi::array<T, N> const& a, std::index_sequence<I...>)
+    {
+      return Type{get<I>(a)...};
+    }
+    template<typename T, std::size_t... I> KUMI_HIDDEN_ABI constexpr auto to_array_(T&& t, std::index_sequence<I...>)
+    {
+      return kumi::array{get<I>(KUMI_FWD(t))...};
+    }
+    template<typename S, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto container_to_array_(S&& s, std::index_sequence<I...>)
+    {
+      return kumi::array{KUMI_FWD(s)[I]...};
+    }
+  }
   template<typename Type> struct from_array_t
   {
     template<typename T, std::size_t N>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(kumi::array<T, N> const& a) const
     requires(!kumi::concepts::product_type<Type>)
     {
-      return
-        [&]<std::size_t... I>(std::index_sequence<I...>) { return Type{get<I>(a)...}; }(std::make_index_sequence<N>{});
+      return kumi::_::from_array_<Type>(a, std::make_index_sequence<N>{});
     }
   };
   template<typename Type> KUMI_VARIABLE_ABI constexpr from_array_t<Type> from_array{};
@@ -2419,10 +2449,7 @@ namespace kumi
     template<kumi::concepts::homogeneous_product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return kumi::array{};
-      else
-        return [&]<std::size_t... I>(std::index_sequence<I...>) {
-          return kumi::array{get<I>(KUMI_FWD(t))...};
-        }(std::make_index_sequence<kumi::size_v<T>>{});
+      else return kumi::_::to_array_(KUMI_FWD(t), std::make_index_sequence<kumi::size_v<T>>{});
     }
     template<kumi::concepts::static_container S>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(S&& s) const
@@ -2430,10 +2457,7 @@ namespace kumi
     {
       constexpr std::size_t N = kumi::container_size_v<S>;
       if constexpr (N == 0) return kumi::array{};
-      else
-        return [&]<std::size_t... I>(std::index_sequence<I...>) {
-          return kumi::array{KUMI_FWD(s)[I]...};
-        }(std::make_index_sequence<N>{});
+      else return kumi::_::container_to_array_(KUMI_FWD(s), std::make_index_sequence<N>{});
     }
   };
   KUMI_VARIABLE_ABI constexpr to_array_t to_array{};
@@ -2516,6 +2540,14 @@ namespace kumi
 }
 namespace kumi
 {
+  namespace _
+  {
+    template<typename R, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto values_(R& r, std::index_sequence<I...>) noexcept
+    {
+      return kumi::tuple<kumi::stored_member_t<I, R&>...>{kumi::field_value_of(get<I>(r))...};
+    }
+  }
   template<typename... Ts> struct record
   {
     using is_record_type = void;
@@ -2608,15 +2640,11 @@ namespace kumi
     [[nodiscard]] KUMI_ABI static constexpr auto labels() noexcept { return tuple{kumi::label_of<Ts>()...}; }
     [[nodiscard]] KUMI_ABI constexpr auto values() noexcept
     {
-      return [&]<std::size_t... I>(std::index_sequence<I...>) {
-        return tuple<stored_member_t<I, record&>...>{kumi::field_value_of(get<I>(*this))...};
-      }(std::make_index_sequence<sizeof...(Ts)>{});
+      return kumi::_::values_(*this, std::make_index_sequence<sizeof...(Ts)>{});
     }
     [[nodiscard]] KUMI_ABI constexpr auto values() const noexcept
     {
-      return [&]<std::size_t... I>(std::index_sequence<I...>) {
-        return tuple<stored_member_t<I, record const&>...>{kumi::field_value_of(get<I>(*this))...};
-      }(std::make_index_sequence<sizeof...(Ts)>{});
+      return kumi::_::values_(*this, std::make_index_sequence<sizeof...(Ts)>{});
     }
     template<typename... Us>
     KUMI_ABI constexpr record& operator=(record<Us...> const& other)
@@ -3833,7 +3861,7 @@ namespace kumi
   namespace _
   {
     template<typename T, typename Seq, std::size_t... I>
-    constexpr auto cat_(T&& t, Seq inner, std::index_sequence<I...>)
+    KUMI_HIDDEN_ABI constexpr auto cat_(T&& t, Seq inner, std::index_sequence<I...>)
     {
       using outer = kumi::function::cat_index_sequence<
         kumi::function::fill_index_sequence<I, kumi::size_v<kumi::element_t<I, T>>>...>;
