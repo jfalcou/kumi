@@ -78,17 +78,14 @@
 /**
   KUMI_ABI : public functions. Attributes are fixed per frontend.
 
-  frontend  always_inline              flatten             artificial
-  --------  -------------------------  ------------------  ----------------
-   EDG       __forceinline__            (not available)     (not available)
-   clang     [[clang::always_inline]]   (not used)          [[gnu::artificial]]
-   gcc       [[gnu::always_inline]]     (not used)          [[gnu::artificial]]
-   msvc      [[msvc::forceinline]]      [[msvc::flatten]]   (not available)
+  frontend  always_inline              artificial
+  --------  -------------------------  ----------------
+   EDG       __forceinline__            (not available)
+   clang     [[clang::always_inline]]   [[gnu::artificial]]
+   gcc       [[gnu::always_inline]]     [[gnu::artificial]]
+   msvc      [[msvc::forceinline]]      (not available)
 
   The device backend does not change the spelling: it is the frontend that parses it.
-
-  Flatten is left out under clang and gcc: it inlines the whole call tree of a public function, including the
-  callables a user passes.
 **/
 //======================================================================================================================
 #if defined(KUMI_DEBUG)
@@ -102,20 +99,20 @@
 #elif defined(KUMI_FRONTEND_GCC)
 #define KUMI_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
 #elif defined(KUMI_FRONTEND_MSVC)
-#define KUMI_ABI [[msvc::forceinline, msvc::flatten]] KUMI_GPU inline
+#define KUMI_ABI [[msvc::forceinline]] KUMI_GPU inline
 #else
 #define KUMI_ABI KUMI_GPU inline
 #endif
 
 //======================================================================================================================
 /**
-  KUMI_HIDDEN_ABI : functions in namespace detail, force-inlined under GCC alone. GCC splits a product type into
-  registers by the scalar replacement of aggregates, which runs once, before the inlining of a plain inline function.
-  A product type of SIMD registers passed to such a function is not split after that inlining, and stays on the stack.
+  KUMI_HIDDEN_ABI : functions in namespace detail, force-inlined under GCC and MSVC.
 **/
 //======================================================================================================================
 #if defined(KUMI_FRONTEND_GCC) && !defined(KUMI_DEBUG)
 #define KUMI_HIDDEN_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
+#elif defined(KUMI_FRONTEND_MSVC) && !defined(KUMI_DEBUG)
+#define KUMI_HIDDEN_ABI [[msvc::forceinline]] KUMI_GPU inline
 #else
 #define KUMI_HIDDEN_ABI KUMI_GPU inline
 #endif
