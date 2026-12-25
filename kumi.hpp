@@ -19,9 +19,6 @@ namespace kumi
 namespace kumi
 {
 }
-namespace kumi
-{
-}
 #if defined(_MSC_VER)
 #if _MSVC_LANG < 202002L
 #error "KUMI C++ version error"
