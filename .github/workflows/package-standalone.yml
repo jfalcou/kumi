@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    uses: jfalcou/copacabana/.github/workflows/package-standalone.yml@75dcc3689fa103359d9df13b024ca84d3b3b0b4d
     with:
       project: kumi
       image: ghcr.io/jfalcou/compilers:minimal-v1
