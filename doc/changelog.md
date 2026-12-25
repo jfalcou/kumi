@@ -66,6 +66,8 @@ Change Log {#kumi_changelog}
 * Reduce the compile time and the compile memory of [`kumi::fold_left`](@ref kumi::fold_left) and
   [`kumi::fold_right`](@ref kumi::fold_right) on elements of distinct types
   ([#352](https://github.com/jfalcou/kumi/pull/352)).
+* Reduce the GCC and MSVC compile time and compile memory of an algorithm that calls a large callable
+  ([#410](https://github.com/jfalcou/kumi/pull/410)).
 
 ### Documentation
 * Compare the compile time of **KUMI** with the standard library on the inclusion of the headers and on 25 operations

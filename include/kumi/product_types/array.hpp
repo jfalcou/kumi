@@ -476,14 +476,33 @@ namespace kumi
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr make_array_t make_array{};
 
+  namespace _
+  {
+    template<typename Type, typename T, std::size_t N, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto from_array_(kumi::array<T, N> const& a, std::index_sequence<I...>)
+    {
+      return Type{get<I>(a)...};
+    }
+
+    template<typename T, std::size_t... I> KUMI_HIDDEN_ABI constexpr auto to_array_(T&& t, std::index_sequence<I...>)
+    {
+      return kumi::array{get<I>(KUMI_FWD(t))...};
+    }
+
+    template<typename S, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto container_to_array_(S&& s, std::index_sequence<I...>)
+    {
+      return kumi::array{KUMI_FWD(s)[I]...};
+    }
+  }
+
   template<typename Type> struct from_array_t
   {
     template<typename T, std::size_t N>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(kumi::array<T, N> const& a) const
     requires(!kumi::concepts::product_type<Type>) //&& kumi::_::implicit_constructible<Type, Ts...>)
     {
-      return
-        [&]<std::size_t... I>(std::index_sequence<I...>) { return Type{get<I>(a)...}; }(std::make_index_sequence<N>{});
+      return kumi::_::from_array_<Type>(a, std::make_index_sequence<N>{});
     }
   };
 
@@ -539,10 +558,7 @@ namespace kumi
     template<kumi::concepts::homogeneous_product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return kumi::array{};
-      else
-        return [&]<std::size_t... I>(std::index_sequence<I...>) {
-          return kumi::array{get<I>(KUMI_FWD(t))...};
-        }(std::make_index_sequence<kumi::size_v<T>>{});
+      else return kumi::_::to_array_(KUMI_FWD(t), std::make_index_sequence<kumi::size_v<T>>{});
     }
 
     /// @overload
@@ -552,10 +568,7 @@ namespace kumi
     {
       constexpr std::size_t N = kumi::container_size_v<S>;
       if constexpr (N == 0) return kumi::array{};
-      else
-        return [&]<std::size_t... I>(std::index_sequence<I...>) {
-          return kumi::array{KUMI_FWD(s)[I]...};
-        }(std::make_index_sequence<N>{});
+      else return kumi::_::container_to_array_(KUMI_FWD(s), std::make_index_sequence<N>{});
     }
   };
 

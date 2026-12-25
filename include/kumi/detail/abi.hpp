@@ -78,15 +78,14 @@
 /**
   KUMI_ABI : public functions. Attributes are fixed per frontend.
 
-  frontend  always_inline              flatten             artificial
-  --------  -------------------------  ------------------  ----------------
-   EDG       __forceinline__            (not available)     (not available)
-   clang     [[clang::always_inline]]   (too aggressive)    [[gnu::artificial]]
-   gcc       [[gnu::always_inline]]     [[gnu::flatten]]    [[gnu::artificial]]
-   msvc      [[msvc::forceinline]]      [[msvc::flatten]]   (not available)
+  frontend  always_inline              artificial
+  --------  -------------------------  ----------------
+   EDG       __forceinline__            (not available)
+   clang     [[clang::always_inline]]   [[gnu::artificial]]
+   gcc       [[gnu::always_inline]]     [[gnu::artificial]]
+   msvc      [[msvc::forceinline]]      (not available)
 
   The device backend does not change the spelling: it is the frontend that parses it.
-  Flatten has been removed from clang as it already inlines too much
 **/
 //======================================================================================================================
 #if defined(KUMI_DEBUG)
@@ -98,17 +97,25 @@
 #elif defined(KUMI_FRONTEND_CLANG)
 #define KUMI_ABI [[clang::always_inline, gnu::artificial]] KUMI_GPU inline
 #elif defined(KUMI_FRONTEND_GCC)
-#define KUMI_ABI [[using gnu: always_inline, flatten, artificial]] KUMI_GPU inline
+#define KUMI_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
 #elif defined(KUMI_FRONTEND_MSVC)
-#define KUMI_ABI [[msvc::forceinline, msvc::flatten]] KUMI_GPU inline
+#define KUMI_ABI [[msvc::forceinline]] KUMI_GPU inline
 #else
 #define KUMI_ABI KUMI_GPU inline
 #endif
 
 //======================================================================================================================
-// KUMI_HIDDEN_ABI : functions in namespace detail. Not force-inlined, so they keep a distinct ABI.
+/**
+  KUMI_HIDDEN_ABI : functions in namespace detail, force-inlined under GCC and MSVC.
+**/
 //======================================================================================================================
+#if defined(KUMI_FRONTEND_GCC) && !defined(KUMI_DEBUG)
+#define KUMI_HIDDEN_ABI [[using gnu: always_inline, artificial]] KUMI_GPU inline
+#elif defined(KUMI_FRONTEND_MSVC) && !defined(KUMI_DEBUG)
+#define KUMI_HIDDEN_ABI [[msvc::forceinline]] KUMI_GPU inline
+#else
 #define KUMI_HIDDEN_ABI KUMI_GPU inline
+#endif
 
 //======================================================================================================================
 /**

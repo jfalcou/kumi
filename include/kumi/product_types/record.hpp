@@ -12,6 +12,15 @@
 
 namespace kumi
 {
+  namespace _
+  {
+    template<typename R, std::size_t... I>
+    KUMI_HIDDEN_ABI constexpr auto values_(R& r, std::index_sequence<I...>) noexcept
+    {
+      return kumi::tuple<kumi::stored_member_t<I, R&>...>{kumi::field_value_of(get<I>(r))...};
+    }
+  }
+
   //====================================================================================================================
   /**
     @class record
@@ -215,22 +224,16 @@ namespace kumi
     /// Returns the labels associated to the elements of a kumi::record
     [[nodiscard]] KUMI_ABI static constexpr auto labels() noexcept { return tuple{kumi::label_of<Ts>()...}; }
 
-    // The type is named rather than taken from decltype(*this): nvcc rejects that spelling inside a
-    // lambda in a member function, and it is the only thing that kept a record out of a kernel.
     /// Returns references to the values of the elements in a kumi::record
     [[nodiscard]] KUMI_ABI constexpr auto values() noexcept
     {
-      return [&]<std::size_t... I>(std::index_sequence<I...>) {
-        return tuple<stored_member_t<I, record&>...>{kumi::field_value_of(get<I>(*this))...};
-      }(std::make_index_sequence<sizeof...(Ts)>{});
+      return kumi::_::values_(*this, std::make_index_sequence<sizeof...(Ts)>{});
     }
 
     /// @overload
     [[nodiscard]] KUMI_ABI constexpr auto values() const noexcept
     {
-      return [&]<std::size_t... I>(std::index_sequence<I...>) {
-        return tuple<stored_member_t<I, record const&>...>{kumi::field_value_of(get<I>(*this))...};
-      }(std::make_index_sequence<sizeof...(Ts)>{});
+      return kumi::_::values_(*this, std::make_index_sequence<sizeof...(Ts)>{});
     }
 
     //==================================================================================================================
