@@ -2732,9 +2732,9 @@ namespace kumi
            !kumi::concepts::uniquely_labeled<Ts...>)
   struct record<Ts...>
   {
+    static_assert(kumi::concepts::fully_named<Ts...>, "Element that is not a field in record definition");
     static_assert(kumi::concepts::uniquely_named<Ts...>, "Duplicate identifier in record definition");
     static_assert(kumi::concepts::uniquely_labeled<Ts...>, "Duplicate label in record definition");
-    static_assert(kumi::concepts::fully_named<Ts...>, "Element that is not a field in record definition");
     record(Ts&&...) = delete;
   };
   template<typename... Ts> record(Ts&&...) -> record<std::unwrap_ref_decay_t<Ts>...>;
@@ -4092,9 +4092,13 @@ namespace kumi
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, kumi::index_t<I>) const noexcept
     {
       static_assert(I <= kumi::size_v<T>, "[KUMI] - Invalid index");
-      using first = std::make_index_sequence<I>;
-      using last = kumi::function::shift_index_sequence<I, kumi::size_v<T> - I>;
-      return kumi::_::make_as<T>{}(kumi::_::builder(KUMI_FWD(t), first{}), kumi::_::builder(KUMI_FWD(t), last{}));
+      if constexpr (I <= kumi::size_v<T>)
+      {
+        using first = std::make_index_sequence<I>;
+        using last = kumi::function::shift_index_sequence<I, kumi::size_v<T> - I>;
+        return kumi::_::make_as<T>{}(kumi::_::builder(KUMI_FWD(t), first{}), kumi::_::builder(KUMI_FWD(t), last{}));
+      }
+      else KUMI_UNREACHABLE();
     }
   };
   KUMI_VARIABLE_ABI constexpr extract_t extract{};
