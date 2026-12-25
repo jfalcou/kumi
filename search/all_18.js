@@ -12,7 +12,7 @@ var searchData=
   ['reference_20documentation_9',['Reference Documentation',['../kumi_reference.html',1,'']]],
   ['references_10',['References',['../kumi_glossary.html#autotoc_md135',1,'']]],
   ['reindex_11',['reindex',['../group__kumi__reindex.html#ga3594f15dbfba2f6fda0afc8d1542c449',1,'kumi']]],
-  ['related_20traits_12',['Related Traits',['../group__kumi__record__traits.html',1,'Record Related Traits'],['../group__kumi__tuple__traits.html',1,'Tuple Related Traits']]],
+  ['related_20traits_12',['Record Related Traits',['../group__kumi__record__traits.html',1,'']]],
   ['release_13',['First autonomous public release.',['../kumi_changelog.html#autotoc_md124',1,'']]],
   ['remove_14',['remove',['../group__kumi__remove.html#ga0f52ba0b24ce54052784df91c54ac233',1,'kumi']]],
   ['remove_5findex_5fsequence_15',['remove_index_sequence',['../group__kumi__function__remove__index__sequence.html#gaab08a06ed8795bacdf72336cf06b0e6a',1,'kumi::function']]],

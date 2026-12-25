@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="KUMI - The C++20 Compact Tuple Tools" />
 <meta name="twitter:description" content="KUMI is a fast-to-compile C++20 implementation of a tuple-like class. It offers a modern interface, algorithms on tuples, and record type handling." />
 <meta name="twitter:image" content="https://jfalcou.github.io/kumi/card.png" />
-<title>KUMI: Internal Implementation Helpers</title>
+<title>KUMI: kumi::nothrow_callable Concept Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -109,7 +109,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('group__kumi__details.html','',''); });
+$(function(){initNavTree('conceptkumi_1_1nothrow__callable.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -135,17 +135,28 @@ $(function(){initNavTree('group__kumi__details.html','',''); });
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">Internal Implementation Helpers </div></div>
+  <div class="headertitle"><div class="title">kumi::nothrow_callable Concept Reference<div class="ingroups"><a class="el" href="group__kumi__functional.html">Functional Helpers</a> &raquo; <a class="el" href="group__kumi__callable.html">kumi::callable</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Helpers, traits and utilities used by the library implementation. </p>
-</div></div><!-- contents -->
+
+<p><code>#include &lt;kumi/functional/invoke.hpp&gt;</code></p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Concept satisfied when a direct call to an object with an argument pack is <span class="tt">noexcept</span>. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="conceptkumi_1_1callable.html">kumi::callable</a> </dd></dl>
+</div><h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
+<div class="fragment"><div class="line">  <span class="keyword">template</span>&lt;<span class="keyword">typename</span> F, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line">  <span class="keyword">concept </span><a class="code hl_concept" href="conceptkumi_1_1nothrow__callable.html">nothrow_callable</a> = <span class="keyword">requires</span>(F&amp;&amp; f, Args&amp;&amp;... args) {</div>
+<div class="line">    { KUMI_FWD(f)(KUMI_FWD(args)...) } <span class="keyword">noexcept</span>;</div>
+<div class="line">  }</div>
+<div class="ttc" id="aconceptkumi_1_1nothrow__callable_html"><div class="ttname"><a href="conceptkumi_1_1nothrow__callable.html">kumi::nothrow_callable</a></div><div class="ttdoc">Concept satisfied when a direct call to an object with an argument pack is noexcept.</div><div class="ttdef"><b>Definition</b> invoke.hpp:120</div></div>
+</div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
+    <li class="navelem"><a href="namespacekumi.html">kumi</a></li><li class="navelem"><a href="conceptkumi_1_1nothrow__callable.html">nothrow_callable</a></li>
   </ul>
 </div>
 </div> <!-- DOXYSTRAP RELATED -->

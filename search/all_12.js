@@ -14,7 +14,8 @@ var searchData=
   ['log_11',['Change Log',['../kumi_changelog.html',1,'']]],
   ['logical_5fand_12',['logical_and',['../group__kumi__function__logical__and.html#ga86dcf3df7faafa4f80e5363f56485d99',1,'kumi::function']]],
   ['logical_5fand_5ft_13',['logical_and_t',['../structkumi_1_1function_1_1logical__and__t.html',1,'kumi::function']]],
-  ['logical_5fnot_5ft_14',['logical_not_t',['../structkumi_1_1function_1_1logical__not__t.html',1,'kumi::function']]],
-  ['logical_5for_15',['logical_or',['../group__kumi__function__logical__or.html#ga8094682001a2f392aca0ca074d93b22a',1,'kumi::function']]],
-  ['logical_5for_5ft_16',['logical_or_t',['../structkumi_1_1function_1_1logical__or__t.html',1,'kumi::function']]]
+  ['logical_5fnot_14',['logical_not',['../group__kumi__function__logical__not.html#ga4f625f549a9fe4ffb26f1225259f0ed0',1,'kumi::function']]],
+  ['logical_5fnot_5ft_15',['logical_not_t',['../structkumi_1_1function_1_1logical__not__t.html',1,'kumi::function']]],
+  ['logical_5for_16',['logical_or',['../group__kumi__function__logical__or.html#ga8094682001a2f392aca0ca074d93b22a',1,'kumi::function']]],
+  ['logical_5for_5ft_17',['logical_or_t',['../structkumi_1_1function_1_1logical__or__t.html',1,'kumi::function']]]
 ];

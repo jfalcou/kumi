@@ -13,5 +13,7 @@ var searchData=
   ['members_5fof_10',['members_of',['../group__kumi__members__of.html#ga50426580ce9abca59b6a14b398b312ed',1,'kumi']]],
   ['min_11',['min',['../group__kumi__min.html#gaafd0c178628f6f756bf0d73a34e75b2f',1,'kumi']]],
   ['min_5fflat_12',['min_flat',['../group__kumi__min__flat.html#ga31c5b32bd084cb6f18d19706d0f809bb',1,'kumi']]],
-  ['multiplies_13',['multiplies',['../group__kumi__function__multiplies.html#gadcb7f72c2a20d42543aa3b38a867e6f6',1,'kumi::function']]]
+  ['minus_13',['minus',['../group__kumi__function__minus.html#ga6d830e542b6760b67c128802b73f907e',1,'kumi::function']]],
+  ['modulus_14',['modulus',['../group__kumi__function__modulus.html#gab166d73cd3811336280e37bbe74e23c9',1,'kumi::function']]],
+  ['multiplies_15',['multiplies',['../group__kumi__function__multiplies.html#gadcb7f72c2a20d42543aa3b38a867e6f6',1,'kumi::function']]]
 ];

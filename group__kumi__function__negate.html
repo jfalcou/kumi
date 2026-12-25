@@ -135,12 +135,47 @@ $(function(){initNavTree('group__kumi__function__negate.html','',''); });
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">kumi::function::negate <div class="ingroups"><a class="el" href="group__kumi__functional.html">Functional Helpers</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Callable object matching the unary <span class="tt">-</span> operator, usable with kumi::algorithm. </p>
-</div></div><!-- contents -->
+<div class="textblock"><p>Callable object matching the unary <span class="tt">-</span> operator. </p>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ga56ff0582d04f893e52a2988f2e58f534" id="r_ga56ff0582d04f893e52a2988f2e58f534"><td class="memItemLeft">constexpr <a class="el" href="structkumi_1_1function_1_1negate__t.html">negate_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ga56ff0582d04f893e52a2988f2e58f534">kumi::function::negate</a></td></tr>
+</table>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ga56ff0582d04f893e52a2988f2e58f534" name="ga56ff0582d04f893e52a2988f2e58f534"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga56ff0582d04f893e52a2988f2e58f534">&#9670;&#160;</a></span>negate</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structkumi_1_1function_1_1negate__t.html">negate_t</a> kumi::function::negate</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt"><a class="el" href="#ga56ff0582d04f893e52a2988f2e58f534">kumi::function::negate(t)</a></span> returns the value of <span class="tt">-t</span>. The call is valid only when the expression <span class="tt">-t</span> is valid, and is <span class="tt">noexcept</span> when that expression is.</p>
+<h2 class="groupheader">Header file </h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;kumi/kumi.hpp&gt;</span></div>
+</div><!-- fragment --><h2 class="groupheader">Example </h2>
+<div class="fragment"><div class="line">std::cout &lt;&lt; <a class="code hl_variable" href="#ga56ff0582d04f893e52a2988f2e58f534">kumi::function::negate</a>(3) &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; <a class="code hl_variable" href="group__kumi__map.html#gaeaba737291ba1085d77272eae38a016e">kumi::map</a>(<a class="code hl_variable" href="#ga56ff0582d04f893e52a2988f2e58f534">kumi::function::negate</a>, <a class="code hl_class" href="structkumi_1_1tuple.html">kumi::tuple</a>{2, -0.5}) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+</div><!-- fragment --> 
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- HTML footer for doxygen 1.8.20-->

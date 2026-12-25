@@ -19,8 +19,10 @@ var searchData=
   ['min_16',['min',['../group__kumi__min.html#gaafd0c178628f6f756bf0d73a34e75b2f',1,'kumi']]],
   ['min_5fflat_17',['min_flat',['../group__kumi__min__flat.html#ga31c5b32bd084cb6f18d19706d0f809bb',1,'kumi']]],
   ['min_5ft_18',['min_t',['../structkumi_1_1function_1_1min__t.html',1,'kumi::function']]],
-  ['minus_5ft_19',['minus_t',['../structkumi_1_1function_1_1minus__t.html',1,'kumi::function']]],
-  ['modulus_5ft_20',['modulus_t',['../structkumi_1_1function_1_1modulus__t.html',1,'kumi::function']]],
-  ['monoid_21',['monoid',['../conceptkumi_1_1concepts_1_1monoid.html',1,'kumi::concepts']]],
-  ['multiplies_22',['multiplies',['../group__kumi__function__multiplies.html#gadcb7f72c2a20d42543aa3b38a867e6f6',1,'kumi::function']]]
+  ['minus_19',['minus',['../group__kumi__function__minus.html#ga6d830e542b6760b67c128802b73f907e',1,'kumi::function']]],
+  ['minus_5ft_20',['minus_t',['../structkumi_1_1function_1_1minus__t.html',1,'kumi::function']]],
+  ['modulus_21',['modulus',['../group__kumi__function__modulus.html#gab166d73cd3811336280e37bbe74e23c9',1,'kumi::function']]],
+  ['modulus_5ft_22',['modulus_t',['../structkumi_1_1function_1_1modulus__t.html',1,'kumi::function']]],
+  ['monoid_23',['monoid',['../conceptkumi_1_1concepts_1_1monoid.html',1,'kumi::concepts']]],
+  ['multiplies_24',['multiplies',['../group__kumi__function__multiplies.html#gadcb7f72c2a20d42543aa3b38a867e6f6',1,'kumi::function']]]
 ];

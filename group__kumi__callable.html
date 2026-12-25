@@ -136,17 +136,46 @@ $(function(){initNavTree('group__kumi__callable.html','',''); });
 
 <div class="header">
   <div class="summary">
-<a href="#concepts">Concepts</a>  </div>
+<a href="#concepts">Concepts</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
   <div class="headertitle"><div class="title">kumi::callable <div class="ingroups"><a class="el" href="group__kumi__functional.html">Functional Helpers</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Concepts checking that an object can be called directly with a pack of arguments. </p>
+<div class="textblock"><p>Concepts and result type of a direct call to an object with an argument pack. </p>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
 <tr class="memitem:kumi_3A_3Acallable" id="r_kumi_3A_3Acallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptkumi_1_1callable.html">kumi::callable</a></td></tr>
+<tr class="memitem:kumi_3A_3Anothrow_5Fcallable" id="r_kumi_3A_3Anothrow_5Fcallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptkumi_1_1nothrow__callable.html">kumi::nothrow_callable</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept satisfied when a direct call to an object with an argument pack is <span class="tt">noexcept</span>. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gabc2bbe35db1ff237d20e1f798efcf7bf" id="r_gabc2bbe35db1ff237d20e1f798efcf7bf"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Args&gt; </td></tr>
+<tr class="memitem:gabc2bbe35db1ff237d20e1f798efcf7bf template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#gabc2bbe35db1ff237d20e1f798efcf7bf">kumi::callable_result_t</a> = decltype(<a class="el" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval</a>&lt;F&gt;()(<a class="el" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval</a>&lt;Args&gt;()...))</td></tr>
+<tr class="memdesc:gabc2bbe35db1ff237d20e1f798efcf7bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type returned by a direct call to an object with an argument pack.  <br /></td></tr>
 </table>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="gabc2bbe35db1ff237d20e1f798efcf7bf" name="gabc2bbe35db1ff237d20e1f798efcf7bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc2bbe35db1ff237d20e1f798efcf7bf">&#9670;&#160;</a></span>callable_result_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F, typename... Args&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#gabc2bbe35db1ff237d20e1f798efcf7bf">kumi::callable_result_t</a> = decltype(<a class="el" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval</a>&lt;F&gt;()(<a class="el" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval</a>&lt;Args&gt;()...))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Type returned by a direct call to an object with an argument pack. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="conceptkumi_1_1callable.html">kumi::callable</a> </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

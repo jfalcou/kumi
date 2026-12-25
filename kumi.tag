@@ -2001,6 +2001,10 @@
     <name>kumi::concepts::unit_type</name>
     <filename>conceptkumi_1_1concepts_1_1unit__type.html</filename>
   </compound>
+  <compound kind="concept">
+    <name>kumi::nothrow_callable</name>
+    <filename>conceptkumi_1_1nothrow__callable.html</filename>
+  </compound>
   <compound kind="namespace">
     <name>kumi</name>
     <filename>namespacekumi.html</filename>
@@ -2024,6 +2028,14 @@
     <class kind="class">kumi::unit</class>
     <class kind="class">kumi::unknown</class>
     <concept>kumi::callable</concept>
+    <concept>kumi::nothrow_callable</concept>
+    <member kind="typedef">
+      <type>decltype(kumi::declval&lt; F &gt;()(kumi::declval&lt; Args &gt;()...))</type>
+      <name>callable_result_t</name>
+      <anchorfile>group__kumi__callable.html</anchorfile>
+      <anchor>gabc2bbe35db1ff237d20e1f798efcf7bf</anchor>
+      <arglist></arglist>
+    </member>
     <member kind="typedef">
       <type>decltype(kumi_implementation_defined)</type>
       <name>container_type_t</name>
@@ -2764,6 +2776,13 @@
       <name>min_flat</name>
       <anchorfile>group__kumi__min__flat.html</anchorfile>
       <anchor>ga31c5b32bd084cb6f18d19706d0f809bb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable">
+      <type>constexpr kumi::unit</type>
+      <name>none</name>
+      <anchorfile>group__kumi__none.html</anchorfile>
+      <anchor>gae57a2a957d7c5dc2c0b3d21e0b1a98c0</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable">
@@ -3601,6 +3620,7 @@
     <subgroup>kumi_is_container_v</subgroup>
     <subgroup>kumi_is_equality_comparable_v</subgroup>
     <subgroup>kumi_is_equivalent_v</subgroup>
+    <subgroup>kumi_is_homogeneous_v</subgroup>
     <subgroup>kumi_is_instance_of_v</subgroup>
     <subgroup>kumi_is_ordered_v</subgroup>
     <subgroup>kumi_is_power_type_v</subgroup>
@@ -3637,11 +3657,6 @@
     <filename>group__kumi__tuple__transforms.html</filename>
     <subgroup>kumi_for_each_index</subgroup>
     <subgroup>kumi_map_index</subgroup>
-  </compound>
-  <compound kind="group">
-    <name>kumi_details</name>
-    <title>Internal Implementation Helpers</title>
-    <filename>group__kumi__details.html</filename>
   </compound>
   <compound kind="group">
     <name>kumi_array_related</name>
@@ -3718,7 +3733,6 @@
     <filename>group__kumi__traits.html</filename>
     <subgroup>kumi_generic_traits</subgroup>
     <subgroup>kumi_record_traits</subgroup>
-    <subgroup>kumi_tuple_traits</subgroup>
   </compound>
   <compound kind="group">
     <name>kumi_transforms</name>
@@ -3727,12 +3741,6 @@
     <subgroup>kumi_generic_transforms</subgroup>
     <subgroup>kumi_record_transforms</subgroup>
     <subgroup>kumi_tuple_transforms</subgroup>
-  </compound>
-  <compound kind="group">
-    <name>kumi_tuple_traits</name>
-    <title>Tuple Related Traits</title>
-    <filename>group__kumi__tuple__traits.html</filename>
-    <subgroup>kumi_is_homogeneous_v</subgroup>
   </compound>
   <compound kind="group">
     <name>kumi_tuple_related</name>
@@ -4000,6 +4008,14 @@
     <title>kumi::callable</title>
     <filename>group__kumi__callable.html</filename>
     <concept>kumi::callable</concept>
+    <concept>kumi::nothrow_callable</concept>
+    <member kind="typedef">
+      <type>decltype(kumi::declval&lt; F &gt;()(kumi::declval&lt; Args &gt;()...))</type>
+      <name>kumi::callable_result_t</name>
+      <anchorfile>group__kumi__callable.html</anchorfile>
+      <anchor>gabc2bbe35db1ff237d20e1f798efcf7bf</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_capture_field</name>
@@ -4485,6 +4501,13 @@
     <name>kumi_function_bit_not</name>
     <title>kumi::function::bit_not</title>
     <filename>group__kumi__function__bit__not.html</filename>
+    <member kind="variable">
+      <type>constexpr bit_not_t</type>
+      <name>kumi::function::bit_not</name>
+      <anchorfile>group__kumi__function__bit__not.html</anchorfile>
+      <anchor>gae07143cadf47145714bf37c7bff15137</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_bit_or</name>
@@ -4538,6 +4561,13 @@
     <name>kumi_function_divides</name>
     <title>kumi::function::divides</title>
     <filename>group__kumi__function__divides.html</filename>
+    <member kind="variable">
+      <type>constexpr divides_t</type>
+      <name>kumi::function::divides</name>
+      <anchorfile>group__kumi__function__divides.html</anchorfile>
+      <anchor>gac5c29e7fba20615f81511a63503a92b2</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_element_or_t</name>
@@ -4603,6 +4633,13 @@
     <name>kumi_function_logical_not</name>
     <title>kumi::function::logical_not</title>
     <filename>group__kumi__function__logical__not.html</filename>
+    <member kind="variable">
+      <type>constexpr logical_not_t</type>
+      <name>kumi::function::logical_not</name>
+      <anchorfile>group__kumi__function__logical__not.html</anchorfile>
+      <anchor>ga4f625f549a9fe4ffb26f1225259f0ed0</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_logical_or</name>
@@ -4620,11 +4657,25 @@
     <name>kumi_function_minus</name>
     <title>kumi::function::minus</title>
     <filename>group__kumi__function__minus.html</filename>
+    <member kind="variable">
+      <type>constexpr minus_t</type>
+      <name>kumi::function::minus</name>
+      <anchorfile>group__kumi__function__minus.html</anchorfile>
+      <anchor>ga6d830e542b6760b67c128802b73f907e</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_modulus</name>
     <title>kumi::function::modulus</title>
     <filename>group__kumi__function__modulus.html</filename>
+    <member kind="variable">
+      <type>constexpr modulus_t</type>
+      <name>kumi::function::modulus</name>
+      <anchorfile>group__kumi__function__modulus.html</anchorfile>
+      <anchor>gab166d73cd3811336280e37bbe74e23c9</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_multiplies</name>
@@ -4642,6 +4693,13 @@
     <name>kumi_function_negate</name>
     <title>kumi::function::negate</title>
     <filename>group__kumi__function__negate.html</filename>
+    <member kind="variable">
+      <type>constexpr negate_t</type>
+      <name>kumi::function::negate</name>
+      <anchorfile>group__kumi__function__negate.html</anchorfile>
+      <anchor>ga56ff0582d04f893e52a2988f2e58f534</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_plus</name>
@@ -4719,11 +4777,25 @@
     <name>kumi_function_shift_left</name>
     <title>kumi::function::shift_left</title>
     <filename>group__kumi__function__shift__left.html</filename>
+    <member kind="variable">
+      <type>constexpr shift_left_t</type>
+      <name>kumi::function::shift_left</name>
+      <anchorfile>group__kumi__function__shift__left.html</anchorfile>
+      <anchor>ga92148893920dc9f4d8c2cdc9236381d1</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_shift_right</name>
     <title>kumi::function::shift_right</title>
     <filename>group__kumi__function__shift__right.html</filename>
+    <member kind="variable">
+      <type>constexpr shift_right_t</type>
+      <name>kumi::function::shift_right</name>
+      <anchorfile>group__kumi__function__shift__right.html</anchorfile>
+      <anchor>gac3a34177de5f7c6a6620073a4a845a85</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_size_or_v</name>
@@ -4753,6 +4825,13 @@
     <name>kumi_function_unary_plus</name>
     <title>kumi::function::unary_plus</title>
     <filename>group__kumi__function__unary__plus.html</filename>
+    <member kind="variable">
+      <type>constexpr unary_plus_t</type>
+      <name>kumi::function::unary_plus</name>
+      <anchorfile>group__kumi__function__unary__plus.html</anchorfile>
+      <anchor>gad965a132fc4d1c0339106ae0600b0b9d</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_function_unique_index_sequence</name>
@@ -5370,6 +5449,13 @@
     <name>kumi_none</name>
     <title>kumi::none</title>
     <filename>group__kumi__none.html</filename>
+    <member kind="variable">
+      <type>constexpr kumi::unit</type>
+      <name>kumi::none</name>
+      <anchorfile>group__kumi__none.html</anchorfile>
+      <anchor>gae57a2a957d7c5dc2c0b3d21e0b1a98c0</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="group">
     <name>kumi_none_of</name>

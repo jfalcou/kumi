@@ -191,9 +191,14 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-concepts" class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
 <tr class="memitem:callable" id="r_callable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptkumi_1_1callable.html">callable</a></td></tr>
+<tr class="memitem:nothrow_5Fcallable" id="r_nothrow_5Fcallable"><td class="memItemLeft">concept &#160;</td><td class="memItemRight"><a class="el" href="conceptkumi_1_1nothrow__callable.html">nothrow_callable</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concept satisfied when a direct call to an object with an argument pack is <span class="tt">noexcept</span>. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
+<tr class="memitem:gabc2bbe35db1ff237d20e1f798efcf7bf" id="r_gabc2bbe35db1ff237d20e1f798efcf7bf"><td class="memTemplParams" colspan="2">template&lt;typename F, typename... Args&gt; </td></tr>
+<tr class="memitem:gabc2bbe35db1ff237d20e1f798efcf7bf template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group__kumi__callable.html#gabc2bbe35db1ff237d20e1f798efcf7bf">callable_result_t</a> = decltype(<a class="el" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval</a>&lt;F&gt;()(<a class="el" href="group__kumi__declval.html#gaeb8631f5a745442b660b4b3776773e69">kumi::declval</a>&lt;Args&gt;()...))</td></tr>
+<tr class="memdesc:gabc2bbe35db1ff237d20e1f798efcf7bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type returned by a direct call to an object with an argument pack.  <br /></td></tr>
 <tr class="memitem:gacf63a95bf29987c5639c10ce15e6937b" id="r_gacf63a95bf29987c5639c10ce15e6937b"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:gacf63a95bf29987c5639c10ce15e6937b template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group__kumi__container__type__t.html#gacf63a95bf29987c5639c10ce15e6937b">container_type_t</a> = decltype(kumi_implementation_defined)</td></tr>
 <tr class="memitem:ga8ba508c6d1dfb63ff6fec24deb84d66e" id="r_ga8ba508c6d1dfb63ff6fec24deb84d66e"><td class="memTemplParams" colspan="2">template&lt;std::size_t I, typename T&gt; </td></tr>
@@ -390,6 +395,7 @@ Variables</h2></td></tr>
 <tr class="memitem:ga50426580ce9abca59b6a14b398b312ed" id="r_ga50426580ce9abca59b6a14b398b312ed"><td class="memItemLeft">constexpr members_of_t&#160;</td><td class="memItemRight"><a class="el" href="group__kumi__members__of.html#ga50426580ce9abca59b6a14b398b312ed">members_of</a> {}</td></tr>
 <tr class="memitem:gaafd0c178628f6f756bf0d73a34e75b2f" id="r_gaafd0c178628f6f756bf0d73a34e75b2f"><td class="memItemLeft">constexpr min_t&#160;</td><td class="memItemRight"><a class="el" href="group__kumi__min.html#gaafd0c178628f6f756bf0d73a34e75b2f">min</a> {}</td></tr>
 <tr class="memitem:ga31c5b32bd084cb6f18d19706d0f809bb" id="r_ga31c5b32bd084cb6f18d19706d0f809bb"><td class="memItemLeft">constexpr min_flat_t&#160;</td><td class="memItemRight"><a class="el" href="group__kumi__min__flat.html#ga31c5b32bd084cb6f18d19706d0f809bb">min_flat</a> {}</td></tr>
+<tr class="memitem:gae57a2a957d7c5dc2c0b3d21e0b1a98c0" id="r_gae57a2a957d7c5dc2c0b3d21e0b1a98c0"><td class="memItemLeft">constexpr <a class="el" href="structkumi_1_1unit.html">kumi::unit</a>&#160;</td><td class="memItemRight"><a class="el" href="group__kumi__none.html#gae57a2a957d7c5dc2c0b3d21e0b1a98c0">none</a> {}</td></tr>
 <tr class="memitem:ga26e030c97733248f67dd2c8fbf527602" id="r_ga26e030c97733248f67dd2c8fbf527602"><td class="memItemLeft">constexpr none_of_t&#160;</td><td class="memItemRight"><a class="el" href="group__kumi__none__of.html#ga26e030c97733248f67dd2c8fbf527602">none_of</a> {}</td></tr>
 <tr class="memitem:a864eeb606afbe8cb4df27a765e0411c9" id="r_a864eeb606afbe8cb4df27a765e0411c9"><td class="memItemLeft"><a id="a864eeb606afbe8cb4df27a765e0411c9" name="a864eeb606afbe8cb4df27a765e0411c9"></a>
 constexpr auto&#160;</td><td class="memItemRight"><b>npos</b> = static_cast&lt;std::size_t&gt;(-1)</td></tr>

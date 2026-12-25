@@ -536,9 +536,9 @@
             "branch_percent": 73.4,
             "branch_total": 1165,
             "filename": "include/kumi/product_types/shared.hpp",
-            "function_covered": 280,
-            "function_percent": 62.4,
-            "function_total": 449,
+            "function_covered": 282,
+            "function_percent": 62.7,
+            "function_total": 450,
             "line_covered": 15,
             "line_percent": 100.0,
             "line_total": 15
@@ -548,9 +548,9 @@
             "branch_percent": null,
             "branch_total": 0,
             "filename": "include/kumi/product_types/tuple.hpp",
-            "function_covered": 132,
-            "function_percent": 53.4,
-            "function_total": 247,
+            "function_covered": 134,
+            "function_percent": 54.0,
+            "function_total": 248,
             "line_covered": 58,
             "line_percent": 100.0,
             "line_total": 58
@@ -664,9 +664,9 @@
             "line_total": 3
         }
     ],
-    "function_covered": 1223,
-    "function_percent": 73.5,
-    "function_total": 1665,
+    "function_covered": 1227,
+    "function_percent": 73.6,
+    "function_total": 1667,
     "gcovr/summary_format_version": "0.6",
     "line_covered": 727,
     "line_percent": 99.7,
