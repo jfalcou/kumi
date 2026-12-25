@@ -118,4 +118,3 @@ jobs:
         .github/matrices/nvidia-debug.yml
         .github/matrices/nvidia-release.yml
         .github/matrices/nvidia-device.yml
-        .github/matrices/macos.yml

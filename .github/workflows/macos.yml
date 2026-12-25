@@ -1,0 +1,26 @@
+##======================================================================================================================
+##  KUMI - Compact C++20 Tuple Toolbox
+##  Copyright : KUMI Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+name: KUMI macOS Tests
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: kumi-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-tests:
+    name: MacOS
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: jfalcou/copacabana/.github/workflows/architectures.yml@3e327595d3ab57218ac786f7fe53317da0a4f33d
+    with:
+      runs-on: avx512
+      files: .github/matrices/macos.yml
