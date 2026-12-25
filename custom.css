@@ -1,82 +1,7 @@
-.github-corner svg {
-    fill: var(--primary-light-color);
-    color: var(--page-background-color);
-    width: 72px;
-    height: 72px;
-}
-
-@media screen and (max-width: 767px) {
-    .github-corner svg {
-        width: 50px;
-        height: 50px;
-    }
-    #projectnumber {
-        margin-right: 22px;
-    }
-}
-
-.alter-theme-button {
-    display: inline-block;
-    cursor: pointer;
-    background: var(--primary-color);
-    color: var(--page-background-color) !important;
-    border-radius: var(--border-radius-medium);
-    padding: var(--spacing-small) var(--spacing-medium);
-    text-decoration: none;
-}
-
-.next_section_button {
-    display: block;
-    padding: var(--spacing-large) 0 var(--spacing-small) 0;
-    color: var(--page-background-color);
-    user-select: none;
-}
-
-.next_section_button::after {
-    /* clearfix */
-    content: "";
-    clear: both;
-    display: table;
-}
-
-.next_section_button a {
-    overflow: hidden;
-    float: right;
-    border: 1px solid var(--separator-color);
-    padding: var(--spacing-medium) calc(var(--spacing-large) / 2) var(--spacing-medium) var(--spacing-large);
-    border-radius: var(--border-radius-medium);
-    color: var(--page-secondary-foreground-color) !important;
-    text-decoration: none;
-    background-color: var(--page-background-color);
-    transition: color .08s ease-in-out, background-color .1s ease-in-out;
-}
-
-.next_section_button a:hover {
-    color: var(--page-foreground-color) !important;
-    background-color: var(--odd-color);
-}
-
-.next_section_button a::after {
-    content: '〉';
-    color: var(--page-secondary-foreground-color) !important;
-    padding-left: var(--spacing-large);
-    display: inline-block;
-    transition: color .08s ease-in-out, transform .09s ease-in-out;
-}
-
-.next_section_button a:hover::after {
-    color: var(--page-foreground-color) !important;
-    transform: translateX(3px);
-}
-
-.alter-theme-button:hover {
-    background: var(--primary-dark-color);
-}
-
-html.dark-mode #variants_image img {
-    filter: brightness(87%) hue-rotate(180deg) invert();
-}
-
+/*
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
 div.code-output, pre.code-output {
     margin: var(--spacing-medium) 0;
     padding: calc(var(--spacing-large) - (var(--spacing-large) / 6)) var(--spacing-large);
@@ -121,6 +46,18 @@ code, div.code-output, pre.code-output {
     color: var(--fragment-comment);
 }
 
+/*
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT
+  SPDX-SnippetCopyrightText: 2021 - 2025 jothepro
+*/
+.github-corner svg {
+    fill: var(--primary-light-color);
+    color: var(--page-background-color);
+    width: 72px;
+    height: 72px;
+}
+
 dl.compiler {
     background: var(--warning-color);
     border-left: 8px solid var(--warning-color-dark);
@@ -152,6 +89,7 @@ dl.success {
 dl.success dt{
     color: var(--note-color-dark);
 }
+/* SPDX-SnippetEnd */
 
 /* doxygen-awesome styles dl.warning and dl.attention together, so @attention comes out amber like a warning.
    A missing example is not a warning about what the function does, and the two commands doxygen colours red or
@@ -165,3 +103,79 @@ dl.section.attention {
 }
 
 dl.section.attention dt { color: var(--bug-color-dark); }
+
+.contents table:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname) tbody {
+    overflow-y: hidden;
+}
+
+html {
+    --ansi-green: #1a7f37;
+    --ansi-red: #cf222e;
+    --ansi-yellow: #9a6700;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not(.light-mode) {
+        --ansi-green: #3fb950;
+        --ansi-red: #f85149;
+        --ansi-yellow: #d29922;
+    }
+}
+
+html.dark-mode {
+    --ansi-green: #3fb950;
+    --ansi-red: #f85149;
+    --ansi-yellow: #d29922;
+}
+
+.ansi-bold   { font-weight: bold; }
+.ansi-green  { color: var(--ansi-green); }
+.ansi-red    { color: var(--ansi-red); }
+.ansi-yellow { color: var(--ansi-yellow); }
+
+doxygen-awesome-dark-mode-toggle {
+    position: relative;
+    width: 24px;
+    height: var(--searchbar-height);
+    margin: 0 0 0 var(--spacing-small);
+    color: var(--page-secondary-foreground-color);
+    cursor: pointer;
+}
+
+doxygen-awesome-dark-mode-toggle > svg {
+    display: none;
+}
+
+doxygen-awesome-dark-mode-toggle::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 8px);
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    box-sizing: border-box;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transition: transform .4s ease;
+}
+
+doxygen-awesome-dark-mode-toggle:hover,
+html.dark-mode doxygen-awesome-dark-mode-toggle:hover {
+    background: none;
+    color: var(--primary-color);
+}
+
+html.dark-mode doxygen-awesome-dark-mode-toggle::before {
+    transform: rotate(180deg);
+}
+
+@media screen and (min-width: 768px) {
+    #MSearchBox {
+        width: calc(var(--side-nav-fixed-width) - 2 * var(--spacing-medium) - 24px - var(--spacing-small));
+    }
+
+    #MSearchField {
+        width: calc(var(--side-nav-fixed-width) - 2 * var(--spacing-medium) - 66px - 24px - var(--spacing-small));
+    }
+}

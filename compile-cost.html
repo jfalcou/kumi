@@ -1,9 +1,9 @@
 <!DOCTYPE html>
+<!--
+  SPDX-FileCopyrightText: Copacabana Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+-->
 <!--=================================================================================================
-    Copacabana - Common CMake Package Tools
-    Copyright : Copacabana Project Contributors
-    SPDX-License-Identifier: BSL-1.0
-
     A reader for the CSV that clang's -fproc-stat-report leaves behind, attached to every run of the
     compile cost workflow. Everything happens in the browser: the file is read locally and never
     leaves the machine, so a measurement can be opened from a laptop with no network at all.
@@ -19,6 +19,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>KUMI - Compile Time Report</title>
 <style>
+/*
+  SPDX-SnippetBegin
+  SPDX-License-Identifier: MIT
+  SPDX-SnippetCopyrightText: 2021 - 2025 jothepro
+*/
 html {
   --primary-dark-color: hsl(220, 39%, 25%);
   --primary-color: hsl(220, 39%, 45%);
@@ -92,6 +97,7 @@ html.dark-mode {
   --drop-hint: rgba(255,255,255,.03);
   --growth-color: #f06b6b;
 }
+/* SPDX-SnippetEnd */
 
 * { box-sizing: border-box; }
 
