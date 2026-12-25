@@ -438,7 +438,7 @@ namespace kumi
 
   //====================================================================================================================
   //! @defgroup kumi_is_homogeneous_v kumi::is_homogeneous_v
-  //! @ingroup kumi_tuple_traits
+  //! @ingroup kumi_generic_traits
   //! @brief Detects if a given kumi::product_type instance is homogeneous
   //====================================================================================================================
   /**
