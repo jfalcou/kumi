@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -123,10 +122,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/contains.cpp}
+    @godbolt{doc/tuple/algo/contains.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/contains.cpp}
+    @godbolt{doc/record/algo/contains.cpp,snippet}
 
     @tab_end
   **/
@@ -183,10 +182,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/contains_any.cpp}
+    @godbolt{doc/tuple/algo/contains_any.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/contains_any.cpp}
+    @godbolt{doc/record/algo/contains_any.cpp,snippet}
 
     @tab_end
   **/
@@ -243,10 +242,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/contains_only.cpp}
+    @godbolt{doc/tuple/algo/contains_only.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/contains_only.cpp}
+    @godbolt{doc/record/algo/contains_only.cpp,snippet}
 
     @tab_end
   **/
@@ -303,10 +302,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/contains_none.cpp}
+    @godbolt{doc/tuple/algo/contains_none.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/contains_none.cpp}
+    @godbolt{doc/record/algo/contains_none.cpp,snippet}
 
     @tab_end
   **/

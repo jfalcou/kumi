@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  KUMI - Compact C++20 Tuple Toolbox
-##  Copyright : KUMI Project Contributors
+##  SPDX-FileCopyrightText: KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 ## What the same workload costs to compile, written once with kumi and once with the standard library. Each source is

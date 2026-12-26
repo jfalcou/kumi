@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -22,7 +21,7 @@ namespace kumi
      @tparam T Type to wrap
 
     ## Example:
-    @include doc/infra/as.cpp
+    @godbolt{doc/infra/as.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> struct as

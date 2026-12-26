@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -89,12 +88,8 @@ namespace kumi
   }
 
   //====================================================================================================================
-  //! @defgroup kumi_callable kumi::callable
-  //! @ingroup kumi_functional
-  //! @brief Concepts and result type of a direct call to an object with an argument pack.
-  //====================================================================================================================
   /**
-    @ingroup kumi_callable
+    @brief Concept satisfied when a direct call to an object with an argument pack is valid.
 
     `kumi::callable<F, Args...>` holds if an object of type `F` can be called directly with arguments of types
     `Args...`, without going through a member pointer. `kumi::nothrow_callable<F, Args...>` also requires that call
@@ -107,13 +102,12 @@ namespace kumi
 
     @groupheader{Examples}
 
-    @godbolt{doc/functional/callable.cpp}
+    @godbolt{doc/functional/callable.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename F, typename... Args>
   concept callable = requires(F&& f, Args&&... args) { KUMI_FWD(f)(KUMI_FWD(args)...); };
 
-  /// @ingroup kumi_callable
   /// @brief Concept satisfied when a direct call to an object with an argument pack is `noexcept`.
   /// @see kumi::callable
   template<typename F, typename... Args>
@@ -121,9 +115,17 @@ namespace kumi
     { KUMI_FWD(f)(KUMI_FWD(args)...) } noexcept;
   };
 
-  /// @ingroup kumi_callable
-  /// @brief Type returned by a direct call to an object with an argument pack.
-  /// @see kumi::callable
+  //====================================================================================================================
+  //! @defgroup kumi_callable_result_t kumi::callable_result_t
+  //! @ingroup kumi_functional
+  //! @brief Type returned by a direct call to an object with an argument pack.
+  //====================================================================================================================
+  /**
+    @ingroup kumi_callable_result_t
+
+    @see kumi::callable
+  **/
+  //====================================================================================================================
   template<typename F, typename... Args>
   using callable_result_t = decltype(kumi::declval<F>()(kumi::declval<Args>()...));
 
@@ -179,7 +181,7 @@ namespace kumi
 
     @groupheader{Examples}
 
-    @godbolt{doc/functional/invoke.cpp}
+    @godbolt{doc/functional/invoke.cpp,snippet}
   **/
   //====================================================================================================================
   struct invoke_t
@@ -256,7 +258,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/functional/invoke.cpp}
+    @godbolt{doc/functional/invoke.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename R> struct invoke_r_t

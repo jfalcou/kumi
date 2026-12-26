@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -146,13 +145,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/zip.cpp}
+    @godbolt{doc/tuple/algo/zip.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/zip.cpp}
+    @godbolt{doc/record/algo/zip.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/zip.cpp}
+    @godbolt{doc/array/algo/zip.cpp,snippet}
 
     @tab_end
 
@@ -223,13 +222,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/zip_min.cpp}
+    @godbolt{doc/tuple/algo/zip_min.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/zip_min.cpp}
+    @godbolt{doc/record/algo/zip_min.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/zip_min.cpp}
+    @godbolt{doc/array/algo/zip_min.cpp,snippet}
 
     @tab_end
   **/
@@ -298,10 +297,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/zip_max.cpp}
+    @godbolt{doc/tuple/algo/zip_max.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/zip_max.cpp}
+    @godbolt{doc/array/algo/zip_max.cpp,snippet}
 
     @tab_end
   **/

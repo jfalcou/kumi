@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -15,3 +17,4 @@ int main()
   std::cout << kumi::min(f0, [](auto m) { return sizeof(m); }) << "\n";
   std::cout << kumi::min(f1, [](auto m) { return sizeof(m); }) << "\n";
 }
+//! [snippet]

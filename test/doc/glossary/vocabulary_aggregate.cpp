@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <type_traits>
@@ -24,3 +26,4 @@ int main()
   // the parenthesized u(1, 2.f) does not compile,
   // a parenthesized list performing no brace elision
 }
+//! [snippet]

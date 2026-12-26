@@ -1,3 +1,7 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: KUMI Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
 # Copacabana's own shape, for both cmake-format and cmake-lint.
 #
 # Written in python rather than yaml: cmakelang does not depend on pyyaml, so a yaml config cannot be read from the

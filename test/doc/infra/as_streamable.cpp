@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <string>
@@ -27,7 +29,8 @@ int main()
 {
   ns::price baguette{1, 50};
   ns::price cards   {7, 90};
-  
+
   kumi::tuple shop_list = {baguette, cards};
   std::cout << shop_list << "\n";
 }
+//! [snippet]

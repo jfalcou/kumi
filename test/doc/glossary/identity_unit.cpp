@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <cstddef>
 #include <iostream>
@@ -22,3 +24,4 @@ int main()
        kumi::concepts::unit_type<std::nullptr_t>);
   std::cout << "kumi::none prints as " << kumi::none << '\n';
 }
+//! [snippet]

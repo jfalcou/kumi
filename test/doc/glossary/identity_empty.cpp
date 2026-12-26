@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <stdexcept>
 
@@ -20,3 +22,4 @@ int main()
     std::cout << "fail: " << e.what() << '\n';
   }
 }
+//! [snippet]

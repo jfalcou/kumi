@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <type_traits>
@@ -30,3 +32,4 @@ int main()
   show("rvalue tuple<int&> gives int&",
        is_same_v<kumi::member_t<0, r_t&&>, int&>);
 }
+//! [snippet]

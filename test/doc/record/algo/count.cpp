@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <type_traits>
@@ -14,3 +16,4 @@ int main()
                       , "e"_id = 3.f, "f"_id = false, "g"_id = 'z'};
   std::cout << std::boolalpha << kumi::count(t ) << "\n";
 }
+//! [snippet]

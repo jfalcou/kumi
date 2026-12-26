@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -80,13 +79,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/member_cast.cpp}
+    @godbolt{doc/tuple/algo/member_cast.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/member_cast.cpp}
+    @godbolt{doc/record/algo/member_cast.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/member_cast.cpp}
+    @godbolt{doc/array/algo/member_cast.cpp,snippet}
 
     @tab_end
   **/

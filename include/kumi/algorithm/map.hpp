@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -146,13 +145,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/map.cpp}
+    @godbolt{doc/tuple/algo/map.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/map.cpp}
+    @godbolt{doc/record/algo/map.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/map.cpp}
+    @godbolt{doc/array/algo/map.cpp,snippet}
 
     @tab_end
 
@@ -222,10 +221,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/map_index.cpp}
+    @godbolt{doc/tuple/algo/map_index.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/map_index.cpp}
+    @godbolt{doc/array/algo/map_index.cpp,snippet}
 
     @tab_end
 
@@ -293,7 +292,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/record/algo/map_field.cpp}
+    @godbolt{doc/record/algo/map_field.cpp,snippet}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr map_field_t map_field{};

@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -11,8 +13,8 @@ int main()
   using namespace kumi::literals;
   auto t = kumi::record{"a"_id = 1, "b"_id = 'y', "c"_id = 3.f, "d"_id = short{55}
                       , "e"_id = -8, "f"_id = 66., "g"_id = 7u};
-    
-  auto c = kumi::chunks<2>(t); 
+
+  auto c = kumi::chunks<2>(t);
   std::cout << "  Standard Chunks " << "\n";
   std::cout << c << "\n";
 
@@ -32,3 +34,4 @@ int main()
   },c2);
   std::cout << t << "\n";
 }
+//! [snippet]

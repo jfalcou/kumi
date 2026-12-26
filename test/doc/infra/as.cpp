@@ -1,12 +1,14 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
-template<typename T> 
+template<typename T>
 void display (kumi::as<T>)
 {
   if constexpr ( std::same_as<T,void>)
@@ -22,3 +24,4 @@ int main()
 
   display(kumi::as<void>{});
 }
+//! [snippet]

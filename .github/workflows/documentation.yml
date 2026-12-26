@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  KUMI - Compact C++20 Tuple Toolbox
-##  Copyright : KUMI Project Contributors
+##  SPDX-FileCopyrightText: KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: KUMI Documentation Generation
@@ -8,11 +7,9 @@ on:
   push:
     branches:
       - main
-  ## Builds nothing to deploy here: it reports what Doxygen said while generating the pages.
   pull_request:
     branches:
       - main
-  ## Rebuilds and redeploys the published site without a commit, for when a push skipped this workflow.
   workflow_dispatch:
   workflow_run:
     workflows:

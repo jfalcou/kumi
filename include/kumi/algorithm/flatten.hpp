@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -198,13 +197,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/compress.cpp}
+    @godbolt{doc/tuple/algo/compress.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/compress.cpp}
+    @godbolt{doc/record/algo/compress.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/compress.cpp}
+    @godbolt{doc/array/algo/compress.cpp,snippet}
 
     @tab_end
   **/
@@ -263,13 +262,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/flatten.cpp}
+    @godbolt{doc/tuple/algo/flatten.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/flatten.cpp}
+    @godbolt{doc/record/algo/flatten.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/flatten.cpp}
+    @godbolt{doc/array/algo/flatten.cpp,snippet}
 
     @tab_end
 
@@ -340,13 +339,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/flatten_all.cpp}
+    @godbolt{doc/tuple/algo/flatten_all.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/flatten_all.cpp}
+    @godbolt{doc/record/algo/flatten_all.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/flatten_all.cpp}
+    @godbolt{doc/array/algo/flatten_all.cpp,snippet}
 
     @tab_end
   **/
@@ -406,13 +405,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/as_flat_ptr.cpp}
+    @godbolt{doc/tuple/algo/as_flat_ptr.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/as_flat_ptr.cpp}
+    @godbolt{doc/record/algo/as_flat_ptr.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/as_flat_ptr.cpp}
+    @godbolt{doc/array/algo/as_flat_ptr.cpp,snippet}
 
     @tab_end
   **/

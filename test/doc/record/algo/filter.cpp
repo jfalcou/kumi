@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <type_traits>
 #include <iostream>
@@ -22,3 +24,4 @@ int main()
   std::cout << "Real     : " << kumi::filter<std::is_floating_point>(original) << "\n";
   std::cout << "nullptr  : " << kumi::filter<std::is_null_pointer>(original) << "\n";
 }
+//! [snippet]

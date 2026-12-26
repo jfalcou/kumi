@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -17,3 +19,4 @@ int main()
   auto is_pair = [&](auto e){ return e%2==0; };
   std::cout << kumi::map_reduce(is_pair, kumi::function::plus, t2)        << "\n";
 }
+//! [snippet]

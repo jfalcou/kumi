@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -15,3 +17,4 @@ int main()
   std::cout << values << "\n";
   std::cout << kumi::reorder_fields<"b"_id,"a"_id,"c"_id>(values) << "\n";
 }
+//! [snippet]

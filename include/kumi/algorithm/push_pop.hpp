@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -111,13 +110,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/push_front.cpp}
+    @godbolt{doc/tuple/algo/push_front.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/push_front.cpp}
+    @godbolt{doc/record/algo/push_front.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/push_front.cpp}
+    @godbolt{doc/array/algo/push_front.cpp,snippet}
 
     @tab_end
 
@@ -176,13 +175,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/pop_front.cpp}
+    @godbolt{doc/tuple/algo/pop_front.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/pop_front.cpp}
+    @godbolt{doc/record/algo/pop_front.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/pop_front.cpp}
+    @godbolt{doc/array/algo/pop_front.cpp,snippet}
 
     @tab_end
   **/
@@ -240,13 +239,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/push_back.cpp}
+    @godbolt{doc/tuple/algo/push_back.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/push_back.cpp}
+    @godbolt{doc/record/algo/push_back.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/push_back.cpp}
+    @godbolt{doc/array/algo/push_back.cpp,snippet}
 
     @tab_end
   **/
@@ -303,13 +302,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/pop_back.cpp}
+    @godbolt{doc/tuple/algo/pop_back.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/pop_back.cpp}
+    @godbolt{doc/record/algo/pop_back.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/pop_back.cpp}
+    @godbolt{doc/array/algo/pop_back.cpp,snippet}
 
     @tab_end
   **/

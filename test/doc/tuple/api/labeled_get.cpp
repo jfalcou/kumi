@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -21,7 +23,7 @@ int main()
   using namespace kumi::literals;
 
   kumi::tuple t = { "x"_id = 1, 2.3, my_field = '@' };
-  
+
   std::cout << t << "\n";
 
   std::cout << kumi::get<"x">(t) << "\n";
@@ -30,3 +32,4 @@ int main()
   kumi::get<"mystery">(t)++;
   std::cout << kumi::get<"mystery">(t) << "\n";
 }
+//! [snippet]

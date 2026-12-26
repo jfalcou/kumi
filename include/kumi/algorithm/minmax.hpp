@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -174,13 +173,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/max.cpp}
+    @godbolt{doc/tuple/algo/max.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/max.cpp}
+    @godbolt{doc/record/algo/max.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/max.cpp}
+    @godbolt{doc/array/algo/max.cpp,snippet}
 
     @tab_end
 
@@ -239,13 +238,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/max_flat.cpp}
+    @godbolt{doc/tuple/algo/max_flat.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/max_flat.cpp}
+    @godbolt{doc/record/algo/max_flat.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/max_flat.cpp}
+    @godbolt{doc/array/algo/max_flat.cpp,snippet}
 
     @tab_end
   **/
@@ -305,13 +304,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/min.cpp}
+    @godbolt{doc/tuple/algo/min.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/min.cpp}
+    @godbolt{doc/record/algo/min.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/min.cpp}
+    @godbolt{doc/array/algo/min.cpp,snippet}
 
     @tab_end
 
@@ -370,13 +369,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/min_flat.cpp}
+    @godbolt{doc/tuple/algo/min_flat.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/min_flat.cpp}
+    @godbolt{doc/record/algo/min_flat.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/min_flat.cpp}
+    @godbolt{doc/array/algo/min_flat.cpp,snippet}
 
     @tab_end
   **/
