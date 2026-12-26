@@ -29,7 +29,7 @@ int main()
 {
   ns::price baguette{1, 50};
   ns::price cards   {7, 90};
-  
+
   kumi::tuple shop_list = {baguette, cards};
   std::cout << shop_list << "\n";
 }

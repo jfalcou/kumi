@@ -8,7 +8,7 @@
 #include <kumi/kumi.hpp>
 #include <iostream>
 
-template<typename T> 
+template<typename T>
 void display (kumi::as<T>)
 {
   if constexpr ( std::same_as<T,void>)

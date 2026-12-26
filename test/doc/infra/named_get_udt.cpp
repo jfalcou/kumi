@@ -50,7 +50,7 @@ int main()
 {
   using namespace kumi::literals;
   ns::people peter{"Peter Parker", 24};
-    
+
   std::cout << get<"name"_id>(peter) << "\n";
   std::cout << get<"age"_id> (peter) << "\n";
 }

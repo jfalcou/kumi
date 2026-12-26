@@ -12,7 +12,7 @@ int main()
 {
   auto t = kumi::tuple{1, 'y', 3.f, short{55}, -8, 66., 7u};
 
-  auto w = kumi::tiles<2,3>(t); 
+  auto w = kumi::tiles<2,3>(t);
   std::cout << "  Standard Tiles" << "\n";
   std::cout << w << "\n";
 
@@ -22,7 +22,7 @@ int main()
   },w);
   std::cout << t << "\n";
 
-  auto w2 = kumi::tiles<2,3>(kumi::to_ref(t)); 
+  auto w2 = kumi::tiles<2,3>(kumi::to_ref(t));
   std::cout << "  Tiles with references " << "\n";
   std::cout << w2 << "\n";
 
@@ -30,6 +30,6 @@ int main()
   {
     get<0>(tile)++;
   },w2);
-  std::cout << t << "\n";   
+  std::cout << t << "\n";
 }
 //! [snippet]

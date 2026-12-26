@@ -12,7 +12,7 @@ int main()
 {
   using namespace kumi::literals;
 
-  int field = { 1 }; 
+  int field = { 1 };
 
   std::cout << field << "\n";
   std::cout << kumi::capture_field<"x"_id>(field) << "\n";

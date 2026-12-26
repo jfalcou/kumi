@@ -13,8 +13,8 @@ int main()
   using namespace kumi::literals;
 
   kumi::tuple t = { "x"_id = 1, "y"_id = 2.3, "z"_id = 4.5f, "t"_id = '@' };
-  
-  std::cout << t["x"_id] << "\n"; 
+
+  std::cout << t["x"_id] << "\n";
   std::cout << kumi::get<"x"_id>(t) << "\n";
   std::cout << kumi::get<"y"_id>(t) << "\n";
   std::cout << kumi::get<"z"_id>(t) << "\n";

@@ -23,7 +23,7 @@ int main()
   using namespace kumi::literals;
 
   kumi::record r = { "x"_id = 1, "y"_id = 2.3, my_field = '@' };
-  
+
   std::cout << r << "\n";
 
   std::cout << kumi::get<"x">(r) << "\n";

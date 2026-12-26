@@ -30,7 +30,7 @@ int main()
   using namespace kumi::literals;
 
   auto r = kumi::record{"x"_id = 1, "y"_id = 2., "z"_id = 3.f};
-  
+
   print(std::cout, r);
 }
 //! [snippet]

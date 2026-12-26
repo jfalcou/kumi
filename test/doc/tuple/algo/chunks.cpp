@@ -11,8 +11,8 @@
 int main()
 {
   auto t = kumi::tuple{1, 'y', 3.f, short{55}, -8, 66., 7u};
-    
-  auto c = kumi::chunks<2>(t); 
+
+  auto c = kumi::chunks<2>(t);
   std::cout << "  Standard Chunks " << "\n";
   std::cout << c << "\n";
 

@@ -49,7 +49,7 @@ template<> struct std::tuple_element<1,ns::people> { using type = kumi::field<ku
 int main()
 {
   ns::people peter{"Peter Parker", 24};
-  
+
   kumi::for_each_field( [](auto n, auto e)
                         {
                           std::cout << "# "  << n
@@ -57,6 +57,6 @@ int main()
                                     << "\n";
                         }
                       , peter
-                      );    
+                      );
 }
 //! [snippet]

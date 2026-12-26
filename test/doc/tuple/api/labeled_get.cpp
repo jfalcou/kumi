@@ -23,7 +23,7 @@ int main()
   using namespace kumi::literals;
 
   kumi::tuple t = { "x"_id = 1, 2.3, my_field = '@' };
-  
+
   std::cout << t << "\n";
 
   std::cout << kumi::get<"x">(t) << "\n";

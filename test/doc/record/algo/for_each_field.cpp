@@ -11,15 +11,15 @@
 int main()
 {
   using namespace kumi::literals;
-    
+
   auto t = kumi::record{"a"_id = 1, "b"_id = 2.3, "c"_id = 0.43f };
 
-  kumi::for_each_field( [](auto name, auto& m) 
+  kumi::for_each_field( [](auto name, auto& m)
   {
     if(name.ends_with("a"))
       m += 10;
     else if (name == "c")
-      m = (m * 100) -1; 
+      m = (m * 100) -1;
     else
       m *= 10;
     }

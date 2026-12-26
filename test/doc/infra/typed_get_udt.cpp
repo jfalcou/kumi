@@ -58,7 +58,7 @@ template<> struct std::tuple_element<1,ns::people> { using type = int;          
 int main()
 {
   ns::people peter{"Peter Parker", 24};
-    
+
   std::cout << get<std::string> (peter) << "\n";
   std::cout << get<int>         (peter) << "\n";
 }

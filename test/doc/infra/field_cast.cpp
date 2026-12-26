@@ -12,8 +12,8 @@ int main()
 {
   using namespace kumi::literals;
 
-  auto field = ( "x"_id = 'x' ); 
-  
+  auto field = ( "x"_id = 'x' );
+
   using caster_t = decltype( "y"_id = 1 );
 
   std::cout << field << "\n";

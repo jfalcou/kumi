@@ -17,7 +17,7 @@ struct soa
 {
   kumi::tuple<std::vector<Ts>...> fields;
 
-  struct iterator 
+  struct iterator
   {
     using value_type = kumi::tuple<Ts...>;
 
@@ -39,16 +39,16 @@ struct soa
 
     auto operator+=(std::size_t b) -> iterator& { i += b; return *this; }
     auto operator-=(std::size_t b) -> iterator& { i -= b; return *this; }
-    
+
     auto operator-(iterator b) const -> std::ptrdiff_t { return i - b.i; }
 
-    auto operator*() const 
+    auto operator*() const
     {
       return kumi::apply([&](auto&... vs) { return kumi::tie(vs[i]...); }, s->fields);
     }
-    
-    auto operator[](std::ptrdiff_t b) const 
-    { 
+
+    auto operator[](std::ptrdiff_t b) const
+    {
       return kumi::apply([&](auto&... vs) { return kumi::tie(vs[i + b]...); }, s->fields);
     }
   };

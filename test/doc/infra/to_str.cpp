@@ -18,7 +18,7 @@ namespace ns
 
     friend constexpr auto to_str(tax_t const&)
     {
-      return kumi::str{"Taxes Threshold"}; 
+      return kumi::str{"Taxes Threshold"};
     }
   };
   inline constexpr tax_t tax{};
@@ -29,12 +29,12 @@ namespace ns
   };
   inline constexpr deduction_t deduction{};
 
-  
+
 }
 
 int main()
 {
-   
+
   kumi::record payment= {ns::tax = 12.80, ns::deduction = 10.8};
   std::cout << payment << "\n";
 }

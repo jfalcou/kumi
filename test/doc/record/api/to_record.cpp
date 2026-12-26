@@ -39,7 +39,7 @@ inline constexpr bool kumi::is_record_type_v<pixel> = true;
 
 // Adapt as structured bindable type
 template<>
-struct  std::tuple_size<pixel> : std::integral_constant<std::size_t,3> 
+struct  std::tuple_size<pixel> : std::integral_constant<std::size_t,3>
 {};
 
 template<> struct std::tuple_element<0,pixel> { using type = kumi::field<kumi::name<"r">, int>; };
