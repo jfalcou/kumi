@@ -68,13 +68,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/reverse.cpp}
+    @godbolt{doc/tuple/algo/reverse.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/reverse.cpp}
+    @godbolt{doc/record/algo/reverse.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/reverse.cpp}
+    @godbolt{doc/array/algo/reverse.cpp,snippet}
 
     @tab_end
 

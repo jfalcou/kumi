@@ -150,13 +150,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/extract.cpp}
+    @godbolt{doc/tuple/algo/extract.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/extract.cpp}
+    @godbolt{doc/record/algo/extract.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/extract.cpp}
+    @godbolt{doc/array/algo/extract.cpp,snippet}
 
     @tab_end
 
@@ -235,13 +235,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/remove.cpp}
+    @godbolt{doc/tuple/algo/remove.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/remove.cpp}
+    @godbolt{doc/record/algo/remove.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/remove.cpp}
+    @godbolt{doc/array/algo/remove.cpp,snippet}
 
     @tab_end
   **/
@@ -308,13 +308,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/split.cpp}
+    @godbolt{doc/tuple/algo/split.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/split.cpp}
+    @godbolt{doc/record/algo/split.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/split.cpp}
+    @godbolt{doc/array/algo/split.cpp,snippet}
 
     @tab_end
   **/

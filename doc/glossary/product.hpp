@@ -72,7 +72,7 @@
 //! namespace kumi::literals builds. They return a reference to the component and count from 0 where \f$ \pi_i \f$
 //! counts from 1, so that the index 0 computes \f$ \pi_1 \f$:
 //!
-//! @godbolt{doc/glossary/product_tuple.cpp}
+//! @godbolt{doc/glossary/product_tuple.cpp,snippet}
 //!
 //! The algorithms of the group [Projections](@ref kumi_projections) count the indices from 0 and compute three kinds of
 //! maps:
@@ -91,7 +91,7 @@
 //! - **Pair of projections**: kumi::split and kumi::partition return the pair \f$ (f(x), g(x)) \f$ of two
 //!   projections \f$ f \f$ and \f$ g \f$ onto several indices.
 //!
-//! @godbolt{doc/glossary/product_projections.cpp}
+//! @godbolt{doc/glossary/product_projections.cpp,snippet}
 //!
 //! On a kumi::record, kumi::reorder and kumi::reorder_fields, which selects the fields by label, reject a repeated
 //! index or label, since a record has each label once.
@@ -177,7 +177,7 @@
 //!
 //! A kumi::array prints its components between brackets, and a kumi::tuple between parentheses:
 //!
-//! @godbolt{doc/glossary/power.cpp}
+//! @godbolt{doc/glossary/power.cpp,snippet}
 //!
 //! ---
 //!
@@ -214,7 +214,7 @@
 //! The projection by name takes the identifier of the field, `"x"_id`, in the subscript or in `get`, or the label
 //! alone, a kumi::str, in `%get<"x">`:
 //!
-//! @godbolt{doc/glossary/product_record.cpp}
+//! @godbolt{doc/glossary/product_record.cpp,snippet}
 //!
 //! A record also has an index order, the order in which its fields are declared, which `std::tuple_size`,
 //! `std::tuple_element`, and the `get` overloads that take an index expose. The positional algorithms that keep the

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -15,3 +16,4 @@ int main()
   auto u = kumi::array{0, 0, 0};
   std::cout << std::boolalpha << kumi::none_of(u) << "\n";
 }
+//! [snippet]

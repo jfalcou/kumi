@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -14,3 +15,4 @@ int main()
   std::cout << kumi::min(t) << "\n";
   std::cout << kumi::min(t, [](auto m) { return m < 0 ? -m : m; }) << "\n";
 }
+//! [snippet]

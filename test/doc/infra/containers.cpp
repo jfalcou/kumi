@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <array>
@@ -28,3 +29,4 @@ int main()
   auto my_span = std::span(data);
   kumi::for_each([](auto elt){ std::cout << elt << ", "; }, kumi::to_tuple(my_span));
 }
+//! [snippet]

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -16,3 +17,4 @@ int main()
   std::cout << values << "\n";
   std::cout << kumi::reorder<2,1,0>(values) << "\n";
 }
+//! [snippet]

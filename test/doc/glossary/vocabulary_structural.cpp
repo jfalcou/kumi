@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -18,3 +19,4 @@ int main()
   using c_t = constant<kumi::tuple<int, float>{1, 2.f}>;
   std::cout << c_t::value << '\n';
 }
+//! [snippet]

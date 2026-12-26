@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <cstdint>
 #include <type_traits>
@@ -18,3 +19,4 @@ int main()
   static_assert( std::same_as<three_pointers, kumi::array<float*, 3> >);
   static_assert( std::same_as<single_float  , kumi::array<float, 0>  >);
 }
+//! [snippet]

@@ -472,7 +472,7 @@ namespace kumi
 
       @groupheader{Example}
 
-      @include doc/functional/custom_monoid.cpp
+      @godbolt{doc/functional/custom_monoid.cpp,snippet}
     **/
     //==================================================================================================================
     template<typename M>

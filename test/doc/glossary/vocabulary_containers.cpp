@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <array>
 #include <iostream>
@@ -29,3 +30,4 @@ int main()
   show("std::vector is a static container",
        static_container<std::vector<int>>);
 }
+//! [snippet]

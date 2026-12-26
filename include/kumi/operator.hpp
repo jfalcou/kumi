@@ -34,7 +34,7 @@ namespace kumi
   //! @endcode
   //!
   //! @groupheader{Example}
-  //! @godbolt{doc/tuple/api/elementwise.cpp}
+  //! @godbolt{doc/tuple/api/elementwise.cpp,snippet}
   //====================================================================================================================
 }
 

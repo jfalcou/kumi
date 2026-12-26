@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <string>
@@ -51,3 +52,4 @@ int main()
                       , peter
                       );
 }
+//! [snippet]

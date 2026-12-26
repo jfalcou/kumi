@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -31,3 +32,4 @@ int main()
   std::cout << kumi::reduce(kumi::function::plus, r5)           << "\n";
   std::cout << kumi::reduce(kumi::function::plus, r5, 42)        << "\n";
 }
+//! [snippet]

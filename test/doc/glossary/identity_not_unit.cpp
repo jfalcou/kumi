@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -20,3 +21,4 @@ int main()
   show("struct unit is a unit type", kumi::concepts::unit_type<unit>);
   show("struct unit is a product type", kumi::concepts::product_type<unit>);
 }
+//! [snippet]

@@ -78,13 +78,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/locate.cpp}
+    @godbolt{doc/tuple/algo/locate.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/locate.cpp}
+    @godbolt{doc/record/algo/locate.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/locate.cpp}
+    @godbolt{doc/array/algo/locate.cpp,snippet}
 
     @tab_end
   **/

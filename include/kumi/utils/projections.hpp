@@ -42,7 +42,7 @@ namespace kumi
     @tparam V A pack of elements modeling kumi::concepts::projection.
 
     ## Examples:
-    @include doc/infra/projections.cpp
+    @godbolt{doc/infra/projections.cpp,snippet}
   **/
   //====================================================================================================================
   template<auto... V> struct projection_map
@@ -142,7 +142,7 @@ namespace kumi
     @return A kumi::projection_map constructed from the ts
 
     ## Examples:
-    @include doc/infra/projections.cpp
+    @godbolt{doc/infra/projections.cpp,snippet}
   **/
   //====================================================================================================================
   template<kumi::concepts::index... Ts> [[nodiscard]] consteval auto indexes(Ts...) noexcept
@@ -164,7 +164,7 @@ namespace kumi
     @return A kumi::projection_map constructed from the vs
 
     ## Examples:
-    @include doc/infra/projections.cpp
+    @godbolt{doc/infra/projections.cpp,snippet}
   **/
   //====================================================================================================================
   template<std::convertible_to<std::size_t> auto... vs> [[nodiscard]] consteval auto make_indexes() noexcept
@@ -186,7 +186,7 @@ namespace kumi
     @return A kumi::projection_map constructed from the ts
 
     ## Examples:
-    @include doc/infra/projections.cpp
+    @godbolt{doc/infra/projections.cpp,snippet}
   **/
   //====================================================================================================================
   template<kumi::concepts::identifier... Ts>

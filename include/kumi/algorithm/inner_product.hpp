@@ -127,13 +127,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/inner_product.cpp}
+    @godbolt{doc/tuple/algo/inner_product.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/inner_product.cpp}
+    @godbolt{doc/record/algo/inner_product.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/inner_product.cpp}
+    @godbolt{doc/array/algo/inner_product.cpp,snippet}
 
     @tab_end
 

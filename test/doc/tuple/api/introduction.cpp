@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -52,3 +53,4 @@ int main()
               << "grade: "  << grade3 << ", "
               << "name: "   << name3  << '\n';
 }
+//! [snippet]

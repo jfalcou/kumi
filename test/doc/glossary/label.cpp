@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -21,3 +22,4 @@ int main()
   using velocity = decltype("velocity"_id = 1.f);
   std::cout << velocity::label() << '\n';
 }
+//! [snippet]

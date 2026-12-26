@@ -120,13 +120,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/fold_left.cpp}
+    @godbolt{doc/tuple/algo/fold_left.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/fold_left.cpp}
+    @godbolt{doc/record/algo/fold_left.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/fold_left.cpp}
+    @godbolt{doc/array/algo/fold_left.cpp,snippet}
 
     @tab_end
 
@@ -190,13 +190,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/fold_right.cpp}
+    @godbolt{doc/tuple/algo/fold_right.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/fold_right.cpp}
+    @godbolt{doc/record/algo/fold_right.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/fold_right.cpp}
+    @godbolt{doc/array/algo/fold_right.cpp,snippet}
 
     @tab_end
   **/

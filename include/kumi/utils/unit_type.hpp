@@ -61,7 +61,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/infra/none.cpp}
+    @godbolt{doc/infra/none.cpp,snippet}
   **/
   //====================================================================================================================
   inline constexpr kumi::unit none{};

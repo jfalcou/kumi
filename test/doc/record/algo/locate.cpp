@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <type_traits>
@@ -17,3 +18,4 @@ int main()
 
   std::cout << kumi::locate( r, [](auto e) { return e > 3; } ) << "\n";
 }
+//! [snippet]

@@ -57,7 +57,7 @@ namespace kumi
     In the example, `cplx` is a power type whose builder takes two components.
 
     ## Example
-    @godbolt{doc/infra/builder.cpp}
+    @godbolt{doc/infra/builder.cpp,snippet}
 
     @tparam T Product type given to an algorithm
   **/

@@ -27,7 +27,7 @@ namespace kumi
     @see @ref kumi_product_type
 
     ## Example:
-    @include doc/tuple/api/introduction.cpp
+    @godbolt{doc/tuple/api/introduction.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename... Ts> struct tuple
@@ -54,7 +54,7 @@ namespace kumi
       @return A reference to the selected element of current tuple.
 
       ## Example:
-      @include doc/tuple/api/subscript.cpp
+      @godbolt{doc/tuple/api/subscript.cpp,snippet}
     **/
     //==================================================================================================================
     template<std::size_t I>
@@ -99,7 +99,7 @@ namespace kumi
       @return A reference to the selected element of the current tuple.
 
       ## Example:
-      @include doc/tuple/api/typed_subscript.cpp
+      @godbolt{doc/tuple/api/typed_subscript.cpp,snippet}
     **/
     //==================================================================================================================
     template<typename T>
@@ -143,7 +143,7 @@ namespace kumi
       @return A reference to the selected element of current tuple.
 
       ## Example:
-      @include doc/tuple/api/named_subscript.cpp
+      @godbolt{doc/tuple/api/named_subscript.cpp,snippet}
     **/
     //==================================================================================================================
     template<kumi::concepts::identifier Id>
@@ -232,8 +232,8 @@ namespace kumi
             for some zip-like cases such as building a structure of arrays iterator.
 
       ## Example :
-      @include doc/tuple/api/cast.cpp
-      @include doc/tuple/api/soa.cpp
+      @godbolt{doc/tuple/api/cast.cpp,snippet}
+      @godbolt{doc/tuple/api/soa.cpp,snippet}
     **/
     //==================================================================================================================
     // nvcc with a clang host rejects [[nodiscard]] on a conversion operator once optimizing.
@@ -493,7 +493,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/api/tie.cpp}
+    @godbolt{doc/tuple/api/tie.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -553,7 +553,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/api/forward_as_tuple.cpp}
+    @godbolt{doc/tuple/api/forward_as_tuple.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -608,7 +608,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/api/make_tuple.cpp}
+    @godbolt{doc/tuple/api/make_tuple.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -673,7 +673,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/api/from_tuple.cpp}
+    @godbolt{doc/tuple/api/from_tuple.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -755,7 +755,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/api/to_tuple.cpp}
+    @godbolt{doc/tuple/api/to_tuple.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -802,7 +802,7 @@ namespace kumi
     @endcode
 
     ## Example:
-    @include doc/tuple/api/as_tuple.cpp
+    @godbolt{doc/tuple/api/as_tuple.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, template<typename...> class Meta = std::type_identity> struct as_tuple;
@@ -881,7 +881,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/infra/members_of.cpp}
+    @godbolt{doc/infra/members_of.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -943,7 +943,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/infra/values_of.cpp}
+    @godbolt{doc/infra/values_of.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -989,7 +989,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/tuple/api/get.cpp
+    @godbolt{doc/tuple/api/get.cpp,snippet}
   **/
   //====================================================================================================================
   template<std::size_t I, typename... Ts>
@@ -1042,7 +1042,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/tuple/api/labeled_get.cpp
+    @godbolt{doc/tuple/api/labeled_get.cpp,snippet}
   **/
   //====================================================================================================================
   template<kumi::str L, typename... Ts>
@@ -1099,7 +1099,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/tuple/api/named_get.cpp
+    @godbolt{doc/tuple/api/named_get.cpp,snippet}
   **/
   //====================================================================================================================
   template<kumi::concepts::identifier auto Id, typename... Ts>
@@ -1152,7 +1152,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/tuple/api/typed_get.cpp
+    @godbolt{doc/tuple/api/typed_get.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, typename... Ts>

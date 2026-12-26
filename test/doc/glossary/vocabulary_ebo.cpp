@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -25,3 +26,4 @@ int main()
   std::cout << "kumi::tuple<tag, int> " << sizeof(kumi::tuple<tag, int>)
             << '\n';
 }
+//! [snippet]

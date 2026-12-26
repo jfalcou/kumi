@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <concepts>
 #include <iostream>
@@ -60,3 +61,4 @@ int main()
   // Three components, then one: kumi::builder<kumi::array<>> builds the result
   std::cout << kumi::push_back(c, 3.f) << " " << kumi::pop_front(c) << "\n";
 }
+//! [snippet]

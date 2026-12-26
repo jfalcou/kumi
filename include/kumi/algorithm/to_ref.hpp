@@ -78,7 +78,7 @@ namespace kumi
 
     @groupheader{Examples}
 
-    @godbolt{doc/tuple/api/to_ref.cpp}
+    @godbolt{doc/tuple/api/to_ref.cpp,snippet}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr to_ref_t to_ref{};

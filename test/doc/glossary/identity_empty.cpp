@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <stdexcept>
 
@@ -21,3 +22,4 @@ int main()
     std::cout << "fail: " << e.what() << '\n';
   }
 }
+//! [snippet]

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -15,3 +16,4 @@ int main()
   auto res = kumi::map([](auto l, auto r) { return l * r; }, lhs, rhs);
   std::cout << res << "\n";
 }
+//! [snippet]

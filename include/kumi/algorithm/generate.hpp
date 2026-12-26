@@ -110,7 +110,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/algo/generate.cpp}
+    @godbolt{doc/tuple/algo/generate.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -169,7 +169,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/algo/fill.cpp}
+    @godbolt{doc/tuple/algo/fill.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -228,7 +228,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/tuple/algo/iota.cpp}
+    @godbolt{doc/tuple/algo/iota.cpp,snippet}
 
   **/
   //====================================================================================================================

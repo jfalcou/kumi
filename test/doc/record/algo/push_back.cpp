@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -17,3 +18,4 @@ int main()
   std::cout << t                          << "\n";
   std::cout << kumi::push_back(t, "d"_id = 'Z')   << "\n";
 }
+//! [snippet]

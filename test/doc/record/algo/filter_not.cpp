@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <type_traits>
 #include <iostream>
@@ -23,3 +24,4 @@ int main()
   std::cout << "Non Reals     : " << kumi::filter_not<std::is_floating_point>(original) << "\n";
   std::cout << "Non nullptr  : "  << kumi::filter_not<std::is_null_pointer>(original) << "\n";
 }
+//! [snippet]

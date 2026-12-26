@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <type_traits>
@@ -38,3 +39,4 @@ int main()
   auto p = kumi::push_back(a, 4.5);
   std::cout << m << " and " << p << '\n';
 }
+//! [snippet]

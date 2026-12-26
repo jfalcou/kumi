@@ -95,13 +95,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/transpose.cpp}
+    @godbolt{doc/tuple/algo/transpose.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/transpose.cpp}
+    @godbolt{doc/record/algo/transpose.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/transpose.cpp}
+    @godbolt{doc/array/algo/transpose.cpp,snippet}
 
     @tab_end
 

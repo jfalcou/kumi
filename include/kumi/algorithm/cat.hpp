@@ -86,13 +86,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/cat.cpp}
+    @godbolt{doc/tuple/algo/cat.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/cat.cpp}
+    @godbolt{doc/record/algo/cat.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/cat.cpp}
+    @godbolt{doc/array/algo/cat.cpp,snippet}
 
     @tab_end
 

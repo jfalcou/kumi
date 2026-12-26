@@ -121,13 +121,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/for_each.cpp}
+    @godbolt{doc/tuple/algo/for_each.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/for_each.cpp}
+    @godbolt{doc/record/algo/for_each.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/for_each.cpp}
+    @godbolt{doc/array/algo/for_each.cpp,snippet}
 
     @tab_end
 
@@ -182,10 +182,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/for_each_index.cpp}
+    @godbolt{doc/tuple/algo/for_each_index.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/for_each_index.cpp}
+    @godbolt{doc/array/algo/for_each_index.cpp,snippet}
 
     @tab_end
   **/
@@ -238,7 +238,7 @@ namespace kumi
 
     @groupheader{Examples}
 
-    @godbolt{doc/tuple/algo/for_each_field.cpp}
+    @godbolt{doc/tuple/algo/for_each_field.cpp,snippet}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr for_each_field_t for_each_field{};

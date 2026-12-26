@@ -120,10 +120,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/partition.cpp}
+    @godbolt{doc/tuple/algo/partition.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/partition.cpp}
+    @godbolt{doc/record/algo/partition.cpp,snippet}
 
     @tab_end
   **/
@@ -185,10 +185,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/filter.cpp}
+    @godbolt{doc/tuple/algo/filter.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/filter.cpp}
+    @godbolt{doc/record/algo/filter.cpp,snippet}
 
     @tab_end
   **/
@@ -250,10 +250,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/filter_not.cpp}
+    @godbolt{doc/tuple/algo/filter_not.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/filter_not.cpp}
+    @godbolt{doc/record/algo/filter_not.cpp,snippet}
 
     @tab_end
   **/

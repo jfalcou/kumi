@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -18,3 +19,4 @@ int main()
   kumi::for_each([](auto p) { *p += 5; }, ptr);
   std::cout << a << "\n";
 }
+//! [snippet]

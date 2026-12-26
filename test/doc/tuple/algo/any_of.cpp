@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -15,3 +16,4 @@ int main()
   auto u = kumi::tuple{true,false,true,false};
   std::cout << std::boolalpha << kumi::any_of(u) << "\n";
 }
+//! [snippet]

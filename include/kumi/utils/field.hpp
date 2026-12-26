@@ -145,7 +145,7 @@ namespace kumi
     Computes the return type of a call to kumi::identifier_of
 
     ## Example:
-    @include doc/infra/identifier_of.cpp
+    @godbolt{doc/infra/identifier_of.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> [[nodiscard]] KUMI_ABI consteval auto identifier_of() noexcept
@@ -180,7 +180,7 @@ namespace kumi
     Computes the return type of a call to kumi::label_of
 
     ## Example:
-    @include doc/infra/label_of.cpp
+    @godbolt{doc/infra/label_of.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> [[nodiscard]] KUMI_ABI consteval kumi::_::str_like auto label_of() noexcept
@@ -215,7 +215,7 @@ namespace kumi
     Computes the return type of a call to kumi::field_value_of
 
     ## Example:
-    @include doc/infra/field_value_of.cpp
+    @godbolt{doc/infra/field_value_of.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> [[nodiscard]] KUMI_ABI constexpr decltype(auto) field_value_of(T&& t) noexcept
@@ -250,7 +250,7 @@ namespace kumi
     Computes the return type of a call to kumi::capture_field
 
     ## Example:
-    @include doc/infra/capture_field.cpp
+    @godbolt{doc/infra/capture_field.cpp,snippet}
   **/
   //====================================================================================================================
   template<_::identifier auto Name, typename T>
@@ -287,7 +287,7 @@ namespace kumi
     Computes the return type of a call to kumi::field_cast
 
     ## Example:
-    @include doc/infra/field_cast.cpp
+    @godbolt{doc/infra/field_cast.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename U, typename T> [[nodiscard]] KUMI_ABI constexpr decltype(auto) field_cast(T&& t) noexcept

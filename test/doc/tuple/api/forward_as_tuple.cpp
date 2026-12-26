@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <vector>
@@ -24,3 +25,4 @@ int main()
   for(auto const& s : v)
     std::cout << s << "\n";
 }
+//! [snippet]

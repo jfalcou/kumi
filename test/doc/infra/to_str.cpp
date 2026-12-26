@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <string>
@@ -37,3 +38,4 @@ int main()
   kumi::record payment= {ns::tax = 12.80, ns::deduction = 10.8};
   std::cout << payment << "\n";
 }
+//! [snippet]

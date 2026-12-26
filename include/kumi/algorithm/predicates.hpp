@@ -161,13 +161,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/all_of.cpp}
+    @godbolt{doc/tuple/algo/all_of.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/all_of.cpp}
+    @godbolt{doc/record/algo/all_of.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/all_of.cpp}
+    @godbolt{doc/array/algo/all_of.cpp,snippet}
 
     @tab_end
   **/
@@ -222,13 +222,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/any_of.cpp}
+    @godbolt{doc/tuple/algo/any_of.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/any_of.cpp}
+    @godbolt{doc/record/algo/any_of.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/any_of.cpp}
+    @godbolt{doc/array/algo/any_of.cpp,snippet}
 
     @tab_end
 
@@ -285,13 +285,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/none_of.cpp}
+    @godbolt{doc/tuple/algo/none_of.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/none_of.cpp}
+    @godbolt{doc/record/algo/none_of.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/none_of.cpp}
+    @godbolt{doc/array/algo/none_of.cpp,snippet}
 
     @tab_end
   **/
@@ -343,13 +343,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/count_if.cpp}
+    @godbolt{doc/tuple/algo/count_if.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/count_if.cpp}
+    @godbolt{doc/record/algo/count_if.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/count_if.cpp}
+    @godbolt{doc/array/algo/count_if.cpp,snippet}
 
     @tab_end
 
@@ -402,13 +402,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/count.cpp}
+    @godbolt{doc/tuple/algo/count.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/count.cpp}
+    @godbolt{doc/record/algo/count.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/count.cpp}
+    @godbolt{doc/array/algo/count.cpp,snippet}
 
     @tab_end
   **/

@@ -97,13 +97,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/tiles.cpp}
+    @godbolt{doc/tuple/algo/tiles.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/tiles.cpp}
+    @godbolt{doc/record/algo/tiles.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/tiles.cpp}
+    @godbolt{doc/array/algo/tiles.cpp,snippet}
 
     @tab_end
   **/
@@ -171,13 +171,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/windows.cpp}
+    @godbolt{doc/tuple/algo/windows.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/windows.cpp}
+    @godbolt{doc/record/algo/windows.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/windows.cpp}
+    @godbolt{doc/array/algo/windows.cpp,snippet}
 
     @tab_end
   **/
@@ -244,13 +244,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/chunks.cpp}
+    @godbolt{doc/tuple/algo/chunks.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/chunks.cpp}
+    @godbolt{doc/record/algo/chunks.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/chunks.cpp}
+    @godbolt{doc/array/algo/chunks.cpp,snippet}
 
     @tab_end
   **/

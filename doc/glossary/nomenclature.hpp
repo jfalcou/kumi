@@ -34,7 +34,7 @@
 //! On a record, the element at an index is the type of the field, and kumi::stored_element_t gives the type of the
 //! value that the field holds, `float` for a record built from `"x"_id = 1.f`:
 //!
-//! @godbolt{doc/glossary/element.cpp}
+//! @godbolt{doc/glossary/element.cpp,snippet}
 //!
 //! ---
 //!
@@ -51,7 +51,7 @@
 //! On an adapted type whose `get` returns by value, the member is that value type. On a record, the member at an index
 //! is a reference to the field, and kumi::stored_member_t gives the reference to the value that the field holds:
 //!
-//! @godbolt{doc/glossary/member.cpp}
+//! @godbolt{doc/glossary/member.cpp,snippet}
 //!
 //! ---
 //!
@@ -63,7 +63,7 @@
 //! that designate a component by its position, requires a member `value`, so that a type with both, such as
 //! `std::integral_constant`, models both concepts. kumi::concepts::projection accepts either:
 //!
-//! @godbolt{doc/glossary/identifier.cpp}
+//! @godbolt{doc/glossary/identifier.cpp,snippet}
 //!
 //! ---
 //!
@@ -76,7 +76,7 @@
 //! stores, given by kumi::stored_element_t, which is also the record type \f$ \{I : S\} \f$ of a single field. The
 //! fields of a kumi::record, or of a kumi::tuple that holds fields, define its schema:
 //!
-//! @godbolt{doc/glossary/field.cpp}
+//! @godbolt{doc/glossary/field.cpp,snippet}
 //!
 //! ---
 //!
@@ -89,7 +89,7 @@
 //! A `const char*` cannot point to a string literal as a template argument, and `std::string_view` is not a structural
 //! type, which is why the structural class kumi::str, of fixed size, holds a label:
 //!
-//! @godbolt{doc/glossary/label.cpp}
+//! @godbolt{doc/glossary/label.cpp,snippet}
 //!
 //! <div class="section_buttons">
 //!

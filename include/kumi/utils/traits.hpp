@@ -29,7 +29,7 @@ namespace kumi
     }
     @endcode
     ## Example:
-    @include doc/tuple/api/adapt.cpp
+    @godbolt{doc/tuple/api/adapt.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> inline constexpr bool is_product_type_v = kumi::_::tuple_like<std::remove_cvref_t<T>>;
@@ -64,7 +64,7 @@ namespace kumi
     }
     @endcode
     ## Example:
-    @include doc/record/api/adapt.cpp
+    @godbolt{doc/record/api/adapt.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T>
@@ -98,7 +98,7 @@ namespace kumi
     }
     @endcode
     ## Example:
-    @include doc/array/api/adapt.cpp
+    @godbolt{doc/array/api/adapt.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> inline constexpr bool is_power_type_v = kumi::_::array_like<std::remove_cvref_t<T>>;
@@ -288,7 +288,7 @@ namespace kumi
     @endcode
 
     ## Example:
-    @include doc/infra/containers.cpp
+    @godbolt{doc/infra/containers.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> inline constexpr bool is_container_v = kumi::_::container_like<T>;

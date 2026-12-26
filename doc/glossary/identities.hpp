@@ -37,7 +37,7 @@
 //! The attribute `[[noreturn]]` marks a function that never returns, the runtime counterpart of a function to the empty
 //! type, although the attribute lies outside the type of the function:
 //!
-//! @godbolt{doc/glossary/identity_empty.cpp}
+//! @godbolt{doc/glossary/identity_empty.cpp,snippet}
 //!
 //! The empty type has no counterpart in **KUMI**, since the library provides no sum type and C++ provides no empty
 //! type.
@@ -58,12 +58,12 @@
 //! a unit type through the concept kumi::concepts::unit_type, which accepts a product type of size 0, `kumi::tuple<>`
 //! among them, and `std::nullptr_t`:
 //!
-//! @godbolt{doc/glossary/identity_unit.cpp}
+//! @godbolt{doc/glossary/identity_unit.cpp,snippet}
 //!
 //! An empty class such as `struct unit {};` has a single value as well, yet it models no product-type concept of the
 //! library, since neither `std::tuple_size` nor `std::tuple_element` is specialized for it:
 //!
-//! @godbolt{doc/glossary/identity_not_unit.cpp}
+//! @godbolt{doc/glossary/identity_not_unit.cpp,snippet}
 //!
 //! <div class="section_buttons">
 //!

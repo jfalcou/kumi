@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <string>
 #include <iostream>
@@ -61,3 +62,4 @@ int main()
   kumi::for_each([](auto& e) { e += e; }, p);
   std::cout << p.name << " " << p.age << '\n';
 }
+//! [snippet]

@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -18,3 +19,4 @@ int main()
   std::cout << kumi::compress( nest_2 ) << "\n";
   std::cout << kumi::compress( t2 ) << "\n";
 }
+//! [snippet]

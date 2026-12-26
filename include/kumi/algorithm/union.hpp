@@ -89,10 +89,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/union.cpp}
+    @godbolt{doc/tuple/algo/union.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/union.cpp}
+    @godbolt{doc/record/algo/union.cpp,snippet}
 
     @tab_end
   **/
@@ -158,10 +158,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/union.cpp}
+    @godbolt{doc/tuple/algo/union.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/union.cpp}
+    @godbolt{doc/record/algo/union.cpp,snippet}
 
     @tab_end
   **/

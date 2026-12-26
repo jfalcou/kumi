@@ -24,7 +24,7 @@
   @return   A value that can be passed to an output stream.
 
   ## Example:
-  @include doc/infra/as_streamable.cpp
+  @godbolt{doc/infra/as_streamable.cpp,snippet}
 **/
 //======================================================================================================================
 auto as_streamable(auto e);
@@ -48,7 +48,7 @@ auto as_streamable(auto e);
   @return   A kumi::str representing the identifier
 
   ## Example:
-  @include doc/infra/to_str.cpp
+  @godbolt{doc/infra/to_str.cpp,snippet}
 **/
 //======================================================================================================================
 constexpr auto to_str(auto const& e);

@@ -27,7 +27,7 @@ namespace kumi
     @ingroup kumi_only
     @tparam T Type that the parametrized identifier will accept.
 
-    @include doc/infra/only.cpp
+    @godbolt{doc/infra/only.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T> inline constexpr kumi::only_t<T> only = {};
@@ -44,7 +44,7 @@ namespace kumi
 
     @tparam Traits Traits that the parameterized identifier will use to validate its value.
 
-    @include doc/infra/checked.cpp
+    @godbolt{doc/infra/checked.cpp,snippet}
   **/
   //====================================================================================================================
   template<template<class> typename Traits> inline constexpr traits_check<Traits> if_ = {};
@@ -87,7 +87,7 @@ namespace kumi
     @tparam ID    identifier type being defined
     @tparam Checker Potential type checker meta-function. By default, this is `void` to notify no check is performed.
 
-    @include doc/infra/regular.cpp
+    @godbolt{doc/infra/regular.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename ID, typename Checker> struct identifier
@@ -108,7 +108,7 @@ namespace kumi
       @param id     Identifier of the identifier.
       @param check  Object performing the compile-time verification of the identifier's value.
 
-      @include doc/infra/only.cpp
+      @godbolt{doc/infra/only.cpp,snippet}
     **/
     //==================================================================================================================
     constexpr identifier([[maybe_unused]] ID const& id, [[maybe_unused]] Checker const& check) noexcept {}

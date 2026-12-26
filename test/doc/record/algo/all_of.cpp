@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -16,3 +17,4 @@ int main()
   auto u = kumi::record{"a"_id = true,"b"_id = false,"c"_id = true, "d"_id = false};
   std::cout << std::boolalpha << kumi::all_of(u) << "\n";
 }
+//! [snippet]

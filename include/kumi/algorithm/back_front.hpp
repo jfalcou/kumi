@@ -78,13 +78,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/back-front.cpp}
+    @godbolt{doc/tuple/algo/back-front.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/back-front.cpp}
+    @godbolt{doc/record/algo/back-front.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/back-front.cpp}
+    @godbolt{doc/array/algo/back-front.cpp,snippet}
 
     @tab_end
   **/
@@ -141,13 +141,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/back-front.cpp}
+    @godbolt{doc/tuple/algo/back-front.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/back-front.cpp}
+    @godbolt{doc/record/algo/back-front.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/back-front.cpp}
+    @godbolt{doc/array/algo/back-front.cpp,snippet}
 
     @tab_end
   **/

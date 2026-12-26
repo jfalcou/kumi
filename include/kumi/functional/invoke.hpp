@@ -106,7 +106,7 @@ namespace kumi
 
     @groupheader{Examples}
 
-    @godbolt{doc/functional/callable.cpp}
+    @godbolt{doc/functional/callable.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename F, typename... Args>
@@ -178,7 +178,7 @@ namespace kumi
 
     @groupheader{Examples}
 
-    @godbolt{doc/functional/invoke.cpp}
+    @godbolt{doc/functional/invoke.cpp,snippet}
   **/
   //====================================================================================================================
   struct invoke_t
@@ -255,7 +255,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/functional/invoke.cpp}
+    @godbolt{doc/functional/invoke.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename R> struct invoke_r_t

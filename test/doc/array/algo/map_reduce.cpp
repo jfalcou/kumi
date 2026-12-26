@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -18,3 +19,4 @@ int main()
   auto is_even = [](auto e) { return e % 2 == 0; };
   std::cout << kumi::map_reduce(is_even, kumi::function::plus, t2) << "\n";
 }
+//! [snippet]

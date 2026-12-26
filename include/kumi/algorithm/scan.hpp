@@ -199,13 +199,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/inclusive_scan_left.cpp}
+    @godbolt{doc/tuple/algo/inclusive_scan_left.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/inclusive_scan_left.cpp}
+    @godbolt{doc/record/algo/inclusive_scan_left.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/inclusive_scan_left.cpp}
+    @godbolt{doc/array/algo/inclusive_scan_left.cpp,snippet}
 
     @tab_end
 
@@ -274,13 +274,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/exclusive_scan_left.cpp}
+    @godbolt{doc/tuple/algo/exclusive_scan_left.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/exclusive_scan_left.cpp}
+    @godbolt{doc/record/algo/exclusive_scan_left.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/exclusive_scan_left.cpp}
+    @godbolt{doc/array/algo/exclusive_scan_left.cpp,snippet}
 
     @tab_end
   **/
@@ -346,13 +346,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/inclusive_scan_right.cpp}
+    @godbolt{doc/tuple/algo/inclusive_scan_right.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/inclusive_scan_right.cpp}
+    @godbolt{doc/record/algo/inclusive_scan_right.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/inclusive_scan_right.cpp}
+    @godbolt{doc/array/algo/inclusive_scan_right.cpp,snippet}
 
     @tab_end
   **/
@@ -419,13 +419,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/exclusive_scan_right.cpp}
+    @godbolt{doc/tuple/algo/exclusive_scan_right.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/exclusive_scan_right.cpp}
+    @godbolt{doc/record/algo/exclusive_scan_right.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/exclusive_scan_right.cpp}
+    @godbolt{doc/array/algo/exclusive_scan_right.cpp,snippet}
 
     @tab_end
   **/

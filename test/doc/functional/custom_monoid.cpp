@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <limits>
@@ -21,3 +22,4 @@ int main()
 {
   std::cout << kumi::reduce(maximum{}, kumi::tuple{3, 9, 4}) << " " << kumi::reduce(maximum{}, kumi::tuple{}) << "\n";
 }
+//! [snippet]

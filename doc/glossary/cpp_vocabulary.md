@@ -20,7 +20,7 @@ padding that follows it for each such object. **KUMI** applies it to the empty, 
 and does not use `[[no_unique_address]]`, so that an empty class costs a byte as a member, nothing as a base class, and
 nothing as an element of a kumi::tuple:
 
-@godbolt{doc/glossary/vocabulary_ebo.cpp}
+@godbolt{doc/glossary/vocabulary_ebo.cpp,snippet}
 
 ---
 
@@ -36,7 +36,7 @@ kumi::tuple and kumi::record are aggregates holding a single member that stores 
 initializes them by brace elision, whereas a parenthesized list such as `kumi::tuple<int, float> t(1, 2.f)` does not
 compile:
 
-@godbolt{doc/glossary/vocabulary_aggregate.cpp}
+@godbolt{doc/glossary/vocabulary_aggregate.cpp,snippet}
 
 ---
 
@@ -54,7 +54,7 @@ and placeholder types, so that floating-point types and structural class types b
 does. A kumi::tuple whose element types are structural is a valid type of a template parameter, whose values are valid
 template arguments, whereas `std::tuple`, whose libstdc++ implementation has non-public base classes, is not:
 
-@godbolt{doc/glossary/vocabulary_structural.cpp}
+@godbolt{doc/glossary/vocabulary_structural.cpp,snippet}
 
 ---
 
@@ -84,14 +84,14 @@ A class for which these two templates are specialized, and which provides a free
 members for each value category, is accepted by the algorithms of the library as kumi::tuple is, as `ns::people` is
 below.
 
-@godbolt{doc/glossary/vocabulary_adapt_tuple.cpp}
+@godbolt{doc/glossary/vocabulary_adapt_tuple.cpp,snippet}
 
 A class becomes a record when its elements are kumi::field types, its `get` takes an identifier, and
 kumi::is_record_type_v is specialized for it, or it declares a member alias `is_record_type`. The class `geo::point` is
 adapted as a record this way, its `get` taking the identifier of a field and returning a reference for each value
 category:
 
-@godbolt{doc/glossary/vocabulary_adapt_record.cpp}
+@godbolt{doc/glossary/vocabulary_adapt_record.cpp,snippet}
 
 ---
 
@@ -110,7 +110,7 @@ library provides sequence containers, such as `std::vector` and `std::array`, as
 - kumi::concepts::static_container adds a size known at compile time, read from a built-in array, from a
   `std::tuple_size` specialization, or from a class template of the form `Container<T, N>`.
 
-@godbolt{doc/glossary/vocabulary_containers.cpp}
+@godbolt{doc/glossary/vocabulary_containers.cpp,snippet}
 
 <div class="section_buttons">
 

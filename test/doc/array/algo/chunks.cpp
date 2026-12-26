@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -23,3 +24,4 @@ int main()
   kumi::for_each([](auto tile) { get<0>(tile)++; }, c2);
   std::cout << t << "\n";
 }
+//! [snippet]

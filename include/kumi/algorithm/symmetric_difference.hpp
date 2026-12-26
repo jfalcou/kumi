@@ -84,10 +84,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/symmetric_difference.cpp}
+    @godbolt{doc/tuple/algo/symmetric_difference.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/symmetric_difference.cpp}
+    @godbolt{doc/record/algo/symmetric_difference.cpp,snippet}
 
     @tab_end
   **/
@@ -172,10 +172,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/symmetric_difference.cpp}
+    @godbolt{doc/tuple/algo/symmetric_difference.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/symmetric_difference.cpp}
+    @godbolt{doc/record/algo/symmetric_difference.cpp,snippet}
 
     @tab_end
   **/

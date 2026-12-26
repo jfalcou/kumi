@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -14,3 +15,4 @@ int main()
   // kumi::as selects the product type of the result
   std::cout << kumi::fill<3>(42.63, kumi::as<kumi::tuple<>>{}) << "\n";
 }
+//! [snippet]

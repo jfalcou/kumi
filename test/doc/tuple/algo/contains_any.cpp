@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -25,3 +26,4 @@ int main()
   check_contains( kumi::tuple{"malus"_id = 6.5, "value"_id = 17} );
   check_contains( kumi::tuple{"active"_id = std::bool_constant<true>{}, "value"_id = 17} );
 }
+//! [snippet]

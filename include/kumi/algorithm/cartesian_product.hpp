@@ -98,13 +98,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/cartesian_product.cpp}
+    @godbolt{doc/tuple/algo/cartesian_product.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/cartesian_product.cpp}
+    @godbolt{doc/record/algo/cartesian_product.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/cartesian_product.cpp}
+    @godbolt{doc/array/algo/cartesian_product.cpp,snippet}
 
     @tab_end
 

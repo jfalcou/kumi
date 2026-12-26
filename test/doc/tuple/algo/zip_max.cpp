@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -16,3 +17,4 @@ int main()
   auto r = kumi::zip_max( nbrs, ltrs, ratio );
   std::cout << r << "\n";
 }
+//! [snippet]

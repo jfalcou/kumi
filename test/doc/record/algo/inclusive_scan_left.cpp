@@ -4,6 +4,7 @@
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -27,3 +28,4 @@ int main()
 
   std::cout << kumi::inclusive_scan_left(kumi::function::plus, u) << "\n";
 }
+//! [snippet]
