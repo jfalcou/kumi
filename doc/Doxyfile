@@ -9,8 +9,9 @@ PROJECT_ICON           = logo.svg
 LAYOUT_FILE            = layout.xml
 
 ## What to read, and where @godbolt looks for an example file. A folder of further pages, such as a
-## tutorial, is added to INPUT.
-INPUT                  = ../include .
+## tutorial, is added to INPUT. The tree lists the groups in the order Doxygen reads them, so reference.hpp comes
+## before the other files of doc/.
+INPUT                  = ../include reference.hpp .
 INCLUDE_PATH           = ../include
 EXAMPLE_PATH           = ../test . ../include/kumi
 ## The contribution guide, which doc/contributing.md shows between its two [contributing] markers.
@@ -33,6 +34,10 @@ TOC_INCLUDE_HEADINGS   = 5
 GENERATE_LATEX         = NO
 ## The image the social card metadata in head.html points at, published beside the pages.
 HTML_EXTRA_FILES      += card.png
+## The BibTeX file of the bibliography, published beside the pages.
+HTML_EXTRA_FILES      += kumi.bib
+## Pages that send the old URLs of the renamed pages to their new names.
+HTML_EXTRA_FILES      += redirects/kumi_setup.html redirects/kumi_glossary.html redirects/kumi_reference.html
 ## YES adds to each member of a group the header that declares it.
 SHOW_GROUPED_MEMB_INC  = NO
 ## NO lists the groups in the order the pages define them, YES in alphabetical order.

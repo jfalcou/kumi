@@ -1,14 +1,14 @@
-Change Log {#kumi_changelog}
-==========
+Changelog {#changelog}
+=========
 
 # Upcoming version
 
-### Breaking Changes
+## Breaking Changes
 * Return a [`kumi::array`](@ref kumi::array) in place of a `kumi::tuple` from `generate`, `fill`, `iota`, and the
   algorithms on power types when the components of the result share one type
   ([#321](https://github.com/jfalcou/kumi/pull/321)).
 
-### New Features
+## Features
 * Select the product type built by `generate`, `fill`, and `iota` with a [`kumi::as`](@ref kumi::as) argument, and
   build the result of an algorithm with `kumi::array` or `kumi::tuple` when the builder of its input does not accept
   its components ([#321](https://github.com/jfalcou/kumi/pull/321)).
@@ -32,7 +32,7 @@ Change Log {#kumi_changelog}
   `find_package` when the tests are built, instead of downloading them through CPM
   ([#283](https://github.com/jfalcou/kumi/pull/283)).
 
-### Fixes
+## Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
   and the scans of a product type of one element ([#321](https://github.com/jfalcou/kumi/pull/321)).
 * Return `false` from `kumi::any_of` and `true` from `kumi::none_of` with a predicate on an empty product type
@@ -59,7 +59,7 @@ Change Log {#kumi_changelog}
   and of a [`kumi::record`](@ref kumi::record) with an element that is not a field, with the static assertion that
   names the error under clang ([#407](https://github.com/jfalcou/kumi/issues/407)).
 
-### Compile Time
+## Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
   [`kumi::array`](@ref kumi::array) from a hidden friend to a function template at namespace scope
   ([#320](https://github.com/jfalcou/kumi/pull/320)).
@@ -72,26 +72,26 @@ Change Log {#kumi_changelog}
 * Reduce the GCC and MSVC compile time and compile memory of an algorithm that calls a large callable
   ([#410](https://github.com/jfalcou/kumi/pull/410)).
 
-### Documentation
+## Documentation
 * Compare the compile time of **KUMI** with the standard library on the inclusion of the headers and on 25 operations
   over tuples and power types, and the compile time of records with tuples, measured on each push to `main`, in a
-  [compile-time page](@ref kumi_compile_time) and in the reference entries of the algorithms
+  [compile-time page](@ref compile-time) and in the reference entries of the algorithms
   ([#327](https://github.com/jfalcou/kumi/pull/327)).
 * Correct the algorithm, trait, and product type reference entries, and define an algorithm's result kind on the
-  [product types](@ref kumi_product) page ([#338](https://github.com/jfalcou/kumi/issues/338)).
+  [product types](@ref product) page ([#338](https://github.com/jfalcou/kumi/issues/338)).
 
 # Version 5.0 - Gorgeous Garnet
 
 **KUMI** now runs inside CUDA kernels and compiles faster. Algorithms became callable objects, which breaks
 unqualified calls, hence the major version bump.
 
-### Breaking Changes
+## Breaking Changes
 * Every algorithm is a callable object and requires full namespace qualification (#210):
-    * an unqualified call that relied on ADL, `apply(f, t)` on a `kumi::tuple`, no longer compiles;
-    * an algorithm can no longer be passed as a function template nor have its address taken;
+    * an unqualified call that relied on ADL, `apply(f, t)` on a `kumi::tuple`, no longer compiles.
+    * an algorithm can no longer be passed as a function template nor have its address taken.
     * calls with explicit template arguments keep their form, `kumi::reorder<1, 0>(t)`.
 
-### New Features
+## New Features
 * **Algorithms**:
     * Introducing [`remove`](@ref kumi::remove) and [`compress`](@ref kumi::compress) (#213, #214).
     * [`extract`](@ref kumi::extract) and [`remove`](@ref kumi::remove) accept a step (#215).
@@ -105,13 +105,13 @@ unqualified calls, hence the major version bump.
     * Internal lambdas removed, internal calls fully qualified, and the memory footprint of algorithm
       instantiation reduced (#205, #208, #220, #223).
 
-### Fixes
+## Fixes
 * Generating a 0-sized tuple no longer issues warnings (#200).
 * Better concept for equivalence (#204).
 * `bind` with const lvalues no longer inherits from qualified leaves (#217).
 * Spurious markers removed and tests fixed (#248).
 
-### Doc and CI Infra
+## Doc and CI Infra
 * **Documentation**:
     * Missing attributes and documentation (#199, #203, #209, #241).
     * Doxygen-awesome integration and stable page URLs (#221, #222, #251).
@@ -124,7 +124,7 @@ unqualified calls, hence the major version bump.
 
 # Version 4.0 - Flawless Fluorite
 
-### New Features
+## New Features
 * **Named Fields & Records**:
     * Introducing named fields and record support (#110, #112).
     * Introducing record protocol and record support in algorithms (#132, #144).
@@ -150,7 +150,7 @@ unqualified calls, hence the major version bump.
     * Move from opt-in to detection for product type semantic (#160).
     * Empty Base Optimization (EBO) support (#163, #167).
 
-### Fixes
+## Fixes
 * **Compiler & Compatibility**:
     * Reimplement `cartesian_product` for latest MSVC compatibility (#97).
     * Fix shadow warnings (#108).
@@ -168,12 +168,12 @@ unqualified calls, hence the major version bump.
     * Make `operator<` better (#98).
     * Add `KUMI_ABI` markers to enhance codegen and CUDA `__host__` `__device__` support (#119, #121).
     * Make tuple algorithms accept forwarding references (#127).
-    * Move towards `invoke` instead of raw callable application (#161).
+    * Move toward `invoke` instead of raw callable application (#161).
     * Simplification of `field_capture` unwrapping (#141).
     * Move concepts to their own namespace (#170).
     * Test missing record algorithms + doc (#178).
 
-### Doc and CI Infra
+## Doc and CI Infra
 * **Documentation**:
     * Fixup `FetchContent` docs (#91).
     * Rearrange tree links in documentation (#117).

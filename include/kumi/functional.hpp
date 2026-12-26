@@ -10,13 +10,6 @@
 //! @namespace kumi
 //! @brief Main **KUMI** namespace
 //==================================================================================================
-namespace kumi
-{
-  //================================================================================================
-  //! @defgroup kumi_functional Functional Helpers
-  //! @brief    Utilities to manipulate functions and types in a functional way
-  //================================================================================================
-}
 
 #include <kumi/functional/invoke.hpp>
 #include <kumi/functional/bind.hpp>

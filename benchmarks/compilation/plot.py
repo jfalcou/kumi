@@ -33,7 +33,7 @@ INK = "#808080"
 TYPES = ("bindings", "compare", "get", "instantiate", "make")
 AXES = {"bindings": "BENCH_N", "instantiate": "BENCH_N"}
 ENTRIES = {"fold": "fold_left"}
-BENCHMARK = '<a class="el" href="kumi_compile_time.html">compilation benchmark</a>'
+BENCHMARK = '<a class="el" href="compile-time.html">compilation benchmark</a>'
 
 
 def load(source):
