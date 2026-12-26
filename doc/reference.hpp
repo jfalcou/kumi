@@ -118,3 +118,6 @@
 //!
 //! @groupheader{Example}
 //! @godbolt{doc/tuple/api/elementwise.cpp,snippet}
+
+//! @defgroup kumi_configuration Configuration
+//! @brief Values that describe the library build

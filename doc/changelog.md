@@ -31,6 +31,8 @@ Changelog {#changelog}
 * Add the CMake option `KUMI_EXTERNAL_DEPENDENCIES` to take copacabana from `COPACABANA_SOURCE_DIR`, and TTS from
   `find_package` when the tests are built, instead of downloading them through CPM
   ([#283](https://github.com/jfalcou/kumi/pull/283)).
+* Add `<kumi/version.hpp>`, which defines the library's version number as [`kumi::version`](@ref kumi_version) and
+  its release name as [`kumi::codename`](@ref kumi_codename) ([#420](https://github.com/jfalcou/kumi/pull/420)).
 
 ## Fixes
 * Return a product type containing a `kumi::tuple` value, in place of the value itself, from `generate<1>`, `fill<1>`,
