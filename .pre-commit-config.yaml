@@ -1,5 +1,13 @@
-# CPM is vendored upstream code, in both copies, and our style has no business rewriting it
-exclude: ^doc/.*|^test/doc/.*|^cmake/CPM\.cmake$|^test/integration/cpm-test/cpm\.cmake$
+##======================================================================================================================
+##  SPDX-FileCopyrightText: KUMI Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+exclude: |
+    (?x)^(
+        cmake/CPM\.cmake|
+        doc/.*|
+        test/doc/.*
+    )$
 
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -29,3 +37,11 @@ repos:
     exclude: ^\.cmake-format\.py$
     args: ["--select=E,F,W,I,C4,C90,PERF,SIM,UP,B,PLW,Q", "--ignore=C416", "--line-length=120",
            "--config=lint.mccabe.max-complexity=15"]
+- repo: https://codeberg.org/fsfe/reuse-tool
+  rev: v6.3.0
+  hooks:
+  - id: reuse
+- repo: https://github.com/jfalcou/copacabana
+  rev: 75dcc3689fa103359d9df13b024ca84d3b3b0b4d
+  hooks:
+  - id: banner
