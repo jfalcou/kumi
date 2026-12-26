@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -19,3 +21,4 @@ int main()
   // the label alone, a kumi::str
   std::cout << kumi::get<"x">(r) << '\n';
 }
+//! [snippet]

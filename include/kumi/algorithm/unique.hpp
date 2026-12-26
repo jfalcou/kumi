@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -105,10 +104,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/unique.cpp}
+    @godbolt{doc/tuple/algo/unique.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/unique.cpp}
+    @godbolt{doc/record/algo/unique.cpp,snippet}
 
     @tab_end
   **/
@@ -165,10 +164,10 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/all_unique.cpp}
+    @godbolt{doc/tuple/algo/all_unique.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/all_unique.cpp}
+    @godbolt{doc/record/algo/all_unique.cpp,snippet}
 
     @tab_end
   **/

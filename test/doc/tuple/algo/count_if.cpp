@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <type_traits>
@@ -13,3 +15,4 @@ int main()
   std::cout << std::boolalpha
             << kumi::count_if( t, kumi::predicate<std::is_floating_point>() ) << "\n";
 }
+//! [snippet]

@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -124,13 +123,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/reorder.cpp}
+    @godbolt{doc/tuple/algo/reorder.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/reorder.cpp}
+    @godbolt{doc/record/algo/reorder.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/reorder.cpp}
+    @godbolt{doc/array/algo/reorder.cpp,snippet}
 
     @tab_end
   **/
@@ -195,7 +194,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/record/algo/reorder_fields.cpp}
+    @godbolt{doc/record/algo/reorder_fields.cpp,snippet}
   **/
   //====================================================================================================================
   template<kumi::concepts::identifier auto... Name> inline constexpr reorder_fields_t<Name...> reorder_fields{};
@@ -263,13 +262,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/reindex.cpp}
+    @godbolt{doc/tuple/algo/reindex.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/reindex.cpp}
+    @godbolt{doc/record/algo/reindex.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/reindex.cpp}
+    @godbolt{doc/array/algo/reindex.cpp,snippet}
 
     @tab_end
   **/

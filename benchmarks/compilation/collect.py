@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  KUMI - Compact C++20 Tuple Toolbox
-##  Copyright : KUMI Project Contributors
+##  SPDX-FileCopyrightText: KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Turn the compile cost of the benchmark units into the measurement that plot.py draws.

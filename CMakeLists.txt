@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  KUMI - Compact C++20 Tuple Toolbox
-##  Copyright : KUMI Project Contributors
+##  SPDX-FileCopyrightText: KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 cmake_minimum_required(VERSION 3.28)
@@ -30,12 +29,16 @@ copa_add_option(KUMI_BUILD_DOCUMENTATION "Build Doxygen for Kumi" OFF LABEL "Dox
 copa_add_option(KUMI_ENABLE_SANITIZERS "Build tests with AddressSanitizer + UndefinedBehaviorSanitizer" OFF
                 LABEL "Sanitizers")
 copa_add_option(KUMI_ENABLE_COVERAGE "Build tests with code coverage instrumentation" OFF LABEL "Coverage")
-copa_add_option(KUMI_COMPILE_COST "Measure what every test unit costs to compile" OFF)
-copa_add_option(KUMI_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF)
-copa_add_option(KUMI_BUILD_BENCHMARKS "Build the compilation benchmarks against the standard library" OFF)
-copa_add_option(KUMI_TIME_TRACE "Break the compile cost of the benchmarks down by phase" OFF)
-copa_add_option(KUMI_BENCH_CXX26 "Add the C++26 version of the benchmarks, measured with g++ 16" OFF)
-copa_add_option(KUMI_BENCHMARK_DOCUMENTATION "Draw the last measurement of the benchmarks in the documentation" OFF)
+copa_add_option(KUMI_COMPILE_COST "Measure what every test unit costs to compile" OFF LABEL "Compile cost")
+copa_add_option(KUMI_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF
+                LABEL "External dependencies")
+copa_add_option(KUMI_BUILD_BENCHMARKS "Build the compilation benchmarks against the standard library" OFF
+                LABEL "Benchmarks")
+copa_add_option(KUMI_TIME_TRACE "Break the compile cost of the benchmarks down by phase" OFF LABEL "Time trace")
+copa_add_option(KUMI_BENCH_CXX26 "Add the C++26 version of the benchmarks, measured with g++ 16" OFF
+                LABEL "C++26 benchmarks")
+copa_add_option(KUMI_BENCHMARK_DOCUMENTATION "Draw the last measurement of the benchmarks in the documentation" OFF
+                LABEL "Benchmark documentation")
 
 copa_project_version(
   MAJOR 5
@@ -123,15 +126,12 @@ if(KUMI_BUILD_TEST)
   endif()
 
   enable_testing()
-  add_custom_target(kumi-unit COMMENT "[kumi] - Building the unit tests")
   add_subdirectory(test)
 
-  # After the test targets exist, so the coverage targets can depend on them
   if(KUMI_ENABLE_COVERAGE)
     copa_setup_coverage(kumi_opts)
   endif()
 
-  # clang only: -fproc-stat-report is its flag. After the test targets, as the measurement rebuilds them.
   if(KUMI_COMPILE_COST)
     copa_setup_compile_cost(kumi_opts)
   endif()
@@ -147,7 +147,6 @@ if(KUMI_BUILD_BENCHMARKS)
     copa_setup_compile_cost(kumi_bench PREFIX kumi-bench DEPENDS kumi-bench)
   endif()
 
-  # clang only, and a megabyte of JSON per unit: meant for a handful of sizes, see KUMI_BENCH_SIZES.
   if(KUMI_TIME_TRACE)
     copa_setup_time_trace(
       kumi_bench

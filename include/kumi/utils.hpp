@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -13,29 +12,6 @@
   @brief Main **KUMI** namespace
 **/
 //======================================================================================================================
-namespace kumi
-{
-  //====================================================================================================================
-  /**
-    @defgroup kumi_utility   Utility Types and Functions
-    @brief    Types and functions to adapt, build, name, index, and introspect product types
-
-    @defgroup kumi_concepts     Concepts
-    @brief    Concepts refining product type properties
-
-    @defgroup kumi_traits     Traits
-    @brief    Traits and extension points for product types
-
-    @defgroup kumi_generic_traits Generic Traits
-    @ingroup  kumi_traits
-    @brief    Traits and extension points for any product type
-
-    @defgroup kumi_record_traits Record Related Traits
-    @ingroup  kumi_traits
-    @brief    Traits and extension points for kumi::record
-  **/
-  //====================================================================================================================
-}
 
 #include <kumi/detail/detail.hpp>
 #include <kumi/utils/as.hpp>

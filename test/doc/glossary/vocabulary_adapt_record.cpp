@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <utility>
@@ -67,3 +69,4 @@ int main()
   auto print = [](auto n, auto e) { std::cout << n << " = " << e << '\n'; };
   kumi::for_each_field(print, p);
 }
+//! [snippet]

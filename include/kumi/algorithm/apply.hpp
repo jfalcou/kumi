@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -94,13 +93,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/apply.cpp}
+    @godbolt{doc/tuple/algo/apply.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/apply.cpp}
+    @godbolt{doc/record/algo/apply.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/apply.cpp}
+    @godbolt{doc/array/algo/apply.cpp,snippet}
 
     @tab_end
 
@@ -161,7 +160,7 @@ namespace kumi
     @groupheader{Example}
 
     @subgroupheader{Record}
-    @godbolt{doc/record/algo/apply_field.cpp}
+    @godbolt{doc/record/algo/apply_field.cpp,snippet}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr apply_field_t apply_field{};

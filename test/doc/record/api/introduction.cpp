@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -21,7 +23,7 @@ auto get_student(int id)
 
   throw std::invalid_argument("id");
 }
- 
+
 int main()
 {
     const auto student0 = get_student(0);
@@ -29,13 +31,13 @@ int main()
               << "GPA: "    << kumi::get<"GPA">(student0)   << ", "
               << "grade: "  << kumi::get<"grade">(student0) << ", "
               << "name: "   << kumi::get<"name">(student0)  << '\n';
-    
+
     const auto student1 = get_student(1);
     std::cout << "ID: 1, "
               << "GPA: "    << kumi::get<double>(student1)      << ", "
               << "grade: "  << kumi::get<char>(student1)        << ", "
               << "name: "   << kumi::get<std::string>(student1) << '\n';
- 
+
     double gpa2;
     char grade2;
     std::string name2;
@@ -44,7 +46,7 @@ int main()
               << "GPA: "    << gpa2   << ", "
               << "grade: "  << grade2 << ", "
               << "name: "   << name2  << '\n';
- 
+
     // C++17 structured binding:
     const auto [gpa3, grade3, name3] = get_student(3);
     std::cout << "ID: 3, "
@@ -52,3 +54,4 @@ int main()
               << grade3   << ", "
               << name3    << '\n';
 }
+//! [snippet]

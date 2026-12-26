@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -42,7 +40,7 @@ namespace kumi
     @see @ref kumi_record_type
 
     ## Example:
-    @include doc/record/api/introduction.cpp
+    @godbolt{doc/record/api/introduction.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename... Ts> struct record
@@ -70,7 +68,7 @@ namespace kumi
       @return A reference to the selected field of current record.
 
       ## Example:
-      @include doc/record/api/subscript.cpp
+      @godbolt{doc/record/api/subscript.cpp,snippet}
     **/
     //==================================================================================================================
     template<std::size_t I>
@@ -119,7 +117,7 @@ namespace kumi
       @return A reference to the selected element of current record.
 
       ## Example:
-      @include doc/record/api/typed_subscript.cpp
+      @godbolt{doc/record/api/typed_subscript.cpp,snippet}
     **/
     //==================================================================================================================
     template<typename T>
@@ -167,7 +165,7 @@ namespace kumi
       @return A reference to the selected element of current record.
 
       ## Example:
-      @include doc/record/api/named_subscript.cpp
+      @godbolt{doc/record/api/named_subscript.cpp,snippet}
     **/
     //==================================================================================================================
     template<kumi::concepts::identifier Id>
@@ -461,7 +459,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/record/api/tie_as_record.cpp}
+    @godbolt{doc/record/api/tie_as_record.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -524,7 +522,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/record/api/forward_as_record.cpp}
+    @godbolt{doc/record/api/forward_as_record.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -581,7 +579,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/record/api/make_record.cpp}
+    @godbolt{doc/record/api/make_record.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -650,7 +648,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/record/api/from_record.cpp}
+    @godbolt{doc/record/api/from_record.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -715,7 +713,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/record/api/to_record.cpp}
+    @godbolt{doc/record/api/to_record.cpp,snippet}
 
   **/
   //====================================================================================================================
@@ -744,7 +742,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/record/api/get.cpp
+    @godbolt{doc/record/api/get.cpp,snippet}
   **/
   //====================================================================================================================
   template<std::size_t I, typename... Ts>
@@ -797,7 +795,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/record/api/labeled_get.cpp
+    @godbolt{doc/record/api/labeled_get.cpp,snippet}
   **/
   //====================================================================================================================
   template<kumi::str L, typename... Ts>
@@ -854,7 +852,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/record/api/named_get.cpp
+    @godbolt{doc/record/api/named_get.cpp,snippet}
   **/
   //====================================================================================================================
   template<kumi::concepts::identifier auto Id, typename... Ts>
@@ -907,7 +905,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/record/api/typed_get.cpp
+    @godbolt{doc/record/api/typed_get.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, typename... Ts>

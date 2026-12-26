@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <string>
@@ -10,13 +12,13 @@
 namespace ns
 {
   template<std::size_t N>
-  struct span 
+  struct span
   {
     using value_type = int;
     using reference = int&;
     using const_reference = int const&;
-    
-    int *p; 
+
+    int *p;
   };
 
   template<std::size_t I, std::size_t N>
@@ -37,7 +39,7 @@ template<std::size_t N>
 struct  std::tuple_size<ns::span<N>>
       : std::integral_constant<std::size_t,N> {};
 
-template<std::size_t I, std::size_t N> 
+template<std::size_t I, std::size_t N>
 struct std::tuple_element<I,ns::span<N>> { using type = typename ns::span<N>::value_type;  };
 
 int main()
@@ -50,6 +52,7 @@ int main()
                                     << " : " << e
                                     << "\n";
                         }
-                      ,view 
+                      ,view
                       );
 }
+//! [snippet]

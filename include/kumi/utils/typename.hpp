@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Containers Well Made
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================

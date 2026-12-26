@@ -1,5 +1,11 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
 #error This file is for documentation only - DO NOT INCLUDE
-//! @page kumi_setup Setup
+//! @page setup Installation
 //!
 //! @tableofcontents
 //!

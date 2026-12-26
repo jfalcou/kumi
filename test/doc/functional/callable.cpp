@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact C++20 Tuple Toolbox
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <type_traits>
@@ -26,3 +28,4 @@ int main()
   std::cout << kumi::nothrow_callable<greeter, double> << "\n";
   std::cout << std::is_same_v<kumi::callable_result_t<greeter, double>, double> << "\n";
 }
+//! [snippet]

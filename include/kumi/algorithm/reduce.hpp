@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -198,13 +197,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/reduce.cpp}
+    @godbolt{doc/tuple/algo/reduce.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/reduce.cpp}
+    @godbolt{doc/record/algo/reduce.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/reduce.cpp}
+    @godbolt{doc/array/algo/reduce.cpp,snippet}
 
     @tab_end
   **/
@@ -274,13 +273,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/map_reduce.cpp}
+    @godbolt{doc/tuple/algo/map_reduce.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/map_reduce.cpp}
+    @godbolt{doc/record/algo/map_reduce.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/map_reduce.cpp}
+    @godbolt{doc/array/algo/map_reduce.cpp,snippet}
 
     @tab_end
   **/
@@ -346,13 +345,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/sum.cpp}
+    @godbolt{doc/tuple/algo/sum.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/sum.cpp}
+    @godbolt{doc/record/algo/sum.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/sum.cpp}
+    @godbolt{doc/array/algo/sum.cpp,snippet}
 
     @tab_end
 
@@ -420,13 +419,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/prod.cpp}
+    @godbolt{doc/tuple/algo/prod.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/prod.cpp}
+    @godbolt{doc/record/algo/prod.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/prod.cpp}
+    @godbolt{doc/array/algo/prod.cpp,snippet}
 
     @tab_end
   **/
@@ -492,13 +491,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/bit_and.cpp}
+    @godbolt{doc/tuple/algo/bit_and.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/bit_and.cpp}
+    @godbolt{doc/record/algo/bit_and.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/bit_and.cpp}
+    @godbolt{doc/array/algo/bit_and.cpp,snippet}
 
     @tab_end
   **/
@@ -564,13 +563,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/bit_or.cpp}
+    @godbolt{doc/tuple/algo/bit_or.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/bit_or.cpp}
+    @godbolt{doc/record/algo/bit_or.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/bit_or.cpp}
+    @godbolt{doc/array/algo/bit_or.cpp,snippet}
 
     @tab_end
   **/
@@ -636,13 +635,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/bit_xor.cpp}
+    @godbolt{doc/tuple/algo/bit_xor.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/bit_xor.cpp}
+    @godbolt{doc/record/algo/bit_xor.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/bit_xor.cpp}
+    @godbolt{doc/array/algo/bit_xor.cpp,snippet}
 
     @tab_end
   **/

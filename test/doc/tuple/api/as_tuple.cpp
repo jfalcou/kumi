@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <concepts>
 #include <cstdint>
@@ -49,3 +51,4 @@ int main()
   static_assert( std::same_as<single_type   , kumi::tuple<float>  >);
   static_assert( std::same_as<single_pointer, kumi::tuple<float*> >);
 }
+//! [snippet]

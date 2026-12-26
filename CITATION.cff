@@ -1,0 +1,15 @@
+##======================================================================================================================
+##  SPDX-FileCopyrightText: KUMI Project Contributors
+##  SPDX-License-Identifier: BSL-1.0
+##======================================================================================================================
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "KUMI"
+abstract: "The C++20 Compact Tuple Tools"
+authors:
+  - name: "KUMI Project Contributors"
+doi: "10.5281/zenodo.14065421"
+repository-code: "https://github.com/jfalcou/kumi"
+url: "https://jfalcou.github.io/kumi"
+license: BSL-1.0

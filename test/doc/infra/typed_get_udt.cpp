@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <string>
@@ -56,7 +58,8 @@ template<> struct std::tuple_element<1,ns::people> { using type = int;          
 int main()
 {
   ns::people peter{"Peter Parker", 24};
-    
+
   std::cout << get<std::string> (peter) << "\n";
   std::cout << get<int>         (peter) << "\n";
 }
+//! [snippet]

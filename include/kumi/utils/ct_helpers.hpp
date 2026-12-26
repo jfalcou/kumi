@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -63,7 +62,7 @@ namespace kumi
     @tparam N Value of the index
 
     ## Example:
-    @include doc/infra/index.cpp
+    @godbolt{doc/infra/index.cpp,snippet}
   **/
   //====================================================================================================================
   template<std::size_t N> inline constexpr kumi::index_t<N> index = {};
@@ -88,7 +87,7 @@ namespace kumi
 
       @return An instance of kumi::index_t for the specified integral value
       ## Example:
-      @include doc/infra/index.cpp
+      @godbolt{doc/infra/index.cpp,snippet}
     **/
     //==================================================================================================================
     template<char... c> constexpr auto operator""_c() noexcept
@@ -105,7 +104,7 @@ namespace kumi
       @ingroup kumi_literals_id
       @return An instance of kumi::name for the specified string
       ## Example:
-      @include doc/infra/name.cpp
+      @godbolt{doc/infra/name.cpp,snippet}
     **/
     //==================================================================================================================
     template<kumi::str ID> constexpr auto operator""_id() noexcept

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 ##======================================================================================================================
-##  KUMI - Compact C++20 Tuple Toolbox
-##  Copyright : KUMI Project Contributors
+##  SPDX-FileCopyrightText: KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 """Draw the measurement of collect.py into the HTML blocks of the compile-time page of the documentation.
@@ -34,7 +33,7 @@ INK = "#808080"
 TYPES = ("bindings", "compare", "get", "instantiate", "make")
 AXES = {"bindings": "BENCH_N", "instantiate": "BENCH_N"}
 ENTRIES = {"fold": "fold_left"}
-BENCHMARK = '<a class="el" href="kumi_compile_time.html">compilation benchmark</a>'
+BENCHMARK = '<a class="el" href="compile-time.html">compilation benchmark</a>'
 
 
 def load(source):

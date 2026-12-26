@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <string>
@@ -47,7 +49,7 @@ template<> struct std::tuple_element<1,ns::people> { using type = kumi::field<ku
 int main()
 {
   ns::people peter{"Peter Parker", 24};
-  
+
   kumi::for_each_field( [](auto n, auto e)
                         {
                           std::cout << "# "  << n
@@ -55,5 +57,6 @@ int main()
                                     << "\n";
                         }
                       , peter
-                      );    
+                      );
 }
+//! [snippet]

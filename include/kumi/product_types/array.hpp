@@ -1,8 +1,6 @@
 //======================================================================================================================
-//! @file
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -37,7 +35,7 @@ namespace kumi
     @tparam N Size of the sequence
 
     ## Example:
-    @include doc/array/api/introduction.cpp
+    @godbolt{doc/array/api/introduction.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, std::size_t N> struct array
@@ -58,7 +56,7 @@ namespace kumi
       @return A reference to the selected element of current array.
 
       ## Example:
-      @include doc/array/api/subscript.cpp
+      @godbolt{doc/array/api/subscript.cpp,snippet}
     **/
     //==================================================================================================================
     template<std::size_t I>
@@ -132,7 +130,7 @@ namespace kumi
       a `kumi::array<T&, N>`.
 
       ## Example :
-      @include doc/array/api/cast.cpp
+      @godbolt{doc/array/api/cast.cpp,snippet}
     **/
     //==================================================================================================================
     template<typename U>
@@ -413,7 +411,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/array/api/forward_as_array.cpp}
+    @godbolt{doc/array/api/forward_as_array.cpp,snippet}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr forward_as_array_t forward_as_array{};
@@ -471,7 +469,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/array/api/make_array.cpp}
+    @godbolt{doc/array/api/make_array.cpp,snippet}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr make_array_t make_array{};
@@ -548,7 +546,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/array/api/from_array.cpp}
+    @godbolt{doc/array/api/from_array.cpp,snippet}
    **/
   //====================================================================================================================
   template<typename Type> KUMI_VARIABLE_ABI constexpr from_array_t<Type> from_array{};
@@ -615,7 +613,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/array/api/to_array.cpp}
+    @godbolt{doc/array/api/to_array.cpp,snippet}
   **/
   //====================================================================================================================
   KUMI_VARIABLE_ABI constexpr to_array_t to_array{};
@@ -645,7 +643,7 @@ namespace kumi
     @endcode
 
     ## Example:
-    @include doc/array/api/as_array.cpp
+    @godbolt{doc/array/api/as_array.cpp,snippet}
   **/
   //====================================================================================================================
   template<typename T, template<typename...> class Meta = std::type_identity> struct as_array;
@@ -690,7 +688,7 @@ namespace kumi
     @qualifier noexcept
 
     ## Example:
-    @include doc/array/api/get.cpp
+    @godbolt{doc/array/api/get.cpp,snippet}
   **/
   //====================================================================================================================
   template<std::size_t I, typename T, std::size_t N>

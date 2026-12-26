@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -62,7 +61,7 @@ namespace kumi
 
     @groupheader{Example}
 
-    @godbolt{doc/infra/none.cpp}
+    @godbolt{doc/infra/none.cpp,snippet}
   **/
   //====================================================================================================================
   inline constexpr kumi::unit none{};

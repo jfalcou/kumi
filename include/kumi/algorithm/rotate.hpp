@@ -1,7 +1,6 @@
 //======================================================================================================================
 /*
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
 */
 //======================================================================================================================
@@ -90,13 +89,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/rotate_left.cpp}
+    @godbolt{doc/tuple/algo/rotate_left.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/rotate_left.cpp}
+    @godbolt{doc/record/algo/rotate_left.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/rotate_left.cpp}
+    @godbolt{doc/array/algo/rotate_left.cpp,snippet}
 
     @tab_end
   **/
@@ -157,13 +156,13 @@ namespace kumi
     @tab_begin
 
     @tab{Tuple}
-    @godbolt{doc/tuple/algo/rotate_right.cpp}
+    @godbolt{doc/tuple/algo/rotate_right.cpp,snippet}
 
     @tab{Record}
-    @godbolt{doc/record/algo/rotate_right.cpp}
+    @godbolt{doc/record/algo/rotate_right.cpp,snippet}
 
     @tab{Array}
-    @godbolt{doc/array/algo/rotate_right.cpp}
+    @godbolt{doc/array/algo/rotate_right.cpp,snippet}
 
     @tab_end
   **/

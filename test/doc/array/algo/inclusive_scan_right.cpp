@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
@@ -18,3 +20,4 @@ int main()
   auto u = kumi::array{1, 3, 2, 4, 0, 5, 9, 6, 7};
   std::cout << kumi::inclusive_scan_right(kumi::function::plus, u) << "\n";
 }
+//! [snippet]

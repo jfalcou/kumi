@@ -1,3 +1,9 @@
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
+  SPDX-License-Identifier: BSL-1.0
+*/
+//======================================================================================================================
 #error This file is for documentation only - DO NOT INCLUDE
 //! @mainpage The C++20 Compact Tuple Tools
 //!
@@ -105,7 +111,7 @@
 //!
 //! @tab_end
 //!
-//! # Licence
+//! # License
 //!
 //! This library is licensed under the [Boost Software License](https://opensource.org/licenses/BSL-1.0).
-//! The full license text is available on the @ref kumi_licence "Licence" page.
+//! The full license text is available on the @ref license "License" page.

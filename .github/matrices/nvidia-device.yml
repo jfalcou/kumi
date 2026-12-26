@@ -1,9 +1,7 @@
 ##======================================================================================================================
-##  KUMI - Compact C++20 Tuple Toolbox
-##  Copyright : KUMI Project Contributors
+##  SPDX-FileCopyrightText: KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
-## Read by copacabana's architectures.yml: kumi inside real kernels, on the card the runner carries, in one job.
 runs-on: cuda
 slots: 8
 configs: [Debug, Release]

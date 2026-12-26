@@ -1,16 +1,18 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 
 int main()
 {
   auto t = kumi::tuple{1, 'y', 3.f, short{55}, -8, 66., 7u};
-    
-  auto c = kumi::chunks<2>(t); 
+
+  auto c = kumi::chunks<2>(t);
   std::cout << "  Standard Chunks " << "\n";
   std::cout << c << "\n";
 
@@ -30,3 +32,4 @@ int main()
   },c2);
   std::cout << t << "\n";
 }
+//! [snippet]

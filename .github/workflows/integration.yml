@@ -1,6 +1,5 @@
 ##======================================================================================================================
-##  KUMI - Compact C++20 Tuple Toolbox
-##  Copyright : KUMI Project Contributors
+##  SPDX-FileCopyrightText: KUMI Project Contributors
 ##  SPDX-License-Identifier: BSL-1.0
 ##======================================================================================================================
 name: KUMI Integration Tests
@@ -33,7 +32,6 @@ jobs:
       - name: Fetch current branch
         uses: actions/checkout@v7
 
-      ## The pins of cmake/dependencies.cmake, so that this job and CPM read the same copacabana and the same TTS.
       - name: Fetch copacabana and TTS at their pins, and install TTS
         shell: bash
         run: |
@@ -47,7 +45,6 @@ jobs:
           cmake -S deps/tts -B deps/tts/build -G Ninja -DTTS_BUILD_TEST=OFF -DTTS_BUILD_DOCUMENTATION=OFF -DTTS_QUIET=ON
           cmake --install deps/tts/build --prefix "$PWD/deps/prefix"
 
-      ## No _deps directory afterwards: CPM ran nothing.
       - name: Configure with the dependencies from the environment
         shell: bash
         run: |

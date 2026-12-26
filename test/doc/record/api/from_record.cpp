@@ -1,8 +1,10 @@
-/**
-  KUMI - Compact Tuple Tools
-  Copyright : KUMI Project Contributors
+//======================================================================================================================
+/*
+  SPDX-FileCopyrightText: KUMI Project Contributors
   SPDX-License-Identifier: BSL-1.0
-**/
+*/
+//======================================================================================================================
+//! [snippet]
 #include <kumi/kumi.hpp>
 #include <iostream>
 #include <string>
@@ -38,7 +40,7 @@ inline constexpr bool kumi::is_record_type_v<my_struct> = true;
 
 // Adapt as structured bindable type
 template<>
-struct  std::tuple_size<my_struct> : std::integral_constant<std::size_t,3> 
+struct  std::tuple_size<my_struct> : std::integral_constant<std::size_t,3>
 {};
 
 template<> struct std::tuple_element<0,my_struct> { using type = kumi::field<kumi::name<"i">   , int        >; };
@@ -55,3 +57,4 @@ int main()
   std::cout << a << "\n";
   std::cout << b.i << ' ' << b.f << ' ' << b.name << "\n";
 }
+//! [snippet]
