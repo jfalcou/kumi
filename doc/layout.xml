@@ -12,7 +12,8 @@
       <tab type="topics" visible="yes" title="User Documentation" intro=""/>
       <tab type="concepts" visible="yes" title="Concepts"/>
     </tab>
-    <tab type="usergroup" visible="yes" title="Developer Documentation" url="@ref contributing">
+    <tab type="usergroup" visible="yes" title="Developer Documentation" url="@ref testing">
+      <tab type="user" url="@ref testing"          title="Testing KUMI"/>
       <tab type="user" url="@ref contributing"     title="Contributing"/>
       <tab type="user" url="@ref compile-time"     title="Compile Time"/>
     </tab>
