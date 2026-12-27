@@ -101,16 +101,17 @@ TTS_CASE("Check kumi::push_back/pop_back constexpr behavior")
 {
   using namespace kumi::literals;
 
-  TTS_EQUAL((kumi::push_back(kumi::record{}, "a"_id = 4)), kumi::record{"a"_id = 4});
-  TTS_EQUAL((kumi::push_back(kumi::record{"a"_id = 3.5}, "b"_id = 4)), (kumi::record{"a"_id = 3.5, "b"_id = 4}));
-  TTS_EQUAL((kumi::push_back(kumi::record{"a"_id = 3.5, "b"_id = 'e'}, "c"_id = 4)),
-            (kumi::record{"a"_id = 3.5, "b"_id = 'e', "c"_id = 4}));
+  TTS_CONSTEXPR_EQUAL((kumi::push_back(kumi::record{}, "a"_id = 4)), kumi::record{"a"_id = 4});
+  TTS_CONSTEXPR_EQUAL((kumi::push_back(kumi::record{"a"_id = 3.5}, "b"_id = 4)),
+                      (kumi::record{"a"_id = 3.5, "b"_id = 4}));
+  TTS_CONSTEXPR_EQUAL((kumi::push_back(kumi::record{"a"_id = 3.5, "b"_id = 'e'}, "c"_id = 4)),
+                      (kumi::record{"a"_id = 3.5, "b"_id = 'e', "c"_id = 4}));
 
-  TTS_EQUAL(kumi::pop_back(kumi::record{}), kumi::record{});
-  TTS_EQUAL(kumi::pop_back(kumi::record{"a"_id = 3.5}), kumi::record{});
-  TTS_EQUAL(kumi::pop_back(kumi::record{"a"_id = 3.5, "b"_id = 'e'}), kumi::record{"a"_id = 3.5});
-  TTS_EQUAL(kumi::pop_back(kumi::record{"a"_id = 4, "b"_id = 3.5, "c"_id = 'e'}),
-            (kumi::record{"a"_id = 4, "b"_id = 3.5}));
+  TTS_CONSTEXPR_EQUAL(kumi::pop_back(kumi::record{}), kumi::record{});
+  TTS_CONSTEXPR_EQUAL(kumi::pop_back(kumi::record{"a"_id = 3.5}), kumi::record{});
+  TTS_CONSTEXPR_EQUAL(kumi::pop_back(kumi::record{"a"_id = 3.5, "b"_id = 'e'}), kumi::record{"a"_id = 3.5});
+  TTS_CONSTEXPR_EQUAL(kumi::pop_back(kumi::record{"a"_id = 4, "b"_id = 3.5, "c"_id = 'e'}),
+                      (kumi::record{"a"_id = 4, "b"_id = 3.5}));
 };
 
 TTS_CASE("kumi::push_front and kumi::push_back on a record accept new fields only")
