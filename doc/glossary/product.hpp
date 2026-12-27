@@ -214,8 +214,8 @@
 //! `std::tuple_element`, and the `get` overloads that take an index expose.
 //!
 //! The positional algorithms that keep a record's fields, such as kumi::rotate_left and kumi::reverse, return a
-//! record. On a kumi::record, kumi::push_front and kumi::push_back also return a kumi::record, and the added component
-//! must be a field with a new identifier and a new label.
+//! kumi::record. So do kumi::push_front and kumi::push_back, which require a field whose identifier and label are both
+//! absent from the record.
 //!
 //! An access by index returns the field, whose type \f$ \{l : T\} \f$ combines the label and the type of the value,
 //! while an access by label returns the value, of type \f$ T \f$.

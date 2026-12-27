@@ -91,7 +91,7 @@ namespace kumi
 
     The fields of a record type are taken in their declaration order.
 
-    @note When `t` is a record type, this function does not take part in overload resolution unless `v` is a field whose
+    @note When `T` is a record type, this function takes part in overload resolution only if `v` is a field whose
           identifier and label are both absent from `t`.
 
     @qualifier nodiscard
@@ -223,7 +223,7 @@ namespace kumi
 
     The fields of a record type are taken in their declaration order.
 
-    @note When `t` is a record type, this function does not take part in overload resolution unless `v` is a field whose
+    @note When `T` is a record type, this function takes part in overload resolution only if `v` is a field whose
           identifier and label are both absent from `t`.
 
     @qualifier nodiscard
