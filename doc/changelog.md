@@ -58,6 +58,9 @@ Change Log {#kumi_changelog}
 * Fail the compilation of [`kumi::split`](@ref kumi::split) at an index greater than the size of the product type,
   and of a [`kumi::record`](@ref kumi::record) with an element that is not a field, with the static assertion that
   names the error under clang ([#407](https://github.com/jfalcou/kumi/issues/407)).
+* Compile [`kumi::is_equivalent_v`](@ref kumi_is_equivalent_v) and
+  [`kumi::is_equality_comparable_v`](@ref kumi_is_equality_comparable_v) when the first product type has more elements
+  than the second.
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and

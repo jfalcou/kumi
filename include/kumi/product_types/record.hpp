@@ -35,7 +35,8 @@ namespace kumi
     its fields. An access by label gives the value of a field, and an access by index gives the field itself, a
     kumi::field whose member `value` is that value.
 
-    Unlike a kumi::tuple with fields, a kumi::record compares and assigns its fields by label, whatever their order.
+    Unlike a kumi::tuple with fields, a kumi::record compares and assigns its fields by identifier, whatever
+    their order.
 
     @tparam Ts Sequence of fields stored inside kumi::record.
 
@@ -246,8 +247,8 @@ namespace kumi
       @param other kumi::record to copy or move from
       @return `*this`
 
-      @note This function does not participate in overload resolution unless both records have the same labels and
-            each field of `other` is assignable to the field of `*this` with the same label.
+      @note This function does not participate in overload resolution unless both records have the same identifiers
+            and each field of `other` is assignable to the field of `*this` with the same identifier.
     **/
     //==================================================================================================================
     template<typename... Us>
@@ -304,20 +305,22 @@ namespace kumi
   //==================================================================================================================
 
   /// @brief Compares a record with another for equality
-  /// @return The conjunction of the field comparisons by label, a `bool` when each comparison gives a `bool`
+  /// @return The conjunction of the field comparisons by identifier, a `bool` when each comparison gives a `bool`
+  /// @note Does not participate in overload resolution unless both records have the same identifiers and each pair of
+  ///       fields with the same identifier is comparable with `==`.
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator==(record<Ts...> const& self, record<Us...> const& other) noexcept
-  requires((kumi::is_comparable_v<std::remove_reference_t<kumi::field_of_t<Us, record<Ts...>>>, typename Us::type> &&
-            ...))
+  requires(kumi::concepts::equality_comparable<record<Ts...>, record<Us...>>)
   {
     return ((get<kumi::identifier_of<Ts>()>(self) == get<kumi::identifier_of<Ts>()>(other)) && ...);
   }
 
   /// @brief Compares a record with another for inequality
+  /// @note Does not participate in overload resolution unless both records have the same identifiers and each pair of
+  ///       fields with the same identifier is comparable with `==`.
   template<typename... Ts, typename... Us>
   KUMI_ABI constexpr auto operator!=(record<Ts...> const& self, record<Us...> const& other) noexcept
-  requires((kumi::is_comparable_v<std::remove_reference_t<kumi::field_of_t<Us, record<Ts...>>>, typename Us::type> &&
-            ...))
+  requires(kumi::concepts::equality_comparable<record<Ts...>, record<Us...>>)
   {
     return !(self == other);
   }

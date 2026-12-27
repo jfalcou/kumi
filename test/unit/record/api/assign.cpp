@@ -27,6 +27,9 @@ TTS_CASE("Check record assignment gating")
   using dstc = kumi::record<kumi::field<kumi::name<"a">, int const>>;
   using srci = kumi::record<kumi::field<kumi::name<"a">, int>>;
   TTS_CONSTEXPR_EXPECT((!std::is_assignable_v<dstc&, srci const&>));
+
+  using two = kumi::record<kumi::field<kumi::name<"a">, int>, kumi::field<kumi::name<"b">, int>>;
+  TTS_CONSTEXPR_EXPECT((!std::is_assignable_v<two&, srci const&>));
 };
 
 TTS_CASE("Check record runtime assignment")

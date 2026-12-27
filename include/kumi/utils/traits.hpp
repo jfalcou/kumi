@@ -764,9 +764,8 @@ namespace kumi
   inline constexpr bool is_equivalent_v<T, U> = kumi::size_v<T> == kumi::size_v<U>;
 
   template<typename T, typename U>
-  requires(kumi::is_record_type_v<T> && kumi::is_record_type_v<U>)
-  inline constexpr bool is_equivalent_v<T, U> =
-    (kumi::size_v<T> == kumi::size_v<U>) && kumi::_::is_equivalent<T, U, std::make_index_sequence<kumi::size_v<T>>>;
+  requires(kumi::is_record_type_v<T> && kumi::is_record_type_v<U> && kumi::size_v<T> == kumi::size_v<U>)
+  inline constexpr bool is_equivalent_v<T, U> = kumi::_::is_equivalent<T, U, std::make_index_sequence<kumi::size_v<T>>>;
 
   template<typename T, typename U> struct is_equivalent
   {
@@ -818,10 +817,9 @@ namespace kumi
   template<typename T, typename U> inline constexpr bool is_equality_comparable_v = false;
 
   template<typename T, typename U>
-  requires(kumi::is_product_type_v<T> && kumi::is_product_type_v<U>)
-  inline constexpr bool is_equality_comparable_v<T, U>{
-    (kumi::size_v<T> == kumi::size_v<U>) &&
-    kumi::_::is_equality_comparable<T, U, std::make_index_sequence<kumi::size_v<T>>>};
+  requires(kumi::is_product_type_v<T> && kumi::is_product_type_v<U> && kumi::size_v<T> == kumi::size_v<U>)
+  inline constexpr bool is_equality_comparable_v<T, U> =
+    kumi::_::is_equality_comparable<T, U, std::make_index_sequence<kumi::size_v<T>>>;
 
   template<typename T, typename U> struct is_equality_comparable
   {

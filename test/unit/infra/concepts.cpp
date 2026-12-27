@@ -53,12 +53,14 @@ TTS_CASE("Check generic concepts on product_types")
 
       TTS_EXPECT_NOT((kumi::concepts::equality_comparable<tuple_3, tuple_3_nc>));
       TTS_EXPECT_NOT((kumi::concepts::equality_comparable<tuple_2, tuple_3>));
+      TTS_EXPECT_NOT((kumi::is_equality_comparable_v<tuple_3, tuple_2>));
 
       TTS_EXPECT((kumi::concepts::equality_comparable<rec_ab, rec_ba>));
       TTS_EXPECT((kumi::concepts::equality_comparable<rec_ab, rec_ab_alt>));
 
       TTS_EXPECT_NOT((kumi::concepts::equality_comparable<rec_ab, rec_ab_diff>));
       TTS_EXPECT_NOT((kumi::concepts::equality_comparable<rec_ab, rec_xyz>));
+      TTS_EXPECT_NOT((kumi::is_equality_comparable_v<rec_xyz, rec_ab>));
 
       TTS_EXPECT((kumi::concepts::equality_comparable<empty_t, empty_std>));
       TTS_EXPECT((kumi::concepts::equality_comparable<empty_t, empty_r>));
@@ -120,6 +122,7 @@ TTS_CASE("is_equivalent_v compares record field names, not just size")
 
   TTS_EXPECT_NOT((kumi::is_equivalent_v<rec_xy, rec_ab>));
   TTS_EXPECT_NOT((kumi::is_equivalent_v<rec_xy, rec_abc>));
+  TTS_EXPECT_NOT((kumi::is_equivalent_v<rec_abc, rec_xy>));
 
   // records are equivalent when they carry the same field names in any order
   TTS_EXPECT((kumi::concepts::equivalent<rec_xy, rec_yx>));
