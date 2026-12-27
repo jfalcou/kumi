@@ -373,9 +373,7 @@ namespace kumi
     //==================================================================================================================
     /**
       @ingroup kumi_concepts
-      @brief Concept specifying if the label of a type modeling kumi::concepts::identifier is present in the parameter
-      pack. The label is considered present if a type in Ts modeling kumi::concepts::field is labeled with the same
-      tag as the given identifier.
+      @brief Concept specifying if a parameter pack contains a kumi::concepts::field with a given identifier.
     **/
     //==================================================================================================================
     template<typename Name, typename... Ts>
@@ -400,8 +398,8 @@ namespace kumi
       @brief Concept specifying if two types have matching named fields
 
       A type `T` models `kumi::concepts::equivalent<T,U>` if it is a kumi::concepts::product_type with the same number
-      of fields as `U`, and each of them has a corresponding field in `U`. Corresponding field means that the labels
-      of the fields in T matches those of U. For types without labels, only the sizes are compared.
+      of fields as `U`, and each of them has a corresponding field in `U`. Two corresponding fields have the same
+      identifier. When `T` or `U` is not a record type, only the sizes are compared.
     **/
     //==================================================================================================================
     template<typename T, typename U>
