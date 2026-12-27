@@ -8,7 +8,7 @@ Change Log {#kumi_changelog}
   algorithms on power types when the components of the result share one type
   ([#321](https://github.com/jfalcou/kumi/pull/321)).
 * Require a field with a new identifier and a new label in calls to [`kumi::push_front`](@ref kumi::push_front) and
-  [`kumi::push_back`](@ref kumi::push_back) on a record.
+  [`kumi::push_back`](@ref kumi::push_back) on a record ([#425](https://github.com/jfalcou/kumi/pull/425)).
 
 ### New Features
 * Select the product type built by `generate`, `fill`, and `iota` with a [`kumi::as`](@ref kumi::as) argument, and
