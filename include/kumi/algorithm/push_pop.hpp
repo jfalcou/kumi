@@ -11,6 +11,23 @@ namespace kumi
 {
   namespace _
   {
+    template<typename... Ts>
+    concept record_fields = kumi::concepts::uniquely_named<Ts...> && kumi::concepts::uniquely_labeled<Ts...>;
+
+    template<typename T, typename V, typename Seq = kumi::function::indexes_for<T>>
+    inline constexpr bool extends_front = false;
+
+    template<typename T, typename V, std::size_t... I>
+    inline constexpr bool extends_front<T, V, std::index_sequence<I...>> =
+      kumi::_::record_fields<V, kumi::element_t<I, T>...>;
+
+    template<typename T, typename V, typename Seq = kumi::function::indexes_for<T>>
+    inline constexpr bool extends_back = false;
+
+    template<typename T, typename V, std::size_t... I>
+    inline constexpr bool extends_back<T, V, std::index_sequence<I...>> =
+      kumi::_::record_fields<kumi::element_t<I, T>..., V>;
+
     template<typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto push_front_(T&& t, V&& v, std::index_sequence<I...>)
     {
@@ -27,6 +44,7 @@ namespace kumi
   struct push_front_t
   {
     template<kumi::concepts::product_type T, typename V>
+    requires(!kumi::concepts::record_type<T> || (kumi::concepts::field<V> && kumi::_::extends_front<T, V>))
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, V&& v) const
     {
       return kumi::_::push_front_(KUMI_FWD(t), KUMI_FWD(v), kumi::function::indexes_for<T>{});
@@ -45,6 +63,7 @@ namespace kumi
   struct push_back_t
   {
     template<kumi::concepts::product_type T, typename V>
+    requires(!kumi::concepts::record_type<T> || (kumi::concepts::field<V> && kumi::_::extends_back<T, V>))
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, V&& v) const
     {
       return kumi::_::push_back_(KUMI_FWD(t), KUMI_FWD(v), kumi::function::indexes_for<T>{});
@@ -71,6 +90,9 @@ namespace kumi
     @var push_front
 
     The fields of a record type are taken in their declaration order.
+
+    @note When `t` is a record type, this function does not take part in overload resolution unless `v` is a field whose
+          identifier and label are both absent from `t`.
 
     @qualifier nodiscard
     @qualifier inline
@@ -200,6 +222,9 @@ namespace kumi
     @var push_back
 
     The fields of a record type are taken in their declaration order.
+
+    @note When `t` is a record type, this function does not take part in overload resolution unless `v` is a field whose
+          identifier and label are both absent from `t`.
 
     @qualifier nodiscard
     @qualifier inline

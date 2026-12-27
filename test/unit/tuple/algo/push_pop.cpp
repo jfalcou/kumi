@@ -96,3 +96,16 @@ TTS_CASE("Check kumi::push_back/pop_back constexpr behavior")
   TTS_EQUAL(kumi::pop_back(kumi::tuple{3.5, 'e'}), kumi::tuple{3.5});
   TTS_EQUAL(kumi::pop_back(kumi::tuple{4, 3.5, 'e'}), (kumi::tuple{4, 3.5}));
 };
+
+TTS_CASE("kumi::push_front and kumi::push_back on a tuple of fields accept any value")
+{
+  using namespace kumi::result;
+  using namespace kumi::literals;
+
+  using a_f = kumi::field<kumi::name<"a">, int>;
+  using b_f = kumi::field<kumi::name<"b">, float>;
+
+  TTS_TYPE_IS((push_front_t<kumi::tuple<a_f, b_f>, a_f>), (kumi::tuple<a_f, a_f, b_f>));
+  TTS_TYPE_IS((push_back_t<kumi::tuple<a_f, b_f>, a_f>), (kumi::tuple<a_f, b_f, a_f>));
+  TTS_TYPE_IS((push_back_t<kumi::tuple<a_f, b_f>, int>), (kumi::tuple<a_f, b_f, int>));
+};
