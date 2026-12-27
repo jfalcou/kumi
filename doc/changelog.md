@@ -37,6 +37,8 @@ Change Log {#kumi_changelog}
   and the scans of a product type of one element ([#321](https://github.com/jfalcou/kumi/pull/321)).
 * Return `false` from `kumi::any_of` and `true` from `kumi::none_of` with a predicate on an empty product type
   ([#326](https://github.com/jfalcou/kumi/pull/326)).
+* Return `true` from [`kumi::contains_only`](@ref kumi::contains_only) on an empty product type
+  ([#422](https://github.com/jfalcou/kumi/pull/422)).
 * Records with the same field names in a different order are now considered equivalent, and records with
   different field names no longer are (#204).
 * Lay out the distinct empty types of a [`kumi::tuple`](@ref kumi::tuple) of up to 10 elements and the elements of
