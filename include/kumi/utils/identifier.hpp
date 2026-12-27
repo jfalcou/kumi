@@ -26,6 +26,9 @@ namespace kumi
   //====================================================================================================================
   /**
     @ingroup kumi_only
+
+    `T` is compared with the type stored in the field, `std::unwrap_ref_decay_t<U>` for a value of type `U`.
+
     @tparam T Type that the parametrized identifier will accept.
 
     @include doc/infra/only.cpp
@@ -41,7 +44,7 @@ namespace kumi
   /**
     @ingroup kumi_if_
 
-    `Traits` is applied to the type deduced from the value, which is an lvalue reference when the value is an lvalue.
+    `Traits` is applied to the type stored in the field, `std::unwrap_ref_decay_t<T>` for a value of type `T`.
 
     @tparam Traits Traits that the parameterized identifier will use to validate its value.
 
@@ -136,15 +139,13 @@ namespace kumi
     **/
     //==================================================================================================================
     template<typename T>
-    requires(Checker::template value<T>)
+    requires(Checker::template value<std::unwrap_ref_decay_t<T>> && std::convertible_to<T, std::unwrap_ref_decay_t<T>>)
     constexpr auto operator=(T&& v) const noexcept -> kumi::field<type, std::unwrap_ref_decay_t<T>>
     {
       return {KUMI_FWD(v)};
     }
 
-    template<typename T>
-    requires(!Checker::template value<T>)
-    constexpr kumi::field<type, std::unwrap_ref_decay_t<T>> operator=(T&& v) const = delete;
+    template<typename T> constexpr kumi::field<type, std::unwrap_ref_decay_t<T>> operator=(T&& v) const = delete;
 
     //! @related kumi::identifier
     //! @brief Output stream insertion

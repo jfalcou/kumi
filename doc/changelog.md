@@ -7,6 +7,8 @@ Change Log {#kumi_changelog}
 * Return a [`kumi::array`](@ref kumi::array) in place of a `kumi::tuple` from `generate`, `fill`, `iota`, and the
   algorithms on power types when the components of the result share one type
   ([#321](https://github.com/jfalcou/kumi/pull/321)).
+* Apply the check of a restricted [`kumi::identifier`](@ref kumi::identifier) to the type stored in the field, so that
+  an identifier restricted to a reference type accepts a `std::ref` value alone.
 
 ### New Features
 * Select the product type built by `generate`, `fill`, and `iota` with a [`kumi::as`](@ref kumi::as) argument, and
@@ -58,6 +60,8 @@ Change Log {#kumi_changelog}
 * Fail the compilation of [`kumi::split`](@ref kumi::split) at an index greater than the size of the product type,
   and of a [`kumi::record`](@ref kumi::record) with an element that is not a field, with the static assertion that
   names the error under clang ([#407](https://github.com/jfalcou/kumi/issues/407)).
+* Accept an lvalue of a permitted type in an identifier restricted by [`kumi::only`](@ref kumi_only) or
+  [`kumi::if_`](@ref kumi_if_).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and
