@@ -22,14 +22,15 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_only kumi::only
   //! @ingroup kumi_utility
-  //! @brief Option restricting an identifier to accept a single type `T`.
+  //! @brief Option restricting an identifier to values of a single stored type `T`.
   //====================================================================================================================
   /**
     @ingroup kumi_only
 
-    `T` is compared with the type stored in the field, `std::unwrap_ref_decay_t<U>` for a value of type `U`.
+    A kumi::field stores a value of type `U` as `std::unwrap_ref_decay_t<U>`. The identifier accepts the value only if
+    this stored type is `T`. Assigning any other value to the identifier is ill-formed.
 
-    @tparam T Type that the parametrized identifier will accept.
+    @tparam T Type stored in the resulting field.
 
     @include doc/infra/only.cpp
   **/
@@ -39,14 +40,15 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_if_ kumi::if_
   //! @ingroup kumi_utility
-  //! @brief Option restricting an identifier to accept values whose type satisfies the trait `Traits`.
+  //! @brief Option restricting an identifier to values whose stored type satisfies the trait `Traits`.
   //====================================================================================================================
   /**
     @ingroup kumi_if_
 
-    `Traits` is applied to the type stored in the field, `std::unwrap_ref_decay_t<T>` for a value of type `T`.
+    A kumi::field stores a value of type `U` as `std::unwrap_ref_decay_t<U>`. The identifier accepts the value only if
+    this stored type satisfies `Traits`. Assigning any other value to the identifier is ill-formed.
 
-    @tparam Traits Traits that the parameterized identifier will use to validate its value.
+    @tparam Traits Trait applied to the type stored in the resulting field.
 
     @include doc/infra/checked.cpp
   **/

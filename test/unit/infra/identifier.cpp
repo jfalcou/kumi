@@ -115,7 +115,7 @@ TTS_CASE("Check _::make_str() behavior")
   TTS_EXPECT_COMPILES(mli, { mli = short{12}; });
 };
 
-TTS_CASE("kumi::only and kumi::if_ test the type stored in the field")
+TTS_CASE("kumi::only and kumi::if_ restrict the type stored in the field")
 {
   using namespace kumi::literals;
 
