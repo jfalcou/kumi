@@ -172,3 +172,41 @@ TTS_CASE("Check kumi::contains_none constexpr behavior on records")
   TTS_CONSTEXPR_EXPECT(contains_none(values, "is_transparent_"_id, "compact"_id));
   TTS_CONSTEXPR_EXPECT(contains_none(values, "value_"_id));
 };
+
+TTS_CASE("kumi::contains_only returns true on an empty record")
+{
+  using namespace kumi;
+
+  TTS_EXPECT((result::contains_only_t<record<>, decltype("kw1"_id), decltype("kw2"_id)>{}));
+  TTS_EXPECT((result::contains_only_t<record<>>{}));
+
+  TTS_EXPECT(contains_only(record{}, "kw1"_id, "kw2"_id));
+  TTS_EXPECT(contains_only(record{}));
+
+  TTS_CONSTEXPR_EXPECT(contains_only(record{}, "kw1"_id, "kw2"_id));
+  TTS_CONSTEXPR_EXPECT(contains_only(record{}));
+};
+
+TTS_CASE("kumi::contains_only called without an identifier returns false on a non-empty record")
+{
+  using namespace kumi;
+
+  constexpr record values{"kw1"_id = 1, "kw2"_id = 1, "kw3"_id = 1};
+
+  TTS_EXPECT_NOT((result::contains_only_t<decltype(values)>{}));
+  TTS_EXPECT_NOT(contains_only(values));
+  TTS_CONSTEXPR_EXPECT_NOT(contains_only(values));
+};
+
+TTS_CASE("kumi::contains_only returns false on a record with a field outside the given identifiers")
+{
+  using namespace kumi;
+
+  constexpr record values{"kw1"_id = 1, "kw2"_id = 1, "kw3"_id = 1};
+
+  TTS_EXPECT_NOT(contains_only(values, "kw1"_id, "kw2"_id, "xyz"_id));
+  TTS_EXPECT_NOT(contains_only(record{"kw1"_id = 1}, "a"_id, "b"_id, "c"_id));
+
+  TTS_CONSTEXPR_EXPECT_NOT(contains_only(values, "kw1"_id, "kw2"_id, "xyz"_id));
+  TTS_CONSTEXPR_EXPECT_NOT(contains_only(record{"kw1"_id = 1}, "a"_id, "b"_id, "c"_id));
+};

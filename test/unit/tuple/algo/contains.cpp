@@ -174,3 +174,41 @@ TTS_CASE("Check kumi::contains_none constexpr behavior")
   TTS_CONSTEXPR_EXPECT(kumi::contains_none(values, "is_transparent_"_id, "compact"_id));
   TTS_CONSTEXPR_EXPECT(kumi::contains_none(values, "value_"_id));
 };
+
+TTS_CASE("kumi::contains_only returns true on an empty tuple")
+{
+  using namespace kumi::literals;
+
+  TTS_EXPECT((kumi::result::contains_only_t<kumi::tuple<>, decltype("kw1"_id), decltype("kw2"_id)>{}));
+  TTS_EXPECT((kumi::result::contains_only_t<kumi::tuple<>>{}));
+
+  TTS_EXPECT(kumi::contains_only(kumi::tuple{}, "kw1"_id, "kw2"_id));
+  TTS_EXPECT(kumi::contains_only(kumi::tuple{}));
+
+  TTS_CONSTEXPR_EXPECT(kumi::contains_only(kumi::tuple{}, "kw1"_id, "kw2"_id));
+  TTS_CONSTEXPR_EXPECT(kumi::contains_only(kumi::tuple{}));
+};
+
+TTS_CASE("kumi::contains_only called without an identifier returns false on a non-empty tuple")
+{
+  using namespace kumi::literals;
+
+  constexpr kumi::tuple values{"kw1"_id = 1, "kw2"_id = 1, "kw3"_id = 1};
+
+  TTS_EXPECT_NOT((kumi::result::contains_only_t<decltype(values)>{}));
+  TTS_EXPECT_NOT(kumi::contains_only(values));
+  TTS_CONSTEXPR_EXPECT_NOT(kumi::contains_only(values));
+};
+
+TTS_CASE("kumi::contains_only returns false on a tuple with an element outside the given identifiers")
+{
+  using namespace kumi::literals;
+
+  constexpr kumi::tuple values{"kw1"_id = 1, "kw2"_id = 1, "kw3"_id = 1};
+
+  TTS_EXPECT_NOT(kumi::contains_only(values, "kw1"_id, "kw2"_id, "xyz"_id));
+  TTS_EXPECT_NOT(kumi::contains_only(kumi::tuple{"kw1"_id = 1, 2}, "kw1"_id, "a"_id));
+
+  TTS_CONSTEXPR_EXPECT_NOT(kumi::contains_only(values, "kw1"_id, "kw2"_id, "xyz"_id));
+  TTS_CONSTEXPR_EXPECT_NOT(kumi::contains_only(kumi::tuple{"kw1"_id = 1, 2}, "kw1"_id, "a"_id));
+};

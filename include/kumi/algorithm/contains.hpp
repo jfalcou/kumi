@@ -56,9 +56,7 @@ namespace kumi
     template<kumi::concepts::product_type T, kumi::concepts::identifier... Is>
     [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t, Is const&... ids) const noexcept
     {
-      if constexpr (kumi::concepts::empty_product_type<T>) return std::false_type{};
-      else if constexpr (sizeof...(Is) == 0) return std::false_type{};
-      else if constexpr (sizeof...(Is) < kumi::size_v<T>) return std::false_type{};
+      if constexpr (sizeof...(Is) < kumi::size_v<T>) return std::false_type{};
       else return kumi::_::contains_only_(KUMI_FWD(t), kumi::function::indexes_for<T>{}, ids...);
     }
   };
@@ -196,7 +194,7 @@ namespace kumi
   //====================================================================================================================
   //! @defgroup kumi_contains_only kumi::contains_only
   //! @ingroup kumi_queries
-  //! @brief Callable object checking if a product type contains fields based on a selected identifier
+  //! @brief Callable object checking if every element of a product type is a field with one of the given identifiers
   //====================================================================================================================
   /**
     @ingroup kumi_contains_only
@@ -230,7 +228,8 @@ namespace kumi
 
     @subgroupheader{Return value}
 
-      - `std::true_type` if `t` contains a field labeled with any of the `ids`, `std::false_type` otherwise.
+      - `std::true_type` if every element of `t` is a field whose identifier is one of the `ids`, `std::false_type`
+        otherwise. An empty `t` gives `std::true_type`.
 
     @groupheader{Helper type}
 
