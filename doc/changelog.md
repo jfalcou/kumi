@@ -7,6 +7,10 @@ Change Log {#kumi_changelog}
 * Return a [`kumi::array`](@ref kumi::array) in place of a `kumi::tuple` from `generate`, `fill`, `iota`, and the
   algorithms on power types when the components of the result share one type
   ([#321](https://github.com/jfalcou/kumi/pull/321)).
+* Return copies of an lvalue record's values from [`kumi::flatten`](@ref kumi::flatten), and from
+  [`kumi::flatten_all`](@ref kumi::flatten_all) called without a function. The values must have a copy constructor.
+  Pass [`kumi::to_ref(r)`](@ref kumi::to_ref) to either function in place of a record `r` to obtain references to the
+  values of `r` ([#421](https://github.com/jfalcou/kumi/pull/421)).
 
 ### New Features
 * Select the product type built by `generate`, `fill`, and `iota` with a [`kumi::as`](@ref kumi::as) argument, and
@@ -58,6 +62,9 @@ Change Log {#kumi_changelog}
 * Fail the compilation of [`kumi::split`](@ref kumi::split) at an index greater than the size of the product type,
   and of a [`kumi::record`](@ref kumi::record) with an element that is not a field, with the static assertion that
   names the error under clang ([#407](https://github.com/jfalcou/kumi/issues/407)).
+* Keep a record nested in a tuple or an array, and a tuple or an array nested in a record, as one element in the
+  result of [`kumi::flatten`](@ref kumi::flatten) and [`kumi::flatten_all`](@ref kumi::flatten_all)
+  ([#421](https://github.com/jfalcou/kumi/pull/421)).
 
 ### Compile Time
 * Move `swap` of [`kumi::tuple`](@ref kumi::tuple), [`kumi::record`](@ref kumi::record), and

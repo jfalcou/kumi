@@ -11,6 +11,10 @@ namespace kumi
 {
   namespace _
   {
+    template<std::size_t J, typename E, typename M = kumi::result::field_value_of_t<kumi::member_t<J, E>>>
+    using inner_value_t = std::
+      conditional_t<std::is_lvalue_reference_v<E> && std::is_lvalue_reference_v<M>, M, kumi::stored_element_t<J, E>>;
+
     struct flatten_all_case_t
     {
       template<typename T, typename V, typename F, typename Self>
@@ -30,16 +34,20 @@ namespace kumi
 
     struct flatten_case_t
     {
-      template<typename T, typename V> KUMI_HIDDEN_ABI constexpr auto operator()(T&&, V&& v, auto J) const
+      template<typename T, typename V, typename E>
+      KUMI_HIDDEN_ABI constexpr auto operator()(T&&, V&& v, std::type_identity<E>, auto J) const
       {
         using FV = kumi::result::field_value_of_t<V>;
         if constexpr (kumi::concepts::record_type<FV> && kumi::concepts::record_type<T>)
         {
           constexpr auto new_name = kumi::label_of<V>() + kumi::label_of<kumi::element_t<J, FV>>();
-          return (
-            kumi::capture_field<name<new_name>{}>(kumi::field_value_of(get<J>(kumi::field_value_of(KUMI_FWD(v))))));
+          using value_t = kumi::_::inner_value_t<J, E>;
+          return kumi::field<kumi::name<new_name>, value_t>{
+            static_cast<value_t>(kumi::field_value_of(get<J>(kumi::field_value_of(KUMI_FWD(v)))))};
         }
         else if constexpr (kumi::concepts::follows_same_semantic<T, V>) return get<J>(KUMI_FWD(v));
+        else if constexpr (kumi::concepts::record_type<T> && kumi::concepts::field<V> && !std::is_array_v<E>)
+          return kumi::field<kumi::_::identifier_of_t<V>, E>{static_cast<E>(kumi::field_value_of(KUMI_FWD(v)))};
         else return KUMI_FWD(v);
       }
     };
@@ -53,16 +61,28 @@ namespace kumi
                                                    std::index_sequence<I...>)
     {
       if constexpr (sizeof...(I) == 0) return kumi::_::make_as<T>{}();
-      else return kumi::_::make_as<T>{}(visitor(KUMI_FWD(t), get<I>(KUMI_FWD(t)), kumi::index<J>)...);
+      else
+        return kumi::_::make_as<T>{}(visitor(KUMI_FWD(t), get<I>(KUMI_FWD(t)),
+                                             std::type_identity<kumi::stored_element_t<I, T>>{}, kumi::index<J>)...);
     }
+
+    template<typename T, typename E>
+    inline constexpr std::size_t flat_size =
+      kumi::concepts::follows_same_semantic<T, E> ? kumi::function::size_or_v<E, 1> : 1;
+
+    template<typename T, typename Seq> inline constexpr bool nests = false;
+
+    template<typename T, std::size_t... I>
+    inline constexpr bool nests<T, std::index_sequence<I...>> =
+      (kumi::concepts::follows_same_semantic<T, kumi::stored_element_t<I, T>> || ...);
 
     template<typename T, typename V, std::size_t... I>
     KUMI_HIDDEN_ABI constexpr auto flatten_(T&& t, V visitor, std::index_sequence<I...>)
     {
       using inner = kumi::function::cat_index_sequence<
-        std::make_index_sequence<kumi::function::size_or_v<kumi::stored_element_t<I, T>, 1>>...>;
+        std::make_index_sequence<kumi::_::flat_size<T, kumi::stored_element_t<I, T>>>...>;
       using outer = kumi::function::cat_index_sequence<
-        kumi::function::fill_index_sequence<I, kumi::function::size_or_v<kumi::stored_element_t<I, T>, 1>>...>;
+        kumi::function::fill_index_sequence<I, kumi::_::flat_size<T, kumi::stored_element_t<I, T>>>...>;
 
       return flatten_intern_(KUMI_FWD(t), visitor, inner{}, outer{});
     }
@@ -130,7 +150,9 @@ namespace kumi
     template<kumi::concepts::product_type T> [[nodiscard]] KUMI_ABI constexpr auto operator()(T&& t) const
     {
       if constexpr (kumi::concepts::empty_product_type<T>) return KUMI_FWD(t);
-      else return (*this)(KUMI_FWD(t), kumi::function::identity);
+      else if constexpr (kumi::_::nests<T, kumi::function::indexes_for<T>>)
+        return (*this)(this->flatten_t::operator()(KUMI_FWD(t)));
+      else return this->flatten_t::operator()(KUMI_FWD(t));
     }
   };
 
@@ -225,6 +247,9 @@ namespace kumi
     product type that mixes record types and other product types, only the inner types with the semantics of the
     outer one are flattened. A record inside a tuple is not flattened.
 
+    The result contains copies of the values of an lvalue `t`. In a record type, a field whose type is a reference
+    stays a reference.
+
     @qualifier nodiscard
     @qualifier inline
     @qualifier constexpr
@@ -297,6 +322,9 @@ namespace kumi
     On record types, the outer and the inner field names are joined, giving names such as "outer.inner". In a
     product type that mixes record types and other product types, only the inner types with the semantics of the
     outer one are flattened. A record inside a tuple is not flattened.
+
+    Without `f`, the result contains copies of the values of an lvalue `t`. In a record type, a field whose type is a
+    reference stays a reference.
 
     @qualifier nodiscard
     @qualifier inline
